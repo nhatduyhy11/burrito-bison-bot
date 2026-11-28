@@ -23,6 +23,43 @@
             "name": "殷红之誓",
             "color": "colorful",
             "maxStar": 5,
+            "starSkills": [
+              {
+                "stars": [1],
+                "code": 80043031000,
+                "name": "血淚天使",
+                "name_vn": "Thiên Sứ Huyết Lệ",
+                "desc_vn": "Mỗi 12s triệu hồi Thiên Sứ Huyết Lệ, gây 2 lần ST phạm vi rộng bằng 5000% Công. Tinh Anh và Boss bị thiên sứ nhập trong 7s, ST Phép phải chịu +35%. Khi kết thúc, gây ST Chuẩn bằng (15% + số sao Cô Dâu Linh Dị trong trận × 4%) tổng ST Duy Trì mục tiêu đã chịu trong thời gian bị nhập."
+              },
+              {
+                "stars": [2],
+                "code": 80043032000,
+                "name": "血淚天使",
+                "name_vn": "Thiên Sứ Huyết Lệ",
+                "desc_vn": "Mỗi 12s triệu hồi Thiên Sứ Huyết Lệ, gây 2 lần ST phạm vi rộng bằng 6500% Công. Tinh Anh và Boss bị thiên sứ nhập trong 8s, ST Phép phải chịu +50%. Khi kết thúc, gây ST Chuẩn bằng (15% + số sao Cô Dâu Linh Dị trong trận × 4%) tổng ST Duy Trì mục tiêu đã chịu trong thời gian bị nhập."
+              },
+              {
+                "stars": [3],
+                "code": 80043033000,
+                "name": "血淚天使",
+                "name_vn": "Thiên Sứ Huyết Lệ",
+                "desc_vn": "Mỗi 12s triệu hồi Thiên Sứ Huyết Lệ, gây 2 lần ST phạm vi rộng bằng 7500% Công. Tinh Anh và Boss bị thiên sứ nhập trong 8s, ST Phép phải chịu +50%. Khi kết thúc, gây ST Chuẩn bằng (15% + số sao Cô Dâu Linh Dị trong trận × 8%) tổng ST Duy Trì mục tiêu đã chịu trong thời gian bị nhập."
+              },
+              {
+                "stars": [4],
+                "code": 80043034000,
+                "name": "血淚天使",
+                "name_vn": "Thiên Sứ Huyết Lệ",
+                "desc_vn": "Mỗi 12s triệu hồi Thiên Sứ Huyết Lệ, gây 2 lần ST phạm vi rộng bằng 8500% Công. Tinh Anh và Boss bị thiên sứ nhập trong 9s, ST Phép phải chịu +70%. Khi kết thúc, gây ST Chuẩn bằng (15% + số sao Cô Dâu Linh Dị trong trận × 8%) tổng ST Duy Trì mục tiêu đã chịu trong thời gian bị nhập."
+              },
+              {
+                "stars": [5],
+                "code": 80043035000,
+                "name": "血淚天使",
+                "name_vn": "Thiên Sứ Huyết Lệ",
+                "desc_vn": "Mỗi 12s triệu hồi Thiên Sứ Huyết Lệ, gây 2 lần ST phạm vi rộng bằng 10000% Công. Tinh Anh và Boss bị thiên sứ nhập trong 9s, ST Phép phải chịu +70%. Khi kết thúc, gây ST Chuẩn bằng (30% + số sao Cô Dâu Linh Dị trong trận × 8%) tổng ST Duy Trì mục tiêu đã chịu trong thời gian bị nhập."
+              }
+            ],
             "requires": [
               "modern_songstress",
               "cleopatra",
