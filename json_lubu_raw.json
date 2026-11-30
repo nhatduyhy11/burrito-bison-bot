@@ -1,0 +1,401 @@
+{
+  "map": {
+    "mode": "blood",
+    "level": 1072
+  },
+  "heroes": [
+    {
+      "name": "archangel",
+      "beautyBag": {
+        "type": "aspd",
+        "star": 15,
+        "gold": 10
+      },
+      "artifact": {
+        "quality": 4,
+        "stage": 1,
+        "entries": []
+      },
+      "avatar": 5,
+      "skin": "dream_idol",
+      "star": 5,
+      "ownedSkins": {
+        "celestial_presence": 1
+      },
+      "slots": [
+        "celestial_presence",
+        "dream_idol"
+      ]
+    },
+    {
+      "name": "ghost_captain",
+      "relic": {
+        "name": "thorn_crown",
+        "star": 10,
+        "purification": 0
+      },
+      "beautyBag": {
+        "type": "stun",
+        "star": 15,
+        "gold": 10
+      },
+      "artifact": {
+        "quality": 4,
+        "stage": 1,
+        "entries": []
+      },
+      "avatar": 5,
+      "skin": "metallic_rave",
+      "star": 5,
+      "ownedSkins": {
+        "wild_vacation": 1
+      },
+      "slots": [
+        "wild_vacation",
+        "metallic_rave"
+      ]
+    },
+    {
+      "name": "bride_wraith",
+      "artifact": {
+        "quality": 4,
+        "stage": 1,
+        "entries": []
+      },
+      "avatar": 4,
+      "slots": []
+    }
+  ],
+  "guestHeroes": [
+    {
+      "name": "archmage",
+      "relic": {
+        "name": "thorn_crown",
+        "star": 10,
+        "purification": 2
+      },
+      "beautyBag": {
+        "type": "aspd",
+        "star": 1,
+        "gold": 0
+      },
+      "artifact": {
+        "quality": 6,
+        "stage": 1,
+        "entries": [
+          {
+            "code": 40002907,
+            "value": 2483
+          }
+        ]
+      },
+      "avatar": 5,
+      "skin": "genius_hacker",
+      "star": 1,
+      "ownedSkins": {
+        "elf_prince": 1
+      },
+      "slots": [
+        "genius_hacker"
+      ]
+    },
+    {
+      "name": "cannon_girl",
+      "relic": {
+        "name": "sanguine_chalice",
+        "star": 10,
+        "purification": 2
+      },
+      "beautyBag": {
+        "type": "aspd",
+        "star": 15,
+        "gold": 10
+      },
+      "artifact": {
+        "quality": 4,
+        "stage": 1,
+        "entries": []
+      },
+      "avatar": 5,
+      "skin": "genius_doctor",
+      "star": 5,
+      "ownedSkins": {
+        "trainee_nurse": 1,
+        "guns_n_roses": 1
+      },
+      "slots": [
+        "trainee_nurse",
+        "genius_doctor",
+        "guns_n_roses"
+      ]
+    },
+    {
+      "name": "lu_bu",
+      "relic": {
+        "name": "lance_of_longinus",
+        "star": 10,
+        "purification": 2
+      },
+      "beautyBag": {
+        "type": "crit",
+        "star": 15,
+        "gold": 10
+      },
+      "artifact": {
+        "quality": 7,
+        "stage": 5,
+        "entries": [
+          {
+            "code": 80000208,
+            "value": 0
+          },
+          {
+            "code": 80000108,
+            "value": 0
+          },
+          {
+            "code": 80000308,
+            "value": 0
+          },
+          {
+            "code": 80002407,
+            "value": 2500
+          },
+          {
+            "code": 80002607,
+            "value": 1000
+          },
+          {
+            "code": 80003007,
+            "value": 2500
+          },
+          {
+            "code": 80004006,
+            "value": 500
+          }
+        ]
+      },
+      "avatar": 5,
+      "skin": "ocean_master",
+      "star": 5,
+      "ownedSkins": {
+        "mech_dragon": 5,
+        "force_of_hell": 5
+      },
+      "slots": [
+        "ocean_master",
+        "mech_dragon",
+        "force_of_hell"
+      ]
+    }
+  ],
+  "summonedJoker": {
+    "name": "joker",
+    "relic": null,
+    "beautyBag": {
+      "type": "aspd",
+      "star": 15,
+      "gold": 10
+    },
+    "avatar": 4,
+    "slots": []
+  },
+  "mounts": {
+    "owned": [
+      "metal_t_rex"
+    ],
+    "selected": "metal_t_rex"
+  },
+  "traps": [
+    {
+      "name": "glutton_hotpot",
+      "level": 1,
+      "star": 10
+    },
+    {
+      "name": "calamity_altar",
+      "level": 1,
+      "star": 10
+    },
+    {
+      "name": "phantom_mirror",
+      "level": 1,
+      "star": 10
+    }
+  ],
+  "pets": [
+    {
+      "name": "sacred_blood_winged_wyrm",
+      "level": 1,
+      "star": 5
+    },
+    {
+      "name": "raging_wyvern",
+      "level": 1,
+      "star": 5
+    },
+    {
+      "name": "snow_empress",
+      "level": 1,
+      "star": 5
+    }
+  ],
+  "spells": [
+    {
+      "name": "wilting_breath",
+      "star": 10
+    },
+    {
+      "name": "flash_bomb",
+      "star": 10
+    }
+  ],
+  "summonerSkins": [
+    {
+      "name": "castle_count",
+      "star": 5
+    },
+    {
+      "name": "night_raven_s_whisper",
+      "star": 5
+    },
+    {
+      "name": "sanguin_dragoon",
+      "star": 1
+    },
+    {
+      "name": "phantom_witch",
+      "star": 5
+    }
+  ],
+  "summonerWorn": "phantom_witch",
+  "summonerGear": {
+    "cash_boost": true,
+    "spark_boost": true,
+    "rage_gain_upon_defeat": true
+  },
+  "buildings": {
+    "door": {
+      "skin": "gate_of_myriad_spirits",
+      "star": 5,
+      "ownedSkins": {
+        "ironfist_door": 5,
+        "pharaoh_door": 5,
+        "electro_door": 5,
+        "sanguine_empire": 1,
+        "nightmare_shark": 5,
+        "aureate_domain": 5,
+        "grand_circus": 5,
+        "glorious_reverie": 5,
+        "steam_fort": 5
+      },
+      "slots": [
+        "electro_door",
+        "gate_of_myriad_spirits",
+        "glorious_reverie",
+        "sanguine_empire"
+      ]
+    },
+    "bed": {
+      "skin": "tome_of_timeless_spirits",
+      "star": 5,
+      "ownedSkins": {
+        "greed_bed": 5,
+        "gilt_bed": 5,
+        "aquatic_bed": 5,
+        "demon_coffin": 1,
+        "snowfall_dream": 5,
+        "riot_race": 5,
+        "abyssal_serpent": 5,
+        "gold_crowned_lion": 5,
+        "phantom_manor": 5
+      },
+      "slots": [
+        "aquatic_bed",
+        "gold_crowned_lion",
+        "tome_of_timeless_spirits",
+        "demon_coffin"
+      ]
+    },
+    "generator": {
+      "skin": "starship_captain",
+      "star": 5,
+      "ownedSkins": {
+        "sweet_home": 5,
+        "endless_banquet": 5,
+        "rodent_speed": 5,
+        "cyber_rat": 5,
+        "star_chaser_glider": 5
+      },
+      "slots": [
+        "sweet_home",
+        "starship_captain",
+        "star_chaser_glider"
+      ]
+    },
+    "cat": {
+      "skin": "creator_cat",
+      "star": 5,
+      "ownedSkins": {
+        "almighty_kitten": 5,
+        "feline_firework": 5,
+        "fishing_master": 5,
+        "raving_kitten": 5,
+        "burger_glutton": 5
+      },
+      "slots": [
+        "almighty_kitten",
+        "creator_cat",
+        "burger_glutton"
+      ]
+    }
+  },
+  "antiques": {
+    "jadeite_cup": 1,
+    "bronze_jue": 1,
+    "ban_chiang_painted_ewer": 1,
+    "jade_ruyi": 1,
+    "hongshan_jade_dragon": 1,
+    "painted_pottery_back_ewer": 1,
+    "jade_bracelet": 1,
+    "white_porcelain_pillow": 1,
+    "longevity_lock": 1,
+    "blue_and_white_bowl": 1,
+    "hill_censer": 1,
+    "jade_pendant_with_phoenix_motif": 1,
+    "taotie_motif_mask": 1,
+    "sacred_bell_of_seongdeok": 1,
+    "brown_glazed_stirrup_ewer": 1,
+    "shadow_blue_dragon_head_ewer": 1,
+    "five_pronged_vajra_bell": 1,
+    "nacre_inlaid_mirror": 1,
+    "beast_head_agate_cup": 1,
+    "two_handled_winged_cup": 1,
+    "gold_inlaid_sword_with_cloud_motif": 1,
+    "phoenix_shaped_ewer": 1,
+    "jadeite_cabbage": 1,
+    "lotus_glass_stand": 1,
+    "armillary_sphere": 1,
+    "gold_inlaid_bronze_hill_censer": 1,
+    "blue_lidded_jar_with_fish_motif": 1,
+    "toad_shaped_censer": 1,
+    "five_pillared_vessel_with_cloud_motif": 1,
+    "kagura_bell": 1,
+    "jade_lotus_ewer": 1,
+    "divine_phoenix_of_mount_qi": 1,
+    "silver_inlaid_sachet_with_grape_motif": 1,
+    "crown_of_silla": 1,
+    "gilded_white_jade_octagonal_box": 1,
+    "meat_shaped_stone": 1,
+    "dragon_knobbed_heirloom_jade_seal": 15,
+    "flying_horse_of_gansu": 1,
+    "golden_zun_shaped_seismoscope": 15,
+    "golden_jade_dragon_pendant": 15,
+    "nine_dragon_sword_of_emperor_qianlong": 15,
+    "nightmare_spirit_urn": 15,
+    "painted_enamel_gourd_shaped_vase": 15,
+    "bronze_mask_with_protruding_eyes": 15,
+    "golden_cloud_beast_seal": 15,
+    "gold_chalice_of_eternal_stability": 1
+  }
+}

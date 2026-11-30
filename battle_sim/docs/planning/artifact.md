@@ -146,10 +146,19 @@ rainbow xuất hiện N lần trên một hero có cộng dồn không": **khôn
   bị loại. N bản sao = 1 hiệu ứng.
 
 Hệ quả từng nhóm:
+- **"Cấp Thần Khí" là cấp trong trận, không phải stage món.** Roster `CommonWeaponLevel` của hero
+  +1 mỗi lần thẻ 神兵 được tạo hoặc nâng trong trận (client add passive `3301000` →
+  preset `God_Weapon_Level_Record`). Stage món ngoài trận chỉ quyết số ô và skill bậc.
 - **3× skill 08** (`5%×cấp Thần Khí`): vẫn chỉ `5%×cấp`. Modifier của skill 08 là
-  `Add_Attr_By_Self_Target_Level` → `min(level×5, maxFactor=25)` trên `P_DAMAGE_PROMOTION_R`
-  (`SkillBuffDamageLO`) — cap 25% ứng với cấp thần khí tối đa 5. 7/16 hero có biến thể "tất cả
+  `Add_Attr_By_Self_Target_Level` → `level × 5` trên `P_DAMAGE_PROMOTION_R` (`SkillBuffDamageLO`).
+  Preset không đọc `maxFactor=25`; mức 25% chỉ đến từ cấp trong trận tối đa 5. 7/16 hero có biến thể "tất cả
   Anh Hùng phe ta" 3,5%×cấp (1003, 1004, 1005, 1023, 1026, 1030, 1032), 9 hero còn lại tự thân 5%×cấp.
+- **Skill 07** (`Self_SpecifiedRecord_Count_Reach_Trigger`): khi `CommonWeaponLevel ≥ N` (N = 2–5 tùy
+  hero, Hắc Lữ Bố 3) thì trigger một lần, add buff đếm đòn xuyên (`triggerLimit 200`). Mỗi đòn +0,5%
+  `Magic_Direct_DamageAdd`, tối đa 100%. Lúc gây ST Phép Trực Tiếp, attr này đổi thành `P_DAMAGE_PROMOTION_E`.
+- **07 + 08 trên cùng hero: cộng dồn, dạng nhân.** Hai skill chỉ đọc chung roster cấp, không tiêu
+  nó. Công thức credit nhân theo nhóm: `ST × Π max(minDelta, 1 + (promo − reduc)/100)`. Nhóm E (07)
+  và nhóm R (08) khác nhau nên nhân với nhau, vd `×2,00 × 1,25` ở cấp 5 + 07 đầy. Cùng nhóm thì cộng.
 - **3× skill 06**: vẫn chỉ một lần. Nút +20% ST mọi kỹ năng "sau khi thức tỉnh" nằm trong **thẻ
   thay thế** `700005013` (`BuildSkillLO._params [0.2, 20]`; bản gốc `700004013` là `[0.2, -10]`),
   nhận một lần khi lấy thẻ — không nhân theo số bản sao skill. Skill 06 chỉ đổi việc thẻ nào được
