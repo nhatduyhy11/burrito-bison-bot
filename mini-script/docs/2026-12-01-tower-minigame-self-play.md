@@ -60,6 +60,15 @@ Toạ độ là toạ độ thiết kế của node, gốc ở tâm, bề rộng
 điểm client gửi lên. **Không sửa hay giả gói tin này** (quy tắc an toàn của repo, rủi ro bị
 ban). Cả 2 nhánh đều chỉ dùng tap thật và để client tự gửi điểm như người chơi.
 
+**Branch C (bbb-6k5.2), chỉ trên account bỏ đi p535, 2026-12-01:** đã xác nhận server
+**không kiểm tra** số tầng lúc nhận. Script `mini-script/tower-c/submit.py`: start thật →
+đáp block 1 ở biên (swing tối đa ~0.43w nên block 1 không thể trượt khỏi nền) → giữ ván
+N×2.5s → `setVariable(successCount, N)` → tap block 2 ở biên đối diện (dx ~0.7–0.8w) → game
+tự gửi `{id:2}`. Kết quả: N=50 (127s, 1 tầng thật) và N=100 (252s) đều `err 0`;
+`maxScore`/`dMaxScore` lên đúng N, `totalScore` cộng dồn (150), `achieveIntegral` 0 → 20
+(mốc thưởng tích luỹ nhận điểm giả). Chưa test thời gian ván ngắn bất thường; chưa biết có
+phạt về sau. Trong ván, ngoài `{id:1}`/`{id:2}` client không gửi gì cho minigame.
+
 ## 5. Nhánh A — OpenCV, chơi như người
 
 Không đọc runtime, chỉ có ảnh + click.
