@@ -32,6 +32,10 @@ uv run python scripts/sv_switch/switch.py \
 - `--close-after-verify`: tự đóng browser sau khi xác minh và chụp ảnh (nếu có).
   Dùng cho automation, đặc biệt khi chạy `--headless`; nếu không chụp ảnh, browser
   có thể đóng trước khi UI tải asset xong.
+- `--release-after-verify`: gỡ override `action=login` sau khi xác minh. Mặc định
+  override còn hiệu lực suốt lúc browser mở, nên nếu đổi server trong game làm trang
+  reload/login PHP lại thì sẽ bị ép về `--server`. Bật cờ này để các lần đổi server
+  thủ công sau đó chạy như game gốc.
 - `--timeout 120`: thời hạn login/xác minh, tính bằng giây.
 - `--screenshot`: lưu `screenshot.png` trong thư mục output sau khi backend xác minh
   login thành công. `--screenshot-delay 20` là thời gian đợi asset/UI, tính bằng giây

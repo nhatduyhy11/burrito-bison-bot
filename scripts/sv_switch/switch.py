@@ -83,6 +83,12 @@ def parse_args(argv=None):
         help="Close browser after verification and optional screenshot",
     )
     parser.add_argument(
+        "--release-after-verify",
+        action="store_true",
+        help="Stop overriding PHP login after verification, so later in-game "
+        "server switches/reloads are not forced back to --server",
+    )
+    parser.add_argument(
         "--timeout", type=float, default=120, help="Total login timeout in seconds"
     )
     parser.add_argument(
@@ -204,6 +210,13 @@ async def run(args):
                             "timeout": min(args.timeout * 1000, 30000),
                         },
                     )
+                    with_chars = [
+                        str(s.get("s_id"))
+                        for s in (servers if isinstance(servers, list) else [])
+                        if isinstance(s, dict) and s.get("playerList")
+                    ]
+                    result["serversWithCharacter"] = with_chars
+                    print(f"[chars] servers with character: {with_chars}", flush=True)
                     target = choose_server(servers, args.server)
                     before = data.get("svrListT")
                     original = (
@@ -297,6 +310,10 @@ async def run(args):
                 if not verification.done():
                     verification.cancel()
                     await asyncio.gather(verification, return_exceptions=True)
+            if args.release_after_verify:
+                await context.unroute(LOGIN_PATTERN, intercept)
+                result["routeReleased"] = True
+                print("[release] login override removed; later logins are untouched", flush=True)
             if auth_page:
                 await auth_page.close()
             print(

@@ -89,6 +89,11 @@ class CliTests(unittest.TestCase):
         with redirect_stderr(StringIO()), self.assertRaises(SystemExit):
             parse_args(base + ["--keep-open", "--close-after-verify"])
 
+    def test_release_after_verify_is_opt_in(self):
+        base = ["--auth-json", "auth.json", "--acc", "a", "--server", "519"]
+        self.assertFalse(parse_args(base).release_after_verify)
+        self.assertTrue(parse_args(base + ["--release-after-verify"]).release_after_verify)
+
     def test_screenshot_delay_validation(self):
         base = ["--auth-json", "auth.json", "--acc", "a", "--server", "519"]
         args = parse_args(base + ["--screenshot", "--screenshot-delay", "0"])
