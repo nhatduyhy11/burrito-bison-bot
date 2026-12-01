@@ -173,12 +173,21 @@ def main():
             wait(lambda: (ev('__tc.state()') or {}).get('started'), 'game started', timeout=10)
             # The swing (~0.43w) cannot miss the empty base at x=0, so land block 1 at a swing
             # extreme first; block 2 then misses from the opposite extreme (dx ~0.85w).
-            tap_when(lambda st, dx: abs(st['bx']) > 0.38 * st['w'], 'first block extreme')
+            # Stay clear of the 0.5w land edge: a 0.46w landing once ended the game right after.
+            tap_when(lambda st, dx: 0.33 * st['w'] < abs(st['bx']) < 0.42 * st['w'], 'first block extreme')
             wait(lambda: (ev('__tc.state()') or {}).get('success') == 1, 'first block landed', timeout=10)
             log('first block landed at line x =', ev('__tc.state()')['lx'])
             hold = n * args.sec_per_floor
             log(f'holding {hold:.0f}s without tapping')
-            page.wait_for_timeout(int(hold * 1000))
+            # Hold, but abort if this game ends early (stray click etc.): never set the score on
+            # a different game than the one this loop started.
+            nrep = len(replies)
+            end = time.time() + hold
+            while time.time() < end:
+                st = ev('__tc.state()') or {}
+                if len(replies) > nrep or not st.get('started') or st.get('failed'):
+                    raise RuntimeError(f'game ended during hold ({st}); score not set')
+                page.wait_for_timeout(500)
 
             st = ev('__tc.state()')
             log('state before set', st)

@@ -69,6 +69,15 @@ tự gửi `{id:2}`. Kết quả: N=50 (127s, 1 tầng thật) và N=100 (252s) 
 (mốc thưởng tích luỹ nhận điểm giả). Chưa test thời gian ván ngắn bất thường; chưa biết có
 phạt về sau. Trong ván, ngoài `{id:1}`/`{id:2}` client không gửi gì cho minigame.
 
+**Override mode** (`mini-script/tower-c/override.py`, cùng ngày, p535): bọc
+`TowerGame.prototype.addFailedCount`, nên mọi ván kết thúc dưới `--target` đều gửi `--target`
+(ván tự đạt target thì giữ nguyên điểm thật). Nếu ván ngắn hơn `target × --sec-per-floor` thì
+đóng băng màn chơi và giữ gói đến khi đủ giờ. Có thanh trạng thái trên màn hình và
+`latest.png` mỗi 3s. Chế độ chơi: `--play manual` (tay) hoặc `--play cv` (bot nhánh A, chưa
+chạy thử). Chặn pdd/pmain. Kết quả: ván tay 2 tầng thật, 243s → gửi 200 (`score:[50,50,52]`,
+salt 2) → `err 0`, `maxScore`/`dMaxScore` 100 → 200, `totalScore` 352; sau đó nhận 3 mốc thưởng
+`{id:3}` (10100/10070/10030, item 30050047) thành công.
+
 ## 5. Nhánh A — OpenCV, chơi như người
 
 Không đọc runtime, chỉ có ảnh + click.
@@ -116,24 +125,7 @@ Không cần đoán bằng ảnh: mọi biến nằm trong `cc.js.getClassByName
 | Phụ thuộc | template/skin (skin đổi theo event: `_1010/_1021/_161/_138`) | tên class trong bundle |
 | Dùng lại | pattern cho mini game khác | chỉ game này (nhưng cách làm dùng lại được) |
 
-## 8. Tốc độ — modifier battle không dùng được, nhưng FPS thì có tác dụng
-
-- Modifier hiện có (`control_events/battle_speed.py`) đổi `BattleMainLoop.frameSync.timeScale`,
-  tức đồng hồ tick riêng của trận. TowerGame không có loop đó: swing, hook, timeMovement và
-  dt khi rơi đều đọc thẳng `performance.now()`, `fpsCount` thì đọc `new Date()`. Đổi
-  `cc.director` scheduler timeScale cũng gần như vô tác dụng (chỉ ảnh hưởng `TimeMgr.callLater`
-  0.5s lúc khởi động và tween đổ tháp). Hai "tốc độ" này là hai thứ tách biệt.
-- Muốn chậm/nhanh thật thì phải warp đồng hồ toàn page (`performance.now` + `Date`). Cách
-  này ảnh hưởng cả client (đồng bộ giờ server, timer socket), rủi ro cao, không khuyến nghị.
-  Ngoài ra **chạy chậm còn làm tháp rung mạnh hơn**: tháp trôi theo từng frame, nên một
-  chu kỳ `cos(t/200)` kéo dài hơn thời gian thật thì có nhiều frame hơn ⇒ biên độ lớn hơn.
-- **Đòn bẩy hợp lệ là FPS**: biên độ rung ≈ `0.004·B·200/frame_ms`, tỉ lệ thuận với FPS.
-  Game có sẵn công tắc trong Settings (`SettingModule.powerFrameRace` 30/60, lưu cache, gọi
-  `setFrameRate`). Ở 30fps tháp rung còn khoảng một nửa so với 60fps; swing/rơi vẫn chạy
-  theo thời gian thật nên timing tap không đổi. Không gửi gói tin nào. Cần đo thực tế
-  (fps thật trong browser, biên độ trôi) trước khi chốt.
-
-## 9. Còn mở
+## 8. Còn mở
 
 - Kích thước thật (`blockWidth`, `ropeHeight`, chiều cao `evn`) chưa đo; đọc runtime một
   lần khi ở màn game.

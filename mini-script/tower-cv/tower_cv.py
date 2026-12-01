@@ -267,7 +267,8 @@ class Runner:
                   flush=True)
 
 
-def main():
+def build_parser():
+    """Bot args; also reused by tower-c/override.py for its --play cv mode."""
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--profile', required=True, type=Path)
     p.add_argument('--url', default='https://hauntedroomvnh5.joynetgame.com/')
@@ -279,7 +280,11 @@ def main():
     p.add_argument('--gain', type=float, default=0.9)
     p.add_argument('--fps', type=float, default=60, help='game render fps; sway gain K = 0.8*fps/1000')
     p.add_argument('--slack', type=float, default=0.3, help='max aim offset from tower top, x block width')
-    args = p.parse_args()
+    return p
+
+
+def main():
+    args = build_parser().parse_args()
     out = ROOT / '.tmp/minigame' / f'tower-cv-{args.profile.name}-{datetime.now(VN_TZ):%Y%m%d-%H%M%S}'
     out.mkdir(parents=True)
     print(f'OUT {out}', flush=True)
