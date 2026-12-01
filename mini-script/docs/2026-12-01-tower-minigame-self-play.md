@@ -1,0 +1,133 @@
+# Mini game "Xây Nhà Mơ Ước" (TowerGame) — review để viết self-play
+
+Nguồn: capture `.tmp/minigame/pdd-20261201-104046/` (profile pdd, 2 ván: 1 tầng, 6 tầng)
++ bundle `.tmp/bundle/main.accf8/modules/` (fetch 2026-12-01, codeVersion 66995). So với
+bản cũ `main.1377a`, 7 module TowerGame/BlockComp/HookComp/LineComp/ActViewTowerEvn/
+TowerGameConst/BackgroundComp y hệt; ActViewTowerGame chỉ đổi tên biến minify → cơ chế
+dưới đây vẫn đúng.
+
+## 1. Game là gì
+
+- View `ActViewTowerGame` (skin `ActViewTowerGame_1021`, gắn với activity LabourDayDrawAct),
+  activity code `1311332` (đúng với capture). Logic: `TowerGameModule` (singleton
+  `TowerGame.Ins`), `BlockComp`, `HookComp`, `LineComp`, `ActViewTowerEvn`.
+- Port của game xếp tháp HTML5 kinh điển: móc đung đưa treo 1 block, **tap (TOUCH_END) vào
+  vùng `evn`** → block rơi thẳng xuống, x giữ nguyên tại khoảnh khắc tap.
+- **Chết ngay ở lần trượt đầu tiên** (`failedCount >= 1` → end). Điểm = số tầng
+  (`successCount`). "Hoàn hảo" chỉ là hiệu ứng, **không cộng điểm**, không nới block.
+
+## 2. Luồng người chơi (từ capture)
+
+1. Lobby → mở event (`actView1021`) → vào game (`ActViewTowerGame_1021`, nút `btn_start`).
+2. Bấm `btn_start` → gửi `DoCommonOperation {code:1311332, jsonArgs:{id:1}}`
+   → server trả `value` (ví dụ -20 / 10; là salt cho điểm, xem §4).
+3. Mỗi tầng: block xuất hiện trên móc (khoảng 500ms hạ móc) → tap → rơi → đáp. Trong
+   500ms móc kéo lên, tap bị bỏ qua (`getHookStatus() != hookNormal`).
+4. Trượt → block đổ → gửi `{id:2, score:[...]}` → popup kết quả
+   `battle_view_result_activity` → đóng popup để về màn chính của game (chơi tiếp bằng
+   `btn_start`).
+5. Các op khác của view: `{id:3, code}` nhận mốc thưởng tích luỹ, `{id:4}` nhận thưởng ngày
+   (`dMaxScore >= historyRewardScore`). Nút `btn_task` mở task liên kết.
+
+## 3. Cơ chế chính xác (từ source)
+
+Toạ độ là toạ độ thiết kế của node, gốc ở tâm, bề rộng sân chơi khoảng ±360.
+
+- **Swing**: `angle(t) = A · sin(performance.now()/400)`, với
+  `A = ±(20..25)°` random dấu mỗi block (`hardMode` = 90° nhưng không chỗ nào bật).
+  Block x = `-(hookX + R·sin(angle))`, hookX = 0, R = chiều cao móc (`ropeHeight`).
+  → chu kỳ ≈ **2513ms**; block qua tâm (x=0) mỗi ≈ **1257ms**, nhanh nhất ở tâm
+  (≈ R·A/400 px/ms), chậm nhất ở 2 biên.
+- **Đáp** (`checkCollision`, so với `line.x` = x của block đỉnh, `w` = blockWidth):
+  - `|dx| < 0.05w` → **perfect**; `|dx| <= 0.5w` → land (+1);
+  - `0.5w < |dx| <= w` → xoay và rơi → **thua**; `|dx| > w` → rơi luôn → **thua**.
+  Cửa sổ land rộng (±0.5w ≈ ±1/4 màn hình) → chơi "đủ đúng" rất dễ; khó là **giữ lâu**.
+- **Trôi tháp (rủi ro thật)**: từ tầng ≥ 5, line và mọi block đã đáp trượt ngang
+  `0.004·cos(t/200)·blockOffsetX` mỗi frame, với
+  `blockOffsetX = n · Σ(x các block đã đáp) / 5`. Lệch tích luỹ ⇒ biên độ trôi tăng theo
+  n·Σx; block đỉnh vượt ±360 ⇒ đổ tháp ⇒ thua.
+  Tốc độ trôi tính theo **frame**, không nhân dt, nên phụ thuộc FPS. Ở 60fps, tháp dao động
+  quanh một tâm với biên độ ≈ 0.048·blockOffsetX.
+  → **Chiến lược tối ưu = giữ Σx ≈ 0**: đáp gần x=0 tuyệt đối, và nếu Σx đã lệch thì
+  chủ động đáp hơi phía ngược lại (vẫn trong ±0.5w của line) để kéo Σx về 0.
+- Rơi: x không đổi khi rơi, nên chỉ cần chọn đúng thời điểm tap. Thời gian rơi chỉ quan trọng
+  khi tháp đang trôi (n ≥ 5): khi đó lấy `line.x` dự đoán **tại lúc chạm**, không phải lúc tap.
+
+## 4. Điểm gửi lên server — chỉ để hiểu, KHÔNG khai thác
+
+`encodeScore`: đảo chữ số của `successCount`, mỗi ký tự → `charCode + value`
+(ví dụ 1 tầng, value -20 → `[29]`; 6 tầng, value 10 → `[64]`, khớp capture). Server có vẻ tin
+điểm client gửi lên. **Không sửa hay giả gói tin này** (quy tắc an toàn của repo, rủi ro bị
+ban). Cả 2 nhánh đều chỉ dùng tap thật và để client tự gửi điểm như người chơi.
+
+## 5. Nhánh A — OpenCV, chơi như người
+
+Không đọc runtime, chỉ có ảnh + click.
+
+- **Nhận màn**: template cho màn chờ (`btn_start`, panel thông tin), màn đang chơi (bảng
+  "số tầng"), popup kết quả. Chạy cửa sổ đủ lớn (capture hiện chỉ khoảng 200px chiều ngang
+  game, quá nhỏ để đo chính xác).
+- **Theo dõi block đang treo**: crop dải trên (vùng móc), tìm block theo template/màu viền
+  mái. Lấy chuỗi `x(t)` vài trăm ms → fit hình sin chu kỳ đã biết 2513ms (chỉ còn biên độ +
+  pha) → dự đoán lần qua mục tiêu kế tiếp.
+- **Mục tiêu**: tâm block đỉnh tháp (detect ở dải giữa/dưới). Đơn giản nhất: tap lúc block
+  qua x của block đỉnh; mức tối ưu: áp dụng điều chỉnh Σx≈0 ở §3 bằng x ước lượng của từng
+  tầng đã đáp.
+- **Độ trễ**: đo latency screenshot → click (template của hiệu ứng "Hoàn hảo"/"+1" giúp tự
+  hiệu chỉnh), tap sớm hơn đúng lượng đó. Cửa sổ land rộng nên sai vài chục ms vẫn qua;
+  perfect cần sai số dưới khoảng ±60ms.
+- **Giới hạn**: tầng ≥ 5 phải ước lượng thêm pha trôi `cos(t/200)` từ chuyển động của tháp.
+  Đây là phần khó nhất cho CV, nên kỳ vọng ván dài sẽ kém nhánh B.
+- Tích hợp: làm 1 flow trong `tools/hauntedroom/flows`, dùng primitive `core/vision`,
+  `core/template`, `core/mouse`.
+
+## 6. Nhánh B — đọc state từ source/runtime, tính tối ưu
+
+Không cần đoán bằng ảnh: mọi biến nằm trong `cc.js.getClassByName`/`__require("TowerGameModule").TowerGame.Ins`.
+
+- **Đọc (chỉ đọc)**: `getVariable(initialAngle|blockWidth|ropeHeight|successCount|hookInstanceX)`,
+  `lineNode.x/y`, `blockOffsetX`, block hiện tại (`getInstance("block_"+blockCount)` →
+  `BlockComp.blockStatus`), cùng đồng hồ `performance.now()` của page.
+- **Tính**: giải `x(t) = target` trên hàm sin đã biết để có thời điểm tap chính xác (đến
+  từng ms); `target` = `line.x` dự đoán lúc chạm (gồm cả trôi khi n ≥ 5), cộng bias
+  để kéo Σx về 0. Có thể mô phỏng offline cả ván (port `BlockComp` + `TowerGame`
+  sang Python/JS thuần) để tìm chính sách bias tốt nhất và độ sâu tối đa khả thi.
+- **Thực thi**: vẫn click chuột thật vào vùng `evn` (Playwright mouse) vào đúng thời điểm
+  tính được, trừ latency đo được. **Không** gọi `clickGame()`, không patch hàm game, không
+  sửa `successCount`, không gửi `DoCommonOperation` tay. Gói tin phải giống người chơi.
+- Rủi ro: bundle đổi theo đợt deploy, nên neo vào tên class/field (minify giữ tên), không neo
+  vào offset. Fetch bundle mới và diff 5 module trên trước khi code.
+
+## 7. So sánh nhanh
+
+| | A: OpenCV | B: đọc runtime |
+|---|---|---|
+| Độ chính xác tap | ±1–2 frame + nhiễu detect | đến từng ms (chỉ còn latency click) |
+| Tầng ≥ 5 (trôi) | khó, phải ước lượng pha | chính xác, có thể tối ưu Σx |
+| Phụ thuộc | template/skin (skin đổi theo event: `_1010/_1021/_161/_138`) | tên class trong bundle |
+| Dùng lại | pattern cho mini game khác | chỉ game này (nhưng cách làm dùng lại được) |
+
+## 8. Tốc độ — modifier battle không dùng được, nhưng FPS thì có tác dụng
+
+- Modifier hiện có (`control_events/battle_speed.py`) đổi `BattleMainLoop.frameSync.timeScale`,
+  tức đồng hồ tick riêng của trận. TowerGame không có loop đó: swing, hook, timeMovement và
+  dt khi rơi đều đọc thẳng `performance.now()`, `fpsCount` thì đọc `new Date()`. Đổi
+  `cc.director` scheduler timeScale cũng gần như vô tác dụng (chỉ ảnh hưởng `TimeMgr.callLater`
+  0.5s lúc khởi động và tween đổ tháp). Hai "tốc độ" này là hai thứ tách biệt.
+- Muốn chậm/nhanh thật thì phải warp đồng hồ toàn page (`performance.now` + `Date`). Cách
+  này ảnh hưởng cả client (đồng bộ giờ server, timer socket), rủi ro cao, không khuyến nghị.
+  Ngoài ra **chạy chậm còn làm tháp rung mạnh hơn**: tháp trôi theo từng frame, nên một
+  chu kỳ `cos(t/200)` kéo dài hơn thời gian thật thì có nhiều frame hơn ⇒ biên độ lớn hơn.
+- **Đòn bẩy hợp lệ là FPS**: biên độ rung ≈ `0.004·B·200/frame_ms`, tỉ lệ thuận với FPS.
+  Game có sẵn công tắc trong Settings (`SettingModule.powerFrameRace` 30/60, lưu cache, gọi
+  `setFrameRate`). Ở 30fps tháp rung còn khoảng một nửa so với 60fps; swing/rơi vẫn chạy
+  theo thời gian thật nên timing tap không đổi. Không gửi gói tin nào. Cần đo thực tế
+  (fps thật trong browser, biên độ trôi) trước khi chốt.
+
+## 9. Còn mở
+
+- Kích thước thật (`blockWidth`, `ropeHeight`, chiều cao `evn`) chưa đo; đọc runtime một
+  lần khi ở màn game.
+- Giới hạn lượt chơi/ngày và chi phí mỗi lượt chưa rõ (capture không thấy trừ vật phẩm);
+  check config `t_atv1311332_key` trước khi cho bot loop.
+- "Đổ tháp" khi block đỉnh vượt ±360 chưa thấy trong capture (ván dừng ở 6 tầng do trượt).
