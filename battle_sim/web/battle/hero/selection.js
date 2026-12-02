@@ -2,7 +2,7 @@
 // when Joker summons him, the Joker support hero. A picked hero keeps its captured entry when the
 // capture has it, else gets borrowed stats (build.js); skins go through skin.js.
 // Đêm Đỏ (map mode "blood") has a 3 + 3 team lineup instead: blood-team.js.
-import { hasSummonedJoker, JOKER_SUMMON } from "../../hero-lineup.js";
+import { hasSummonedJoker, JOKER_SUMMON } from "../../rules/hero-lineup.js";
 import { buildProfileHero } from "./build.js";
 import { applyArtifact } from "./artifact.js";
 import { applyAvatar } from "./avatar.js";

@@ -29,7 +29,7 @@ Pass 1, kiểm src: client **không tự suy ra** các field này mà chỉ đ�
 
 Vì client chỉ đọc, các quy tắc dưới đây là quy tắc của **data**. Pass 2 đã kiểm trên toàn bộ
 240 biến thể và 688 entry (16 hero), không lệch dòng nào. Công thức nằm trong
-[web/artifacts.js](../../web/artifacts.js). `gen_profile_dict.js` kiểm mọi dòng config theo công
+[web/rules/artifacts.js](../../web/rules/artifacts.js). `gen_profile_dict.js` kiểm mọi dòng config theo công
 thức này và **dừng với lỗi** nếu có dòng sai, để config mới đổi rule thì phát hiện ngay.
 
 | Quy tắc | Công thức |
@@ -65,7 +65,7 @@ Ví dụ: 30 = Tăng ST Đội Chiến Đấu, 29 = ST Mất HP Đội Chiến �
 - `buffs[family] = {skillCode, percent, ranges: {phẩm: [min, max]}}`;
 - `skills[code]` chứa tên và mô tả của 138 skill: 80 skill cố định, 48 skill rainbow và 10 skill buff.
 
-Mã món, `skillList`, số ô và skill rainbow được dựng lại bằng `web/artifacts.js`. Round-trip từ dict
+Mã món, `skillList`, số ô và skill rainbow được dựng lại bằng `web/rules/artifacts.js`. Round-trip từ dict
 mới ra 928 bản ghi của dict cũ đều khớp. Chỉ số gốc `ArtifactLO.attr` và các dòng chỉ số thường
 (`entryType=1`) không đưa vào dict, vì trận nhận chúng qua `hero.attr`.
 

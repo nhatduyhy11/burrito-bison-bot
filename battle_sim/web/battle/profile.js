@@ -3,8 +3,8 @@
 // support-dict.json and antique-dict.json (scripts/gen_profile_dict.js).
 // Map: map-profile.js. Heroes: hero/ (selection.js, build.js, skin.js).
 // Building skins: build-skin-profile.js.
-import { battleAntiques } from "../antiques.js";
-import { SUMMONER_SLOTS, isPassiveSummonerSkin, summonerSkillsConflict } from "../summoner-skills.js";
+import { battleAntiques } from "../rules/antiques.js";
+import { SUMMONER_SLOTS, isPassiveSummonerSkin, summonerSkillsConflict } from "../rules/summoner-skills.js";
 import { applyBuildSkins } from "./build-skin-profile.js";
 import { applyHeroSelection } from "./hero/selection.js";
 import { applyMapProfile } from "./map-profile.js";

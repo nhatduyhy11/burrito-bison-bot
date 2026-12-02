@@ -2,7 +2,7 @@
 // {code, battleEntryInfos} itself (ArtifactSkillHub, createAddUnitData, TDBuildVO), so the profile
 // only builds that snapshot. hero.attr is left as is: the old item's stats stay in it, like relic.js.
 // See docs/planning/artifact.md.
-import { MAX_STAGE, artifactCode, holeNum, parseEntryCode } from "../../artifacts.js";
+import { MAX_STAGE, artifactCode, holeNum, parseEntryCode } from "../../rules/artifacts.js";
 
 // selection: null = no artifact, { quality, stage, entries: [{ code, value }] } = this item.
 export function applyArtifact(hero, selection, M, step) {

@@ -2,10 +2,10 @@
 // drops selections that no longer hold). Serialization lives in profile/export.js / profile/import.js.
 // Optional sections left null keep that part of the capture; heroes always have five editable slots.
 import * as R from "../skin-rules.js";
-import { JOKER_SUMMON } from "../../hero-lineup.js";
-import { SUMMONER_SLOTS } from "../../summoner-skills.js";
-import { defaultAntiques } from "../../antiques.js";
-import { MAX_STAGE, holeNum } from "../../artifacts.js";
+import { JOKER_SUMMON } from "../../rules/hero-lineup.js";
+import { SUMMONER_SLOTS } from "../../rules/summoner-skills.js";
+import { defaultAntiques } from "../../rules/antiques.js";
+import { MAX_STAGE, holeNum } from "../../rules/artifacts.js";
 
 export const RESOLUTIONS = ["640x720", "720x810", "800x900", "960x1080"];
 export const DEFAULT_RESOLUTION = RESOLUTIONS[0];

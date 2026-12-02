@@ -1,4 +1,4 @@
-import { starterAntiques } from "../../antiques.js";
+import { starterAntiques } from "../../rules/antiques.js";
 import { Accordion, Checkbox, html, NumberInput, StarSkillsLabel } from "../ui/index.js";
 import { stashValue, takeStashed } from "../profile/state.js";
 

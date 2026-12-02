@@ -227,7 +227,7 @@ món vàng, không có món lẻ hay attr), sinh bằng `gen_profile_dict.js`. G
   tính được (giống Thánh Khí).
 - Setup (bbb-4g0.2): thẻ hero có dòng "Dị Vật" ngay dưới Thánh Khí, không cần "Tùy chỉnh". Profile
   `beautyBag`: bỏ trống = theo capture, `null` = không đeo, `{type, star, gold}` (gold 0 = không đeo). Skill vàng
-  lấy theo min(sao vàng, sao bộ) (`web/beauty-bags.js`), trận thay ở `web/battle/hero/beauty-bag.js`.
+  lấy theo min(sao vàng, sao bộ) (`web/rules/beauty-bags.js`), trận thay ở `web/battle/hero/beauty-bag.js`.
 
 ## Còn mở
 

@@ -1,6 +1,6 @@
 "use strict";
 // artifact-dict.json: Thần Khí (神器) per hero (names, slot) + shared team buffs. Item code, stage
-// skills, holes and entry codes follow web/artifacts.js; every config row is checked against it, so
+// skills, holes and entry codes follow web/rules/artifacts.js; every config row is checked against it, so
 // the dict keeps one record per hero and one shared buff table. Stats (ArtifactLO.attr, entryType 1)
 // are left out: the battle gets them in hero.attr.
 const path = require("path");
@@ -8,7 +8,7 @@ const { pathToFileURL } = require("url");
 const { rows, jsonField } = require("./common");
 
 async function artifactCatalog({ M, vn, SkillBase, skillRef }) {
-  const A = await import(pathToFileURL(path.join(__dirname, "..", "..", "web", "artifacts.js")).href);
+  const A = await import(pathToFileURL(path.join(__dirname, "..", "..", "web", "rules", "artifacts.js")).href);
   const expect = (ok, what) => { if (!ok) throw new Error(`artifact rule broken: ${what}`); };
   const artifactRows = rows(M("ArtifactLO")).sort((a, b) => a.code - b.code);
   const heroes = {};

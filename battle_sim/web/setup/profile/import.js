@@ -1,10 +1,10 @@
 // Profile JSON -> setup page state (lenient import; unknown names throw).
 import * as R from "../skin-rules.js";
-import { JOKER_SUMMON } from "../../hero-lineup.js";
-import { SUMMONER_SLOTS, isPassiveSummonerSkin, slottedSkillCount, summonerSkillsConflict } from "../../summoner-skills.js";
-import { antiqueSelections } from "../../antiques.js";
-import { resolveRelic } from "../../relics.js";
-import { resolveBeautyBag } from "../../beauty-bags.js";
+import { JOKER_SUMMON } from "../../rules/hero-lineup.js";
+import { SUMMONER_SLOTS, isPassiveSummonerSkin, slottedSkillCount, summonerSkillsConflict } from "../../rules/summoner-skills.js";
+import { antiqueSelections } from "../../rules/antiques.js";
+import { resolveRelic } from "../../rules/relics.js";
+import { resolveBeautyBag } from "../../rules/beauty-bags.js";
 import {
   RESOLUTIONS, LIMITS, BLOOD_SIDE, buildSkins, heroSkins, emptyState, newHero, newBuilding, normalize, artifactState,
 } from "./state.js";

@@ -1,4 +1,4 @@
-import { resolveRelic } from "../../relics.js";
+import { resolveRelic } from "../../rules/relics.js";
 
 export function applyRelic(hero, selection, lines, rb, M, step) {
   const selected = selection === null ? null : resolveRelic(selection, lines);

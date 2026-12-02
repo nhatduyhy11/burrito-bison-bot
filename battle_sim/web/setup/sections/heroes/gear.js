@@ -1,7 +1,7 @@
 // Hero gear pickers: Thánh Khí (relic line, star, purification) and Dị Vật (beauty bag suit + gold).
 import { html, label, optionText, COLOR_LABEL, Select, SelectPop, PopHover, plain, starsLabel } from "../../ui/index.js";
-import { resolveRelic } from "../../../relics.js";
-import { resolveBeautyBag } from "../../../beauty-bags.js";
+import { resolveRelic } from "../../../rules/relics.js";
+import { resolveBeautyBag } from "../../../rules/beauty-bags.js";
 
 // Hover summary for a relic line: the line skill's title, the gold/colorful purification skills
 // ("2 mốc thanh tẩy"), a divider, then every star run of the line skill. With a resolved selection,

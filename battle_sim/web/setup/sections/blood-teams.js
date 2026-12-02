@@ -5,7 +5,7 @@
 // slot 4 of Loli's side. See docs/planning/blood_night_setup.md.
 import { html } from "../ui/index.js";
 import { BLOOD_SIDE, lineupHeroes } from "../profile/state.js";
-import { hasSummonedJoker, JOKER_SUMMON } from "../../hero-lineup.js";
+import { hasSummonedJoker, JOKER_SUMMON } from "../../rules/hero-lineup.js";
 import { HeroCard } from "./heroes/card.js";
 
 const SIDES = [

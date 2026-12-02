@@ -1,7 +1,7 @@
 // Hero section: the 5-slot lineup (+ summoned Joker), or the Đêm Đỏ teams. Per-slot cards: heroes/card.js.
 import { html, Accordion } from "../ui/index.js";
 import { isBlood } from "../profile/state.js";
-import { hasSummonedJoker, JOKER_SUMMON } from "../../hero-lineup.js";
+import { hasSummonedJoker, JOKER_SUMMON } from "../../rules/hero-lineup.js";
 import { BloodTeams } from "./blood-teams.js";
 import { HeroCard } from "./heroes/card.js";
 

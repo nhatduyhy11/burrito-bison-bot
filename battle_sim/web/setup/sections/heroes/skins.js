@@ -1,7 +1,7 @@
 // Hero skin table (owned / star / slot per skin) and the Dị Năng skill-node picker.
 import { html, label, optionText, colorTag, NumberInput, Checkbox, Select, PopHover, StarSkillsLabel, plain } from "../../ui/index.js";
 import { HERO_SLOTS, heroForced, heroSlotForced, heroSlotKind } from "../../skin-rules.js";
-import { JOKER_SUMMON } from "../../../hero-lineup.js";
+import { JOKER_SUMMON } from "../../../rules/hero-lineup.js";
 import { headerRow, requiresNote, without } from "../shared.js";
 
 const HEADERS = ["Skin", "Màu", "Sở hữu", "Sao", "Slot"];

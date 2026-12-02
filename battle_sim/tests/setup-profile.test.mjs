@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { emptyState, normalize, fromProfile, toProfile } from '../web/setup/profile/index.js';
-import { hasSummonedJoker, JOKER_SUMMON } from '../web/hero-lineup.js';
+import { hasSummonedJoker, JOKER_SUMMON } from '../web/rules/hero-lineup.js';
 import { applyProfile } from '../web/battle/profile.js';
 
 // One lookup table for both sides: hero-dict (heroes) + support-dict (the non-hero groups).
@@ -248,7 +248,7 @@ test('Dị Năng: a node below its breakthrough (skillUnlock) is skipped, adding
 });
 
 test('Thần Khí: battle builds hero.artifact from quality/stage/entries; null removes it', async () => {
-  const A = await import('../web/artifacts.js');
+  const A = await import('../web/rules/artifacts.js');
   const { applyArtifact } = await import('../web/battle/hero/artifact.js');
   const ad = JSON.parse(readFileSync(new URL('../web/dict/artifact-dict.json', import.meta.url)));
   // Fake config rebuilt from artifact-dict.json rules (same formulas gen_profile_dict.js checks).

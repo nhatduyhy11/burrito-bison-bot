@@ -9,7 +9,7 @@
 // - antique-dict.json: antiques with setup labels and battle rank codes (antiques.js);
 // - relic-dict.json: Thánh Khí (relics) by line and purification step, with their skills (relics.js);
 // - beautybag-dict.json: Dị Vật (BeautyBag): per type the suit and gold star skills (beautybag.js);
-// - artifact-dict.json: Thần Khí per hero (names, slot) + shared team buffs; rules in web/artifacts.js (artifacts.js);
+// - artifact-dict.json: Thần Khí per hero (names, slot) + shared team buffs; rules in web/rules/artifacts.js (artifacts.js);
 // - hero-dict.json: the hero side: heroes with their skins and Dị Năng (avatar) nodes (heroes.js);
 // - support-dict.json: the non-hero side: Summoner skins, traps, pets, spells (daoists), Summoner
 //   gear skills, building skins, mounts and mount privilege types (summoner.js, units.js, buildings.js).

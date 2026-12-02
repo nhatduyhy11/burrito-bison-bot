@@ -2,7 +2,7 @@
 // add their skills on index 0 (6000TT00N00 suit, 6000TT10N00 gold); the battle loads them by code.
 // Every dict suit/gold skill the hero came with is dropped, the selected ones go where the first was.
 // hero.attr is left as is (suit/gold attrs are server-merged), like relic.js.
-import { beautyBagCodes, resolveBeautyBag } from "../../beauty-bags.js";
+import { beautyBagCodes, resolveBeautyBag } from "../../rules/beauty-bags.js";
 
 export function applyBeautyBag(hero, selection, types, rb, M, step) {
   const selected = selection === null ? null : resolveBeautyBag(selection, types);

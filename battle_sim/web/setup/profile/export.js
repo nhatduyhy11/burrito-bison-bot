@@ -1,6 +1,6 @@
 // Setup page state -> profile JSON (the format web/battle/profile.js reads).
 import * as R from "../skin-rules.js";
-import { hasSummonedJoker, JOKER_SUMMON } from "../../hero-lineup.js";
+import { hasSummonedJoker, JOKER_SUMMON } from "../../rules/hero-lineup.js";
 import { DEFAULT_RESOLUTION, BLOOD_SIDE, BUILDINGS, heroSkins, buildSkins, isBlood, lineupHeroes } from "./state.js";
 
 export function toProfile(state, dict) {

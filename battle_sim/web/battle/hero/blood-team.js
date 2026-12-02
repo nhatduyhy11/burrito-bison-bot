@@ -3,7 +3,7 @@
 // built from its own account: the captured lineup hero of that account, else its roster entry
 // (lobby refreshMemberInfosR, capture.team), else stats borrowed from that roster.
 // See docs/planning/blood_night_setup.md.
-import { hasSummonedJoker, JOKER_SUMMON } from "../../hero-lineup.js";
+import { hasSummonedJoker, JOKER_SUMMON } from "../../rules/hero-lineup.js";
 import { heroBuilder, jokerPick } from "./selection.js";
 import { rosterHero } from "./roster.js";
 

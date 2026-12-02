@@ -4,7 +4,7 @@
 // names are shown, plus hover popovers for tier skills and rainbow skill descriptions.
 // State shape: profile/state.js artifactState.
 import { html, label, plain, Select, SelectPop, PopHover } from "../ui/index.js";
-import { MAX_STAGE, entryCode, parseEntryCode, rareSkill, stageSkill } from "../../artifacts.js";
+import { MAX_STAGE, entryCode, parseEntryCode, rareSkill, stageSkill } from "../../rules/artifacts.js";
 
 const QUALITIES = [[4, "Tím"], [5, "Cam"], [6, "Đỏ"], [7, "Vàng"]];
 const LINE_QUALITY = { 3: "Lam", 4: "Tím", 5: "Cam", 6: "Đỏ", 7: "Vàng" };
