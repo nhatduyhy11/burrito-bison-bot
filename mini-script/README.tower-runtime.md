@@ -3,17 +3,24 @@
 Chạy từ thư mục gốc repo, dùng `uv` và Google Chrome:
 
 ```sh
-uv run python mini-script/tower-runtime/tower_runtime.py --games 1 --profile .tmp/p535
+uv run python mini-script/tower-runtime/tower_runtime.py --profile .tmp/p535
 ```
 
-Đóng Chrome đang dùng cùng profile trước khi chạy. Đăng nhập nếu cần. Bot đọc cây UI
-để mở Kết Nối Ước Mơ → Xây Nhà Mơ Ước → bắt đầu. Nếu skin/đường vào event đổi,
-mở màn Xây Nhà Mơ Ước bằng tay trong cửa sổ đó; bot tiếp tục khi thấy `btn_start`.
+Đóng Chrome đang dùng cùng profile trước khi chạy. **Bạn tự mở event, bấm bắt đầu
+và đóng popup kết quả.** Bot không click các nút này; nó chờ đến khi runtime báo ván
+đã bắt đầu rồi tự tiếp quản việc thả block. Mặc định bot tiếp tục chờ ván tiếp theo
+cho đến khi bạn đóng cửa sổ Chrome. Có thể bật bot lúc ván đã bắt đầu.
 
 Bot không dùng ảnh hoặc OpenCV. Mỗi block, bot đọc góc, dây, tọa độ, đồng hồ page,
-FPS, `blockOffsetX` và tổng vị trí thả từ `blockDropXStore`. Nó giải lần giao tiếp theo
-với mục tiêu kéo tổng lệch về 0, giới hạn mục tiêu trong vùng đáp an toàn, và dự đoán
-vị trí line lúc chạm bằng tổng trôi từng frame. Không cần một vòng lắc để lấy mẫu.
+FPS, `blockOffsetX` và tổng vị trí thả từ `blockDropXStore`. Nó tìm **cửa sổ thả an
+toàn sớm nhất**, gồm cả thả ngay nếu lúc móc vừa sẵn sàng đã đủ tốt. Cửa sổ cho phép
+sai lệch ±0.08w quanh mục tiêu bù tổng lệch; vẫn kiểm tra vùng đáp và giới hạn biên
+của toàn bộ dao động tháp sau khi đáp, dựa trên FPS hiện tại.
+
+Bản đầu chờ đúng nghiệm bù lệch = 0 nên có thể bỏ qua một lần thả đủ tốt ngay sau
+nghiệm và chờ thêm gần nửa chu kỳ. Bản mới không đợi đúng một điểm đó. Vẫn phải
+chờ hoạt ảnh kéo/hạ móc và khi chưa có vị trí vừa đáp an toàn vừa giữ tháp cân bằng;
+không thể hứa mọi block đều được thả ngay khi xuất hiện.
 
 Chỉ thao tác bằng `page.mouse.click`. Không cài hook/override, gọi hàm chơi game,
 sửa điểm/state hoặc tự gửi packet. Điểm là số tầng thật do client gửi khi thua.
@@ -22,12 +29,12 @@ sửa điểm/state hoặc tự gửi packet. Điểm là số tầng thật do 
 | Tham số | Mặc định | Ý nghĩa |
 |---|---|---|
 | `--profile PATH` | bắt buộc | Profile đăng nhập |
-| `--games N` | 1 | Số ván, chờ kết quả rồi mới bắt đầu ván tiếp |
+| `--games N` | 0 | Số ván do bạn tự bắt đầu; 0 = theo dõi liên tục |
 | `--latency MS` | 0 | Độ sớm ban đầu; tự hiệu chỉnh theo vị trí thả thật |
-| `--timeout SEC` | 180 | Thời gian chờ tìm màn bắt đầu |
+| `--timeout SEC` | 0 | Thời gian chờ bạn bắt đầu; 0 = không giới hạn |
 | `--cdp-port PORT` | 0 (tắt) | Cổng debug Chrome, chỉ dùng khi cần kiểm tra |
 
-Log `.tmp/minigame/tower-runtime-<profile>-<time>/state.jsonl` gồm state khi sẵn sàng,
+Log `.tmp/minigame/tower-runtime-<profile>-<time>/state.jsonl` gồm state khi phát hiện bạn bắt đầu, khi móc sẵn sàng,
 thời điểm/vị trí thả dự kiến, lần click, vị trí đáp thật và kết quả. Không capture
 socket hay thông tin đăng nhập. Khi state/FPS sai hoặc không tìm được điểm thả an toàn,
 bot báo lỗi; khi không có tiến triển trong 15 giây, bot dừng.

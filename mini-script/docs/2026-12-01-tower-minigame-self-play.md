@@ -158,3 +158,23 @@ Không cần đoán bằng ảnh: mọi biến nằm trong `cc.js.getClassByName
   của bot và click thả lệch thật để kết thúc lượt thử; tầng 61 đáp lệch làm tháp đổ,
   client hiện popup 61 tầng. Đây là lượt thử giới hạn, không phải trần năng lực bot.
   Log: `.tmp/minigame/tower-runtime-p535-20261202-213848/state.jsonl`.
+
+### Follow-up 2026-12-03: tự bắt ván, giảm lắc thừa
+
+- Người dùng tự navigation/start/đóng kết quả; bot chỉ observe `gameStartNow` và
+  tiếp quản release. `--games 0` và `--timeout 0` mặc định chờ liên tục.
+- Bản đầu §9 tìm đúng nghiệm -Σx. Khi hookNormal tới sau nghiệm một chút, vẫn chờ
+  giao tiếp theo dù block còn trong vùng đủ tốt: đây là một nguyên nhân lắc thừa.
+- Thay bằng thời điểm đầu tiên trong cửa sổ ±0.08w quanh target, cho phép click ngay
+  khi state hiện tại đã hợp lệ. Ngoài margin đáp ±0.40w, chặn cả biên toàn bộ sway
+  sau đáp: excursion tối đa = 0.004·|B_next| / |sin(frameMs/400)|, B_next=(n+1)(Σx+x)/5.
+  Biên giả định FPS không đổi; vẫn không khẳng định loại bỏ mọi chờ khi chưa đủ an toàn.
+- Thêm regression: sẵn sàng 45ms sau giao tâm phải thả ngay, không chờ giao kế;
+  trạng thái idle/start button/result chỉ được quan sát, không click.
+- Quay live p535 (bạn tự start) 10.000s, 640×704, 30fps, tầng 3→8:
+  `.tmp/minigame/tower-runtime-p535-20261203-052647/proof/proof-10s.mp4`.
+  Tầng 5/6 thả ngay khi ready; tầng 4/7/8 chờ lần lượt 1036/1164/1214ms do
+  residual nếu thả ngay = 94.59/63.66/48.10, vượt cửa sổ 30.56.
+  Đây là giới hạn của chính sách cân bằng đã chọn, KHÔNG phải bằng chứng rằng
+  mọi lần chờ đều bắt buộc về mặt vật lý hay không còn swing thừa toàn cục.
+  `proof/timing.json` lưu các số đo; clip giữ tốc độ thật, không cắt giữa cảnh.

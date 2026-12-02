@@ -2,6 +2,7 @@ import importlib.util
 import math
 from pathlib import Path
 from unittest import TestCase
+from unittest.mock import MagicMock
 
 PATH = Path(__file__).resolve().parents[1] / 'mini-script/tower-runtime/tower_runtime.py'
 spec = importlib.util.spec_from_file_location('tower_runtime', PATH)
@@ -18,13 +19,34 @@ def state(**changes):
 
 
 class RuntimePlannerTest(TestCase):
-    def test_first_center_crossing_without_observation_cycle(self):
-        s = state()
+    def test_first_safe_window_before_exact_center_without_observation_cycle(self):
+        s = state(now=10500.)
         p = tower.plan(s)
-        expected = math.ceil((s['now'] + 20) / (400 * math.pi)) * 400 * math.pi
-        self.assertAlmostEqual(p['at'], expected, places=4)
-        self.assertAlmostEqual(p['x'], 0, places=4)
+        center = math.ceil(s['now'] / (400 * math.pi)) * 400 * math.pi
+        self.assertGreater(p['at'], s['now'])
+        self.assertLess(p['at'], center)
+        self.assertLessEqual(abs(p['x']), .08 * s['w'] + 1e-5)
         self.assertLess(p['at'] - s['now'], 400 * math.pi)
+
+    def test_readiness_just_past_center_releases_now_instead_of_another_swing(self):
+        s = state(now=8 * 400 * math.pi + 45)
+        p = tower.plan(s)
+        self.assertTrue(p['immediate'])
+        self.assertEqual(p['at'], s['now'])
+        self.assertLess(abs(p['x'] + s['sum']), .08 * s['w'])
+
+    def test_idle_and_result_are_observed_until_user_starts_without_clicks(self):
+        page = MagicMock()
+        page.is_closed.return_value = False
+        states = [{}, {'started': False, 'start': {'x': 20, 'y': 30}},
+                  {'started': False, 'result': True, 'nav': {'x': 50, 'y': 60}},
+                  {'started': True, 'failed': 0, 'code': 1311332, 'n': 0}]
+        read = MagicMock(side_effect=[(s, 0) for s in states])
+        record = MagicMock()
+        self.assertEqual(tower.wait_for_round(page, read, 1, record), states[-1])
+        page.mouse.click.assert_not_called()
+        self.assertEqual(page.wait_for_timeout.call_count, 3)
+        record.assert_called_once_with('detected_start', state=states[-1])
 
     def test_discrete_drift_matches_frame_loop_at_varied_fps(self):
         for fps in (30, 60, 120):
@@ -39,7 +61,7 @@ class RuntimePlannerTest(TestCase):
         for sign in (-1, 1):
             s = state(n=30, sum=sign * 35., bias=sign * 210., lx=sign * 20.)
             p = tower.plan(s)
-            self.assertAlmostEqual(p['x'], -s['sum'], places=4)
+            self.assertLessEqual(abs(p['x'] + s['sum']), .08 * s['w'] + 1e-5)
             self.assertLess(abs(p['x'] - p['line']), .4 * s['w'])
             self.assertGreater(p['fall'], 0)
             self.assertAlmostEqual(p['line'], s['lx'] + tower.drift(s, p['at'] + p['fall']))
@@ -52,7 +74,7 @@ class RuntimePlannerTest(TestCase):
             # Inject a consistent real-click error. Fresh runtime sum corrects it next floor.
             release = p['x'] + 2
             s.update(now=p['at'] + p['fall'] + 1100, lx=release, sum=s['sum'] + release)
-            self.assertLess(abs(s['sum']), 2.01)
+            self.assertLessEqual(abs(s['sum']), .08 * s['w'] + 2.01)
 
     def test_unreachable_or_invalid_state_refuses_tap(self):
         with self.assertRaises(RuntimeError):

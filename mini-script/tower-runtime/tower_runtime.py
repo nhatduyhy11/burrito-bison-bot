@@ -1,6 +1,6 @@
 """TowerGame branch B: read runtime state, plan releases, use real mouse clicks.
 
-Navigates the current event; start/result buttons are located in the Cocos scene.
+You navigate/start each round; the bot detects it and only controls block releases.
 No screenshots, vision dependencies, game patches, or hand-built score packets.
 """
 from __future__ import annotations
@@ -12,7 +12,7 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import Error as PlaywrightError, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -32,26 +32,16 @@ SNAPSHOT = r"""() => {
             y: rect.bottom - (w.y * cc.view.getScaleY() + vp.y) * rect.height / size.height};
   };
   const under = (root, name) => nodes.find(n => n.name === name && (n === root || n.isChildOf(root)));
-  const result = nodes.find(n => n.name === 'battle_view_result_activity');
+  const result = nodes.some(n => n.name === 'battle_view_result_activity');
   const view = nodes.find(n => /^ActViewTowerGame(?:_|$)/.test(n.name));
-  const close = result && screen(under(result, 'node_close'));
-  if (!view) {
-    const popup = nodes.find(n => /^(hangupOfflineRewardView|gameplayPreView_\d+)$/.test(n.name));
-    const event = nodes.find(n => n.name === 'actView1021');
-    const label = nodes.find(n => n.name === 'lb_topAct_name' &&
-      (n.getComponent(cc.Label) || {}).string === 'Kết Nối Ước Mơ');
-    const nav = popup ? screen(under(popup, 'btn_close')) :
-      event ? screen(under(event, 'node_build2')) : label ? screen(label.parent) : null;
-    return {now: performance.now(), close, nav};
-  }
+  if (!view) return {now: performance.now(), started: false, result};
   const t = __require('TowerGameModule').TowerGame.Ins;
   const c = __require('TowerGameConst').TowerGameConst;
   const v = key => t.getVariable(c[key]); // never supply getVariable's mutating default
   const b = t.getInstance('block_' + v('blockCount'));
   const bc = b && b.getComponent(__require('BlockComp').BlockComp);
   let sum = 0; t.blockDropXStore.forEach(x => { sum += x; });
-  return {now: performance.now(), close,
-    start: screen(under(view, 'btn_start')),
+  return {now: performance.now(), result,
     tap: screen(under(view, 'evn')), code: t.code,
     started: !!v('gameStartNow'), failed: v('failedCount'), n: v('successCount'),
     id: v('blockCount'), swing: !!bc && bc.blockStatus === c.SWING,
@@ -98,51 +88,81 @@ def prediction(s: dict, at: float) -> tuple[float, float, float]:
 
 
 def plan(s: dict, lead: float = 0) -> dict:
-    """Earliest root of the bias-corrected target, within one swing period."""
+    """Earliest safe target window, including the current instant if already safe."""
     for key in ('angle', 'rope', 'hx', 'hy', 'w', 'h', 'height', 'lx', 'ly',
                 'sum', 'bias', 'fps', 'frameMs', 'now', 'n'):
         if not isinstance(s.get(key), (int, float)) or not math.isfinite(s[key]):
             raise ValueError(f'Invalid runtime field: {key}')
     if not 15 <= s['fps'] <= 250 or not 4 <= s['frameMs'] <= 70 or s['w'] <= 0:
         raise ValueError('Unstable FPS or invalid geometry; refusing to tap')
-    start = s['now'] + max(20, lead + 12)
-    a, fa = start, prediction(s, start)[0]
+    tolerance = .08 * s['w']
+
+    def candidate(at: float) -> tuple[float, dict]:
+        error, line, fall = prediction(s, at)
+        x = swing(s, at)
+        # Worst possible displacement after this landing, for constant current FPS.
+        # Bound the entire sway excursion, not just the block's release position.
+        next_bias = (s['n'] + 1) * (s['sum'] + x) / 5
+        excursion = .004 * abs(next_bias) / abs(math.sin(s['frameMs'] / 400))
+        margin = min(tolerance - abs(error), .40 * s['w'] - abs(x - line),
+                     350 - abs(x) - s['w'] / 2 - excursion)
+        return margin, dict(at=at, x=x, line=line, fall=fall,
+                            tolerance=tolerance, residual=s['sum'] + x,
+                            slope=(swing(s, at + 1) - swing(s, at - 1)) / 2)
+
+    # Permit immediate release when readiness occurs just past the exact target.
+    # Positive lead means the effective release is later than the mouse command.
+    start = s['now'] + max(0, lead)
+    a = start
+    margin, chosen = candidate(a)
+    if margin >= 0:
+        return dict(chosen, immediate=True)
     for i in range(1, 652):
         b = start + i * 4
-        fb = prediction(s, b)[0]
-        if fa * fb <= 0:
+        if candidate(b)[0] >= 0:
             lo, hi = a, b
             for _ in range(18):
                 mid = (lo + hi) / 2
-                if prediction(s, lo)[0] * prediction(s, mid)[0] <= 0:
+                if candidate(mid)[0] >= 0:
                     hi = mid
                 else:
                     lo = mid
-            at = (lo + hi) / 2
-            x = swing(s, at)
-            _, line, fall = prediction(s, at)
-            if abs(x - line) < .40 * s['w'] and abs(x) + s['w'] / 2 < 350:
-                return dict(at=at, x=x, line=line, fall=fall,
-                            slope=(swing(s, at + 1) - swing(s, at - 1)) / 2)
-        a, fa = b, fb
+            return dict(candidate(hi)[1], immediate=False)
+        a = b
     raise RuntimeError('No safe release in the next swing period')
+
+
+def wait_for_round(page, read, timeout: float, record) -> dict:
+    """Observe only: navigation, starting and closing results belong to the user."""
+    deadline = time.monotonic() + timeout if timeout else None
+    while not page.is_closed():
+        s, _ = read()
+        if s.get('started') and not s.get('failed') and not s.get('result'):
+            if s.get('code') != 1311332:
+                raise RuntimeError(f'Unexpected activity {s.get("code")}')
+            record('detected_start', state=s)
+            return s
+        if deadline and time.monotonic() > deadline:
+            raise TimeoutError('Waiting for you to start a TowerGame round')
+        page.wait_for_timeout(100)
+    return {}
 
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--profile', required=True, type=Path)
     p.add_argument('--url', default='https://hauntedroomvnh5.joynetgame.com/')
-    p.add_argument('--games', type=int, default=1)
+    p.add_argument('--games', type=int, default=0, help='rounds to observe; 0 = keep waiting for manual starts')
     p.add_argument('--latency', type=float, default=0, help='click lead in ms; adapted from release error')
-    p.add_argument('--timeout', type=float, default=180, help='seconds to wait for the tower screen')
+    p.add_argument('--timeout', type=float, default=0, help='seconds to wait for your start; 0 = unlimited')
     p.add_argument('--cdp-port', type=int, default=0, help='optional local debug port')
     args = p.parse_args()
-    if args.games < 1 or args.timeout <= 0 or not math.isfinite(args.latency):
-        p.error('games/timeout must be positive and latency finite')
+    if args.games < 0 or args.timeout < 0 or not math.isfinite(args.latency):
+        p.error('games/timeout must be non-negative and latency finite')
     stamp = datetime.now(timezone(timedelta(hours=7))).strftime('%Y%m%d-%H%M%S')
     out = ROOT / '.tmp/minigame' / f'tower-runtime-{args.profile.name}-{stamp}'
     out.mkdir(parents=True)
-    print(f'OUT {out}\nNavigating to the tower event from the runtime UI tree.', flush=True)
+    print(f'OUT {out}\nYou navigate/start each round; the bot only controls block releases.', flush=True)
     with sync_playwright() as pw, (out / 'state.jsonl').open('w', buffering=1) as log:
         ctx = pw.chromium.launch_persistent_context(
             str(args.profile.resolve()), channel='chrome', headless=False,
@@ -167,32 +187,18 @@ def main() -> None:
 
         lead = args.latency
         try:
-            for game in range(1, args.games + 1):
-                deadline = time.monotonic() + args.timeout
-                while True:
-                    s, _ = read()
-                    if s.get('close'):
-                        click(s['close'])
-                        page.wait_for_timeout(1000)
-                    elif s.get('nav'):
-                        click(s['nav'])
-                        page.wait_for_timeout(1500)
-                    elif s.get('start') and not s.get('started'):
-                        if s.get('code') != 1311332:
-                            raise RuntimeError(f'Unexpected activity {s.get("code")}')
-                        click(s['start'])
-                        break
-                    if time.monotonic() > deadline:
-                        record('navigation_timeout', state=s)
-                        raise TimeoutError('Open the tower event and leave btn_start visible')
-                    page.wait_for_timeout(200)
-                print(f'GAME {game} started', flush=True)
+            game = 0
+            while not page.is_closed() and (not args.games or game < args.games):
+                if not wait_for_round(page, read, args.timeout, record):
+                    break
+                game += 1
+                print(f'GAME {game}: detected your start', flush=True)
                 pending = None
                 ready_id = None
                 deadline = time.monotonic() + 15
                 while True:
                     s, offset = read()
-                    if s.get('close'):
+                    if s.get('result'):
                         record('result', state=s)
                         print(f'GAME {game} result: {s.get("n")} floors', flush=True)
                         break
@@ -216,7 +222,7 @@ def main() -> None:
                         if wait_ms > 90:
                             page.wait_for_timeout(min(100, wait_ms - 70))
                             continue
-                        if wait_ms < -5:
+                        if wait_ms < -5 and not chosen['immediate']:
                             continue
                         if wait_ms > 0:
                             time.sleep(wait_ms / 1000)
@@ -228,6 +234,9 @@ def main() -> None:
                         record('stalled', state=s, pending=pending)
                         raise TimeoutError('No landing/result in 15s; stopped without modifying game state')
                     page.wait_for_timeout(10)
+        except PlaywrightError:
+            if not page.is_closed():
+                raise
         finally:
             ctx.close()
 
