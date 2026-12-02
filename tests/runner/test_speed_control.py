@@ -23,6 +23,10 @@ class BattleSpeedControllerTest(IsolatedAsyncioTestCase):
                 f"{MODULE}.apply_battle_speed",
                 AsyncMock(return_value={"applied": True, "before": 1, "timeScale": 1.6}),
             ),
+            "read": patch(
+                f"{MODULE}.read_battle_speed",
+                AsyncMock(return_value={"found": True, "speed": 1}),
+            ),
             "restore": patch(
                 f"{MODULE}.restore_battle_speed",
                 AsyncMock(return_value={"restored": True, "speed": 1}),
@@ -37,6 +41,7 @@ class BattleSpeedControllerTest(IsolatedAsyncioTestCase):
     def test_hotkey_script_maps_brackets(self):
         self.assertIn('event.code === "BracketRight"', HOTKEY_SCRIPT)
         self.assertIn('event.code === "BracketLeft"', HOTKEY_SCRIPT)
+        self.assertIn('event.code === "Quote"', HOTKEY_SCRIPT)
 
     async def test_enable_outside_battle_does_nothing(self):
         self.mocks["apply"].return_value = {"applied": False, "reason": "no battle"}
@@ -88,3 +93,35 @@ class BattleSpeedControllerTest(IsolatedAsyncioTestCase):
     async def test_other_commands_are_not_handled(self):
         self.assertFalse(await self.controller().handle_command("1"))
         self.assertEqual(speed_control.SPEED_ON_COMMAND, "]")
+
+    async def test_step_from_idle_adds_to_current_speed(self):
+        self.mocks["read"].return_value = {"found": True, "speed": 1.6}
+        controller = self.controller(interval_s=60)
+        self.assertTrue(await controller.handle_command("'"))
+        self.mocks["apply"].assert_awaited_once_with(self.frame, 1.9)
+        self.assertTrue(controller.active)
+        await controller.disable("test")
+
+    async def test_step_while_active_raises_scale_and_watcher_uses_it(self):
+        controller = self.controller(interval_s=60)
+        await controller.handle_command("]")
+        await controller.handle_command("'")
+        self.mocks["apply"].assert_awaited_with(self.frame, 2.5, reapply=True)
+        await controller.handle_command("'")
+        self.mocks["apply"].assert_awaited_with(self.frame, 2.8, reapply=True)
+        self.mocks["read"].assert_not_awaited()
+        await controller.disable("test")
+
+    async def test_step_caps_at_max(self):
+        self.mocks["read"].return_value = {"found": True, "speed": speed_control.MAX_SPEED_SCALE}
+        controller = self.controller()
+        await controller.handle_command("'")
+        self.mocks["apply"].assert_not_awaited()
+        self.assertFalse(controller.active)
+
+    async def test_step_outside_battle_does_nothing(self):
+        self.mocks["read"].return_value = {"found": False, "reason": "no battle"}
+        controller = self.controller()
+        await controller.handle_command("'")
+        self.mocks["apply"].assert_not_awaited()
+        self.assertFalse(controller.active)

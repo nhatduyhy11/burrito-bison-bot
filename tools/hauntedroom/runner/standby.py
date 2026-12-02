@@ -256,6 +256,7 @@ async def run_standby_controller(
             "  Shift+8    Capture screenshot\n"
             "  Shift+0    Stop current flow\n"
             "  Shift+]    Campaign speed x2.2 (POC)\n"
+            "  Shift+'    Battle speed +0.3 (POC)\n"
             "  Shift+[    Restore campaign speed\n"
             "  Shift+A    Ads free + battle X2/AI unlock on (also in terminal)\n"
             "  Shift+D    Ads free + battle X2/AI unlock off (also in terminal)\n"

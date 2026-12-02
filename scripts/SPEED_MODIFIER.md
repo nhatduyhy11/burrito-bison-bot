@@ -6,6 +6,8 @@
   hotkey báo `no battle`.
 - Modifier chỉ đổi tốc độ của loop đang chạy. Watcher kiểm tra mỗi 5 giây, áp lại nếu game
   ghi đè và tự tắt khi hết trận hoặc chuyển trận.
+- `Shift+'` tăng tốc độ hiện tại thêm 0.3 (trần x6). Đang bật thì cộng vào mức đang giữ;
+  chưa bật thì đọc tốc độ trận hiện tại, cộng 0.3 rồi bật watcher với mức đó.
 - `Shift+[` tắt modifier và khôi phục tốc độ trước khi bật nếu vẫn trong cùng trận.
 
 POC hiện tại đã qua test tự động với loop mô phỏng. Chưa thử bản này trên game live hoặc

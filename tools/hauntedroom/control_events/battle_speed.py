@@ -29,6 +29,18 @@ APPLY_SCRIPT = (
 }"""
 )
 
+READ_SCRIPT = (
+    "() => {"
+    + _FIND_MAIN_LOOP
+    + """
+  const m = findMainLoop();
+  if (!m) return {found: false, reason: "no battle"};
+  const speed = m.frameSync.timeScale;
+  if (!Number.isFinite(speed)) return {found: false, reason: "battle speed unavailable"};
+  return {found: true, speed};
+}"""
+)
+
 RESTORE_SCRIPT = (
     "() => {"
     + _FIND_MAIN_LOOP
@@ -59,6 +71,10 @@ async def find_game_frame(page):
 
 async def apply_battle_speed(frame, scale: float, *, reapply: bool = False) -> dict:
     return await frame.evaluate(APPLY_SCRIPT, [scale, reapply])
+
+
+async def read_battle_speed(frame) -> dict:
+    return await frame.evaluate(READ_SCRIPT)
 
 
 async def restore_battle_speed(frame) -> dict:
