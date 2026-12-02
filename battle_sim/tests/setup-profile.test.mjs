@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { emptyState, normalize, fromProfile, toProfile } from '../web/setup/profile-io.js';
+import { emptyState, normalize, fromProfile, toProfile } from '../web/setup/profile/index.js';
 import { hasSummonedJoker, JOKER_SUMMON } from '../web/hero-lineup.js';
 import { applyProfile } from '../web/battle/profile.js';
 

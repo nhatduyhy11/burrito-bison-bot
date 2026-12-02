@@ -3,7 +3,7 @@
 import { useEffect, useState } from "preact/hooks";
 import { Accordion, Checkbox, html, NumberInput, optionText, PopHover, Select, StarSkillsLabel, label, plain } from "../ui.js";
 import { eventUnlockNote, headerRow } from "./shared.js";
-import { stashValue, takeStashed } from "../profile-state.js";
+import { stashValue, takeStashed } from "../profile/state.js";
 import { SUMMONER_SLOTS, isPassiveSummonerSkin, slottedSkillCount, summonerSkillsConflict } from "../../summoner-skills.js";
 
 const COLORS = [["gold", "Vàng"], ["red", "Đỏ"]];

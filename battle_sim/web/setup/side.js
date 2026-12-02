@@ -2,7 +2,7 @@
 // line, then sub-sections Account gốc and Profile JSON. ctx is the same object the form sections get.
 import { useEffect, useRef, useState } from "preact/hooks";
 import { html, Accordion } from "./ui.js";
-import { emptyState, fromProfile, toProfile } from "./profile-io.js";
+import { emptyState, fromProfile, toProfile } from "./profile/index.js";
 import { AccountSection } from "./sections/account.js";
 
 const NO_STATUS = { text: "", kind: "note" };

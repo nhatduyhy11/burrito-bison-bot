@@ -1,7 +1,7 @@
 // goldenSkinsCount: total stars of the hero gold skins (DermaLO color 7). Only feeds a pet
 // FinalHurtAdd bonus (value x 150) on GAT battle types 21/37/38/42/43; VN config has no gate. See BUILD_SKINS.md.
 import { Accordion, html, NumberInput } from "../ui.js";
-import { stashValue, takeStashed } from "../profile-state.js";
+import { stashValue, takeStashed } from "../profile/state.js";
 
 export function GoldenSection({ ctx }) {
   const { state, update, region } = ctx;

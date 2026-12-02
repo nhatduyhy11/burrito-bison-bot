@@ -2,7 +2,7 @@
 // Capital: the room a boss shows up in never changes its stats, so the form only picks the boss and
 // which 3 creep types come with it (see battle_sim/docs/planning/capital.md).
 import { Accordion, html, NumberInput, PopHover, Select, SelectPop, optionText } from "../ui.js";
-import { RESOLUTIONS } from "../profile-state.js";
+import { RESOLUTIONS } from "../profile/state.js";
 import { BloodBody } from "./blood-map.js";
 
 const MODE_OPTIONS = [["campaign", "Campaign"], ["capital", "U Đô (Capital)"], ["naval", "Tranh Bá liên server"]];

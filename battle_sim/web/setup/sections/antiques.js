@@ -1,6 +1,6 @@
 import { starterAntiques } from "../../antiques.js";
 import { Accordion, Checkbox, html, NumberInput, StarSkillsLabel } from "../ui.js";
-import { stashValue, takeStashed } from "../profile-state.js";
+import { stashValue, takeStashed } from "../profile/state.js";
 
 const COLORS = [["gold", "Vàng"], ["red", "Đỏ"], ["orange", "Cam"], ["purple", "Tím"], ["blue", "Xanh dương"]];
 

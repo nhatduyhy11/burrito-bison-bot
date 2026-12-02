@@ -1,6 +1,6 @@
 // Trap / Pet / Spell lists: name, star, level (traps, pets).
 import { Accordion, html, label, NumberInput, plain, SelectPop, starsLabel } from "../ui.js";
-import { LIMITS } from "../profile-state.js";
+import { LIMITS } from "../profile/state.js";
 import { nameOptions } from "./shared.js";
 
 const LIST_TITLES = { traps: "Trap", pets: "Pet", spells: "Spell (thần)" };

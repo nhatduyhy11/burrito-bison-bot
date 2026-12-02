@@ -1,4 +1,4 @@
-import { BLOOD_SIDE, LIMITS, artifactState, newHero } from "./profile-state.js";
+import { BLOOD_SIDE, LIMITS, artifactState, newHero } from "./profile/state.js";
 
 const captures = new Map(); // region:battle -> { start: StartGameP, team? }
 

@@ -4,7 +4,7 @@
 // teamSummary, serve.js); it is not recomputed after a swap. Joker (Loli's summon skin) shows as
 // slot 4 of Loli's side. See docs/planning/blood_night_setup.md.
 import { html } from "../ui.js";
-import { BLOOD_SIDE, lineupHeroes } from "../profile-state.js";
+import { BLOOD_SIDE, lineupHeroes } from "../profile/state.js";
 import { hasSummonedJoker, JOKER_SUMMON } from "../../hero-lineup.js";
 import { HeroCard } from "./heroes.js";
 

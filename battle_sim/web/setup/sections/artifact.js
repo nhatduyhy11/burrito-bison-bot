@@ -2,7 +2,7 @@
 // the hero card in heroes.js, below the skin table — "Tùy chỉnh" on the card customizes it too.
 // Item names and team buff descriptions are left out on purpose (look them up in game); only line
 // names are shown, plus hover popovers for tier skills and rainbow skill descriptions.
-// State shape: profile-state.js artifactState.
+// State shape: profile/state.js artifactState.
 import { html, label, plain, Select, SelectPop, PopHover } from "../ui.js";
 import { MAX_STAGE, entryCode, parseEntryCode, rareSkill, stageSkill } from "../../artifacts.js";
 

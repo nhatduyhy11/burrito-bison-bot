@@ -1,11 +1,11 @@
 // Setup page state shape: slot limits, empty-state factories and normalize (pads fixed slots,
-// drops selections that no longer hold). Serialization lives in profile-export.js / profile-import.js.
+// drops selections that no longer hold). Serialization lives in profile/export.js / profile/import.js.
 // Optional sections left null keep that part of the capture; heroes always have five editable slots.
-import * as R from "./skin-rules.js";
-import { JOKER_SUMMON } from "../hero-lineup.js";
-import { SUMMONER_SLOTS } from "../summoner-skills.js";
-import { defaultAntiques } from "../antiques.js";
-import { MAX_STAGE, holeNum } from "../artifacts.js";
+import * as R from "../skin-rules.js";
+import { JOKER_SUMMON } from "../../hero-lineup.js";
+import { SUMMONER_SLOTS } from "../../summoner-skills.js";
+import { defaultAntiques } from "../../antiques.js";
+import { MAX_STAGE, holeNum } from "../../artifacts.js";
 
 export const RESOLUTIONS = ["640x720", "720x810", "800x900", "960x1080"];
 export const DEFAULT_RESOLUTION = RESOLUTIONS[0];
@@ -84,7 +84,7 @@ function normalize(state, dict) {
 
 // Thần Khí (hero card in Teams, artifact.js). State: undefined = as captured, null = none,
 // { quality, stage, slots } with one slot per rolled hole (holeNum), each null (empty) or { code, value }.
-// The profile keeps only the filled slots as `entries` (profile-export.js); battle/hero/artifact.js checks them.
+// The profile keeps only the filled slots as `entries` (profile/export.js); battle/hero/artifact.js checks them.
 export function artifactState(artifact) {
   if (!artifact) return artifact;
   const { quality, stage, entries = [] } = artifact;

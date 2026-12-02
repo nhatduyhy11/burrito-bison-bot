@@ -3,7 +3,7 @@
 // Builds the JSON that web/battle/profile.js reads (`sandbox --play --profile <file>`) from the
 // catalogs in hero-dict.json + support-dict.json, map-dict.json, boss-dict.json, creeps-dict.json,
 // blood-dict.json and antique-dict.json (scripts/gen_profile_dict.js). ES modules + Preact/htm from vendor/
-// (import map in setup.html, no build step): skin-rules.js (skin input rules), profile-io.js
+// (import map in setup.html, no build step): skin-rules.js (skin input rules), profile/
 // (state <-> profile), ui.js (html`` + small components), sections/ (form sections), side.js (right
 // column), capture.js (capture prefill), and this file (app state and boot).
 //
@@ -13,7 +13,7 @@ import { render } from "preact";
 import { useEffect, useMemo, useState } from "preact/hooks";
 import { html } from "./ui.js";
 import { bloodTeams, capturedArtifact, prefill } from "./capture.js";
-import { emptyState, fromProfile, normalize, stashValue, takeStashed, toProfile } from "./profile-io.js";
+import { emptyState, fromProfile, normalize, stashValue, takeStashed, toProfile } from "./profile/index.js";
 import { forRegion } from "./region.js";
 import { FormSections } from "./sections/index.js";
 import { Side } from "./side.js";
@@ -51,7 +51,7 @@ function App({ dict, maps, bossDict, navalDict, creepsDict, campaignDict, bloodD
     const teams = await bloodTeams(dict, region, state.battle);
     if (teams) update((s) => { s.heroes = [...teams.master, ...s.heroes.slice(teams.master.length)]; s.guestHeroes = teams.guest; });
   };
-  // Untick parks the group's values in the session stash (profile-state.js); a re-tick with the
+  // Untick parks the group's values in the session stash (profile/state.js); a re-tick with the
   // same battle + region restores them instead of re-prefilling from the capture — which, like the
   // Đêm Đỏ team refill, would wipe the edits the stash exists to keep.
   const toggleWithPrefill = async (group, on) => {

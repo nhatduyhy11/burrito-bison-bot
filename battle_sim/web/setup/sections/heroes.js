@@ -1,6 +1,6 @@
 // Per-hero customization: off keeps every captured field; on unlocks all hero overrides.
 import { html, label, Checkbox, Select, Accordion } from "../ui.js";
-import { isBlood, heroSkins, newHero, stashValue, takeStashed } from "../profile-state.js";
+import { isBlood, heroSkins, newHero, stashValue, takeStashed } from "../profile/state.js";
 import { hasSummonedJoker, JOKER_SUMMON } from "../../hero-lineup.js";
 import { nameOptions } from "./shared.js";
 import { ArtifactBody } from "./artifact.js";
