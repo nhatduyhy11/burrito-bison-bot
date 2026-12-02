@@ -1,7 +1,7 @@
 # Mini game "Xây Nhà Mơ Ước" (TowerGame) — review để viết self-play
 
 Nguồn: capture `.tmp/minigame/pdd-20261201-104046/` (profile pdd, 2 ván: 1 tầng, 6 tầng)
-+ bundle `.tmp/bundle/main.accf8/modules/` (fetch 2026-12-01, codeVersion 66995). So với
++ bundle `.tmp/bundle/sea/index.accf8/modules/` (fetch 2026-12-01, codeVersion 66995). So với
 bản cũ `main.1377a`, 7 module TowerGame/BlockComp/HookComp/LineComp/ActViewTowerEvn/
 TowerGameConst/BackgroundComp y hệt; ActViewTowerGame chỉ đổi tên biến minify → cơ chế
 dưới đây vẫn đúng.
@@ -45,7 +45,7 @@ Toạ độ là toạ độ thiết kế của node, gốc ở tâm, bề rộng
 - **Trôi tháp (rủi ro thật)**: từ tầng ≥ 5, line và mọi block đã đáp trượt ngang
   `0.004·cos(t/200)·blockOffsetX` mỗi frame, với
   `blockOffsetX = n · Σ(x các block đã đáp) / 5`. Lệch tích luỹ ⇒ biên độ trôi tăng theo
-  n·Σx; block đỉnh vượt ±360 ⇒ đổ tháp ⇒ thua.
+  n·Σx; mép block đỉnh vượt ±360 (tâm vượt ±(360−w/2)) ⇒ đổ tháp ⇒ thua.
   Tốc độ trôi tính theo **frame**, không nhân dt, nên phụ thuộc FPS. Ở 60fps, tháp dao động
   quanh một tâm với biên độ ≈ 0.048·blockOffsetX.
   → **Chiến lược tối ưu = giữ Σx ≈ 0**: đáp gần x=0 tuyệt đối, và nếu Σx đã lệch thì
@@ -132,3 +132,29 @@ Không cần đoán bằng ảnh: mọi biến nằm trong `cc.js.getClassByName
 - Giới hạn lượt chơi/ngày và chi phí mỗi lượt chưa rõ (capture không thấy trừ vật phẩm);
   check config `t_atv1311332_key` trước khi cho bot loop.
 - "Đổ tháp" khi block đỉnh vượt ±360 chưa thấy trong capture (ván dừng ở 6 tầng do trượt).
+
+## 9. Nhánh B đã triển khai (bbb-7ba, 2026-12-02)
+
+- Entry: `mini-script/tower-runtime/tower_runtime.py`; hướng dẫn
+  `mini-script/README.tower-runtime.md`. Độc lập với nhánh CV/C, chỉ phụ thuộc Playwright.
+- Đọc state bằng evaluate thuần, không inject helper/hook vào page. Navigation đọc cây
+  Cocos, đổi tọa độ world → CSS theo viewport/canvas; mọi action là mouse click thật.
+- Đọc tổng x từ `blockDropXStore`, không cộng lại x của các block đã trôi. Tìm nghiệm
+  đầu tiên trong một chu kỳ, mục tiêu −Σx được giới hạn ±0.30w quanh line dự đoán
+  lúc chạm; chỉ chấp nhận đáp trong ±0.40w và tâm cách biên đủ nửa block.
+- Mô hình rơi lấy `ay = 0.0003*EvnHeight/fpsCount`, y của swing tại lúc thả, thêm
+  2 frame cho BEFORE_DROP và collision check trước cập nhật y. Trôi là tổng cos rời
+  rạc theo frameMs, chưa biết chính xác phase frame kế tiếp/FPS tương lai.
+- Đọc lại sát crossing; hiệu chỉnh click lead từ x thả thật (hiệu tổng x giữa hai tầng).
+  Không chờ một vòng swing để lấy mẫu. Nghiệm có độ phân giải dưới ms nhưng thực thi
+  vẫn chịu jitter và lượng tử frame; không khẳng định tối ưu toàn ván.
+- Live client 2026-12-02 vẫn tải `assets/main/index.accf8.js`, khớp mirror đã diff
+  trong bbb-6k5.1; không cần tải lại bundle không đổi.
+- Kiểm thử: nghiệm tâm đầu tiên, tổng drift khớp vòng lặp ở 30/60/120 FPS, bù Σx
+  ở cả hai dấu, 200 tầng có sai số click cố định, từ chối state không hợp lệ/mục tiêu
+  không thể đáp; CLI chạy được từ cwd khác.
+- Chạy thật p535: bot tự mở event/start, đáp 60 tầng không trượt, |Σx| tối đa
+  10.19 (w=382), Σx ở tầng 60 = +4.68, khoảng 30 FPS. Sau đó dừng điều khiển
+  của bot và click thả lệch thật để kết thúc lượt thử; tầng 61 đáp lệch làm tháp đổ,
+  client hiện popup 61 tầng. Đây là lượt thử giới hạn, không phải trần năng lực bot.
+  Log: `.tmp/minigame/tower-runtime-p535-20261202-213848/state.jsonl`.
