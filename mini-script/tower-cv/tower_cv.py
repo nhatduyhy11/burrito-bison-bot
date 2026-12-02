@@ -7,6 +7,8 @@ uv run python mini-script/tower-cv/tower_cv.py --profile .tmp/pdd --games 1
 
 Control while running: write "x y" into <out>/click.txt to make one click (nav fallback).
 """
+from __future__ import annotations
+
 import argparse
 import math
 import time
@@ -16,7 +18,8 @@ from pathlib import Path
 
 import cv2
 import numpy as np
-from playwright.sync_api import sync_playwright
+from cv2.typing import MatLike
+from playwright.sync_api import Page, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
 TPL_DIR = Path(__file__).with_name('templates')
@@ -33,12 +36,20 @@ def now_ms():
 
 
 class Vision:
+    tpl: dict[str, MatLike]
+
     def __init__(self):
-        load = lambda n: cv2.imread(str(TPL_DIR / f'{n}.png'), cv2.IMREAD_GRAYSCALE)
+        def load(n: str) -> MatLike:
+            path = TPL_DIR / f'{n}.png'
+            img = cv2.imread(str(path), cv2.IMREAD_GRAYSCALE)
+            if img is None:
+                raise ValueError(f'Cannot read template: {path}')
+            return img
+
         self.tpl = {n: load(n) for n in ('lobby_event', 'event_tower', 'btn_start', 'result_close', 'block_roof')}
         self.block_w = self.tpl['block_roof'].shape[1]
 
-    def find(self, gray, name, region=None, th=0.8):
+    def find(self, gray: MatLike, name: str, region: tuple[int, int, int, int] | None = None, th: float = 0.8):
         x0, y0 = 0, 0
         if region:
             x0, y0, x1, y1 = region
@@ -50,7 +61,7 @@ class Vision:
             return None
         return (x0 + loc[0] + t.shape[1] // 2, y0 + loc[1] + t.shape[0] // 2, val)
 
-    def blocks(self, gray, th=0.55, limit=4):
+    def blocks(self, gray: MatLike, th: float = 0.55, limit: int = 4):
         """Roof matches (center x, roof y), top to bottom."""
         t = self.tpl['block_roof']
         h, w = t.shape
@@ -85,7 +96,10 @@ def model(coef, t):
 
 
 class Runner:
-    def __init__(self, page, out, args):
+    page: Page
+    out: Path
+
+    def __init__(self, page: Page, out: Path, args):
         self.page, self.out, self.args = page, out, args
         self.v = Vision()
         self.lat = args.latency        # ms to click ahead of the predicted crossing
@@ -99,10 +113,14 @@ class Runner:
         self.shot_ms = 0.9 * self.shot_ms + 0.1 * (t1 - t0) if self.shot_ms else t1 - t0
         self.ring.append((t1, buf))
         img = cv2.imdecode(np.frombuffer(buf, np.uint8), cv2.IMREAD_COLOR)
+        if img is None:
+            raise ValueError('Cannot decode page screenshot')
         return (t0 + t1) / 2, img, cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
 
-    def save(self, name, img):
-        cv2.imwrite(str(self.out / name), img)
+    def save(self, name: str, img: MatLike):
+        path = self.out / name
+        if not cv2.imwrite(str(path), img):
+            raise OSError(f'Cannot write image: {path}')
 
     def manual_click(self):
         f = self.out / 'click.txt'
@@ -174,7 +192,7 @@ class Runner:
             if not swing:
                 samples, last_y = [], None
                 continue
-            sx, sy, _ = swing[0]
+            sx, _sy, _ = swing[0]
             # y follows the swing arc (~15px), so only gate on the 500ms hook-lowering phase.
             if last_y is None:
                 last_y = ts
