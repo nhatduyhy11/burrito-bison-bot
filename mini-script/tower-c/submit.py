@@ -12,13 +12,59 @@ You open the event and enter the TowerGame screen (btn_start visible); the scrip
 
 uv run python mini-script/tower-c/submit.py --profile .tmp/p535 --scores 50 100 150
 """
+from __future__ import annotations
+
 import argparse
 import json
 import os
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from typing import Callable, Protocol, TypedDict, TypeVar, cast
+
+from playwright.sync_api import Frame, sync_playwright
+
+
+class BindingSource(TypedDict):
+    frame: Frame
+
+
+class EventData(TypedDict):
+    msg: str
+    obj: object
+
+
+class Event(TypedDict):
+    kind: str
+    t: int
+    data: EventData
+
+
+class Args(Protocol):
+    profile: Path
+    url: str
+    scores: list[int]
+    sec_per_floor: float
+
+
+class Position(TypedDict):
+    x: float
+    y: float
+
+
+class GameState(TypedDict):
+    started: bool
+    success: int
+    failed: int
+    hook: int
+    normal: int
+    w: float
+    bx: float | None
+    lx: float | None
+    swing: bool
+
+
+T = TypeVar('T')
 
 ROOT = Path(__file__).resolve().parents[2]
 VN_TZ = timezone(timedelta(hours=7))
@@ -72,14 +118,14 @@ HELPERS_JS = r"""
 """.replace('%CODE%', str(CODE))
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--profile', required=True, type=Path)
-    parser.add_argument('--scores', type=int, nargs='+', required=True)
-    parser.add_argument('--sec-per-floor', type=float, default=2.5,
+    _ = parser.add_argument('--profile', required=True, type=Path)
+    _ = parser.add_argument('--scores', type=int, nargs='+', required=True)
+    _ = parser.add_argument('--sec-per-floor', type=float, default=2.5,
                         help='hold before the miss = N * this (real play ~2.3 s/floor)')
-    parser.add_argument('--url', default='https://hauntedroomvnh5.joynetgame.com/')
-    args = parser.parse_args()
+    _ = parser.add_argument('--url', default='https://hauntedroomvnh5.joynetgame.com/')
+    args = cast(Args, cast(object, parser.parse_args()))
     if args.profile.name in ('pdd', 'pmain'):
         parser.error('branch C runs only on a throwaway profile')
 
@@ -88,25 +134,25 @@ def main():
     out.mkdir(parents=True)
     hook = (ROOT / 'mini-script/capture/battle-hook.js').read_text()
     t0 = time.time()
-    replies = []  # DoCommonOperationR payloads, in order
+    replies: list[object] = []  # DoCommonOperationR payloads, in order
 
-    def log(*parts):
+    def log(*parts: object) -> None:
         print(f'[{time.time() - t0:7.1f}]', *parts, flush=True)
 
-    def private_open(path, flags):
+    def private_open(path: str, flags: int) -> int:
         return os.open(path, flags, 0o600)
 
     with open(out / 'events.jsonl', 'x', buffering=1, encoding='utf-8', opener=private_open) as output, \
             sync_playwright() as pw:
-        def write(kind, data):
-            output.write(json.dumps({'kind': kind, 't': int(time.time() * 1000), 'data': data}, ensure_ascii=False) + '\n')
+        def write(kind: str, data: dict[str, object]) -> None:
+            _ = output.write(json.dumps({'kind': kind, 't': int(time.time() * 1000), 'data': data}, ensure_ascii=False) + '\n')
 
-        def record(source, payload):
+        def record(source: BindingSource, payload: str) -> None:
             if not source['frame'].url.startswith(args.url):
                 return
-            event = json.loads(payload)
-            event.setdefault('t', int(time.time() * 1000))
-            output.write(json.dumps(event, ensure_ascii=False) + '\n')
+            event = cast(Event, json.loads(payload))
+            _ = event.setdefault('t', int(time.time() * 1000))
+            _ = output.write(json.dumps(event, ensure_ascii=False) + '\n')
             msg = event['data'].get('msg') or ''
             if event['kind'] == 'sock' and 'CommonOperation' in msg:
                 obj = event['data'].get('obj')
@@ -118,19 +164,28 @@ def main():
             str(args.profile.resolve()), channel='chrome', headless=False,
             no_viewport=True, ignore_default_args=['--enable-automation'],
         )
-        context.expose_binding('__recordBattle', record)
-        context.add_init_script('setInterval(() => { try { ' + hook + ' } catch {} }, 150)')
-        context.add_init_script('setInterval(() => { try { ' + HELPERS_JS + ' } catch {} }, 500)')
+        _ = cast(Callable[[str, Callable[[BindingSource, str], None]], object], context.expose_binding)('__recordBattle', record)
+        _ = context.add_init_script('setInterval(() => { try { ' + hook + ' } catch {} }, 150)')
+        _ = context.add_init_script('setInterval(() => { try { ' + HELPERS_JS + ' } catch {} }, 500)')
         page = context.pages[0] if context.pages else context.new_page()
-        page.goto(args.url, wait_until='domcontentloaded')
+        _ = page.goto(args.url, wait_until='domcontentloaded')
         page.bring_to_front()
         log('READY', out, '- open the event and enter the TowerGame screen')
 
-        def ev(expr):
+        def ev(expr: str) -> object:
             # Game engine (cc/__require) may still be loading: treat errors as "not yet".
-            return page.evaluate(f'(() => {{ try {{ return window.__tc && ({expr}); }} catch (e) {{ return null; }} }})()')
+            return cast(object, page.evaluate(f'(() => {{ try {{ return window.__tc && ({expr}); }} catch (e) {{ return null; }} }})()'))
 
-        def wait(pred, what, timeout=None):
+        def state() -> GameState:
+            return cast(GameState, ev('__tc.state()') or {
+                'started': False, 'success': 0, 'failed': 0, 'hook': 0, 'normal': 0,
+                'w': 0.0, 'bx': None, 'lx': None, 'swing': False,
+            })
+
+        def position(expr: str) -> Position | None:
+            return cast(Position | None, ev(expr))
+
+        def wait(pred: Callable[[], T | None], what: str, timeout: float | None = None) -> T:
             end = time.time() + timeout if timeout else None
             while True:
                 value = pred()
@@ -140,43 +195,46 @@ def main():
                     raise TimeoutError(what)
                 page.wait_for_timeout(100)
 
-        def tap_when(cond, what, timeout=20):
+        def tap_when(cond: Callable[[GameState, float], bool], what: str, timeout: float = 20) -> None:
             """Real mouse tap on the game area once the swinging block satisfies cond(state, dx)."""
             deadline = time.time() + timeout
             best = 0
             while True:
-                st = ev('__tc.state()') or {}
-                if st.get('bx') is not None and st.get('lx') is not None and st.get('w'):
-                    dx = abs(st['bx'] - st['lx'])
+                st = state()
+                bx, lx, width = st['bx'], st['lx'], st['w']
+                if bx is not None and lx is not None and width:
+                    dx = abs(bx - lx)
                     best = max(best, dx / st['w'])
                     if st['swing'] and st['hook'] == st['normal'] and cond(st, dx):
                         break
                 if time.time() > deadline:
                     raise RuntimeError(f'{what}: condition never met (max dx {best:.2f}w); not tapping')
                 page.wait_for_timeout(16)
-            evn = ev('__tc.evn()')
+            evn = position('__tc.evn()')
+            if evn is None:
+                raise RuntimeError('Game area is not visible')
             page.mouse.click(evn['x'], evn['y'])
             log(f'{what} tap: bx={st["bx"]:.0f} lx={st["lx"]:.0f} dx={dx / st["w"]:.2f}w at', evn)
 
         for n in args.scores:
             log(f'--- score {n}: waiting for btn_start')
-            pos = wait(lambda: ev('__tc.startBtn()'), 'btn_start')
+            pos = wait(lambda: position('__tc.startBtn()'), 'btn_start')
             page.wait_for_timeout(1500)
-            pos = ev('__tc.startBtn()') or pos
+            pos = position('__tc.startBtn()') or pos
             before = ev('__tc.act()')
             write('tc', {'step': 'before', 'n': n, 'act': before})
             log('before', json.dumps(before, ensure_ascii=False)[:300])
             nrep = len(replies)
             page.mouse.click(pos['x'], pos['y'])
             log('clicked btn_start at', pos)
-            wait(lambda: len(replies) > nrep, '{id:1} reply', timeout=15)
-            wait(lambda: (ev('__tc.state()') or {}).get('started'), 'game started', timeout=10)
+            _ = wait(lambda nrep=nrep: len(replies) > nrep, '{id:1} reply', timeout=15)
+            _ = wait(lambda: (state()).get('started'), 'game started', timeout=10)
             # The swing (~0.43w) cannot miss the empty base at x=0, so land block 1 at a swing
             # extreme first; block 2 then misses from the opposite extreme (dx ~0.85w).
             # Stay clear of the 0.5w land edge: a 0.46w landing once ended the game right after.
-            tap_when(lambda st, dx: 0.33 * st['w'] < abs(st['bx']) < 0.42 * st['w'], 'first block extreme')
-            wait(lambda: (ev('__tc.state()') or {}).get('success') == 1, 'first block landed', timeout=10)
-            log('first block landed at line x =', ev('__tc.state()')['lx'])
+            tap_when(lambda st, dx: 0.33 * st['w'] < abs(cast(float, st['bx'])) < 0.42 * st['w'], 'first block extreme')
+            _ = wait(lambda: (state()).get('success') == 1, 'first block landed', timeout=10)
+            log('first block landed at line x =', state()['lx'])
             hold = n * args.sec_per_floor
             log(f'holding {hold:.0f}s without tapping')
             # Hold, but abort if this game ends early (stray click etc.): never set the score on
@@ -184,26 +242,26 @@ def main():
             nrep = len(replies)
             end = time.time() + hold
             while time.time() < end:
-                st = ev('__tc.state()') or {}
+                st = state()
                 if len(replies) > nrep or not st.get('started') or st.get('failed'):
                     raise RuntimeError(f'game ended during hold ({st}); score not set')
                 page.wait_for_timeout(500)
 
-            st = ev('__tc.state()')
+            st = state()
             log('state before set', st)
             got = ev(f'__tc.setScore({n})')
             log('successCount set to', got)
             # Tap once the block is clearly outside the land window (> 0.5w; aim > 0.7w).
             nrep = len(replies)
             tap_when(lambda st, dx: dx > 0.7 * st['w'], 'miss')
-            wait(lambda: len(replies) > nrep, '{id:2} reply', timeout=20)
+            _ = wait(lambda nrep=nrep: len(replies) > nrep, '{id:2} reply', timeout=20)
             page.wait_for_timeout(1000)
             after = ev('__tc.act()')
             write('tc', {'step': 'after', 'n': n, 'act': after, 'reply': replies[-1]})
             log('after', json.dumps(after, ensure_ascii=False)[:300])
 
             try:
-                close = wait(lambda: ev('__tc.closeBtn()'), 'result popup', timeout=8)
+                close = wait(lambda: position('__tc.closeBtn()'), 'result popup', timeout=8)
                 page.wait_for_timeout(1500)
                 page.mouse.click(close['x'], close['y'])
                 log('closed result popup')

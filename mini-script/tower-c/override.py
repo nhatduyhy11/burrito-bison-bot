@@ -12,17 +12,44 @@ reach --target on their own are left untouched. No packet is built by this scrip
 
 uv run python mini-script/tower-c/override.py --profile .tmp/p535 --target 200 --sec-per-floor 1
 """
+from __future__ import annotations
+
 import json
 import os
 import sys
 import time
 from datetime import datetime
 from pathlib import Path
-from playwright.sync_api import sync_playwright, Error as PwError
+from typing import Callable, Protocol, TypedDict, cast
+
+from playwright.sync_api import Error as PwError
+from playwright.sync_api import Frame, sync_playwright
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'tower-cv'))
-import tower_cv  # noqa: E402  (bot + its CLI options, reused for --play cv)
+import tower_cv
+
+
+class BindingSource(TypedDict):
+    frame: Frame
+
+
+class EventData(TypedDict):
+    msg: str
+    obj: object
+
+
+class Event(TypedDict):
+    kind: str
+    t: int
+    data: EventData
+
+
+class Args(tower_cv.Args, Protocol):
+    target: int
+    sec_per_floor: float
+    play: str
+
 
 ROOT, VN_TZ = tower_cv.ROOT, tower_cv.VN_TZ
 FORBIDDEN = {'pdd', 'pmain'}  # real accounts: never
@@ -82,14 +109,14 @@ OVERRIDE_JS = r"""
 """
 
 
-def main():
+def main() -> None:
     p = tower_cv.build_parser()
     p.description = __doc__
-    p.add_argument('--target', type=int, required=True, help='score reported for rounds that end below it')
-    p.add_argument('--sec-per-floor', type=float, default=1.0,
+    _ = p.add_argument('--target', type=int, required=True, help='score reported for rounds that end below it')
+    _ = p.add_argument('--sec-per-floor', type=float, default=1.0,
                    help='minimum round length = target * this; the send waits until then')
-    p.add_argument('--play', choices=['manual', 'cv'], default='manual')
-    args = p.parse_args()
+    _ = p.add_argument('--play', choices=['manual', 'cv'], default='manual')
+    args = cast(Args, cast(object, p.parse_args()))
     if args.profile.name in FORBIDDEN:
         p.error(f'{args.profile.name} is a real account; override runs on throwaway profiles only')
 
@@ -98,16 +125,19 @@ def main():
     hook = (ROOT / 'mini-script/capture/battle-hook.js').read_text()
     t0 = time.time()
 
-    def log(*parts):
+    def log(*parts: object) -> None:
         print(f'[{time.time() - t0:7.1f}]', *parts, flush=True)
 
+    def private_open(path: str, flags: int) -> int:
+        return os.open(path, flags, 0o600)
+
     with open(out / 'events.jsonl', 'x', buffering=1, encoding='utf-8',
-              opener=lambda path, flags: os.open(path, flags, 0o600)) as output, sync_playwright() as pw:
-        def record(source, payload):
+              opener=private_open) as output, sync_playwright() as pw:
+        def record(source: BindingSource, payload: str) -> None:
             if not source['frame'].url.startswith(args.url):
                 return
-            event = json.loads(payload)
-            output.write(json.dumps(event, ensure_ascii=False) + '\n')
+            event = cast(Event, json.loads(payload))
+            _ = output.write(json.dumps(event, ensure_ascii=False) + '\n')
             msg = event['data'].get('msg') or ''
             if event['kind'] == 'ovr':
                 log('OVR', msg, json.dumps(event['data'].get('obj'), ensure_ascii=False))
@@ -117,13 +147,14 @@ def main():
         ctx = pw.chromium.launch_persistent_context(
             str(args.profile.resolve()), channel='chrome', headless=False,
             ignore_default_args=['--enable-automation'],
-            **({'viewport': tower_cv.VIEW} if args.play == 'cv' else {'no_viewport': True}))
-        ctx.expose_binding('__recordBattle', record)
-        ctx.add_init_script(f'window.__ovrCfg = {json.dumps({"target": args.target, "spf": args.sec_per_floor})};')
-        ctx.add_init_script('setInterval(() => { try { ' + hook + ' } catch {} }, 150)')
-        ctx.add_init_script('setInterval(() => { try { ' + OVERRIDE_JS + ' } catch {} }, 500)')
+            viewport=tower_cv.VIEW if args.play == 'cv' else None,
+            no_viewport=args.play != 'cv')
+        _ = cast(Callable[[str, Callable[[BindingSource, str], None]], object], ctx.expose_binding)('__recordBattle', record)
+        _ = ctx.add_init_script(f'window.__ovrCfg = {json.dumps({"target": args.target, "spf": args.sec_per_floor})};')
+        _ = ctx.add_init_script('setInterval(() => { try { ' + hook + ' } catch {} }, 150)')
+        _ = ctx.add_init_script('setInterval(() => { try { ' + OVERRIDE_JS + ' } catch {} }, 500)')
         page = ctx.pages[0] if ctx.pages else ctx.new_page()
-        page.goto(args.url, wait_until='domcontentloaded')
+        _ = page.goto(args.url, wait_until='domcontentloaded')
         page.bring_to_front()
         log(f'READY {out} - target {args.target}, min round {args.target * args.sec_per_floor:.0f}s, play {args.play}')
 
@@ -136,7 +167,7 @@ def main():
             else:
                 # Keep a fresh screenshot (with the status banner) for checking from outside.
                 while not page.is_closed():
-                    page.screenshot(path=str(out / 'latest.png'))
+                    _ = page.screenshot(path=str(out / 'latest.png'))
                     page.wait_for_timeout(3000)
         except PwError:
             pass

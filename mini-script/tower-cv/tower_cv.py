@@ -15,41 +15,64 @@ import time
 from collections import deque
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from typing import Protocol, cast, overload
 
 import cv2
 import numpy as np
-from cv2.typing import MatLike
-from playwright.sync_api import Page, sync_playwright
+from numpy.typing import NDArray
+from playwright.sync_api import Page, ViewportSize, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
 TPL_DIR = Path(__file__).with_name('templates')
 VN_TZ = timezone(timedelta(hours=7))
-VIEW = {'width': 640, 'height': 703}   # templates were cut at this viewport
+VIEW: ViewportSize = {'width': 640, 'height': 703}   # templates were cut at this viewport
 OMEGA = 1 / 400                        # swing: angle = A*sin(t/400), t in ms
 PLAY_TAP = (320, 400)                  # open sky inside the game area
 RESULT_TAP = (410, 594)                # "tap empty space to close"
 SWING_YMAX = 300                       # roof y above this = block on the hook
 
 
-def now_ms():
+Image = NDArray[np.uint8]
+FloatArray = NDArray[np.float64]
+Coefficients = tuple[float, float, float, float, float]
+Hit = tuple[int, int, float]
+Block = tuple[float, float, float]
+
+
+class Args(Protocol):
+    profile: Path
+    url: str
+    games: int
+    latency: float
+    fit_ms: float
+    fall_ms: float
+    settle_ms: float
+    gain: float
+    fps: float
+    slack: float
+
+
+def now_ms() -> float:
     return time.perf_counter() * 1000
 
 
 class Vision:
-    tpl: dict[str, MatLike]
+    tpl: dict[str, Image]
 
-    def __init__(self):
-        def load(n: str) -> MatLike:
+    block_w: int
+
+    def __init__(self) -> None:
+        def load(n: str) -> Image:
             path = TPL_DIR / f'{n}.png'
             img = cv2.imread(str(path), cv2.IMREAD_GRAYSCALE)
             if img is None:
                 raise ValueError(f'Cannot read template: {path}')
-            return img
+            return cast(Image, img)
 
         self.tpl = {n: load(n) for n in ('lobby_event', 'event_tower', 'btn_start', 'result_close', 'block_roof')}
         self.block_w = self.tpl['block_roof'].shape[1]
 
-    def find(self, gray: MatLike, name: str, region: tuple[int, int, int, int] | None = None, th: float = 0.8):
+    def find(self, gray: Image, name: str, region: tuple[int, int, int, int] | None = None, th: float = 0.8) -> Hit | None:
         x0, y0 = 0, 0
         if region:
             x0, y0, x1, y1 = region
@@ -61,12 +84,12 @@ class Vision:
             return None
         return (x0 + loc[0] + t.shape[1] // 2, y0 + loc[1] + t.shape[0] // 2, val)
 
-    def blocks(self, gray: MatLike, th: float = 0.55, limit: int = 4):
+    def blocks(self, gray: Image, th: float = 0.55, limit: int = 4) -> list[Block]:
         """Roof matches (center x, roof y), top to bottom."""
         t = self.tpl['block_roof']
         h, w = t.shape
         res = cv2.matchTemplate(gray, t, cv2.TM_CCOEFF_NORMED)
-        out = []
+        out: list[Block] = []
         for _ in range(limit):
             _, val, _, loc = cv2.minMaxLoc(res)
             if val < th:
@@ -77,7 +100,7 @@ class Vision:
         return sorted(out, key=lambda b: b[1])
 
 
-def fit_swing(samples):
+def fit_swing(samples: list[tuple[float, float]]) -> tuple[Coefficients, float]:
     """x(t) = c + sum_k a_k sin(k w t) + b_k cos(k w t), k in (1, 3). Returns (coef, rms)."""
     t = np.array([s[0] for s in samples])
     x = np.array([s[1] for s in samples])
@@ -86,27 +109,41 @@ def fit_swing(samples):
         cols += [np.sin(k * OMEGA * t), np.cos(k * OMEGA * t)]
     m = np.stack(cols, 1)
     coef, *_ = np.linalg.lstsq(m, x, rcond=None)
-    rms = float(np.sqrt(np.mean((m @ coef - x) ** 2)))
-    return coef, rms
+    rms = float(cast(np.float64, np.sqrt(np.mean((m @ coef - x) ** 2))))
+    values = cast(list[float], coef.tolist())
+    return (values[0], values[1], values[2], values[3], values[4]), rms
 
 
-def model(coef, t):
+@overload
+def model(coef: Coefficients, t: float) -> float: ...
+
+
+@overload
+def model(coef: Coefficients, t: FloatArray) -> FloatArray: ...
+
+
+def model(coef: Coefficients, t: float | FloatArray) -> float | FloatArray:
     c, a1, b1, a3, b3 = coef
-    return c + a1 * np.sin(OMEGA * t) + b1 * np.cos(OMEGA * t) + a3 * np.sin(3 * OMEGA * t) + b3 * np.cos(3 * OMEGA * t)
+    return cast(float | FloatArray, c + a1 * np.sin(OMEGA * t) + b1 * np.cos(OMEGA * t) + a3 * np.sin(3 * OMEGA * t) + b3 * np.cos(3 * OMEGA * t))
 
 
 class Runner:
     page: Page
     out: Path
+    args: Args
+    v: Vision
+    lat: float
+    shot_ms: float
+    ring: deque[tuple[float, bytes]]
 
-    def __init__(self, page: Page, out: Path, args):
+    def __init__(self, page: Page, out: Path, args: Args) -> None:
         self.page, self.out, self.args = page, out, args
         self.v = Vision()
         self.lat = args.latency        # ms to click ahead of the predicted crossing
         self.shot_ms = 0
         self.ring = deque(maxlen=90)   # last ~4s of frames, dumped on game over
 
-    def shot(self):
+    def shot(self) -> tuple[float, Image, Image]:
         t0 = now_ms()
         buf = self.page.screenshot(type='jpeg', quality=85)
         t1 = now_ms()
@@ -115,14 +152,14 @@ class Runner:
         img = cv2.imdecode(np.frombuffer(buf, np.uint8), cv2.IMREAD_COLOR)
         if img is None:
             raise ValueError('Cannot decode page screenshot')
-        return (t0 + t1) / 2, img, cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+        return (t0 + t1) / 2, cast(Image, img), cast(Image, cv2.cvtColor(img, cv2.COLOR_BGR2GRAY))
 
-    def save(self, name: str, img: MatLike):
+    def save(self, name: str, img: Image) -> None:
         path = self.out / name
         if not cv2.imwrite(str(path), img):
             raise OSError(f'Cannot write image: {path}')
 
-    def manual_click(self):
+    def manual_click(self) -> bool:
         f = self.out / 'click.txt'
         if f.exists():
             x, y = map(float, f.read_text().split()[:2])
@@ -132,7 +169,7 @@ class Runner:
             return True
         return False
 
-    def to_start(self, timeout=180):
+    def to_start(self, timeout: float = 180) -> Hit:
         """Walk lobby -> event -> tower view until the start button shows."""
         deadline = time.time() + timeout
         last_seen = time.time()
@@ -160,14 +197,16 @@ class Runner:
             time.sleep(1.5)
         raise TimeoutError('start button not reached')
 
-    def play_one(self, idx):
+    def play_one(self, idx: int) -> int:
         hit = self.to_start()
         print(f'GAME {idx}: start', flush=True)
         self.page.mouse.click(hit[0], hit[1])
         time.sleep(1.5)
         floors, sum_off = 0, 0.0
-        samples, last_y = [], None
-        tower_x, tower_hist = None, []
+        samples: list[tuple[float, float]] = []
+        last_y: float | None = None
+        tower_x: float | None = None
+        tower_hist: list[tuple[float, float]] = []
         game_t0 = time.time()
         while True:
             ts, img, g = self.shot()
@@ -178,7 +217,7 @@ class Runner:
                 fail = self.out / f'fail_{idx}'
                 fail.mkdir(exist_ok=True)
                 for t, b in self.ring:
-                    (fail / f'{t - ts:+08.0f}.jpg').write_bytes(b)
+                    _ = (fail / f'{t - ts:+08.0f}.jpg').write_bytes(b)
                 print(f'GAME {idx}: OVER floors(counted)={floors} in {time.time() - game_t0:.0f}s', flush=True)
                 self.page.mouse.click(*RESULT_TAP)
                 time.sleep(1.5)
@@ -214,7 +253,8 @@ class Runner:
                 th = np.array([h[0] for h in tower_hist])
                 tx = np.array([h[1] for h in tower_hist])
                 m = np.stack([np.ones_like(th), np.sin(2 * (OMEGA * th + psi)), np.cos(2 * (OMEGA * th + psi))], 1)
-                sway, *_ = np.linalg.lstsq(m, tx, rcond=None)
+                sway_coef, *_ = np.linalg.lstsq(m, tx, rcond=None)
+                sway = cast(list[float], sway_coef.tolist())
             sum_obs = None
             if sway is not None:
                 k = 0.004 * 200 * self.args.fps / 1000
@@ -232,12 +272,12 @@ class Runner:
                 want = min(max(want, line - slack), line + slack)
             want = min(max(want, c - 0.9 * amp), c + 0.9 * amp)
             t_now = now_ms()
-            grid = np.arange(t_now + self.lat + 60, t_now + 2700, 1.0)
+            grid = np.arange(t_now + self.lat + 60, t_now + 2700, 1.0, dtype=np.float64)
             xs = model(coef, grid) - want
-            cross = np.where(np.sign(xs[:-1]) != np.sign(xs[1:]))[0]
+            cross = np.where(cast(NDArray[np.bool_], np.sign(xs[:-1]) != np.sign(xs[1:])))[0]
             if not len(cross):
                 continue
-            t_hit = grid[cross[0]]
+            t_hit = cast(float, grid.item(cross.item(0)))
             vel = float(model(coef, t_hit + 1) - model(coef, t_hit))
             # Press early, release on time: the game acts on TOUCH_END only, so only the
             # mouseup timing matters and it is a single CDP round trip.
@@ -281,28 +321,28 @@ class Runner:
                 self.save(f'floor_{floors}.jpg', img)
             sw = '' if sway is None else f' sway={sway[1]:+6.2f}/{sway[2]:+5.2f} obs={sum_obs:+6.2f}'
             print(f'  floor {floors:3d} want={want - c:+6.1f} landed={off:+6.1f} err={err:+5.1f} '
-                  f'v={vel:+.2f}px/ms lat={self.lat:5.1f} sum={sum_off:+7.1f}{sw} amp={amp:.0f} rms={rms:.1f} shot={self.shot_ms:.0f}ms',
+                  + f'v={vel:+.2f}px/ms lat={self.lat:5.1f} sum={sum_off:+7.1f}{sw} amp={amp:.0f} rms={rms:.1f} shot={self.shot_ms:.0f}ms',
                   flush=True)
 
 
-def build_parser():
+def build_parser() -> argparse.ArgumentParser:
     """Bot args; also reused by tower-c/override.py for its --play cv mode."""
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--profile', required=True, type=Path)
-    p.add_argument('--url', default='https://hauntedroomvnh5.joynetgame.com/')
-    p.add_argument('--games', type=int, default=1)
-    p.add_argument('--latency', type=float, default=40, help='initial click lead, ms')
-    p.add_argument('--fit-ms', type=float, default=1300)
-    p.add_argument('--fall-ms', type=float, default=600)
-    p.add_argument('--settle-ms', type=float, default=1300)
-    p.add_argument('--gain', type=float, default=0.9)
-    p.add_argument('--fps', type=float, default=60, help='game render fps; sway gain K = 0.8*fps/1000')
-    p.add_argument('--slack', type=float, default=0.3, help='max aim offset from tower top, x block width')
+    _ = p.add_argument('--profile', required=True, type=Path)
+    _ = p.add_argument('--url', default='https://hauntedroomvnh5.joynetgame.com/')
+    _ = p.add_argument('--games', type=int, default=1)
+    _ = p.add_argument('--latency', type=float, default=40, help='initial click lead, ms')
+    _ = p.add_argument('--fit-ms', type=float, default=1300)
+    _ = p.add_argument('--fall-ms', type=float, default=600)
+    _ = p.add_argument('--settle-ms', type=float, default=1300)
+    _ = p.add_argument('--gain', type=float, default=0.9)
+    _ = p.add_argument('--fps', type=float, default=60, help='game render fps; sway gain K = 0.8*fps/1000')
+    _ = p.add_argument('--slack', type=float, default=0.3, help='max aim offset from tower top, x block width')
     return p
 
 
-def main():
-    args = build_parser().parse_args()
+def main() -> None:
+    args = cast(Args, cast(object, build_parser().parse_args()))
     out = ROOT / '.tmp/minigame' / f'tower-cv-{args.profile.name}-{datetime.now(VN_TZ):%Y%m%d-%H%M%S}'
     out.mkdir(parents=True)
     print(f'OUT {out}', flush=True)
@@ -311,7 +351,7 @@ def main():
             str(args.profile.resolve()), channel='chrome', headless=False,
             viewport=VIEW, ignore_default_args=['--enable-automation'])
         page = ctx.pages[0] if ctx.pages else ctx.new_page()
-        page.goto(args.url, wait_until='domcontentloaded')
+        _ = page.goto(args.url, wait_until='domcontentloaded')
         page.bring_to_front()
         r = Runner(page, out, args)
         scores = [r.play_one(i + 1) for i in range(args.games)]
