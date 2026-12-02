@@ -3,7 +3,7 @@
 // Item names and team buff descriptions are left out on purpose (look them up in game); only line
 // names are shown, plus hover popovers for tier skills and rainbow skill descriptions.
 // State shape: profile/state.js artifactState.
-import { html, label, plain, Select, SelectPop, PopHover } from "../ui.js";
+import { html, label, plain, Select, SelectPop, PopHover } from "../ui/index.js";
 import { MAX_STAGE, entryCode, parseEntryCode, rareSkill, stageSkill } from "../../artifacts.js";
 
 const QUALITIES = [[4, "Tím"], [5, "Cam"], [6, "Đỏ"], [7, "Vàng"]];

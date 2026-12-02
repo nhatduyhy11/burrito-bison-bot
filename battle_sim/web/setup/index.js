@@ -4,14 +4,14 @@
 // catalogs in hero-dict.json + support-dict.json, map-dict.json, boss-dict.json, creeps-dict.json,
 // blood-dict.json and antique-dict.json (scripts/gen_profile_dict.js). ES modules + Preact/htm from vendor/
 // (import map in setup.html, no build step): skin-rules.js (skin input rules), profile/
-// (state <-> profile), ui.js (html`` + small components), sections/ (form sections), side.js (right
+// (state <-> profile), ui/ (html`` + small components), sections/ (form sections), side.js (right
 // column), capture.js (capture prefill), and this file (app state and boot).
 //
 // Opened through `sandbox --setup`, the page gets window.simPlay({battle, seed, profile}): sandbox
 // saves the profile under .tmp/battle_sim/profiles/ and opens the battle with it.
 import { render } from "preact";
 import { useEffect, useMemo, useState } from "preact/hooks";
-import { html } from "./ui.js";
+import { html } from "./ui/index.js";
 import { bloodTeams, capturedArtifact, prefill } from "./capture.js";
 import { emptyState, fromProfile, normalize, stashValue, takeStashed, toProfile } from "./profile/index.js";
 import { forRegion } from "./region.js";

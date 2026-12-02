@@ -1,8 +1,8 @@
 // "Màn chơi" body for Đêm Đỏ (map mode "blood", battleType 47): the Ải 1-80 picker. state.map.level
 // = TeamExpandLO id (key of blood-dict.json levels); the hover shows the final boss, then the 3 creep types.
 // Only offered on a Đêm Đỏ capture (map.js). See docs/planning/blood_night_setup.md.
-import { html, NumberInput, PopHover } from "../ui.js";
-import { descLines } from "./map.js";
+import { html, NumberInput, PopHover } from "../ui/index.js";
+import { descLines } from "./shared.js";
 
 const levelPop = (bloodDict, id) => {
   const entry = bloodDict.levels[id];

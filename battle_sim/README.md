@@ -132,7 +132,7 @@ Xem [research và kiểm chứng](docs/planning/tranh_ba.md).
   `preact/hooks`, `htm` về `web/vendor/`): `index.js` (entry: state một nguồn qua `update()` →
   `normalize`, prefill từ capture, boot), `skin-rules.js` (rule skin của input, không DOM, import
   được trong Node), `profile/` (state ↔ profile JSON; `index.js` re-export `state.js` = state shape +
-  `normalize`, `export.js` = `toProfile`, `import.js` = `fromProfile`), `ui.js` (`html`, component nhỏ:
+  `normalize`, `export.js` = `toProfile`, `import.js` = `fromProfile`), `ui/` (`index.js` gom export từ `core.js` = `html` + component nhỏ, `popover.js` = hover popover, `select-pop.js` = SelectPop:
   Accordion, Section "Ghi đè", Select, NumberInput, Checkbox), `sections/` (mỗi khung form một file: `map`,
   `heroes`, `mounts`, `summoner`, `lists` cho trap/pet/spell, `buildings`, `golden`, `shared`), `side.js` (khung bên
   phải). Quy ước: handler đặt tên ở trên, template `html\`\`` không chứa hàm inline; `return html\``

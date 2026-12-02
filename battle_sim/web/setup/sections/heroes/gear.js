@@ -1,5 +1,5 @@
 // Hero gear pickers: Thánh Khí (relic line, star, purification) and Dị Vật (beauty bag suit + gold).
-import { html, label, optionText, COLOR_LABEL, Select, SelectPop, PopHover, plain, starsLabel } from "../../ui.js";
+import { html, label, optionText, COLOR_LABEL, Select, SelectPop, PopHover, plain, starsLabel } from "../../ui/index.js";
 import { resolveRelic } from "../../../relics.js";
 import { resolveBeautyBag } from "../../../beauty-bags.js";
 

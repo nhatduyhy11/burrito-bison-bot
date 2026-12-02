@@ -1,7 +1,7 @@
 // "Thao tác" section of the setup page: actions (play, download, copy, import, reset), status
 // line, then sub-sections Account gốc and Profile JSON. ctx is the same object the form sections get.
 import { useEffect, useRef, useState } from "preact/hooks";
-import { html, Accordion } from "./ui.js";
+import { html, Accordion } from "./ui/index.js";
 import { emptyState, fromProfile, toProfile } from "./profile/index.js";
 import { AccountSection } from "./sections/account.js";
 

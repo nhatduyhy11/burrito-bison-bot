@@ -7,7 +7,7 @@
 // runs fn on a copy of the state (fn may also return a replacement), normalizes it with skin-rules
 // and re-renders. Inactive tabs stay rendered (hidden) so accordion open state survives switching.
 import { useState } from "preact/hooks";
-import { html } from "../ui.js";
+import { html } from "../ui/index.js";
 import { MapSection } from "./map.js";
 import { HeroesSection } from "./heroes.js";
 import { MountSection } from "./mounts.js";

@@ -1,7 +1,7 @@
 // "Trang bị Summoner" (gear checkboxes) and "Skill Summoner": skill slots (up to 3), skill-less
 // event skins (stats only, no slot) and the worn skin.
 import { useEffect, useState } from "preact/hooks";
-import { Accordion, Checkbox, html, NumberInput, optionText, PopHover, Select, StarSkillsLabel, label, plain } from "../ui.js";
+import { Accordion, Checkbox, html, NumberInput, optionText, PopHover, Select, StarSkillsLabel, label, plain } from "../ui/index.js";
 import { eventUnlockNote, headerRow } from "./shared.js";
 import { stashValue, takeStashed } from "../profile/state.js";
 import { SUMMONER_SLOTS, isPassiveSummonerSkin, slottedSkillCount, summonerSkillsConflict } from "../../summoner-skills.js";

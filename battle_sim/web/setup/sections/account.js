@@ -1,5 +1,5 @@
 // "Account gốc": base capture (account data source) + seed. Sub-section of "Thao tác" (side.js).
-import { html, Select } from "../ui.js";
+import { html, Select } from "../ui/index.js";
 
 const SEED_OPTIONS = [
   ["", "giống capture"],

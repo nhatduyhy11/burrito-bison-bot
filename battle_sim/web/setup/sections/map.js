@@ -1,9 +1,10 @@
 // "Màn chơi": campaign stage, or capital (U Đô) boss + creep preset (off = the capture's battle).
 // Capital: the room a boss shows up in never changes its stats, so the form only picks the boss and
 // which 3 creep types come with it (see battle_sim/docs/planning/capital.md).
-import { Accordion, html, NumberInput, PopHover, Select, SelectPop, optionText } from "../ui.js";
+import { Accordion, html, NumberInput, PopHover, Select, SelectPop, optionText } from "../ui/index.js";
 import { RESOLUTIONS } from "../profile/state.js";
 import { BloodBody } from "./blood-map.js";
+import { descLines } from "./shared.js";
 
 const MODE_OPTIONS = [["campaign", "Campaign"], ["capital", "U Đô (Capital)"], ["naval", "Tranh Bá liên server"]];
 const BLOOD_OPTION = ["blood", "Đêm Đỏ"]; // only on a Đêm Đỏ capture (one with the team roster)
@@ -48,10 +49,6 @@ function MapBody({ ctx }) {
     ${body}
   `;
 }
-
-// desc_vn is one "Điểm yếu: … · Kháng: … · Đặc điểm: …" string; one line per segment so the
-// weakness reads at a glance.
-export const descLines = (c) => (c.desc_vn || c.desc || "").split(" · ").map((p) => html`<div class="pop-desc">${p}</div>`);
 
 // Stage hover card for the Campaign label: "Stage N · <boss>" on top with its desc, a divider,
 // then each minion type with desc (campaign-dict stages reference creeps-dict's campaign section

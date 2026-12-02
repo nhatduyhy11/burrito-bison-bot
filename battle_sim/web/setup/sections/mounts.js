@@ -1,4 +1,4 @@
-import { Accordion, Checkbox, html, optionText, Select, StarSkillsLabel } from "../ui.js";
+import { Accordion, Checkbox, html, optionText, Select, StarSkillsLabel } from "../ui/index.js";
 
 // Mount ranks as star runs so the shared star-skill popover can show them.
 const mountSkills = (mount) => ({

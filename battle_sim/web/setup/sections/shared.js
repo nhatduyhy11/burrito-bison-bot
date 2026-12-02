@@ -1,6 +1,6 @@
 // Pieces shared by the form sections: name pickers grouped by rarity, table header row and the
 // "cần: ..." note under colorful skins.
-import { html, optionText } from "../ui.js";
+import { html, optionText } from "../ui/index.js";
 
 // Rarity groups in the hero / trap / pet pickers (card border in game), highest first. Spells have none.
 const RARITY_GROUPS = [
@@ -49,3 +49,7 @@ export function eventUnlockNote(skin) {
     <div class="note">Quà sự kiện · Item mở khóa ${itemCodes}</div>
   `;
 }
+
+// desc_vn is one "Điểm yếu: … · Kháng: … · Đặc điểm: …" string; one line per segment so the
+// weakness reads at a glance (map / blood-map hover cards).
+export const descLines = (c) => (c.desc_vn || c.desc || "").split(" · ").map((p) => html`<div class="pop-desc">${p}</div>`);
