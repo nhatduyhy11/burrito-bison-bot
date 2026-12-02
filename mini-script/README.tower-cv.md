@@ -56,13 +56,12 @@ Ngoài các tham số chung:
 | `--fall-ms FLOAT` | `600` | Thời gian rơi ước lượng (**ms**) trong dự đoán vị trí đỉnh tháp khi khối đáp xuống. Code dự đoán tại `now + 1000 + fall_ms`; đây không phải thời gian sleep sau click. |
 | `--settle-ms FLOAT` | `1300` | Thời gian chờ (**ms**) sau khi nhả chuột trước khi đo vị trí khối đã đáp. |
 | `--gain FLOAT` | `0.9` | Hệ số bù độ lệch tích lũy: vị trí ngắm ban đầu = tâm quỹ đạo − độ lệch tích lũy × gain. Tăng thì bù mạnh hơn. |
-| `--fps FLOAT` | `60` | FPS render **của game**, dùng trong mô hình lắc tháp với `K = 0.8 × fps / 1000`. Không giới hạn tốc độ chụp ảnh của bot. Dùng giá trị dương. |
 | `--slack FLOAT` | `0.3` | Giới hạn vị trí ngắm cách đỉnh tháp (vị trí dự đoán nếu có mô hình lắc), tính theo **bội số chiều rộng khối template**: `0.3` = ±30%. Sau đó còn bị giới hạn trong ±90% biên độ quỹ đạo. |
 
 Ví dụ ghi rõ toàn bộ cấu hình mặc định:
 
 ```powershell
-uv run python mini-script/tower-cv/tower_cv.py --profile .tmp/pdd --games 1 --latency 40 --fit-ms 1300 --fall-ms 600 --settle-ms 1300 --gain 0.9 --fps 60 --slack 0.3
+uv run python mini-script/tower-cv/tower_cv.py --profile .tmp/pdd --games 1 --latency 40 --fit-ms 1300 --fall-ms 600 --settle-ms 1300 --gain 0.9 --slack 0.3
 ```
 
 Output: `.tmp/minigame/tower-cv-<profile>-<YYYYMMDD-HHMMSS>/` (giờ Việt Nam).
@@ -81,7 +80,7 @@ Người chơi tự thao tác, script chỉ ghi nhận. Ngoài các tham số ch
 
 | Tham số | Mặc định | Ý nghĩa |
 |---|---|---|
-| `--fps FLOAT` | `4` | Tần suất chụp JPEG mong muốn, **frame/giây**; phải lớn hơn 0. Frame trùng bị bỏ qua, tốc độ thực tế còn phụ thuộc thời gian screenshot. Khác với `--fps` của bot CV. |
+| `--fps FLOAT` | `4` | Tần suất chụp JPEG mong muốn, **frame/giây**; phải lớn hơn 0. Frame trùng bị bỏ qua, tốc độ thực tế còn phụ thuộc thời gian screenshot. |
 
 ```powershell
 uv run python mini-script/capture/minigame.py --profile .tmp/pdd --fps 4

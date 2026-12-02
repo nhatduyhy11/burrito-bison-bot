@@ -27,6 +27,7 @@ TPL_DIR = Path(__file__).with_name('templates')
 VN_TZ = timezone(timedelta(hours=7))
 VIEW: ViewportSize = {'width': 640, 'height': 703}   # templates were cut at this viewport
 OMEGA = 1 / 400                        # swing: angle = A*sin(t/400), t in ms
+SWAY_GAIN = 0.004 * 200 * 60 / 1000     # model assumes 60 game frames/s; not user-configurable
 PLAY_TAP = (320, 400)                  # open sky inside the game area
 RESULT_TAP = (410, 594)                # "tap empty space to close"
 SWING_YMAX = 300                       # roof y above this = block on the hook
@@ -48,7 +49,6 @@ class Args(Protocol):
     fall_ms: float
     settle_ms: float
     gain: float
-    fps: float
     slack: float
 
 
@@ -257,8 +257,7 @@ class Runner:
                 sway = cast(list[float], sway_coef.tolist())
             sum_obs = None
             if sway is not None:
-                k = 0.004 * 200 * self.args.fps / 1000
-                sum_obs = 5 * (sway[1] / k) / floors
+                sum_obs = 5 * (sway[1] / SWAY_GAIN) / floors
                 sum_off = sum_obs
             # Pull the tower back to absolute center: cancel accumulated landing offset.
             want = c - sum_off * self.args.gain
@@ -336,7 +335,6 @@ def build_parser() -> argparse.ArgumentParser:
     _ = p.add_argument('--fall-ms', type=float, default=600)
     _ = p.add_argument('--settle-ms', type=float, default=1300)
     _ = p.add_argument('--gain', type=float, default=0.9)
-    _ = p.add_argument('--fps', type=float, default=60, help='game render fps; sway gain K = 0.8*fps/1000')
     _ = p.add_argument('--slack', type=float, default=0.3, help='max aim offset from tower top, x block width')
     return p
 
