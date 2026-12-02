@@ -13,7 +13,7 @@ của repo, và ghi output vào `.tmp/minigame/`.
 |---|---|
 | `capture/minigame.py` | Capture thụ động khi người chơi tự chơi: frame, input chuột, component cc trên màn hình, message socket (`battle-hook.js` là bản copy từ `scripts/capture/`) |
 | `tower-cv/tower_cv.py` | TowerGame "Xây Nhà Mơ Ước", nhánh A: OpenCV + click chuột thật. Kỷ lục 554 tầng (pdd, 2026-12-01) |
-| `tower-c/override.py` | Nhánh C, **chỉ profile bỏ đi**: mọi ván kết thúc dưới `--target` gửi `--target` (giữ ván tối thiểu `target × --sec-per-floor`); `--play manual` hoặc `--play cv` |
+| `tower-c/override.py` | Nhánh C: mọi ván kết thúc dưới `--target` gửi `--target` (giữ ván tối thiểu `target × --sec-per-floor`); `--play manual` hoặc `--play cv` |
 | `tower-c/submit.py` | Nhánh C, bản test đầu: tự lái từng ván theo `--scores` |
 | `tower-cv/templates/` | Template cắt ở viewport 640×703 |
 | `docs/` | Review cơ chế game và hướng làm |
@@ -45,7 +45,7 @@ Các tham số dưới đây có ở cả bốn script trong bảng trên.
 
 | Tham số | Mặc định | Ý nghĩa |
 |---|---|---|
-| `--profile PATH` | **Bắt buộc** | Thư mục Chrome persistent. Đường dẫn tương đối được resolve từ thư mục đang chạy lệnh. Nhánh C chỉ dùng profile bỏ đi; cả hai script C chặn tên thư mục `pdd` và `pmain`. |
+| `--profile PATH` | **Bắt buộc** | Thư mục Chrome persistent. Đường dẫn tương đối được resolve từ thư mục đang chạy lệnh. |
 | `--url URL` | `https://hauntedroomvnh5.joynetgame.com/` | URL mở khi khởi động. Với các script capture/nhánh C, cũng là tiền tố URL để lọc frame nguồn khi ghi event. |
 | `-h`, `--help` | — | In hướng dẫn và thoát, không mở trình duyệt. |
 
@@ -97,7 +97,7 @@ Output: `.tmp/minigame/<profile>-<YYYYMMDD-HHMMSS>/`, gồm `events.jsonl`
 
 ## Nhánh C override: `tower-c/override.py`
 
-**Chỉ dùng profile bỏ đi**, ví dụ `.tmp/p535`. Khi cửa sổ này còn mở, mọi ván TowerGame
+Khi cửa sổ này còn mở, mọi ván TowerGame
 kết thúc dưới `--target` sẽ được sửa điểm thành target ngay trước khi client gửi;
 ván tự đạt từ target trở lên giữ nguyên điểm. Nếu chưa đủ thời lượng tối thiểu,
 game sẽ đứng chờ trước khi gửi điểm và hiện popup kết quả. Banner hiển thị trạng thái chờ.
@@ -121,7 +121,7 @@ chế độ manual cập nhật `latest.png` khoảng mỗi 3 giây, chế độ
 
 ## Nhánh C test từng điểm: `tower-c/submit.py`
 
-**Chỉ dùng profile bỏ đi**. Người dùng mở event và vào màn hình TowerGame có nút bắt đầu;
+Người dùng mở event và vào màn hình TowerGame có nút bắt đầu;
 script tự chạy lần lượt các ván theo danh sách điểm, chờ, sửa `successCount` trong client,
 rồi click trượt để game tự gửi kết quả.
 

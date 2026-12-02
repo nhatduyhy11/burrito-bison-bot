@@ -1,4 +1,4 @@
-"""TowerGame score override (branch C, bbb-6k5.2). THROWAWAY PROFILES ONLY (e.g. .tmp/p535).
+"""TowerGame score override (branch C, bbb-6k5.2).
 
 While this window is open, every TowerGame round that ends below --target is reported as
 --target: TowerGame.addFailedCount (the one place the client sends {id:2, score}) is wrapped
@@ -52,7 +52,6 @@ class Args(tower_cv.Args, Protocol):
 
 
 ROOT, VN_TZ = tower_cv.ROOT, tower_cv.VN_TZ
-FORBIDDEN = {'pdd', 'pmain'}  # real accounts: never
 
 OVERRIDE_JS = r"""
 (() => {
@@ -117,8 +116,6 @@ def main() -> None:
                    help='minimum round length = target * this; the send waits until then')
     _ = p.add_argument('--play', choices=['manual', 'cv'], default='manual')
     args = cast(Args, cast(object, p.parse_args()))
-    if args.profile.name in FORBIDDEN:
-        p.error(f'{args.profile.name} is a real account; override runs on throwaway profiles only')
 
     out = ROOT / '.tmp/minigame' / f'tower-ovr-{args.profile.name}-{datetime.now(VN_TZ):%Y%m%d-%H%M%S}'
     out.mkdir(parents=True)

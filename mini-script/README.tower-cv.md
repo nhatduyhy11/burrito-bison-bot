@@ -24,7 +24,6 @@ Chơi đủ số ván thì trình duyệt tự đóng. Đợi ván kết thúc �
 ## Brute force — đặt điểm mục tiêu
 
 Chế độ này sửa điểm ván kết thúc lên `--target` nếu điểm thực tế thấp hơn.
-**Chỉ dùng tài khoản bỏ đi**; script chặn profile tên `pdd` và `pmain`.
 
 Để bot tự chơi và áp dụng điểm mục tiêu:
 
@@ -40,7 +39,7 @@ uv run python mini-script/tower-c/override.py --profile .tmp/p535 --target 200 -
 
 | Tham số | Mặc định | Khi nào chỉnh |
 |---|---|---|
-| `--profile PATH` | Bắt buộc | Thư mục lưu đăng nhập của tài khoản bỏ đi. |
+| `--profile PATH` | Bắt buộc | Thư mục lưu đăng nhập của tài khoản muốn dùng. |
 | `--target INT` | Bắt buộc | Điểm mục tiêu, ví dụ `--target 200`. Ván đạt cao hơn giữ điểm thực tế. |
 | `--play cv` hoặc `--play manual` | `manual` | `cv`: bot tự chơi; `manual`: bạn tự chơi. |
 | `--games INT` | `1` | Số ván tự chơi, chỉ áp dụng với `--play cv`. |
