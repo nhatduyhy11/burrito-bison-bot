@@ -10,7 +10,7 @@ import { applyHeroSelection } from "./hero/selection.js";
 import { applyMapProfile } from "./map-profile.js";
 
 // Rewrites start (StartGameP) in place. Returns what the page stubs need beyond StartGameP:
-// { summonerDerma } = worn Summoner skin (read by stubs.js stubNetwork): undefined when the profile
+// { summonerDerma } = worn Summoner skin (read by stubs/server.js stubNetwork): undefined when the profile
 // has no summonerSkins (keep the capture's), 0 for the default model.
 // team = capture.team (Đêm Đỏ roster, lib/capture.js), undefined for other captures.
 export async function applyProfile(start, rb, M, step, team, roster) {

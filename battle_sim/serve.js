@@ -11,19 +11,11 @@ const fs = require("fs");
 const http = require("http");
 const path = require("path");
 const { get } = require("./lib/http");
-const { liveDeploy } = require("./lib/deploy");
 const { resolveRegion, requestRegion } = require("./lib/serve_region");
-const capture = require("./lib/capture");
+const { liveDeploy } = require("./lib/deploy");
 const { readCatalog } = require("./lib/catalogs");
-
-const TYPES = {
-  ".html": "text/html; charset=utf-8", ".js": "application/javascript; charset=utf-8",
-  ".json": "application/json; charset=utf-8", ".css": "text/css; charset=utf-8",
-  ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp",
-  ".mp3": "audio/mpeg", ".ogg": "audio/ogg", ".wav": "audio/wav", ".m4a": "audio/mp4",
-  ".mp4": "video/mp4", ".ttf": "font/ttf", ".atlas": "text/plain; charset=utf-8",
-  ".txt": "text/plain; charset=utf-8", ".bin": "application/octet-stream",
-};
+const { battleRoute } = require("./serve/battles");
+const { TYPES, resolve, fetchConfig } = require("./serve/static");
 
 function arg(name, def) {
   const i = process.argv.indexOf(name);
@@ -59,76 +51,10 @@ let missLog = root && path.join(root, "misses.log");
 //   /__sim/last-setup.json  last setup saved by `sandbox --setup` (.tmp/battle_sim/profiles/), null if none
 const WEB = path.join(__dirname, "web");
 const CONFIG = region.configDir;
-const LIB = path.join(__dirname, "lib");
-const BROWSER_LIB = new Set(["proto_rebuild.js"]);
 const PROFILES = region.profilesDir;
 
 function sendJson(res, obj) {
   res.writeHead(200, { "Content-Type": TYPES[".json"], "Cache-Control": "no-cache" }).end(JSON.stringify(obj));
-}
-
-// Captured battles, read fresh on each request (captures are small).
-function battleRoute(urlPath, reqRegion) {
-  if (urlPath === "/__sim/battles.json") {
-    return reqRegion.loadBattles().map((b) => {
-      const extra = JSON.parse(b.quit.extra || "{}");
-      return { uuid: b.start.uuid, level: b.start.level, battleType: b.start.battleType, result: extra.result,
-        ops: capture.listItems(b.quit.operations).length, file: path.basename(b.file),
-        ...(b.team ? { team: teamSummary(b) } : {}) };
-    });
-  }
-  const m = /^\/__sim\/battle\/([0-9a-f]{24})\.json$/.exec(urlPath);
-  if (!m) return undefined;
-  const b = reqRegion.loadBattles().find((x) => x.start.uuid === m[1]);
-  // roster = this account's hero roster (lib/capture.js): heroes outside the lineup for the profile engine and setup.
-  return b ? { start: b.start, quit: b.quit, ...(b.team ? { team: b.team } : {}), ...(b.roster ? { roster: b.roster } : {}) } : null;
-}
-
-// Đêm Đỏ capture: per member, master (leaderId) first: name, account fightCap and the summed
-// fightCap of the heroes it put in the battle lineup (matched by uuid in its roster).
-function teamSummary({ start, team }) {
-  const lineup = capture.listItems(capture.listItems(start.playerInfos)[0]?.heros);
-  return [...team].sort((a, b) => (b.playerId === Number(start.leaderId)) - (a.playerId === Number(start.leaderId)))
-    .map((m) => {
-      const own = new Set(capture.listItems(m.heros).map((h) => h.uuid));
-      const heroes = lineup.filter((h) => own.has(h.uuid));
-      return { playerId: m.playerId, name: m.name, side: m.playerId === Number(start.leaderId) ? "master" : "guest",
-        fightCap: m.fightCap, lineupFightCap: heroes.reduce((n, h) => n + (h.fightCap || 0), 0), lineup: heroes.map((h) => h.code) };
-    });
-}
-
-function within(base, rel) {
-  const abs = path.resolve(base, rel);
-  return abs.startsWith(path.resolve(base) + path.sep) ? abs : null; // no path traversal
-}
-
-function resolve(urlPath) {
-  const rel = decodeURIComponent(urlPath.split("?")[0]).replace(/^\/+/, "") || "index.html";
-  let abs;
-  // The boot page sits at the root so the engine's relative bundle URLs (assets/...) resolve.
-  if (rel === "sim.html") abs = path.join(WEB, "boot.html");
-  else if (rel === "__sim/deploy.json") abs = path.join(root, "deploy.json");
-  else if (rel.startsWith("__sim/")) abs = within(WEB, rel.slice(6));
-  else if (rel.startsWith("__sim_config/")) abs = within(CONFIG, rel.slice(13));
-  else if (rel.startsWith("__sim_lib/")) abs = BROWSER_LIB.has(rel.slice(10)) ? path.join(LIB, rel.slice(10)) : null;
-  else abs = within(root, rel);
-  if (!abs) return null;
-  return { rel: rel.split(path.sep).join("/"), abs, local: rel.startsWith("__sim") || rel === "sim.html" };
-}
-
-// A capture made on an older config (e.g. before a game update) needs that config's .bin files.
-// The config CDN keeps old versions, so fetch them on first request, like replay.js does
-// (versions.resolveAssets). Public static files, no login; same in offline mode.
-async function fetchConfig(rel) {
-  const m = /^__sim_config\/([a-z]+_\d+)\/(config|preload_config|lang_([a-z]+))\.bin$/.exec(rel);
-  if (!m) return;
-  try {
-    if (m[3]) await versions.ensureLanguage(m[1], m[3]);
-    else await versions.ensureConfig(m[1]);
-    console.log("config fetched", rel);
-  } catch (e) {
-    console.log("config fetch failed", rel, e.message);
-  }
 }
 
 const server = http.createServer(async (req, res) => {
@@ -162,12 +88,12 @@ const server = http.createServer(async (req, res) => {
     sendJson(res, battle);
     return;
   }
-  const r = resolve(req.url);
+  const r = resolve(req.url, { root, web: WEB, config: CONFIG });
   if (!r || req.method !== "GET") {
     res.writeHead(400).end();
     return;
   }
-  if (r.local && !fs.existsSync(r.abs)) await fetchConfig(r.rel);
+  if (r.local && !fs.existsSync(r.abs)) await fetchConfig(r.rel, versions);
   if (r.local && !fs.existsSync(r.abs)) { console.log("404", r.rel); res.writeHead(404).end(); return; }
   let body = null;
   if (fs.existsSync(r.abs) && fs.statSync(r.abs).isFile()) {

@@ -3,12 +3,12 @@
 // profile.js (with map-profile, build-skin-profile and hero/) is imported only with ?play&profile.
 //
 // Entry point is the same one the room socket uses: TDModule.onStartGamePPush(StartGameP).
-// Everything that would reach a server is stubbed in this page only (stubs.js).
+// Everything that would reach a server is stubbed in this page only (stubs/).
 // ?play: no op log. The player uses the battle UI; ops take the game's own Local path.
 // ?seed=random|<uuid> changes the RNG seed.
 import { compareQuit, installReplay } from "./replay.js";
 import { ensureBattleConfig, ensureTeamState, initModules, setupMain } from "./setup.js";
-import { captureErrors, leaveOnResultClose, stubNetwork, stubPause, stubQuitRoom, stubRoomSpeed, unlockMonthCards, unlockWheelRefresh } from "./stubs.js";
+import { captureErrors, leaveOnResultClose, stubNetwork, stubPause, stubQuitRoom, stubRoomSpeed, unlockMonthCards, unlockWheelRefresh } from "./stubs/index.js";
 
 export async function runBattle({ sim, step, R }) {
   const M = (name) => R(name)[name];
