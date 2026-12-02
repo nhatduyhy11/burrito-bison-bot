@@ -122,7 +122,8 @@ Xem [research và kiểm chứng](docs/planning/tranh_ba.md).
 
 - `replay.js` — replay + so sánh, 1 hoặc nhiều trận.
 - `scripts/` — công cụ chạy riêng: `snapshot.js` (cache code bundle + map của deploy đang
-  live), `mirror.js` (mirror asset battle), `gen_profile_dict.js` (sinh `hero-dict.json` + `support-dict.json`).
+  live), `mirror.js` (mirror asset battle), `gen_profile_dict.js` (sinh toàn bộ `web/dict/*-dict.json`; mỗi catalog
+  là một module trong `scripts/gen_dict/`, file này chỉ load bảng config, gọi các module và ghi file).
 - `serve.js` — serve mirror local offline (`/sim.html`,
   `/__sim/*` = `web/`, `/__sim_config/*` = config cache, `/__sim/last-setup.json`).
 - `sandbox/` + `web/boot.{html,js}` — boot engine và code game trong browser cách ly.
