@@ -1,11 +1,22 @@
 from unittest import TestCase
-from vision import Vision
+from unittest.mock import patch
+
 import numpy as np
+from vision import Vision
+
 
 class VisionTest(TestCase):
 
     def setUp(self):
-        self.vision = Vision()
+        # Fixture tests do not need access to the real desktop.
+        with patch("vision.mss"):
+            self.vision = Vision()
+
+    def test_empty_scale_search_returns_no_matches(self):
+        image = np.zeros((64, 64), dtype=np.uint8)
+        rows, columns = self.vision.scaled_find_template('left-goalpost', image, scales=())
+        self.assertEqual(rows.size, 0)
+        self.assertEqual(columns.size, 0)
 
     def test_finds_finished_mission(self):
         screenshot = self.vision.get_image('tests/screens/round-finished-missions.png')
@@ -55,7 +66,7 @@ class VisionTest(TestCase):
     def test_detects_scale_on_new_screenshot(self):
         screenshot = self.vision.get_image('tests/new_screens_1/ground-started.png')
         detected_scale = self.vision.detect_scale(screenshot)
-        self.assertIsNotNone(detected_scale)
+        assert detected_scale is not None
         self.assertAlmostEqual(detected_scale, 0.82, places=2)
 
     def test_finds_bison_head_on_scaled_screenshot(self):

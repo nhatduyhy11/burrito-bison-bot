@@ -1,7 +1,7 @@
 
-from vision import Vision
 from controller import Controller
 from game import Game
+from vision import Vision
 
 vision = Vision()
 controller = Controller()

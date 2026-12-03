@@ -1,5 +1,8 @@
 import time
-from pynput.mouse import Button, Controller as MouseController
+
+from pynput.mouse import Button
+from pynput.mouse import Controller as MouseController
+
 
 class Controller:
     def __init__(self):

@@ -1,7 +1,8 @@
 import cv2
+import numpy as np
 from mss import mss
 from PIL import Image
-import numpy as np
+
 
 class Vision:
     def __init__(self):
@@ -49,6 +50,8 @@ class Vision:
             if self.frame is None:
                 self.refresh_frame()
             image = self.frame
+        if image is None:
+            raise RuntimeError("Screenshot is unavailable")
 
         best_scale = 1.0
         best_val = 0.0
@@ -112,6 +115,8 @@ class Vision:
                 self.refresh_frame()
 
             image = self.frame
+        if image is None:
+            raise RuntimeError("Screenshot is unavailable")
 
         return self.match_template(
             image,
@@ -119,14 +124,17 @@ class Vision:
             threshold
         )
 
-    def scaled_find_template(self, name, image=None, threshold=0.9, scales=[1.0, 0.9, 1.1]):
+    def scaled_find_template(self, name, image=None, threshold=0.9, scales=(1.0, 0.9, 1.1)):
         if image is None:
             if self.frame is None:
                 self.refresh_frame()
 
             image = self.frame
+        if image is None:
+            raise RuntimeError("Screenshot is unavailable")
 
         initial_template = self.templates[name]
+        matches = (np.array([], dtype=np.intp), np.array([], dtype=np.intp))
         for scale in scales:
             scaled_template = cv2.resize(initial_template, (0,0), fx=scale, fy=scale)
             matches = self.match_template(

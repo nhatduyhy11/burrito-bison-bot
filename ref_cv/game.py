@@ -1,5 +1,7 @@
-import numpy as np
 import time
+
+import numpy as np
+
 
 class Game:
 
@@ -37,7 +39,7 @@ class Game:
                 try:
                     self.launch_player()
                     self.state = 'started'
-                except Exception as ex:
+                except (IndexError, KeyError):
                     self.log('Failed to find pineapple character')
             elif self.state == 'started' and self.found_pinata():
                 self.log('Found a pinata, attempting to skip')
@@ -58,7 +60,7 @@ class Game:
             time.sleep(1)
 
     def round_starting(self, player):
-        matches = self.vision.find_template('%s-health-bar' % player)
+        matches = self.vision.find_template(f'{player}-health-bar')
         return np.shape(matches)[1] >= 1
 
     def launch_player(self):
@@ -137,4 +139,4 @@ class Game:
         time.sleep(0.5)
 
     def log(self, text):
-        print('[%s] %s' % (time.strftime('%H:%M:%S'), text))
+        print('[{}] {}'.format(time.strftime('%H:%M:%S'), text))
