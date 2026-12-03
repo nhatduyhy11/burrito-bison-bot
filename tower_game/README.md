@@ -21,6 +21,7 @@ node tower_game/build.js                # .tmp/tower_game/dist: game.js, lang/ac
 node tower_game/serve.js --record       # play once: start, a few floors, game over, close the popup
 node tower_game/freeze.js               # .tmp/tower_game/frozen: dist with packs cut to the loaded assets
 node tower_game/serve.js --dist .tmp/tower_game/frozen   # offline, http://127.0.0.1:8125/
+node tower_game/export.js --out D:/myData/tower-game-standalone   # self-contained static site
 ```
 
 - `--record` fetches each missing `assets/<bundle>/...` file (mirror, then
@@ -33,6 +34,11 @@ node tower_game/serve.js --dist .tmp/tower_game/frozen   # offline, http://127.0
   whole. The frozen build is about 4MB. dist is not changed, so recording can go on there.
 - The frozen folder is static files. Any static server works; only `serve.js` answers
   the page's `__record` probe, so other servers show one harmless 404 for it.
+- `export.js` copies the frozen build outside the repo, cuts each bundle config to the
+  shipped assets (activity config 578KB to 2KB), turns off the record probe
+  (`build.json` `standalone: true`) and writes a README with run/deploy notes. The
+  result (about 3.4MB) runs on any static server with no repo, Node or network.
+  Private use only: the code and assets are the publisher's.
 - `?fps=30` sets the frame rate (default 60).
 
 ## Files
@@ -44,7 +50,7 @@ node tower_game/serve.js --dist .tmp/tower_game/frozen   # offline, http://127.0
 | `web/boot.js` | Loads engine and modules, registers placeholders, builds the 720x1280 canvas, ticks `UpdateMgr` like the game's `Main` |
 | `web/stubs.js` | Replacements for lobby hubs (ResourceManager, UIMgr, ActivityModule, ...) |
 | `web/view.js` | Port of `ActViewTowerGame` and `ActivitySimpleResultView`; local answers to `DoCommonOperation` |
-| `serve.js`, `freeze.js` | Record server and pack trimming |
+| `serve.js`, `freeze.js`, `export.js` | Record server, pack/font trimming, standalone export |
 
 ## Limits
 

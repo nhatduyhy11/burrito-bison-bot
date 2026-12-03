@@ -42,9 +42,10 @@
     return req;
   }
 
-  // Under serve.js --record, send the uuids of loaded assets every few seconds so
+  // Under serve.js --record (never in an exported standalone build), send the uuids of loaded assets every few seconds so
   // freeze.js knows which entries of each import pack the page needs.
-  async function reportLoaded() {
+  async function reportLoaded(build) {
+    if (build.standalone) return;
     const r = await fetch("__record").then((res) => (res.ok ? res.json() : null)).catch(() => null);
     if (!r || !r.record) return;
     let sent = 0;
@@ -141,7 +142,7 @@
     await view.open(canvasNode);
     status("");
     window.__towerReady = true;
-    reportLoaded();
+    reportLoaded(build);
   }
 
   main().catch((e) => {
