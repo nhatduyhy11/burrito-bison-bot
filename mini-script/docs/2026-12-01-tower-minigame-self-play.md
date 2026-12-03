@@ -201,3 +201,12 @@ Không cần đoán bằng ảnh: mọi biến nằm trong `cc.js.getClassByName
   (max 20.9). Có 4 snapshot bị `skip` (frame 87–1037ms), mỗi lần như vậy bản cũ sẽ crash.
   Từ tầng 1517 guard báo không có cửa sổ an toàn (margin −3…−13px) nhưng vẫn đáp được,
   vì phần chừa 10px đã dư. Log: `.tmp/minigame/tower-runtime-p535-20261203-111727/state.jsonl`.
+
+## 10. Bản offline độc lập (bbb-6k5.4, 2026-12-03)
+
+- `mini-script/tower-sim/`: port luật chơi sang JS thuần (không Cocos, không asset, không
+  server); hướng dẫn `mini-script/README.tower-sim.md`. Có trang canvas để chơi tay/tự chơi
+  và runner headless để thử policy offline.
+- Đối chiếu log tower-runtime: swing < 0.16px, đáp đúng +h, trôi tháp lệch ~0.4% (p50).
+- Headless cho thấy `balance` (Σx → 0) vẫn sập ở khoảng 2000 tầng (30fps, jitter 8ms) vì
+  `blockOffsetX = n·Σx/5` tăng theo n; muốn đi xa hơn cần giữ Σx sát 0 hơn khi n lớn.

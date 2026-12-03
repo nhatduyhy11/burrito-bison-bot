@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Tower Sim</title>
+<style>
+  :root {
+    --bg: #0f1420;
+    --panel: rgba(12, 16, 26, 0.86);
+    --text: #f2f4f8;
+    --muted: #a7b0c2;
+    --accent: #ffb020;
+    --good: #55ffc1;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; overflow: hidden; }
+  #wrap { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  canvas { display: block; touch-action: none; }
+  #hud { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); text-align: center; pointer-events: none; }
+  #floors { font-size: 44px; font-weight: 800; text-shadow: 0 2px 6px #0008; }
+  #sub { font-size: 13px; color: var(--muted); }
+  #bar { position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 12px; align-items: center; background: var(--panel); padding: 6px 12px; border-radius: 10px; font-size: 13px; flex-wrap: wrap; justify-content: center; max-width: calc(100vw - 32px); }
+  #bar label { display: flex; gap: 4px; align-items: center; }
+  #overlay { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: #0007; }
+  #overlay.hidden { display: none; }
+  .card { background: var(--panel); padding: 24px 28px; border-radius: 14px; text-align: center; min-width: 240px; }
+  .card h1 { margin: 0 0 6px; font-size: 22px; }
+  .card p { margin: 6px 0; color: var(--muted); }
+  .card .big { font-size: 40px; color: var(--accent); font-weight: 800; }
+  button { font: inherit; font-weight: 700; background: var(--accent); color: #1a1205; border: 0; border-radius: 10px; padding: 10px 22px; margin-top: 12px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="c"></canvas></div>
+<div id="hud"><div id="floors">0</div><div id="sub">tầng</div></div>
+<div id="bar">
+  <label>FPS <select id="fps"><option value="30" selected>30</option><option value="60">60</option><option value="0">không giới hạn</option></select></label>
+  <label><input type="checkbox" id="auto"> Tự chơi</label>
+  <label>Policy <select id="policy"><option value="balance" selected>balance</option><option value="naive">naive</option></select></label>
+  <span id="info"></span>
+</div>
+<div id="overlay"><div class="card" id="card"></div></div>
+
+<script src="tower_core.js"></script>
+<script src="policy.js"></script>
+<script>
+(() => {
+  'use strict';
+  const { TowerGame, STATUS } = TowerCore;
+  const { POLICIES, shouldTap } = TowerPolicy;
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const el = (id) => document.getElementById(id);
+  const overlay = el('overlay');
+  const card = el('card');
+
+  const store = {
+    get(key, fallback) { try { const v = localStorage.getItem(key); return v == null ? fallback : JSON.parse(v); } catch (e) { return fallback; } },
+    set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* ignore */ } },
+  };
+
+  const popups = [];
+  let best = store.get('tower-sim-best', 0);
+  let lastFrame = 0;
+  let frameMs = 1000 / 30;
+
+  const game = new TowerGame({ onEvent });
+  const W = 2 * game.cfg.halfWidth;
+  const H = game.cfg.rootHeight;
+  let scale = 1;
+
+  function onEvent(e) {
+    if (e.type === 'land') {
+      popups.push({ text: e.perfect ? 'Hoàn hảo!' : '+1', color: e.perfect ? '#ffe680' : '#55ffc1', born: performance.now() });
+    }
+    if (e.type === 'end') {
+      if (e.score > best) { best = e.score; store.set('tower-sim-best', best); }
+      setTimeout(() => showCard('end', e.score), 400);
+    }
+  }
+
+  function showCard(kind, score) {
+    card.innerHTML = kind === 'end'
+      ? `<h1>Kết thúc</h1><div class="big">${score}</div><p>tầng · kỷ lục ${best}</p><button id="go">Chơi lại</button>`
+      : `<h1>Tower Sim</h1><p>Bấm, chạm hoặc nhấn Space để thả block.</p><p>Kỷ lục: ${best}</p><button id="go">Bắt đầu</button>`;
+    overlay.classList.remove('hidden');
+    el('go').onclick = (ev) => { ev.stopPropagation(); start(); };
+  }
+
+  function start() {
+    overlay.classList.add('hidden');
+    popups.length = 0;
+    game.start(performance.now());
+  }
+
+  function tap() {
+    if (game.started) game.tap(performance.now());
+  }
+
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    scale = Math.min(window.innerWidth / W, window.innerHeight / H);
+    canvas.style.width = `${W * scale}px`;
+    canvas.style.height = `${H * scale}px`;
+    canvas.width = Math.round(W * scale * dpr);
+    canvas.height = Math.round(H * scale * dpr);
+    ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+  }
+
+  // World (origin centre, y up) -> canvas units (origin top-left, y down).
+  const sx = (x) => x + W / 2;
+  const sy = (y) => H / 2 - y;
+
+  function drawSky() {
+    const t = Math.min(1, game.successCount / 60);
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, mix('#7cc6ff', '#0b1a3a', t));
+    g.addColorStop(1, mix('#d9f0ff', '#29406e', t));
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  function mix(a, b, t) {
+    const pa = parseInt(a.slice(1), 16);
+    const pb = parseInt(b.slice(1), 16);
+    const ch = (s) => Math.round(((pa >> s) & 255) * (1 - t) + ((pb >> s) & 255) * t);
+    return `rgb(${ch(16)},${ch(8)},${ch(0)})`;
+  }
+
+  function drawGround() {
+    const top = sy(game.ground.y);
+    if (top > H) return;
+    ctx.fillStyle = '#6b8f3a';
+    ctx.fillRect(0, top, W, 26);
+    ctx.fillStyle = '#5b4632';
+    ctx.fillRect(0, top + 26, W, H);
+  }
+
+  function drawBlock(b) {
+    const { blockWidth: w, blockHeight: h } = game.cfg;
+    ctx.save();
+    ctx.translate(sx(b.x), sy(b.y));
+    ctx.rotate(-b.angle * Math.PI / 180);
+    ctx.fillStyle = b.perfect ? '#f4c86a' : '#e9a25f';
+    ctx.fillRect(-w / 2, 0, w, h);
+    ctx.fillStyle = '#b5523b';
+    ctx.fillRect(-w / 2 - 6, 0, w + 12, 26);
+    ctx.fillStyle = '#ffe9a8';
+    const cols = 4;
+    const gap = w / (cols * 2 + 1);
+    for (let i = 0; i < cols; i += 1) {
+      ctx.fillRect(-w / 2 + gap * (2 * i + 1), 70, gap, 120);
+    }
+    ctx.strokeStyle = '#0006';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(-w / 2, 0, w, h);
+    ctx.restore();
+  }
+
+  function drawHook() {
+    const r = game.cfg.ropeHeight;
+    const px = game.hook.x;
+    const py = game.hook.y + 10;
+    const b = game.currentBlock();
+    let ex;
+    let ey;
+    if (b && b.status === STATUS.SWING) {
+      ex = b.x; ey = b.y;
+    } else {
+      const a = game.hook.rotation * Math.PI / 180;
+      ex = px - r * Math.sin(a); ey = py - r * Math.cos(a);
+    }
+    ctx.strokeStyle = '#2b2f3a';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(sx(px), sy(py));
+    ctx.lineTo(sx(ex), sy(ey));
+    ctx.stroke();
+    ctx.fillStyle = '#3c4252';
+    ctx.beginPath();
+    ctx.arc(sx(ex), sy(ey), 10, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function drawPopups(now) {
+    for (let i = popups.length - 1; i >= 0; i -= 1) {
+      const p = popups[i];
+      const age = (now - p.born) / 1500;
+      if (age >= 1) { popups.splice(i, 1); continue; }
+      ctx.globalAlpha = 1 - age;
+      ctx.fillStyle = p.color;
+      ctx.font = 'bold 64px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(p.text, W / 2, H * 0.32 - age * 60);
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  function draw(now) {
+    drawSky();
+    drawGround();
+    for (const b of game.blocks) if (b.active && !b.destroyed) drawBlock(b);
+    if (game.started) drawHook();
+    drawPopups(now);
+    el('floors').textContent = game.successCount;
+    const sum = game.dropXStore.reduce((a, x) => a + x, 0);
+    el('info').textContent = `fps ${game.fps.toFixed(0)} · Σx ${sum.toFixed(0)} · lệch ${game.line.x.toFixed(0)}`;
+  }
+
+  function loop(ts) {
+    requestAnimationFrame(loop);
+    const cap = Number(el('fps').value);
+    if (cap && ts - lastFrame < 1000 / cap - 2) return;
+    const now = performance.now();
+    if (lastFrame) frameMs = now - lastFrame;
+    lastFrame = now;
+    game.frame(now);
+    if (el('auto').checked && game.started) {
+      const policy = POLICIES[el('policy').value];
+      if (shouldTap(game, policy(game), now + frameMs)) game.tap(now + 1);
+    }
+    draw(now);
+  }
+
+  canvas.addEventListener('pointerup', tap);
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'Space') { e.preventDefault(); if (game.started) tap(); else if (!overlay.classList.contains('hidden')) start(); }
+  });
+  window.addEventListener('resize', resize);
+  resize();
+  showCard('start');
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
