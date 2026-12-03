@@ -14,8 +14,10 @@ cho đến khi bạn đóng cửa sổ Chrome. Có thể bật bot lúc ván đ�
 Bot không dùng ảnh hoặc OpenCV. Mỗi block, bot đọc góc, dây, tọa độ, đồng hồ page,
 FPS, `blockOffsetX` và tổng vị trí thả từ `blockDropXStore`. Nó tìm **cửa sổ thả an
 toàn sớm nhất**, gồm cả thả ngay nếu lúc móc vừa sẵn sàng đã đủ tốt. Cửa sổ cho phép
-sai lệch ±0.08w quanh mục tiêu bù tổng lệch; vẫn kiểm tra vùng đáp và giới hạn biên
-của toàn bộ dao động tháp sau khi đáp, dựa trên FPS hiện tại.
+sai lệch quanh mục tiêu bù tổng lệch là `min(0.08w, max(8, 250/(n+1)))` px: tháp trôi
+theo n·Σx, nên càng lên cao càng phải giữ Σx sát 0. Bot vẫn kiểm tra vùng đáp và giới
+hạn biên của toàn bộ dao động tháp sau khi đáp, dựa trên FPS hiện tại, có chừa thêm
+10px sai số thả thật.
 
 Bản đầu chờ đúng nghiệm bù lệch = 0 nên có thể bỏ qua một lần thả đủ tốt ngay sau
 nghiệm và chờ thêm gần nửa chu kỳ. Bản mới không đợi đúng một điểm đó. Vẫn phải
@@ -36,8 +38,11 @@ sửa điểm/state hoặc tự gửi packet. Điểm là số tầng thật do 
 
 Log `.tmp/minigame/tower-runtime-<profile>-<time>/state.jsonl` gồm state khi phát hiện bạn bắt đầu, khi móc sẵn sàng,
 thời điểm/vị trí thả dự kiến, lần click, vị trí đáp thật và kết quả. Không capture
-socket hay thông tin đăng nhập. Khi state/FPS sai hoặc không tìm được điểm thả an toàn,
-bot báo lỗi; khi không có tiến triển trong 15 giây, bot dừng.
+socket hay thông tin đăng nhập. Khi một snapshot có FPS/state sai (một frame khựng), bot
+bỏ qua và đọc lại (`skip` trong log). Click bị game bỏ qua thì sau 300ms bot click lại
+(`retry`). Khi không còn thời điểm thả an toàn, bot vẫn thả ở thời điểm có margin tốt
+nhất để ván kết thúc bình thường và client gửi điểm, thay vì dừng và đóng trình duyệt.
+Khi không có tiến triển trong 15 giây, bot dừng.
 
 Mô hình swing có thể giải tới dưới ms, nhưng click thật vẫn bị lượng tử theo frame
 và chịu jitter của trình duyệt. Trôi dự đoán giả định FPS giữ gần mức vừa đọc; bot

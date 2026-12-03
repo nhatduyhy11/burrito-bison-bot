@@ -178,3 +178,26 @@ Không cần đoán bằng ảnh: mọi biến nằm trong `cc.js.getClassByName
   Đây là giới hạn của chính sách cân bằng đã chọn, KHÔNG phải bằng chứng rằng
   mọi lần chờ đều bắt buộc về mặt vật lý hay không còn swing thừa toàn cục.
   `proof/timing.json` lưu các số đo; clip giữ tốc độ thật, không cắt giữa cảnh.
+  (Log và clip của mục này không còn trong `.tmp`.)
+
+### Review 2026-12-03: trần 507 tầng và sửa
+
+- Mô hình vật lý đã đối chiếu lại với bundle `main.accf8` và khớp (swing, y lúc thả,
+  rơi, trôi theo frame, `blockOffsetX`, kiểm tra tường).
+- Chạy thật p535 với bản cũ: 507 tầng/964s, thua do tháp trôi đâm tường. Sai số x thả
+  thật có độ lệch chuẩn 4.8px (max 12). Hình học: w=382, h=278, rope=450, EvnHeight=1680,
+  khoảng 30 FPS. Log: `.tmp/minigame/tower-runtime-p535-20261203-104256/state.jsonl`.
+- Nguyên nhân: cửa sổ Σx cố định ±0.08w nên Σx dao động ±40, mà bias = n·Σx/5, nên ở n≈500
+  dao động khoảng 190px. Guard tường tính trên x kế hoạch nên lần lệch +10px cuối cùng
+  vượt qua.
+- Sửa: cửa sổ Σx `min(0.08w, max(8, 250/(n+1)))`, guard tường chừa thêm 10px sai số.
+  Khi hết cửa sổ an toàn thì thả ở thời điểm có margin tốt nhất, không raise (raise làm
+  đóng browser và mất điểm). Snapshot có FPS sai thì đọc lại; click bị bỏ qua thì retry
+  sau 300ms; `lead` chỉ học từ tap có hẹn giờ.
+- Mô phỏng frame-level dùng hình học thật: bản cũ được 472–554 tầng (khớp live), bản sửa
+  1053–1482 tầng. Trần còn lại do sai số thả khoảng 5px nhân n.
+- Chạy thật p535 với bản sửa: 1649 tầng trong 70 phút, tháp vẫn đứng (bias khoảng 840)
+  thì Chrome bị đóng từ ngoài, nên ván không có kết quả. Sai số thả có độ lệch chuẩn 4.7px
+  (max 20.9). Có 4 snapshot bị `skip` (frame 87–1037ms), mỗi lần như vậy bản cũ sẽ crash.
+  Từ tầng 1517 guard báo không có cửa sổ an toàn (margin −3…−13px) nhưng vẫn đáp được,
+  vì phần chừa 10px đã dư. Log: `.tmp/minigame/tower-runtime-p535-20261203-111727/state.jsonl`.

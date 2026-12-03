@@ -77,9 +77,30 @@ class RuntimePlannerTest(TestCase):
             s.update(now=p['at'] + p['fall'] + 1100, lx=release, sum=s['sum'] + release)
             self.assertLessEqual(abs(s['sum']), .08 * s['w'] + 2.01)
 
-    def test_unreachable_or_invalid_state_refuses_tap(self):
-        with self.assertRaises(RuntimeError):
-            tower.plan(state(lx=500))
+    def test_unreachable_state_returns_best_effort_instead_of_raising(self):
+        # Raising used to close the browser mid-round, which loses the score.
+        p = tower.plan(state(lx=500))
+        self.assertFalse(p['safe'])
+        self.assertLess(p['margin'], 0)
+        self.assertLess(p['at'] - 10000., 2608)
+
+    def test_invalid_snapshot_is_rejected_for_reread(self):
         for changes in ({'fps': 2}, {'angle': float('nan')}, {'frameMs': 0}):
             with self.assertRaises(ValueError):
                 tower.plan(state(**changes))
+
+    def test_sum_tolerance_shrinks_with_floor_count(self):
+        self.assertAlmostEqual(tower.tolerance_for(state(n=0)), .08 * 400)
+        self.assertAlmostEqual(tower.tolerance_for(state(n=99)), 8.)
+        self.assertAlmostEqual(tower.tolerance_for(state(n=1000)), 8.)
+        p = tower.plan(state(n=200, sum=20., bias=800.))
+        self.assertTrue(p['safe'])
+        self.assertLessEqual(abs(p['residual']), 8. + 1e-5)
+
+    def test_wall_guard_reserves_release_error(self):
+        # Planned residual 0 still has to leave room for ~10px real error times n.
+        # n=2500: a 10px reserve alone means ~240px of sway, more than the 159px of room.
+        s = state(n=2500, fps=30., frameMs=1000 / 30, w=382.)
+        p = tower.plan(s)
+        self.assertFalse(p['safe'])
+        self.assertTrue(tower.plan(state(n=200, fps=30., frameMs=1000 / 30, w=382.))['safe'])

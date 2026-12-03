@@ -61,11 +61,15 @@ class ReleasePrediction(TypedDict):
 
 class ReleasePlan(ReleasePrediction):
     immediate: bool
+    safe: bool
+    margin: float
 
 
 class PendingRelease(TypedDict):
     n: int
+    id: int
     sum: float
+    clicked: float
     plan: ReleasePlan
 
 
@@ -83,6 +87,11 @@ class Recorder(Protocol):
 
 
 ROOT = Path(__file__).resolve().parents[2]
+# Real release error on p535 (507 floors): sd 4.8px, max 12px. The wall guard reserves
+# this much extra |sum| because at large n every 1px of sum adds ~5px of tower sway.
+RELEASE_ERROR_PX = 10.
+# A click the game ignored leaves the block swinging; retry after this long.
+CLICK_RETRY_MS = 300.
 
 # Evaluated afresh: no globals installed and no game methods with side effects called.
 SNAPSHOT = r"""() => {
@@ -155,23 +164,34 @@ def prediction(s: RuntimeState, at: float) -> tuple[float, float, float]:
     return x - target, line, fall
 
 
+def tolerance_for(s: RuntimeState) -> float:
+    """Allowed |sum| after this release. Tower sway grows with n*sum, so shrink it with n."""
+    return min(.08 * s['w'], max(8., 250. / (s['n'] + 1)))
+
+
 def plan(s: RuntimeState, lead: float = 0) -> ReleasePlan:
-    """Earliest safe target window, including the current instant if already safe."""
+    """Earliest safe target window, including the current instant if already safe.
+
+    If no time in the next swing period is safe, return the best-margin time with
+    safe=False: the round can only end by a release, and closing the browser instead
+    would lose the score.
+    """
     for key in ('angle', 'rope', 'hx', 'hy', 'w', 'h', 'height', 'lx', 'ly',
                 'sum', 'bias', 'fps', 'frameMs', 'now', 'n'):
         if not isinstance(s.get(key), (int, float)) or not math.isfinite(s[key]):
             raise ValueError(f'Invalid runtime field: {key}')
     if not 15 <= s['fps'] <= 250 or not 4 <= s['frameMs'] <= 70 or s['w'] <= 0:
-        raise ValueError('Unstable FPS or invalid geometry; refusing to tap')
-    tolerance = .08 * s['w']
+        raise ValueError('Unstable FPS or invalid geometry; skipping this snapshot')
+    tolerance = tolerance_for(s)
 
     def candidate(at: float) -> tuple[float, ReleasePrediction]:
         error, line, fall = prediction(s, at)
         x = swing(s, at)
         # Worst possible displacement after this landing, for constant current FPS.
-        # Bound the entire sway excursion, not just the block's release position.
-        next_bias = (s['n'] + 1) * (s['sum'] + x) / 5
-        excursion = .004 * abs(next_bias) / abs(math.sin(s['frameMs'] / 400))
+        # Bound the entire sway excursion, not just the block's release position,
+        # and leave room for the real release error.
+        next_bias = (s['n'] + 1) * (abs(s['sum'] + x) + RELEASE_ERROR_PX) / 5
+        excursion = .004 * next_bias / abs(math.sin(s['frameMs'] / 400))
         margin = min(tolerance - abs(error), .40 * s['w'] - abs(x - line),
                      350 - abs(x) - s['w'] / 2 - excursion)
         return margin, {'at': at, 'x': x, 'line': line, 'fall': fall,
@@ -184,10 +204,12 @@ def plan(s: RuntimeState, lead: float = 0) -> ReleasePlan:
     a = start
     margin, chosen = candidate(a)
     if margin >= 0:
-        return {**chosen, 'immediate': True}
+        return {**chosen, 'immediate': True, 'safe': True, 'margin': margin}
+    best_margin, best = margin, chosen
     for i in range(1, 652):
         b = start + i * 4
-        if candidate(b)[0] >= 0:
+        margin_b, chosen_b = candidate(b)
+        if margin_b >= 0:
             lo, hi = a, b
             for _ in range(18):
                 mid = (lo + hi) / 2
@@ -195,9 +217,12 @@ def plan(s: RuntimeState, lead: float = 0) -> ReleasePlan:
                     hi = mid
                 else:
                     lo = mid
-            return {**candidate(hi)[1], 'immediate': False}
+            margin_hi, chosen_hi = candidate(hi)
+            return {**chosen_hi, 'immediate': False, 'safe': True, 'margin': margin_hi}
+        if margin_b > best_margin:
+            best_margin, best = margin_b, chosen_b
         a = b
-    raise RuntimeError('No safe release in the next swing period')
+    return {**best, 'immediate': best['at'] == start, 'safe': False, 'margin': best_margin}
 
 
 def wait_for_round(page: Page, read: Callable[[], tuple[RuntimeState, float]],
@@ -275,17 +300,33 @@ def main() -> None:
                         released = s['sum'] - pending['sum']
                         error = released - pending['plan']['x']
                         slope = pending['plan']['slope']
-                        if abs(slope) > .05:
+                        # Immediate plans use the snapshot time, not the click time, so
+                        # their error includes read latency; learn lead from timed taps only.
+                        if abs(slope) > .05 and not pending['plan']['immediate']:
                             lead = max(-60, min(100, lead + .4 * max(-50, min(50, error / slope))))
                         record('land', n=s['n'], released=released, error=error, lead=lead, state=s)
                         print(f'  floor {s["n"]}: x={released:+.2f} sum={s["sum"]:+.2f} lead={lead:.1f}ms', flush=True)
                         pending = None
                         deadline = time.monotonic() + 15
+                    if (pending and s.get('swing') and s.get('id') == pending['id']
+                            and time.perf_counter() * 1000 - pending['clicked'] > CLICK_RETRY_MS):
+                        record('retry', state=s, pending=pending)
+                        print(f'  floor {s.get("n", 0) + 1}: click ignored, retrying', flush=True)
+                        pending = None
                     if s.get('started') and s.get('swing') and s.get('normal') and not s.get('moving') and pending is None:
-                        chosen = plan(s, lead)
+                        try:
+                            chosen = plan(s, lead)
+                        except ValueError as e:
+                            # One slow frame makes fpsCount/frameMs unusable; read again.
+                            record('skip', reason=str(e), state=s)
+                            page.wait_for_timeout(10)
+                            continue
                         if ready_id != s['id']:
                             record('ready', state=s, plan=chosen)
                             ready_id = s['id']
+                            if not chosen['safe']:
+                                print(f'  floor {s["n"] + 1}: no safe release, best margin '
+                                      f'{chosen["margin"]:.1f}px', flush=True)
                         wait_ms = chosen['at'] + offset - lead - time.perf_counter() * 1000
                         # Refresh near the crossing; no observation/fitting swing is needed.
                         if wait_ms > 90:
@@ -296,7 +337,8 @@ def main() -> None:
                         if wait_ms > 0:
                             time.sleep(wait_ms / 1000)
                         click(s['tap'])
-                        pending = {'n': s['n'], 'sum': s['sum'], 'plan': chosen}
+                        pending = {'n': s['n'], 'id': s['id'], 'sum': s['sum'],
+                                   'clicked': time.perf_counter() * 1000, 'plan': chosen}
                         record('tap', state=s, plan=chosen, lead=lead)
                         deadline = time.monotonic() + 15
                     if time.monotonic() > deadline:
@@ -307,7 +349,10 @@ def main() -> None:
             if not page.is_closed():
                 raise
         finally:
-            ctx.close()
+            try:
+                ctx.close()
+            except PlaywrightError:
+                pass  # Chrome was already closed by the user.
 
 
 if __name__ == '__main__':
