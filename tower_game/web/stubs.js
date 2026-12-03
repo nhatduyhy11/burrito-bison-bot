@@ -126,13 +126,6 @@
       exports.AudioMgr = { Ins: { playSound() {}, playMusic() {}, stopMusic() {}, vibrateShort() {} } };
     },
 
-    GeneralConfig(require, module, exports) {
-      exports.GeneralConfig = {
-        getHeroStarInfo: () => ({ star: 0, starNum: 0, icon: "" }),
-        convertRewardList: (list) => (list || []).map((r) => ({ type: r[0], code: r[1], num: r[2] })),
-      };
-    },
-
     UIMgr(require, module, exports) {
       exports.UIMgr = { Ins: emitter({ open: (cls, layer, data) => T().openView(cls, layer, data), close() {} }) };
     },
@@ -164,11 +157,11 @@
     CusLangResLO(require, module, exports) {
       exports.CusLangResLO = { get: (k) => (lang().cus[k] ? { replacePath: lang().cus[k] } : undefined) };
     },
-    ConstLO(require, module, exports) { exports.ConstLO = { get: () => undefined }; },
     IllustratedGuideLO(require, module, exports) { exports.IllustratedGuideLO = { store: { getValues: () => [] }, get: () => undefined }; },
-    EntityDataLoader(require, module, exports) { exports.EntityDataLoader = { Ins: { getDataLoader: (e) => T().itemLoader(e) } }; },
     CommonColorIconLO(require, module, exports) { exports.CommonColorIconLO = { store: {}, get: () => undefined }; },
-    AgentConfig(require, module, exports) { exports.AgentConfig = { Ins: { isSmallPkg: false, remoteResHost: "" } }; },
+    BattleProto(require, module, exports) {
+      exports.EBattleResult_Battle_Enum = { EBattleResultWin: 1, 1: "EBattleResultWin", EBattleResultLose: 2, 2: "EBattleResultLose" };
+    },
   };
 
   window.__towerStubs = stubs;

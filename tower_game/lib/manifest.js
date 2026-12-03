@@ -12,22 +12,27 @@ const MODULE_ROOTS = [
   // components used in ActViewTowerGame_1021.prefab
   "GameLabel", "GameSprite", "GameSpine", "GameButton", "CustomBatchLeaf", "CustomBatchRender",
   "CommonProgressBar", "UnequalProgressBar", "CommonButtonComponent", "LiuHaiAdapter", "BlackEffect",
-  "ActView390RewardItem", "BaseItem", "HeroStarComponent", "BtnHelpInfoComponent",
+  "BtnHelpInfoComponent",
   // small shared code the view and stubs use directly
   "ClientEnum", "ResPathUtils", "GrayEffect", "ZoneConst", "BtnEventType", "LanguageType",
 ];
 
 // Lobby hubs that would pull in most of the bundle; web/stubs.js replaces them.
 const STUBBED = [
-  "ResourceManager", "SettingModule", "ZoneUtils", "GuideDebug", "AudioMgr", "GeneralConfig",
+  "ResourceManager", "SettingModule", "ZoneUtils", "GuideDebug", "AudioMgr",
   "UIMgr", "ActivityModule", "ActivitySimpleResultView", "CommonInstructionsView",
-  "LangParser", "CusLangResLO", "ConstLO", "IllustratedGuideLO", "EntityDataLoader",
-  "CommonColorIconLO", "AgentConfig",
+  "LangParser", "CusLangResLO", "IllustratedGuideLO", "CommonColorIconLO",
+  // only for EBattleResult_Battle_Enum in TowerGameModule._showEndDialog
+  "BattleProto",
 ];
 
-// Components on result-popup nodes this port keeps hidden (player model, title, reward
-// lists). Only their class ids are registered, as empty components, so the prefab loads.
-const PLACEHOLDERS = ["RoleSpineHandler", "TitleComponent", "LabelColorGradualEffect", "ScrollerListComponent", "BattleResultRewardItem"];
+// Components on prefab nodes this port keeps hidden (reward items and lists, player
+// model, title). Only their class ids are registered, as empty components, so the
+// prefabs load without their code.
+const PLACEHOLDERS = [
+  "ActView390RewardItem", "BaseItem", "HeroStarComponent",
+  "RoleSpineHandler", "TitleComponent", "LabelColorGradualEffect", "ScrollerListComponent", "BattleResultRewardItem",
+];
 
 // Sources scanned for i18n keys besides the kept modules (the view port mirrors them).
 const EXTRA_I18N_SOURCES = ["ActViewTowerGame", "ActivityBaseView", "TimerManager", "ActivitySimpleResultView"];

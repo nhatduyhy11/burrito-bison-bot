@@ -243,7 +243,9 @@ async function main() {
     if (!info) throw new Error(`prefab ${p.bundle}/${p.path} not in bundle config`);
     for (const file of assets.importFiles(cfg, info.index)) {
       const data = JSON.parse(await assets.fetchAsset(mirror.dir, `assets/${p.bundle}/${file}`));
-      prefabStrings(data, strings);
+      // A pack holds many assets; take strings from this prefab's own entry only.
+      const members = cfg.packs && cfg.packs[path.basename(file).split(".")[0]];
+      prefabStrings(members ? data[5][members.indexOf(info.index)] : data, strings);
       for (const c of (Array.isArray(data) && Array.isArray(data[3]) ? data[3] : [])) {
         const ph = Array.isArray(c) && placeholders[c[0]];
         if (ph) ph.fields = [...new Set([...ph.fields, ...c[1]])];
@@ -277,7 +279,9 @@ async function main() {
   fs.writeFileSync(path.join(args.out, "activity.json"), JSON.stringify(activity || { code: ACT_CODE, config: {} }));
 
   // 5. engine, src scripts, page
-  fs.copyFileSync(path.join(mirror.dir, mirror.engine), path.join(args.out, mirror.engine));
+  fs.mkdirSync(path.join(args.out, "src"), { recursive: true });
+  fs.copyFileSync(path.join(mirror.dir, mirror.engine), path.join(args.out, "src", mirror.engine));
+  for (const f of fs.readdirSync(args.out)) if (/^cocos2d-js-min\.[0-9a-f]+\.js$/.test(f)) fs.rmSync(path.join(args.out, f));
   const scripts = mirror.jsList.filter((f) => /i18n|ext\.min/.test(f));
   for (const f of scripts) {
     const dest = path.join(args.out, "src", f);
@@ -288,7 +292,7 @@ async function main() {
   for (const f of fs.readdirSync(web)) fs.copyFileSync(path.join(web, f), path.join(args.out, f));
   const bundleVers = Object.fromEntries(BUNDLES.map((b) => [b, hashes[b]]));
   fs.writeFileSync(path.join(args.out, "build.json"), JSON.stringify({
-    client: mirror.ver, config: configVer, engine: mirror.engine, scripts: scripts.map((f) => `src/${f}`),
+    client: mirror.ver, config: configVer, engine: `src/${mirror.engine}`, scripts: scripts.map((f) => `src/${f}`),
     bundleVers, prefab: PREFAB.view, resultPrefab: PREFAB.result, placeholders, actCode: ACT_CODE, builtAt: new Date().toISOString(),
   }, null, 1));
   log("done:", path.relative(ROOT, args.out));

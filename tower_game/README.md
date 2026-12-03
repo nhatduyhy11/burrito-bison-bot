@@ -47,16 +47,17 @@ node tower_game/export.js --out D:/myData/tower-game-standalone   # self-contain
 | --- | --- |
 | `lib/manifest.js` | Module roots, stubbed hubs, placeholder components, prefabs, bundles |
 | `build.js` | Module closure → `game.js`; VN strings resolved in Node with the game's own LangParser; activity config from a capture; placeholder class ids and fields |
-| `web/boot.js` | Loads engine and modules, registers placeholders, builds the 720x1280 canvas, ticks `UpdateMgr` like the game's `Main` |
+| `web/boot.js` | Loads the engine (`src/cocos2d-js-min.*.js`, the game's own 2.4.15 build) and modules, registers placeholders, builds the 720x1280 canvas, ticks `UpdateMgr` like the game's `Main` |
 | `web/stubs.js` | Replacements for lobby hubs (ResourceManager, UIMgr, ActivityModule, ...) |
 | `web/view.js` | Port of `ActViewTowerGame` and `ActivitySimpleResultView`; local answers to `DoCommonOperation` |
 | `serve.js`, `freeze.js`, `export.js` | Record server, pack/font trimming, standalone export |
 
 ## Limits
 
-- Placeholders: the result prefab has five components this port keeps hidden
-  (RoleSpineHandler, TitleComponent, LabelColorGradualEffect, ScrollerListComponent,
-  BattleResultRewardItem). Only their class ids are registered, as empty components.
+- Placeholders: components on prefab nodes this port keeps hidden (reward items and
+  lists, player model, title; see `PLACEHOLDERS` in `lib/manifest.js`) are registered
+  by class id as empty components, so their code is not shipped. `game.js` keeps 57
+  of the bundle's 4913 modules (about 200KB).
 - No audio, no help popup (`!` button), no rewards.
 - A new game deploy needs a new mirror, then build, record and freeze again. An asset
   the recording run never loaded is missing from the frozen build and shows as a 404.

@@ -43,7 +43,6 @@
     getData() { return this.data; }
     getConfig() { return this.activity.config[`t_atv${this.code}`] || {}; }
     getKeyConfig() { return this.activity.config[`t_atv${this.code}_key`] || {}; }
-    itemLoader() { return undefined; }
 
     operate(op, cb) {
       const args = JSON.parse(op.jsonArgs || "{}");

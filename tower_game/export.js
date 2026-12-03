@@ -103,7 +103,7 @@ function main() {
   if (!fs.existsSync(loadedFile)) throw new Error(`no ${loadedFile}; record a game first`);
   const loaded = new Set(JSON.parse(fs.readFileSync(loadedFile, "utf8")));
 
-  const site = [...SITE, build.engine];
+  const site = build.engine.startsWith("src/") ? SITE : [...SITE, build.engine];
   fs.mkdirSync(args.out, { recursive: true });
   for (const name of fs.readdirSync(args.out)) {
     if (/^cocos2d-js-min\.[0-9a-f]+\.js$/.test(name)) fs.rmSync(path.join(args.out, name));
