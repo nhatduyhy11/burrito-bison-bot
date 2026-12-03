@@ -80,7 +80,7 @@ async def handle_boss_critical(
                     exit_click_template,
                     exit_click_template_name,
                 )
-            except Exception as error:  # noqa: BLE001 - isolate failures at the recovery boundary
+            except Exception as error:
                 print(
                     f"Game pause detection failed for {boss_kind}: {error}; "
                     "will retry.",
@@ -104,7 +104,7 @@ async def handle_boss_critical(
                     )
                     try:
                         await click_fn(page, exit_x, exit_y)
-                    except Exception as error:  # noqa: BLE001 - isolate failures at the recovery boundary
+                    except Exception as error:
                         print(
                             f"Game pause click failed for {boss_kind}: {error}; "
                             "will retry.",

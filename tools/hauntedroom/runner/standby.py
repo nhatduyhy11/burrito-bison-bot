@@ -222,7 +222,7 @@ async def handle_control_command(
 def finish_flow_task(flow_task) -> None:
     try:
         flow_task.result()
-    except Exception as error:  # noqa: BLE001 - isolate failures at the recovery boundary
+    except Exception as error:
         print(f"Flow failed; runner is idle: {error}", flush=True)
 
 
@@ -306,14 +306,14 @@ async def run_standby_controller(
             try:
                 if await speed_controller.handle_command(command_key):
                     continue
-            except Exception as error:  # noqa: BLE001 - isolate failures at the recovery boundary
+            except Exception as error:
                 print(f"[speed] command failed: {error}", flush=True)
                 continue
 
             try:
                 if await handle_ads_free_command(page, command_key):
                     continue
-            except Exception as error:  # noqa: BLE001 - isolate failures at the recovery boundary
+            except Exception as error:
                 print(f"[ads] command failed: {error}", flush=True)
                 continue
 
@@ -374,7 +374,7 @@ async def run_standby_controller(
                     start_auto_hotkeys = validate_start_auto_hotkeys(
                         settings.START_AUTO_HOTKEYS
                     )
-            except Exception as error:  # noqa: BLE001 - isolate failures at the recovery boundary
+            except Exception as error:
                 print(f"Dev reload failed; runner remains idle: {error}", flush=True)
                 continue
 

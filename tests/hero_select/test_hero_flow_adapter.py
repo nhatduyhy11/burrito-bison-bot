@@ -7,7 +7,6 @@ from hauntedroom.flows.automap import AutomapConfig, AutomapFlow
 from hauntedroom.flows.automap_support.hero_action import HeroLevelupOutcome
 
 from tests.automap.template_factory import build_test_automap_templates
-from tests.hero_select.hero_test_helpers import TOOLS_DIR  # noqa: F401
 
 
 class HeroFlowAdapterTest(IsolatedAsyncioTestCase):

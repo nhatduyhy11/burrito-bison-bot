@@ -52,7 +52,7 @@ async def _soft_fail_initial_gear(
         try:
             frame_bgr = await capture_page_bgr(page)
             menu_open = gear_menu_is_open(frame_bgr)
-        except Exception as error:  # noqa: BLE001 - isolate failures at the recovery boundary
+        except Exception as error:
             _print_gear_error(
                 f"Could not inspect the gear menu during recovery: {error}."
             )
@@ -64,7 +64,7 @@ async def _soft_fail_initial_gear(
     for attempt in range(1, GEAR_MENU_CLOSE_ATTEMPTS + 1):
         try:
             await click_and_wait(page, gear_button, GEAR_MENU_SETTLE_MS)
-        except Exception as error:  # noqa: BLE001 - isolate failures at the recovery boundary
+        except Exception as error:
             _print_gear_error(
                 "Could not click the gear icon during close attempt "
                 f"{attempt}/{GEAR_MENU_CLOSE_ATTEMPTS}: {error}."
@@ -72,7 +72,7 @@ async def _soft_fail_initial_gear(
 
         try:
             frame_bgr = await capture_page_bgr(page)
-        except Exception as error:  # noqa: BLE001 - isolate failures at the recovery boundary
+        except Exception as error:
             # Do not blindly click again: the previous click may have closed
             # the popup, and another click would reopen it.
             _print_gear_error(
@@ -182,7 +182,7 @@ async def deploy_initial_gear(
             frame_bgr=result_frame,
             menu_was_open=menu_was_open,
         )
-    except Exception as error:  # noqa: BLE001 - isolate failures at the recovery boundary
+    except Exception as error:
         return await _soft_fail_initial_gear(
             page,
             gear_button,

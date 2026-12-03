@@ -238,7 +238,7 @@ async def run(args):
                         f"[switch] {original} -> {args.server}; existing character: {bool(target.get('playerList'))}",
                         flush=True,
                     )
-                except Exception as exc:  # noqa: BLE001 — fail closed and redact browser errors
+                except Exception as exc:
                     # Never release the original login response on failure: that would
                     # silently log into the wrong server.
                     if not failure.done():
@@ -330,7 +330,7 @@ async def run(args):
                 write_result()
                 print("[open] Close the game window or press Ctrl+C to exit", flush=True)
                 await wait_for_user_close(page, context)
-        except Exception as exc:  # noqa: BLE001 — fail closed and redact browser errors
+        except Exception as exc:
             result["success"] = False
             # Browser exceptions can embed authenticated URLs; keep diagnostic output
             # to a type and our own validation messages.

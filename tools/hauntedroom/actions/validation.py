@@ -12,9 +12,13 @@ from hauntedroom.core.template_matching import (
 )
 
 
+class ActionFormatError(ValueError):
+    """An actions file value has the wrong JSON type."""
+
+
 def parse_int(value: object, index: int, field: str) -> int:
     if isinstance(value, bool) or not isinstance(value, (str, int, float)):
-        raise ValueError(f"Action #{index} {field} must be an integer.")  # noqa: TRY004 - invalid JSON values use the validation API
+        raise ActionFormatError(f"Action #{index} {field} must be an integer.")
     try:
         parsed = int(value)
     except (TypeError, ValueError) as error:
@@ -26,7 +30,7 @@ def parse_int(value: object, index: int, field: str) -> int:
 
 def parse_float(value: object, index: int, field: str) -> float:
     if isinstance(value, bool) or not isinstance(value, (str, int, float)):
-        raise ValueError(f"Action #{index} {field} must be a number.")  # noqa: TRY004 - invalid JSON values use the validation API
+        raise ActionFormatError(f"Action #{index} {field} must be a number.")
     try:
         return float(value)
     except (TypeError, ValueError) as error:

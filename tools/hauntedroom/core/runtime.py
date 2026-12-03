@@ -156,7 +156,7 @@ async def save_screenshot(
             type="png",
             scale="css",
         )
-    except Exception as error:  # noqa: BLE001 - isolate failures at the recovery boundary
+    except Exception as error:
         print(f"Failed to save {description.lower()} screenshot: {error}", flush=True)
         return None
 

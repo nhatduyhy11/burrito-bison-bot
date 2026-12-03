@@ -125,7 +125,7 @@ class BattleSpeedController:
         self._frame = None
         try:
             result = await restore_battle_speed(frame)
-        except Exception as error:  # noqa: BLE001 - isolate failures at the recovery boundary
+        except Exception as error:
             _log(f"restore failed ({reason}): {error}", ORANGE)
             return
         if result.get("restored"):
@@ -145,6 +145,6 @@ class BattleSpeedController:
                     _log(f"game reset speed to x{result.get('before')}; re-applied.", YELLOW)
         except asyncio.CancelledError:
             raise
-        except Exception as error:  # noqa: BLE001 - isolate failures at the recovery boundary
+        except Exception as error:
             _log(f"watcher error: {error}", ORANGE)
             await self.disable("watcher error")

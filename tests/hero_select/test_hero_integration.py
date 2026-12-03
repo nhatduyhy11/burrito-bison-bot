@@ -13,7 +13,6 @@ from hauntedroom.flows.automap_support.hero_action import (
 
 from tests.automap.template_factory import build_test_automap_templates
 from tests.hero_select.hero_test_helpers import (
-    TOOLS_DIR,  # noqa: F401
     find_choice,
     load_hero_fixture,
     make_levelup_available,

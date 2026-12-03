@@ -14,6 +14,7 @@ from hauntedroom.actions.models import (
     WaitAction,
 )
 from hauntedroom.actions.validation import (
+    ActionFormatError,
     load_button,
     load_click_position,
     load_non_negative_int,
@@ -75,7 +76,7 @@ def load_click_template_action(
         raise ValueError(f"Action #{index} click_count must be at least 1.")
     recheck_before_repeat = action.get("recheck_before_repeat", False)
     if not isinstance(recheck_before_repeat, bool):
-        raise ValueError(f"Action #{index} recheck_before_repeat must be a boolean.")  # noqa: TRY004 - invalid JSON values use the validation API
+        raise ActionFormatError(f"Action #{index} recheck_before_repeat must be a boolean.")
     click_position = load_click_position(
         action.get("click_position", "center"),
         index,
@@ -176,7 +177,7 @@ def load_clear_blockers_action(
 
     click_positions = action.get("click_positions", {})
     if not isinstance(click_positions, dict):
-        raise ValueError(f"Action #{index} click_positions must be an object.")  # noqa: TRY004 - invalid JSON values use the validation API
+        raise ActionFormatError(f"Action #{index} click_positions must be an object.")
     blocker_names = {blocker_path.name for blocker_path in blocker_paths}
     for template_name, click_position in click_positions.items():
         if template_name not in blocker_names:
@@ -228,12 +229,12 @@ def load_actions(path: Path) -> list[Action]:
         raw_actions = json.load(file)
 
     if not isinstance(raw_actions, list):
-        raise ValueError("Actions file must contain a JSON array.")  # noqa: TRY004 - invalid JSON values use the validation API
+        raise ActionFormatError("Actions file must contain a JSON array.")
 
     actions: list[Action] = []
     for index, action in enumerate(raw_actions, start=1):
         if not isinstance(action, dict):
-            raise ValueError(f"Action #{index} must be an object.")  # noqa: TRY004 - invalid JSON values use the validation API
+            raise ActionFormatError(f"Action #{index} must be an object.")
 
         kind = action.get("type")
         if kind == "click":

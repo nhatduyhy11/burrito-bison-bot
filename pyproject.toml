@@ -23,6 +23,11 @@ package = false
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 
+[tool.ruff.lint]
+# Recovery boundaries (screenshots, speed restore, standby, gear recovery)
+# deliberately catch every exception so one failed step never kills the runner.
+extend-ignore = ["BLE001"]
+
 [tool.basedpyright]
 typeCheckingMode = "standard"
 extraPaths = ["tools", "mini-script/tower-cv", "ref_cv", "scripts/sv_switch"]

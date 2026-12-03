@@ -11,6 +11,10 @@ SETUP_PAGE = "/__sim/setup.html"
 UUID_RE = re.compile(r"^[0-9a-f]{24}$")
 
 
+class SetupChoiceError(ValueError):
+    """The setup page sent a choice that cannot start a --play run."""
+
+
 class SetupPage:
     def __init__(self, page, origin, profiles_dir, gat_profiles_dir, root, ensure_region):
         self.page, self.origin, self.profiles_dir, self.root = page, origin, profiles_dir, root
@@ -36,7 +40,7 @@ class SetupPage:
         if seed is not None and seed != "random" and not UUID_RE.match(str(seed)):
             raise ValueError(f"invalid seed: {seed!r}")
         if not isinstance(profile, dict):
-            raise ValueError("profile must be an object")  # noqa: TRY004 - invalid JSON values use the validation API
+            raise SetupChoiceError("profile must be an object")
         profile_size(profile, "640x720")  # validate before saving the profile
         await self.ensure_region(region)
         profiles = self.profiles_dir if region == "vn" else self.gat_profiles_dir
