@@ -10,6 +10,13 @@ dependencies = [
     "playwright>=1.60.0",
 ]
 
+[project.optional-dependencies]
+burrito = [
+    "mss>=10.2.0",
+    "pillow>=11.3.0",
+    "pynput>=1.8.2",
+]
+
 [tool.uv]
 package = false
 
@@ -17,4 +24,14 @@ package = false
 testpaths = ["tests"]
 
 [tool.basedpyright]
-extraPaths = ["mini-script/tower-cv"]
+typeCheckingMode = "standard"
+extraPaths = ["tools", "mini-script/tower-cv", "ref_cv", "scripts/sv_switch"]
+venvPath = "."
+venv = ".venv"
+
+[dependency-groups]
+dev = [
+    "basedpyright>=1.39.10",
+    "pytest>=8.4.2",
+    "ruff>=0.17.6",
+]

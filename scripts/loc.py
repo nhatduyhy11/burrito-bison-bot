@@ -58,7 +58,7 @@ def write_report(dest: Path, rows: list[tuple[str, str, int]], min_loc: int, ext
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap = argparse.ArgumentParser(description=(__doc__ or "Count source lines").splitlines()[0])
     ap.add_argument("--min", type=int, default=120, help="only list files with more lines than this")
     args = ap.parse_args()
 

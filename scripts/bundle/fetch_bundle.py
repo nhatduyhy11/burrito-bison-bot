@@ -29,7 +29,7 @@ from playwright.async_api import async_playwright
 
 GAME_URL = "https://hauntedroomvnh5.joynetgame.com/"
 BUNDLE_RE = re.compile(r"/assets/main/index\.[0-9a-f]+\.js$")
-LOADER_RE = re.compile(r"^window\.__require=function e\(t,o,i\)\{.{0,2000}?return n\}\(", re.S)
+LOADER_RE = re.compile(r"^window\.__require=function e\(t,o,i\)\{.{0,2000}?return n\}\(", re.DOTALL)
 CAPTURE_JS = "window.__bundleCapture=function(t){window.__bundleModules=t;return function(){}};"
 DUMP_JS = """() => {
   const m = window.__bundleModules;
