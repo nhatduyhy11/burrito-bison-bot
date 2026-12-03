@@ -10,18 +10,15 @@ dependencies = [
     "playwright>=1.60.0",
 ]
 
-[project.optional-dependencies]
-burrito = [
-    "mss>=10.2.0",
-    "pillow>=11.3.0",
-    "pynput>=1.8.2",
-]
-
 [tool.uv]
 package = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.ruff]
+# ref_cv is a separate project with its own pyproject.toml.
+extend-exclude = ["ref_cv"]
 
 [tool.ruff.lint]
 # Recovery boundaries (screenshots, speed restore, standby, gear recovery)
@@ -30,7 +27,8 @@ extend-ignore = ["BLE001"]
 
 [tool.basedpyright]
 typeCheckingMode = "standard"
-extraPaths = ["tools", "mini-script/tower-cv", "ref_cv", "scripts/sv_switch"]
+extraPaths = ["tools", "mini-script/tower-cv", "scripts/sv_switch"]
+exclude = ["ref_cv", "**/node_modules", "**/__pycache__", "**/.*"]
 venvPath = "."
 venv = ".venv"
 

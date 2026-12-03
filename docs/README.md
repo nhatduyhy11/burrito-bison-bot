@@ -231,23 +231,20 @@ python -m uv run python tools/hauntedroom_runner.py --profile .tmp/X
 ## Kiểm tra Python
 
 Quét mọi file Python được Git theo dõi hoặc chưa track nhưng không bị gitignore,
-bao gồm `tools`, `battle_sim`, `ref_cv`, `mini-script`, scripts và tests:
+bao gồm `tools`, `battle_sim`, `mini-script`, scripts và tests. Thư mục có
+`pyproject.toml` riêng (`ref_cv/`) là project độc lập nên được bỏ qua:
 
 ```shell
-uv run --all-extras python scripts/check_python.py
+uv run python scripts/check_python.py
 ```
 
 Lệnh chạy Ruff và basedpyright ở mức `standard` theo `pyproject.toml`.
 Mức này cho phép `Any` và không bắt buộc annotation ở mọi hàm; các kiểu đã biết,
 đối số sai kiểu và truy cập giá trị có thể là `None` vẫn được kiểm tra.
-Extra `burrito` cung cấp dependency cho mã trong `ref_cv`.
 
 Chạy tests của từng phần:
 
 ```shell
-uv run --all-extras python -m unittest discover -s tests
-(cd ref_cv && uv run --project .. --all-extras python -m unittest discover -s tests)
-(cd scripts/sv_switch && uv run --project ../.. --all-extras python -m unittest test_switch)
+uv run python -m unittest discover -s tests
+(cd scripts/sv_switch && uv run --project ../.. python -m unittest test_switch)
 ```
-
-Tests Burrito dùng ảnh fixture và mock kết nối màn hình, không cần quyền chụp màn hình.
