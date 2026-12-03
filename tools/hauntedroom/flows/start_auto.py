@@ -1,8 +1,9 @@
+from __future__ import annotations
+
 import asyncio
 
-from hauntedroom.core.runtime import flow_checkpoint, wait_with_countdown
+from hauntedroom.core.runtime import FlowControl, flow_checkpoint, wait_with_countdown
 from hauntedroom.core.terminal import ORANGE, colorize
-
 
 BETWEEN_MAPS_WAIT_MS = 2_000
 
@@ -16,7 +17,7 @@ async def run_start_automap_loop(
     page,
     start_actions,
     automap_flow,
-    stop_event: asyncio.Event,
+    stop_event: asyncio.Event | FlowControl,
     action_runner,
     debug: bool = False,
     *,

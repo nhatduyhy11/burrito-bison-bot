@@ -1,13 +1,12 @@
 """Boss policy orchestration for the auto-map battle flow."""
+from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Optional
 
 import cv2
-import numpy as np
+from cv2.typing import MatLike
 
 from hauntedroom.core.terminal import ORANGE, YELLOW, colorize
-
 
 EXIT_CLICK_TEMPLATE_THRESHOLD = 0.90
 PAUSE_CONFIRM_POLL_MS = 200
@@ -16,7 +15,7 @@ PAUSE_CONFIRM_POLL_MS = 200
 @dataclass(frozen=True)
 class BossCriticalOutcome:
     handled: bool
-    final_boss_pet_deployed: Optional[bool] = None
+    final_boss_pet_deployed: bool | None = None
     boss_detection_logged: bool = False
     final_boss_detected: bool = False
 
@@ -24,11 +23,11 @@ class BossCriticalOutcome:
 async def handle_boss_critical(
     page,
     stop_event,
-    frame_bgr: np.ndarray,
-    frame_gray: np.ndarray,
+    frame_bgr: MatLike,
+    frame_gray: MatLike,
     *,
-    boss_hp_template: np.ndarray,
-    exit_click_template: np.ndarray,
+    boss_hp_template: MatLike,
+    exit_click_template: MatLike,
     exit_click_template_name: str,
     final_boss_pet_deployed: bool,
     boss_detection_logged: bool,
@@ -81,7 +80,7 @@ async def handle_boss_critical(
                     exit_click_template,
                     exit_click_template_name,
                 )
-            except Exception as error:
+            except Exception as error:  # noqa: BLE001 - isolate failures at the recovery boundary
                 print(
                     f"Game pause detection failed for {boss_kind}: {error}; "
                     "will retry.",
@@ -105,7 +104,7 @@ async def handle_boss_critical(
                     )
                     try:
                         await click_fn(page, exit_x, exit_y)
-                    except Exception as error:
+                    except Exception as error:  # noqa: BLE001 - isolate failures at the recovery boundary
                         print(
                             f"Game pause click failed for {boss_kind}: {error}; "
                             "will retry.",

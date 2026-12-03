@@ -1,9 +1,9 @@
 """Daily first-win handling within the map lifecycle."""
+from __future__ import annotations
 
 from pathlib import Path
-from typing import Optional
 
-import numpy as np
+from cv2.typing import MatLike
 
 from .model_state import FirstWinContext, MapLifecycleStep, MapState
 
@@ -25,11 +25,11 @@ DAILY_FIRST_WIN_CHECKBOX_SEARCH_PAD_X = 64
 
 
 def find_daily_first_win(
-    frame_gray: np.ndarray,
-    daily_first_win_header_template: np.ndarray,
+    frame_gray: MatLike,
+    daily_first_win_header_template: MatLike,
     daily_first_win_header_template_path: Path,
     find_template_fn,
-) -> Optional[tuple[int, int, float]]:
+) -> tuple[int, int, float] | None:
     x, y, score = find_template_fn(
         frame_gray,
         daily_first_win_header_template,
@@ -42,9 +42,9 @@ def find_daily_first_win(
 
 
 def find_daily_first_win_checkbox(
-    frame_gray: np.ndarray,
+    frame_gray: MatLike,
     banner_position: tuple[int, int],
-    checkbox_template: np.ndarray,
+    checkbox_template: MatLike,
     checkbox_template_path: Path,
     find_template_fn,
 ) -> tuple[int, int, float]:
@@ -69,7 +69,7 @@ def find_daily_first_win_checkbox(
 
 async def handle_daily_first_win(
     context: FirstWinContext,
-    initial_frame_gray: np.ndarray,
+    initial_frame_gray: MatLike,
 ) -> bool:
     frame_gray = initial_frame_gray
     while await context.flow_checkpoint_fn(context.stop_event):
@@ -155,7 +155,7 @@ async def handle_daily_first_win(
 async def handle_first_win(
     context: FirstWinContext,
     state: MapState,
-    frame_gray: np.ndarray,
+    frame_gray: MatLike,
 ) -> MapLifecycleStep:
     if state.first_win_done:
         return MapLifecycleStep.NOT_HANDLED

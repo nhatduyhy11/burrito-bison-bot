@@ -1,10 +1,10 @@
 """Activate every available artifact across all rarity tabs."""
+from __future__ import annotations
 
 import asyncio
 from pathlib import Path
-from typing import Optional
 
-import numpy as np
+from cv2.typing import MatLike
 
 from hauntedroom.core.mouse import click_and_wait
 from hauntedroom.core.runtime import flow_checkpoint, wait_for_flow_timeout
@@ -29,10 +29,10 @@ ARTIFACT_ACTIVATE_MAX_CLICKS = 10
 async def _open_artifact_popup(
     page,
     item: TemplateMatch,
-    close_template: np.ndarray,
+    close_template: MatLike,
     stop_event,
     delay_ms: int,
-) -> Optional[TemplateMatch]:
+) -> TemplateMatch | None:
     x, y, _score = item
     for attempt in range(1, ARTIFACT_POPUP_MAX_ATTEMPTS + 1):
         if not await click_and_wait(page, (x, y), delay_ms, stop_event):
@@ -52,10 +52,10 @@ async def _open_artifact_popup(
 
 async def _activate_current_artifact(
     page,
-    mark_template: np.ndarray,
-    close_template: np.ndarray,
+    mark_template: MatLike,
+    close_template: MatLike,
     stop_event,
-) -> Optional[int]:
+) -> int | None:
     activation_count = 0
     while activation_count < ARTIFACT_ACTIVATE_MAX_CLICKS:
         if not await flow_checkpoint(stop_event):
@@ -99,11 +99,11 @@ async def _activate_current_artifact(
 async def _process_artifact_item(
     page,
     item: TemplateMatch,
-    mark_template: np.ndarray,
-    close_template: np.ndarray,
+    mark_template: MatLike,
+    close_template: MatLike,
     stop_event,
     delay_ms: int,
-) -> Optional[int]:
+) -> int | None:
     close_match = await _open_artifact_popup(
         page,
         item,
@@ -147,12 +147,12 @@ async def _process_artifact_item(
 
 async def _confirm_artifact_idle(
     page,
-    mark_template: np.ndarray,
-    close_template: np.ndarray,
+    mark_template: MatLike,
+    close_template: MatLike,
     stop_event,
     delay_ms: int,
     idle_confirm_ms: int,
-) -> tuple[Optional[bool], int]:
+) -> tuple[bool | None, int]:
     """Require a quiet window with neither actionable marks nor popup close."""
     quiet_ms = 0
     extra_activations = 0
@@ -217,7 +217,7 @@ async def _confirm_artifact_idle(
 
 async def run_artifact_flow(
     page,
-    stop_event: Optional[asyncio.Event] = None,
+    stop_event: asyncio.Event | None = None,
     mark_template_path: Path = ARTIFACT_MARK_TEMPLATE_PATH,
     close_template_path: Path = ARTIFACT_CLOSE_TEMPLATE_PATH,
     delay_ms: int = ARTIFACT_SETTLE_MS,

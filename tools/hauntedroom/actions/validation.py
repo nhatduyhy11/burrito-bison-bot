@@ -1,6 +1,8 @@
-from typing import Optional, cast
+from __future__ import annotations
 
-from hauntedroom.core.mouse import MouseButton, SUPPORTED_MOUSE_BUTTONS
+from typing import cast
+
+from hauntedroom.core.mouse import SUPPORTED_MOUSE_BUTTONS, MouseButton
 from hauntedroom.core.template_matching import (
     DEFAULT_TEMPLATE_THRESHOLD,
     SUPPORTED_CLICK_POSITIONS,
@@ -11,8 +13,8 @@ from hauntedroom.core.template_matching import (
 
 
 def parse_int(value: object, index: int, field: str) -> int:
-    if isinstance(value, bool):
-        raise ValueError(f"Action #{index} {field} must be an integer.")
+    if isinstance(value, bool) or not isinstance(value, (str, int, float)):
+        raise ValueError(f"Action #{index} {field} must be an integer.")  # noqa: TRY004 - invalid JSON values use the validation API
     try:
         parsed = int(value)
     except (TypeError, ValueError) as error:
@@ -23,8 +25,8 @@ def parse_int(value: object, index: int, field: str) -> int:
 
 
 def parse_float(value: object, index: int, field: str) -> float:
-    if isinstance(value, bool):
-        raise ValueError(f"Action #{index} {field} must be a number.")
+    if isinstance(value, bool) or not isinstance(value, (str, int, float)):
+        raise ValueError(f"Action #{index} {field} must be a number.")  # noqa: TRY004 - invalid JSON values use the validation API
     try:
         return float(value)
     except (TypeError, ValueError) as error:
@@ -60,7 +62,7 @@ def load_scales(action: dict, index: int, field: str) -> tuple[float, ...]:
     return scales
 
 
-def load_region(action: dict, index: int) -> Optional[Region]:
+def load_region(action: dict, index: int) -> Region | None:
     raw_region = action.get("region")
     if raw_region is None:
         return None
@@ -99,7 +101,7 @@ def load_non_negative_int(
     action: dict,
     index: int,
     field: str,
-    default: Optional[int] = None,
+    default: int | None = None,
 ) -> int:
     if field not in action:
         if default is None:

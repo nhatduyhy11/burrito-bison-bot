@@ -1,8 +1,9 @@
+from playwright.async_api import Error as PlaywrightError
+
 """JavaScript hooks and Python bindings installed into browser pages."""
 
 import asyncio
 import json
-
 
 HOTKEY_SCRIPT = """
 () => {
@@ -103,7 +104,7 @@ async def reinject_hotkey_listener(page) -> None:
         try:
             await frame.evaluate(HOTKEY_SCRIPT)
             installed += 1
-        except Exception as error:
+        except PlaywrightError as error:
             failed += 1
             print(f"[reinject] Frame failed: {error}", flush=True)
     print(

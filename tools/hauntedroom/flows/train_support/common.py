@@ -1,11 +1,11 @@
 """Common constants and helper functions for train flows."""
+from __future__ import annotations
 
 from enum import Enum
 from pathlib import Path
-from typing import Optional
 
 import cv2
-import numpy as np
+from cv2.typing import MatLike
 
 from hauntedroom.core.template_matching import find_template, load_template
 from hauntedroom.core.vision import ColorComponentPattern, find_color_component
@@ -114,7 +114,7 @@ HERO_SELECT_SCREEN_TIMEOUT_MS = 30_000
 HERO_SELECT_SCREEN_POLL_MS = 500
 
 
-def train_is_available(frame_bgr: np.ndarray) -> bool:
+def train_is_available(frame_bgr: MatLike) -> bool:
     """Require a notification badge on the bottom challenge/claim button.
 
     The yellow button and attempt-row text remain visible at zero attempts.
@@ -137,8 +137,8 @@ def train_is_available(frame_bgr: np.ndarray) -> bool:
 
 
 def find_train_bottom_button_click(
-    frame_bgr: np.ndarray,
-) -> Optional[tuple[int, int]]:
+    frame_bgr: MatLike,
+) -> tuple[int, int] | None:
     """Return the center of the yellow start button in the bottom strip."""
     if frame_bgr.ndim != 3 or frame_bgr.shape[:2] != (720, 640):
         return None
@@ -152,8 +152,8 @@ def find_train_bottom_button_click(
 
 
 def is_train_screen(
-    frame_gray: np.ndarray,
-    anchor_template: np.ndarray,
+    frame_gray: MatLike,
+    anchor_template: MatLike,
 ) -> bool:
     """Check the station-board anchor marking the train lobby."""
     _x, _y, score = find_template(
@@ -167,12 +167,12 @@ def is_train_screen(
 
 
 def is_pet_menu_open(
-    frame_gray: np.ndarray,
-    pet_active_template: np.ndarray,
+    frame_gray: MatLike,
+    pet_active_template: MatLike,
     pet_active_name: str,
 ) -> bool:
     """Check if the pet menu is open by verifying the presence of pet_active.png template."""
-    x, y, score = find_template(
+    _x, _y, score = find_template(
         frame_gray,
         pet_active_template,
         pet_active_name,

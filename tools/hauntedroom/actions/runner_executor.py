@@ -1,8 +1,9 @@
+from __future__ import annotations
+
 import asyncio
 from pathlib import Path
-from typing import Optional
 
-import numpy as np
+from cv2.typing import MatLike
 
 from hauntedroom.actions.hero_select_battle import click_hero_select_battle
 from hauntedroom.actions.models import (
@@ -24,7 +25,7 @@ from hauntedroom.core.template_matching import find_template
 from hauntedroom.core.vision import capture_page_grayscale
 
 
-def action_label(loop_index: int, action_index: int, note: Optional[str]) -> str:
+def action_label(loop_index: int, action_index: int, note: str | None) -> str:
     label = f"{loop_index}.{action_index}"
     return f"{label} ({note})" if note else label
 
@@ -32,9 +33,9 @@ def action_label(loop_index: int, action_index: int, note: Optional[str]) -> str
 async def execute_clear_blockers_action(
     page,
     action: ClearBlockersAction,
-    templates: dict[Path, np.ndarray],
+    templates: dict[Path, MatLike],
     label: str,
-    stop_event: Optional[asyncio.Event],
+    stop_event: asyncio.Event | None,
 ) -> bool:
     return await clear_blockers(
         page=page,
@@ -55,9 +56,9 @@ async def execute_clear_blockers_action(
 async def execute_click_template_action(
     page,
     action: ClickTemplateAction,
-    templates: dict[Path, np.ndarray],
+    templates: dict[Path, MatLike],
     label: str,
-    stop_event: Optional[asyncio.Event],
+    stop_event: asyncio.Event | None,
 ) -> bool:
     template_path = action.template_path
     skip_template_path = action.skip_if_template_path
@@ -153,10 +154,10 @@ async def execute_click_template_action(
 async def execute_action(
     page,
     action: Action,
-    templates: dict[Path, np.ndarray],
+    templates: dict[Path, MatLike],
     loop_index: int,
     action_index: int,
-    stop_event: Optional[asyncio.Event],
+    stop_event: asyncio.Event | None,
 ) -> bool:
     label = action_label(loop_index, action_index, action.note)
     if isinstance(action, ClickAction):

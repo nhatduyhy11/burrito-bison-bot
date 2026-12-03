@@ -1,10 +1,15 @@
+from __future__ import annotations
+
 import asyncio
+from collections.abc import Mapping
 from pathlib import Path
-from typing import Mapping, Optional
 
 from hauntedroom import settings
 from hauntedroom.actions.models import Action
-from hauntedroom.core.browser_hook import reinject_hotkey_listener, start_hotkey_listener
+from hauntedroom.core.browser_hook import (
+    reinject_hotkey_listener,
+    start_hotkey_listener,
+)
 from hauntedroom.core.runtime import save_live_screenshot
 from hauntedroom.core.terminal import BLUE, GREEN, ORANGE, YELLOW, colorize
 from hauntedroom.runner.ads_free import handle_ads_free_command
@@ -12,7 +17,6 @@ from hauntedroom.runner.commands import FlowCommand
 from hauntedroom.runner.speed_control import BattleSpeedController
 from hauntedroom.runner.terminal_input import REINJECT_COMMAND, TerminalInput
 from hauntedroom.screen_detect import ScreenName, detect_current_screen
-
 
 START_AUTO_HOTKEY_ACTIONS = frozenset(
     {
@@ -73,7 +77,7 @@ def format_start_auto_control_guide(hotkeys: Mapping[str, str]) -> str:
     )
 
 
-def format_flow_menu(flow_commands: Mapping[str, object]) -> str:
+def format_flow_menu(flow_commands: Mapping[str, FlowCommand]) -> str:
     return "\n".join(
         f"  Shift+{command.key}    {command.menu_label}"
         for command in flow_commands.values()
@@ -90,8 +94,8 @@ async def handle_control_command(
     page,
     flow_task,
     stop_event,
-    current_command: Optional[FlowCommand],
-    start_auto_hotkeys: Optional[Mapping[str, str]] = None,
+    current_command: FlowCommand | None,
+    start_auto_hotkeys: Mapping[str, str] | None = None,
 ) -> bool:
     if (
         current_command is not None
@@ -218,18 +222,18 @@ async def handle_control_command(
 def finish_flow_task(flow_task) -> None:
     try:
         flow_task.result()
-    except Exception as error:
+    except Exception as error:  # noqa: BLE001 - isolate failures at the recovery boundary
         print(f"Flow failed; runner is idle: {error}", flush=True)
 
 
 async def run_standby_controller(
     page,
     actions: list[Action],
-    flow_commands: Mapping[str, object],
+    flow_commands: Mapping[str, FlowCommand],
     dev_reload: bool = False,
     debug: bool = False,
-    actions_path: Optional[Path] = None,
-    screen_flow_commands: Optional[Mapping[ScreenName, FlowCommand]] = None,
+    actions_path: Path | None = None,
+    screen_flow_commands: Mapping[ScreenName, FlowCommand] | None = None,
 ) -> None:
     if screen_flow_commands is None:
         # Keep callers which inject only the public command table working while
@@ -302,14 +306,14 @@ async def run_standby_controller(
             try:
                 if await speed_controller.handle_command(command_key):
                     continue
-            except Exception as error:
+            except Exception as error:  # noqa: BLE001 - isolate failures at the recovery boundary
                 print(f"[speed] command failed: {error}", flush=True)
                 continue
 
             try:
                 if await handle_ads_free_command(page, command_key):
                     continue
-            except Exception as error:
+            except Exception as error:  # noqa: BLE001 - isolate failures at the recovery boundary
                 print(f"[ads] command failed: {error}", flush=True)
                 continue
 
@@ -370,7 +374,7 @@ async def run_standby_controller(
                     start_auto_hotkeys = validate_start_auto_hotkeys(
                         settings.START_AUTO_HOTKEYS
                     )
-            except Exception as error:
+            except Exception as error:  # noqa: BLE001 - isolate failures at the recovery boundary
                 print(f"Dev reload failed; runner remains idle: {error}", flush=True)
                 continue
 
@@ -400,5 +404,6 @@ async def run_standby_controller(
         command_task.cancel()
         await asyncio.gather(command_task, return_exceptions=True)
         if flow_task is not None:
+            assert stop_event is not None
             stop_event.set()
             await asyncio.gather(flow_task, return_exceptions=True)

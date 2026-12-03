@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import cv2
-import numpy as np
+from cv2.typing import MatLike
 
 from hauntedroom.core.mouse import bot_click
 from hauntedroom.core.runtime import wait_for_flow_timeout
@@ -20,16 +20,16 @@ async def _click(page, x: int, y: int) -> None:
     await bot_click(page, (x, y))
 
 
-def _to_grayscale(image: np.ndarray) -> np.ndarray:
+def _to_grayscale(image: MatLike) -> MatLike:
     return cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
 
 
 async def handle_new_account_lubu_close(
     page,
     stop_event,
-    frame_gray: np.ndarray,
+    frame_gray: MatLike,
     *,
-    template: np.ndarray,
+    template: MatLike,
     find_template_fn=find_template,
     capture_page_bgr_fn=capture_page_bgr,
     to_grayscale_fn=_to_grayscale,

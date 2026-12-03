@@ -1,9 +1,9 @@
 """Map blocker detection and cleanup."""
+from __future__ import annotations
 
 from pathlib import Path
-from typing import Optional
 
-import numpy as np
+from cv2.typing import MatLike
 
 from hauntedroom.core.template_matching import resolve_blocker_click
 
@@ -13,10 +13,10 @@ MAP_BLOCKER_THRESHOLD = 0.90
 
 
 def find_map_blocker(
-    frame_gray: np.ndarray,
-    blocker_templates: tuple[tuple[Path, np.ndarray], ...],
+    frame_gray: MatLike,
+    blocker_templates: tuple[tuple[Path, MatLike], ...],
     find_template_fn,
-) -> Optional[tuple[int, int, float, Path]]:
+) -> tuple[int, int, float, Path] | None:
     for blocker_path, blocker_template in blocker_templates:
         x, y, score = find_template_fn(
             frame_gray,
@@ -31,7 +31,7 @@ def find_map_blocker(
 
 async def handle_map_blocker(
     context: MapBlockerContext,
-    frame_gray: np.ndarray,
+    frame_gray: MatLike,
 ) -> MapLifecycleStep:
     blocker_match = find_map_blocker(
         frame_gray,

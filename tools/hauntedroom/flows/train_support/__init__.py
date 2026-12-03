@@ -48,7 +48,6 @@ from hauntedroom.flows.train_support.common import (
     is_train_screen,
     train_is_available,
 )
-from hauntedroom.flows.train_support.train_end import TrainEndLifecycle
 from hauntedroom.flows.train_support.entry import (
     check_and_click_train_start,
     start_train_battle,
@@ -67,6 +66,7 @@ from hauntedroom.flows.train_support.pet_and_ad import (
     wait_and_dismiss_level_spin,
     wait_for_match_start,
 )
+from hauntedroom.flows.train_support.train_end import TrainEndLifecycle
 
 __all__ = [
     "EXIT_CLICK_TEMPLATE_PATH",

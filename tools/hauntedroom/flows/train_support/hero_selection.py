@@ -1,7 +1,7 @@
 """Train hero card selection phase (5 rounds of choosing 2 cards)."""
+from __future__ import annotations
 
 import asyncio
-from typing import Optional
 
 from hauntedroom.core.mouse import click_and_wait
 from hauntedroom.core.runtime import flow_checkpoint, flow_time, wait_for_flow_timeout
@@ -17,14 +17,14 @@ from hauntedroom.flows.train_support.common import (
 
 async def select_train_heroes(
     page,
-    stop_event: Optional[asyncio.Event] = None,
+    stop_event: asyncio.Event | None = None,
     *,
     rounds: int = TRAIN_SELECTION_ROUNDS,
     timeout_ms: int = TRAIN_SELECTION_TIMEOUT_MS,
     poll_ms: int = TRAIN_SELECTION_POLL_MS,
     settle_ms: int = TRAIN_SELECTION_SETTLE_MS,
     raise_on_timeout: bool = True,
-    matcher: Optional[TrainHeroMatcher] = None,
+    matcher: TrainHeroMatcher | None = None,
 ) -> bool:
     """Select 2 cards per round for the specified number of selection rounds (default 5)."""
     if matcher is None:

@@ -1,9 +1,8 @@
 """Visual queries for boss-specific action controls."""
-
-from typing import Optional
+from __future__ import annotations
 
 import cv2
-import numpy as np
+from cv2.typing import MatLike
 
 from hauntedroom.core.template_matching import find_template
 from hauntedroom.core.vision import (
@@ -36,7 +35,7 @@ SPELL_READY_GLOW_PATTERN = ColorComponentPattern(
 )
 
 
-def boss_spell_is_ready(frame_bgr: np.ndarray) -> bool:
+def boss_spell_is_ready(frame_bgr: MatLike) -> bool:
     """Return whether the fixed boss-spell slot has its ready glow."""
     return region_has_color_component(
         frame_bgr,
@@ -46,8 +45,8 @@ def boss_spell_is_ready(frame_bgr: np.ndarray) -> bool:
 
 
 def find_ready_boss_pet(
-    frame_bgr: np.ndarray,
-) -> Optional[ColorComponentMatch]:
+    frame_bgr: MatLike,
+) -> ColorComponentMatch | None:
     """Return the ready energy bar for the final-boss pet, when present."""
     return find_color_component(
         frame_bgr,
@@ -57,10 +56,10 @@ def find_ready_boss_pet(
 
 
 def find_active_pet_summon(
-    frame_bgr: np.ndarray,
-    active_reference_bgr: np.ndarray,
+    frame_bgr: MatLike,
+    active_reference_bgr: MatLike,
     template_name: str,
-) -> Optional[tuple[int, int, float]]:
+) -> tuple[int, int, float] | None:
     """Locate the active summon control in an opened pet popup."""
     if (
         frame_bgr.ndim != 3

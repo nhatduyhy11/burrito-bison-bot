@@ -1,13 +1,13 @@
 """Detect the current Haunted Room screen from stable visual anchors."""
+from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import Enum
 from functools import lru_cache
 from pathlib import Path
-from typing import Optional
 
 import cv2
-import numpy as np
+from cv2.typing import MatLike
 
 from hauntedroom.core.runtime import save_fallback_screenshot
 from hauntedroom.core.template_matching import find_template, load_template
@@ -16,7 +16,6 @@ from hauntedroom.core.vision import capture_page_bgr
 from hauntedroom.flows.automap_support.vision.boss_progress import (
     find_boss_progress_anchor,
 )
-
 
 SCREEN_TEMPLATE_DIR = Path(__file__).resolve().parents[1] / "rooms" / "screen_detect"
 SCREEN_TEMPLATE_THRESHOLD = 0.85
@@ -83,7 +82,7 @@ SCREEN_TEMPLATE_SPECS = (
 
 
 @lru_cache(maxsize=1)
-def _load_screen_templates() -> tuple[tuple[ScreenTemplateSpec, np.ndarray], ...]:
+def _load_screen_templates() -> tuple[tuple[ScreenTemplateSpec, MatLike], ...]:
     return tuple(
         (spec, load_template(SCREEN_TEMPLATE_DIR / spec.filename))
         for spec in SCREEN_TEMPLATE_SPECS
@@ -91,9 +90,9 @@ def _load_screen_templates() -> tuple[tuple[ScreenTemplateSpec, np.ndarray], ...
 
 
 def _absolute_search_region(
-    frame: np.ndarray,
+    frame: MatLike,
     relative_region: tuple[int, int, int, int],
-) -> Optional[tuple[int, int, int, int]]:
+) -> tuple[int, int, int, int] | None:
     """Translate a game-relative anchor region into screenshot coordinates."""
     height, width = frame.shape[:2]
     content_left = max((width - GAME_CONTENT_WIDTH) // 2, 0)
@@ -109,8 +108,8 @@ def _absolute_search_region(
 
 
 def find_new_account_action_click(
-    frame_bgr: np.ndarray,
-) -> Optional[tuple[int, int]]:
+    frame_bgr: MatLike,
+) -> tuple[int, int] | None:
     """Find either fixed bottom action used by the new-account screens."""
     if frame_bgr.ndim != 3 or frame_bgr.shape[:2] != (720, 640):
         return None
@@ -155,7 +154,7 @@ def find_new_account_action_click(
     return None
 
 
-def detect_screen(frame_bgr: np.ndarray) -> ScreenName:
+def detect_screen(frame_bgr: MatLike) -> ScreenName:
     """Return the screen whose unique anchor best matches the current frame."""
     if frame_bgr.size == 0 or frame_bgr.ndim != 3 or frame_bgr.shape[2] != 3:
         return ScreenName.UNKNOWN
@@ -187,9 +186,8 @@ def detect_screen(frame_bgr: np.ndarray) -> ScreenName:
             best_screen = spec.screen
             best_score = score
 
-    if best_screen is ScreenName.UNKNOWN:
-        if find_new_account_action_click(frame_bgr) is not None:
-            return ScreenName.NEW_ACCOUNT
+    if best_screen is ScreenName.UNKNOWN and find_new_account_action_click(frame_bgr) is not None:
+        return ScreenName.NEW_ACCOUNT
 
     return best_screen
 

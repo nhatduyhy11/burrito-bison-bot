@@ -1,10 +1,11 @@
 """Visual queries for hero level-up cards, without selection policy."""
+from __future__ import annotations
 
 from pathlib import Path
-from typing import Optional
 
 import cv2
 import numpy as np
+from cv2.typing import MatLike
 
 from hauntedroom.core.template_matching import (
     find_template,
@@ -65,12 +66,12 @@ HERO_LEVELUP_TEMPLATE_DIR = (
 HERO_LEVELUP_TEMPLATE_PATHS = tuple(
     sorted(HERO_LEVELUP_TEMPLATE_DIR.glob("*.png"))
 )
-HeroLevelupFrame = tuple[np.ndarray, np.ndarray]
+HeroLevelupFrame = tuple[MatLike, MatLike]
 HeroOption = tuple[int, int, str]
 HeroTemplateMatch = tuple[int, int, float]
 
 
-def hero_levelup_price_is_available(image: np.ndarray) -> bool:
+def hero_levelup_price_is_available(image: MatLike) -> bool:
     """Return whether the fixed hero level-up price region is white."""
     return region_has_enough_white(
         image,
@@ -83,12 +84,12 @@ def hero_levelup_price_is_available(image: np.ndarray) -> bool:
 
 def load_hero_levelup_templates(
     template_paths: tuple[Path, ...] = HERO_LEVELUP_TEMPLATE_PATHS,
-) -> dict[Path, np.ndarray]:
+) -> dict[Path, MatLike]:
     """Load hero templates once for a newly constructed flow."""
     return {path: load_template(path) for path in template_paths}
 
 
-def find_hero_option_centers(frame_bgr: np.ndarray) -> list[tuple[int, int]]:
+def find_hero_option_centers(frame_bgr: MatLike) -> list[tuple[int, int]]:
     """Find visible 1/2/3-card layouts from their saturated bottom panels."""
     if frame_bgr.ndim != 3 or frame_bgr.shape[2] != 3:
         return []
@@ -108,7 +109,7 @@ def find_hero_option_centers(frame_bgr: np.ndarray) -> list[tuple[int, int]]:
     # Text/effects can cut a very narrow vertical gap through an otherwise
     # solid card panel. Bridge those gaps while preserving inter-card spacing.
     inactive = ~active_columns
-    gap_start: Optional[int] = None
+    gap_start: int | None = None
     for x, is_inactive in enumerate(np.append(inactive, False)):
         if is_inactive and gap_start is None:
             gap_start = x
@@ -119,7 +120,7 @@ def find_hero_option_centers(frame_bgr: np.ndarray) -> list[tuple[int, int]]:
             gap_start = None
 
     runs: list[tuple[int, int]] = []
-    run_start: Optional[int] = None
+    run_start: int | None = None
     for x, active in enumerate(np.append(active_columns, False)):
         if active and run_start is None:
             run_start = x
@@ -133,9 +134,9 @@ def find_hero_option_centers(frame_bgr: np.ndarray) -> list[tuple[int, int]]:
 
 
 def _hero_option_median_hue(
-    frame_bgr: np.ndarray,
+    frame_bgr: MatLike,
     center: tuple[int, int],
-) -> Optional[float]:
+) -> float | None:
     """Read a card's hue from the stable solid strip on its lower-right edge."""
     if frame_bgr.ndim != 3 or frame_bgr.shape[2] != 3:
         return None
@@ -157,11 +158,11 @@ def _hero_option_median_hue(
     hues = hsv[:, :, 0][colored]
     if hues.size == 0:
         return None
-    return float(np.median(hues))
+    return float(np.median(hues.astype(np.float64)))
 
 
 def hero_option_is_purple(
-    frame_bgr: np.ndarray,
+    frame_bgr: MatLike,
     center: tuple[int, int],
 ) -> bool:
     """Return whether a hero option has a purple panel."""
@@ -172,7 +173,7 @@ def hero_option_is_purple(
 
 
 def hero_option_is_yellow(
-    frame_bgr: np.ndarray,
+    frame_bgr: MatLike,
     center: tuple[int, int],
 ) -> bool:
     """Return whether a hero option has a yellow panel."""
@@ -183,7 +184,7 @@ def hero_option_is_yellow(
 
 
 def hero_option_color(
-    frame_bgr: np.ndarray,
+    frame_bgr: MatLike,
     center: tuple[int, int],
 ) -> str:
     """Classify a detected card panel without ranking the colors."""
@@ -195,8 +196,8 @@ def hero_option_color(
 
 
 def find_hero_ascend_options(
-    frame_gray: np.ndarray,
-    template: np.ndarray,
+    frame_gray: MatLike,
+    template: MatLike,
     threshold: float = HERO_ASCEND_TEMPLATE_THRESHOLD,
 ) -> list[tuple[int, int, float]]:
     """Return all ascend-card centers found from their stable cyan corner."""
@@ -221,8 +222,8 @@ def find_hero_ascend_options(
 
 
 def prepare_hero_levelup_frame(
-    frame_bgr: np.ndarray,
-) -> Optional[HeroLevelupFrame]:
+    frame_bgr: MatLike,
+) -> HeroLevelupFrame | None:
     """Validate and grayscale one captured picker frame."""
     if frame_bgr.ndim != 3 or frame_bgr.shape[2] != 3:
         return None
@@ -231,7 +232,7 @@ def prepare_hero_levelup_frame(
 
 def find_hero_ascend_matches(
     frame: HeroLevelupFrame,
-    template: np.ndarray,
+    template: MatLike,
     threshold: float = HERO_LEVELUP_TEMPLATE_THRESHOLD,
 ) -> list[HeroTemplateMatch]:
     """Answer whether the prepared frame contains ascend cards."""
@@ -246,9 +247,9 @@ def find_hero_ascend_matches(
 def find_hero_template_match(
     frame: HeroLevelupFrame,
     template_path: Path,
-    template: np.ndarray,
+    template: MatLike,
     threshold: float = HERO_LEVELUP_TEMPLATE_THRESHOLD,
-) -> Optional[HeroTemplateMatch]:
+) -> HeroTemplateMatch | None:
     """Confirm one named template requested by the action."""
     _frame_bgr, frame_gray = frame
     x, local_y, score = find_template(

@@ -1,16 +1,17 @@
 """Visual queries for the diamond collection flow."""
+from __future__ import annotations
 
 from pathlib import Path
-from typing import Literal, Optional
+from typing import Literal
 
 import cv2
 import numpy as np
+from cv2.typing import MatLike
 
 from hauntedroom.core.template_matching import (
     TemplateMatch,
     find_template_in_region,
 )
-
 
 ROOMS_DIR = Path(__file__).resolve().parents[2] / "rooms"
 DIAMOND_CLOSE_TEMPLATE_PATH = ROOMS_DIR / "blocker" / "lubu_close.png"
@@ -50,7 +51,7 @@ CONTENT_MARK_BOTTOM_LEFT_PADDING = 3
 
 
 def _find_notification_marks(
-    frame_bgr: np.ndarray,
+    frame_bgr: MatLike,
     region: tuple[int, int, int, int],
     click_position: Literal["center", "bottom_left"] = "center",
     bottom_left_padding: int = 0,
@@ -110,7 +111,7 @@ def _find_notification_marks(
     return sorted(matches, key=lambda match: (match[1], match[0]))
 
 
-def find_diamond_tabs(frame_bgr: np.ndarray) -> list[tuple[int, int, int]]:
+def find_diamond_tabs(frame_bgr: MatLike) -> list[tuple[int, int, int]]:
     """Return marked collection tabs from left to right."""
     matches = []
     for tab_index, (region, click_position) in enumerate(DIAMOND_TAB_SPECS):
@@ -120,8 +121,8 @@ def find_diamond_tabs(frame_bgr: np.ndarray) -> list[tuple[int, int, int]]:
 
 
 def find_diamond_content_mark(
-    frame_bgr: np.ndarray,
-) -> Optional[tuple[int, int]]:
+    frame_bgr: MatLike,
+) -> tuple[int, int] | None:
     """Return a card click below-left of the first visible notification."""
     matches = _find_notification_marks(
         frame_bgr,
@@ -133,9 +134,9 @@ def find_diamond_content_mark(
 
 
 def find_diamond_popup_reward(
-    frame_gray: np.ndarray,
-    reward_template: np.ndarray,
-) -> Optional[TemplateMatch]:
+    frame_gray: MatLike,
+    reward_template: MatLike,
+) -> TemplateMatch | None:
     """Find the popup reward by its combined diamond and notification image."""
     if frame_gray.ndim != 2 or frame_gray.shape != (720, 640):
         return None
@@ -150,9 +151,9 @@ def find_diamond_popup_reward(
 
 
 def find_diamond_popup_close(
-    frame_gray: np.ndarray,
-    close_template: np.ndarray,
-) -> Optional[TemplateMatch]:
+    frame_gray: MatLike,
+    close_template: MatLike,
+) -> TemplateMatch | None:
     """Find only the foreground popup close, excluding the dimmed close behind it."""
     if frame_gray.ndim != 2 or frame_gray.shape != (720, 640):
         return None

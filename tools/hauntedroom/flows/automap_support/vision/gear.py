@@ -1,9 +1,9 @@
 """Visual detectors for initial gear deployment."""
-
-from typing import Optional
+from __future__ import annotations
 
 import cv2
 import numpy as np
+from cv2.typing import MatLike
 
 # Coordinates are calibrated for the fixed 640x720 Playwright viewport.
 GEAR_AVAILABLE_REGION = (130, 620, 200, 700)
@@ -44,11 +44,11 @@ DOOR_HP_CLOSE_KERNEL = (7, 3)
 GEAR_DROP_OFFSET_FROM_HP = (35, -45)
 
 
-def _valid_color_frame(frame_bgr: np.ndarray) -> bool:
+def _valid_color_frame(frame_bgr: MatLike) -> bool:
     return frame_bgr.ndim == 3 and frame_bgr.shape[2] == 3
 
 
-def find_gear_button(frame_bgr: np.ndarray) -> Optional[tuple[int, int]]:
+def find_gear_button(frame_bgr: MatLike) -> tuple[int, int] | None:
     """Return the gear button center when its large green plus is visible."""
     if not _valid_color_frame(frame_bgr):
         return None
@@ -82,7 +82,7 @@ def find_gear_button(frame_bgr: np.ndarray) -> Optional[tuple[int, int]]:
     return round(plus_x + offset_x), round(plus_y + offset_y)
 
 
-def _has_gear_menu_warning_stripes(frame_bgr: np.ndarray) -> bool:
+def _has_gear_menu_warning_stripes(frame_bgr: MatLike) -> bool:
     """Detect the three diagonal yellow stripes on the popup's left rail."""
     x1, y1, x2, y2 = GEAR_MENU_STRIPE_REGION
     height, width = frame_bgr.shape[:2]
@@ -127,7 +127,7 @@ def _has_gear_menu_warning_stripes(frame_bgr: np.ndarray) -> bool:
     return matching_components >= GEAR_MENU_STRIPE_REQUIRED_COMPONENTS
 
 
-def gear_menu_is_open(frame_bgr: np.ndarray) -> bool:
+def gear_menu_is_open(frame_bgr: MatLike) -> bool:
     """Recognize the metal panel and its diagonal warning stripes."""
     if not _valid_color_frame(frame_bgr):
         return False
@@ -153,8 +153,8 @@ def gear_menu_is_open(frame_bgr: np.ndarray) -> bool:
 
 
 def find_gear_drop_position(
-    frame_bgr: np.ndarray,
-) -> Optional[tuple[int, int]]:
+    frame_bgr: MatLike,
+) -> tuple[int, int] | None:
     """Derive the gear target from the fixed door HP strip."""
     if not _valid_color_frame(frame_bgr):
         return None

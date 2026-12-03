@@ -3,13 +3,14 @@
 Dependency direction: ``template_detection`` may import this module; this
 module must not import ``template_detection`` or browser/runtime concerns.
 """
+from __future__ import annotations
 
 from pathlib import Path
-from typing import Literal, Optional
+from typing import Literal
 
 import cv2
 import numpy as np
-
+from cv2.typing import MatLike
 
 DEFAULT_TEMPLATE_THRESHOLD = 0.9
 TEMPLATE_SCALES = (1.0, 0.67)
@@ -38,14 +39,14 @@ def resolve_blocker_click(template_name: str, x: int, y: int) -> tuple[int, int]
     return FIXED_BLOCKER_CLICKS.get(template_name, (x, y))
 
 
-def load_template(path: Path) -> np.ndarray:
+def load_template(path: Path) -> MatLike:
     template = cv2.imread(str(path), cv2.IMREAD_GRAYSCALE)
     if template is None:
         raise ValueError(f"OpenCV could not read template: {path}")
     return template
 
 
-def load_bgr_reference(path: Path) -> np.ndarray:
+def load_bgr_reference(path: Path) -> MatLike:
     """Load a color reference used by image detectors."""
     reference = cv2.imread(str(path), cv2.IMREAD_COLOR)
     if reference is None:
@@ -54,12 +55,12 @@ def load_bgr_reference(path: Path) -> np.ndarray:
 
 
 def find_template(
-    screenshot: np.ndarray,
-    template: np.ndarray,
+    screenshot: MatLike,
+    template: MatLike,
     template_name: str,
     click_position: ClickPosition = "center",
     scales: tuple[float, ...] = TEMPLATE_SCALES,
-    region: Optional[Region] = None,
+    region: Region | None = None,
 ) -> TemplateMatch:
     """Return the best match using absolute screenshot coordinates.
 
@@ -143,14 +144,14 @@ def find_template(
 
 
 def find_template_in_region(
-    screenshot: np.ndarray,
-    template: np.ndarray,
+    screenshot: MatLike,
+    template: MatLike,
     template_name: str,
     region: Region,
     threshold: float = DEFAULT_TEMPLATE_THRESHOLD,
     click_position: ClickPosition = "center",
     scales: tuple[float, ...] = TEMPLATE_SCALES,
-) -> Optional[TemplateMatch]:
+) -> TemplateMatch | None:
     """Return an above-threshold match restricted to a screenshot region."""
     match = find_template(
         screenshot,
@@ -164,8 +165,8 @@ def find_template_in_region(
 
 
 def find_template_matches(
-    screenshot: np.ndarray,
-    template: np.ndarray,
+    screenshot: MatLike,
+    template: MatLike,
     template_name: str,
     threshold: float = DEFAULT_TEMPLATE_THRESHOLD,
     scales: tuple[float, ...] = TEMPLATE_SCALES,

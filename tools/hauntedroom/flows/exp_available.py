@@ -1,15 +1,15 @@
 """Click all visible EXP upgrade badges until none remain."""
+from __future__ import annotations
 
 import asyncio
-from typing import Optional
 
 import cv2
 import numpy as np
+from cv2.typing import MatLike
 
 from hauntedroom.core.mouse import click_and_wait
 from hauntedroom.core.runtime import flow_checkpoint
 from hauntedroom.core.vision import capture_page_bgr
-
 
 EXP_AVAILABLE_SEARCH_REGION = (128, 140, 485, 570)
 EXP_AVAILABLE_HUE_MIN = 10
@@ -24,7 +24,7 @@ EXP_AVAILABLE_CORE_MIN_FILL_RATIO = 0.70
 EXP_CLICK_SETTLE_MS = 800
 
 
-def find_exp_available_matches(frame_bgr: np.ndarray) -> list[tuple[int, int]]:
+def find_exp_available_matches(frame_bgr: MatLike) -> list[tuple[int, int]]:
     """Return EXP badge click points ordered top-to-bottom, left-to-right."""
     if frame_bgr.ndim != 3 or frame_bgr.shape[:2] != (720, 640):
         return []
@@ -95,7 +95,7 @@ def find_exp_available_matches(frame_bgr: np.ndarray) -> list[tuple[int, int]]:
 
 async def run_exp_available_flow(
     page,
-    stop_event: Optional[asyncio.Event] = None,
+    stop_event: asyncio.Event | None = None,
     delay_ms: int = EXP_CLICK_SETTLE_MS,
 ) -> bool:
     click_count = 0

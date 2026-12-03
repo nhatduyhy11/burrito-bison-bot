@@ -1,12 +1,14 @@
-import asyncio
-from typing import Awaitable, Callable, Optional
+from __future__ import annotations
 
-from playwright.async_api import Error as PlaywrightError
+import asyncio
+from collections.abc import Awaitable
+from typing import Callable
+
 from playwright.async_api import BrowserContext, Page
+from playwright.async_api import Error as PlaywrightError
 from playwright.async_api import TimeoutError as PlaywrightTimeoutError
 
 from hauntedroom.core.terminal import ORANGE, colorize
-
 
 NAVIGATION_ATTEMPTS = 3
 NAVIGATION_TIMEOUT_MS = 15_000
@@ -22,7 +24,7 @@ async def navigate_to_game(
     attempts: int = NAVIGATION_ATTEMPTS,
     timeout_ms: float = NAVIGATION_TIMEOUT_MS,
     retry_delay_seconds: float = NAVIGATION_RETRY_DELAY_SECONDS,
-    prepare_page: Optional[PageInitializer] = None,
+    prepare_page: PageInitializer | None = None,
 ) -> Page:
     """Navigate through transient hangs seen after quickly restarting Chrome."""
     if attempts < 1:
@@ -60,3 +62,5 @@ async def navigate_to_game(
             page = replacement_page
             if prepare_page is not None:
                 await prepare_page(page)
+
+    raise RuntimeError("Navigation attempts exhausted")

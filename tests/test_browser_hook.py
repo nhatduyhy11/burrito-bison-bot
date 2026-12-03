@@ -4,6 +4,7 @@ from pathlib import Path
 from unittest import IsolatedAsyncioTestCase
 from unittest.mock import AsyncMock, Mock
 
+from playwright.async_api import Error as PlaywrightError
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT / "tools"))
@@ -65,7 +66,7 @@ class BrowserHookTest(IsolatedAsyncioTestCase):
         from hauntedroom.core.browser_hook import reinject_hotkey_listener
 
         page = Mock()
-        broken = Mock(evaluate=AsyncMock(side_effect=RuntimeError("detached")))
+        broken = Mock(evaluate=AsyncMock(side_effect=PlaywrightError("detached")))
         healthy = Mock(evaluate=AsyncMock())
         page.frames = [broken, healthy]
         await reinject_hotkey_listener(page)

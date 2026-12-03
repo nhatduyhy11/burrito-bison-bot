@@ -1,15 +1,15 @@
 """Break through every eligible hero until the next hero is ineligible."""
+from __future__ import annotations
 
 import asyncio
-from typing import Optional
 
 import cv2
 import numpy as np
+from cv2.typing import MatLike
 
 from hauntedroom.core.mouse import click_and_wait
 from hauntedroom.core.runtime import flow_checkpoint
 from hauntedroom.core.vision import capture_page_bgr
-
 
 # The button is inside this popup-only region. The button remains yellow after
 # completion, so availability additionally requires its small red "!" mark.
@@ -35,8 +35,8 @@ HERO_CHANGE_SETTLE_MS = 2000
 
 
 def find_breakthrough_available(
-    frame_bgr: np.ndarray,
-) -> Optional[tuple[int, int]]:
+    frame_bgr: MatLike,
+) -> tuple[int, int] | None:
     """Return the yellow button only when its red availability mark is shown."""
     if frame_bgr.ndim != 3 or frame_bgr.shape[:2] != (720, 640):
         return None
@@ -74,7 +74,7 @@ def find_breakthrough_available(
 
 async def run_hero_up_available_flow(
     page,
-    stop_event: Optional[asyncio.Event] = None,
+    stop_event: asyncio.Event | None = None,
     breakthrough_repeat_delay_ms: int = BREAKTHROUGH_REPEAT_DELAY_MS,
     breakthrough_recheck_delay_ms: int = BREAKTHROUGH_RECHECK_DELAY_MS,
     hero_change_delay_ms: int = HERO_CHANGE_SETTLE_MS,

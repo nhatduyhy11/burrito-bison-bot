@@ -5,9 +5,11 @@
 2. EXIT_IMMEDIATELY: Enter train -> 5 hero selections -> wait match start -> exit immediately.
 3. PET_AND_AD: Enter train -> 5 hero selections -> wait match start -> active pet + summon + wait spin -> exit.
 """
+from __future__ import annotations
 
 import asyncio
-from typing import Awaitable, Callable, Optional, Union
+from collections.abc import Awaitable
+from typing import Callable
 
 from hauntedroom.core.terminal import BLUE, colorize
 from hauntedroom.flows.train_support.common import TrainCycleResult, TrainMode
@@ -25,8 +27,8 @@ from hauntedroom.flows.train_support.hero_selection import select_train_heroes
 
 
 def _normalize_mode(
-    mode: Union[TrainMode, str, None],
-    pet_and_ad: Optional[bool] = None,
+    mode: TrainMode | str | None,
+    pet_and_ad: bool | None = None,
 ) -> TrainMode:
     """Normalize input parameters into a TrainMode enum value."""
     if pet_and_ad is not None:
@@ -49,14 +51,14 @@ def _normalize_mode(
 
 async def run_train_flow(
     page,
-    automap_flow: Optional[Callable[..., Awaitable[bool]]] = None,
-    stop_event: Optional[asyncio.Event] = None,
+    automap_flow: Callable[..., Awaitable[bool]] | None = None,
+    stop_event: asyncio.Event | None = None,
     debug: bool = False,
     *,
-    run_state: Optional[object] = None,
-    mode: Union[TrainMode, str] = TrainMode.NORMAL,
-    loop: Optional[bool] = None,
-    pet_and_ad: Optional[bool] = None,
+    run_state: object | None = None,
+    mode: TrainMode | str = TrainMode.NORMAL,
+    loop: bool | None = None,
+    pet_and_ad: bool | None = None,
 ) -> bool:
     """Run train flow in one of 3 modes:
 
@@ -72,11 +74,10 @@ async def run_train_flow(
     """
     selected_mode = _normalize_mode(mode, pet_and_ad)
 
-    if selected_mode is TrainMode.NORMAL and automap_flow is None:
-        raise ValueError("automap_flow is required for normal train mode")
-
     # 1. Mode: NORMAL (full normal train flow)
     if selected_mode is TrainMode.NORMAL:
+        if automap_flow is None:
+            raise ValueError("automap_flow is required for normal train mode")
         if loop is True:
             return await run_normal_train_loop(
                 page,
@@ -105,7 +106,7 @@ async def run_train_flow(
 
     # 2 & 3. Modes: EXIT_IMMEDIATELY / PET_AND_AD
     is_pet_mode = (selected_mode is TrainMode.PET_AND_AD)
-    is_loop = False if loop is False else True  # Default to looping for ad-exit flows unless loop=False
+    is_loop = loop is not False  # Default to looping for ad-exit flows unless loop=False
 
     if is_loop:
         return await run_train_ad_exit_loop(
@@ -125,9 +126,9 @@ async def run_train_flow(
 async def run_normal_train_loop(
     page,
     automap_flow: Callable[..., Awaitable[bool]],
-    stop_event: Optional[asyncio.Event] = None,
+    stop_event: asyncio.Event | None = None,
     debug: bool = False,
-    run_state: Optional[object] = None,
+    run_state: object | None = None,
 ) -> bool:
     """Run normal train cycles back to back until stopped.
 
@@ -166,7 +167,7 @@ async def run_normal_train_loop(
 
 async def run_train_ad_exit_flow(
     page,
-    stop_event: Optional[asyncio.Event] = None,
+    stop_event: asyncio.Event | None = None,
     debug: bool = False,
     *,
     pet_and_ad: bool = True,

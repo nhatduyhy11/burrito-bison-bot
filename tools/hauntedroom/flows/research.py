@@ -1,6 +1,7 @@
+from __future__ import annotations
+
 import asyncio
 from pathlib import Path
-from typing import Optional
 
 from hauntedroom.core.mouse import bot_click
 from hauntedroom.core.runtime import wait_with_countdown
@@ -9,7 +10,6 @@ from hauntedroom.core.template_matching import (
     load_template,
 )
 from hauntedroom.core.vision import capture_page_grayscale
-
 
 MISC_TEMPLATE_DIR = Path(__file__).resolve().parents[2] / "rooms" / "misc"
 RESEARCH_AVAILABLE_TEMPLATE_PATH = MISC_TEMPLATE_DIR / "research_available.png"
@@ -27,7 +27,7 @@ RESEARCH_ACTIVE_CLICK_OFFSET = (-40, 5)
 
 async def run_research_flow(
     page,
-    stop_event: Optional[asyncio.Event] = None,
+    stop_event: asyncio.Event | None = None,
     available_template_path: Path = RESEARCH_AVAILABLE_TEMPLATE_PATH,
     active_template_path: Path = RESEARCH_ACTIVE_TEMPLATE_PATH,
     threshold: float = RESEARCH_TEMPLATE_THRESHOLD,

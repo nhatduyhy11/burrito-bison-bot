@@ -1,9 +1,9 @@
 """Visual queries for boss HP bars."""
-
-from typing import Optional
+from __future__ import annotations
 
 import cv2
 import numpy as np
+from cv2.typing import MatLike
 
 from hauntedroom.core.template_matching import find_template
 
@@ -31,7 +31,7 @@ BOSS_HP_GEOMETRY_MAX_HEIGHT = 22
 BOSS_HP_GEOMETRY_MIN_AREA = 250
 
 
-def _vertical_edge_signature(image: np.ndarray) -> np.ndarray:
+def _vertical_edge_signature(image: MatLike) -> MatLike:
     """Describe narrow vertical stripes without depending on their color."""
     return cv2.convertScaleAbs(
         cv2.Sobel(image, cv2.CV_16S, 1, 0, ksize=3)
@@ -39,8 +39,8 @@ def _vertical_edge_signature(image: np.ndarray) -> np.ndarray:
 
 
 def _has_full_width_hp_signature(
-    search_signature: np.ndarray,
-    template_signature: np.ndarray,
+    search_signature: MatLike,
+    template_signature: MatLike,
     center_x: int,
     center_y: int,
 ) -> bool:
@@ -75,7 +75,7 @@ def _has_full_width_hp_signature(
 
 
 def _has_hp_geometry_signature(
-    frame_gray: np.ndarray,
+    frame_gray: MatLike,
     center_x: int,
     center_y: int,
     template_width: int,
@@ -126,11 +126,11 @@ def _has_hp_geometry_signature(
 
 
 def find_boss_health_bar(
-    frame_gray: np.ndarray,
-    template: np.ndarray,
+    frame_gray: MatLike,
+    template: MatLike,
     region: tuple[int, int, int, int] = BOSS_HP_SEARCH_REGION,
     threshold: float = BOSS_HP_TEMPLATE_THRESHOLD,
-) -> Optional[tuple[int, int, float]]:
+) -> tuple[int, int, float] | None:
     """Find a complete, fixed-width boss HP bar in the upper battlefield."""
     if frame_gray.ndim != 2 or template.ndim != 2:
         return None

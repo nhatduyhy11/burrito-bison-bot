@@ -5,9 +5,9 @@ from __future__ import annotations
 from dataclasses import dataclass
 from enum import Enum, auto
 from pathlib import Path
-from typing import Callable, Optional
+from typing import Callable
 
-import numpy as np
+from cv2.typing import MatLike
 
 
 class MapLifecycleStep(Enum):
@@ -26,7 +26,7 @@ class MapEndOutcome:
 class MapOutcome:
     completed: bool
     win_recorded: bool
-    total_win: Optional[int]
+    total_win: int | None
     first_win_done: bool
 
 
@@ -73,11 +73,11 @@ class MapRunState:
 class FirstWinContext:
     page: object
     stop_event: object
-    daily_first_win_header_template: np.ndarray
+    daily_first_win_header_template: MatLike
     daily_first_win_header_template_path: Path
-    daily_first_win_checkbox_template: np.ndarray
+    daily_first_win_checkbox_template: MatLike
     daily_first_win_checkbox_template_path: Path
-    daily_first_win_checked_template: np.ndarray
+    daily_first_win_checked_template: MatLike
     daily_first_win_checked_template_path: Path
     capture_page_bgr_fn: Callable
     to_grayscale_fn: Callable
@@ -92,11 +92,11 @@ class FirstWinContext:
 class MapRewardContext:
     page: object
     stop_event: object
-    win_reward_template: np.ndarray
+    win_reward_template: MatLike
     win_reward_template_path: Path
-    reward_list_title_template: np.ndarray
+    reward_list_title_template: MatLike
     reward_list_title_template_path: Path
-    on_win: Optional[Callable[[], int]]
+    on_win: Callable[[], int] | None
     find_template_fn: Callable
     find_template_matches_fn: Callable
     click_fn: Callable
@@ -107,7 +107,7 @@ class MapRewardContext:
 class MapBlockerContext:
     page: object
     stop_event: object
-    blocker_templates: tuple[tuple[Path, np.ndarray], ...]
+    blocker_templates: tuple[tuple[Path, MatLike], ...]
     find_template_fn: Callable
     click_fn: Callable
     wait_for_flow_timeout_fn: Callable
@@ -121,7 +121,7 @@ class MapLifecycleContext:
     first_win: FirstWinContext
     reward: MapRewardContext
     blocker: MapBlockerContext
-    start_home_template: np.ndarray
+    start_home_template: MatLike
     start_home_template_path: Path
     capture_page_bgr_fn: Callable
     to_grayscale_fn: Callable

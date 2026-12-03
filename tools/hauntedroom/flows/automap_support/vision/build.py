@@ -1,9 +1,9 @@
 """Visual queries for available structure build options."""
-
-from typing import Optional
+from __future__ import annotations
 
 import cv2
 import numpy as np
+from cv2.typing import MatLike
 
 from hauntedroom.core.vision import region_has_enough_white
 
@@ -23,8 +23,8 @@ WHITE_MIN_PIXELS = 8
 
 
 def find_first_available_build_option(
-    image: np.ndarray,
-) -> Optional[tuple[int, int]]:
+    image: MatLike,
+) -> tuple[int, int] | None:
     """Return the first top-to-bottom yellow button with a white price."""
     x1, y1, x2, y2 = BUILD_BUTTON_SEARCH_REGION
     height, width = image.shape[:2]

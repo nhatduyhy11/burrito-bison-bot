@@ -5,7 +5,6 @@ from hauntedroom.runner import reload as reload_policy
 from hauntedroom.runner.commands import build_flow_commands
 from hauntedroom.screen_detect import ScreenName
 
-
 FLOW_DEFINITIONS = build_flow_commands(reload_policy, start_auto)
 
 # Only these commands remain directly startable. The original command table is

@@ -1,10 +1,11 @@
 """Visual queries for the train-mode hero picker."""
+from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Optional
 
 import cv2
 import numpy as np
+from cv2.typing import MatLike
 
 from hauntedroom.core.template_matching import find_template
 
@@ -47,7 +48,7 @@ class TrainCard:
     is_selected: bool
 
 
-def _card_color_hue(frame_hsv: np.ndarray, x: int) -> Optional[float]:
+def _card_color_hue(frame_hsv: MatLike, x: int) -> float | None:
     edge = frame_hsv[
         TRAIN_EDGE_TOP:TRAIN_EDGE_BOTTOM,
         x + TRAIN_EDGE_LEFT_OFFSET:x + TRAIN_EDGE_RIGHT_OFFSET,
@@ -56,10 +57,10 @@ def _card_color_hue(frame_hsv: np.ndarray, x: int) -> Optional[float]:
     hues = edge[:, :, 0][colored]
     if hues.size < TRAIN_CARD_MIN_COLORED_PIXELS:
         return None
-    return float(np.median(hues))
+    return float(np.median(hues.astype(np.float64)))
 
 
-def _card_is_selected(frame_hsv: np.ndarray, x: int) -> bool:
+def _card_is_selected(frame_hsv: MatLike, x: int) -> bool:
     corner = frame_hsv[
         TRAIN_CORNER_TOP:TRAIN_CORNER_BOTTOM,
         x + TRAIN_CORNER_LEFT_OFFSET:x + TRAIN_CORNER_RIGHT_OFFSET,
@@ -95,7 +96,7 @@ def _card_is_selected(frame_hsv: np.ndarray, x: int) -> bool:
     return False
 
 
-def find_train_cards(frame_bgr: np.ndarray) -> list[TrainCard]:
+def find_train_cards(frame_bgr: MatLike) -> list[TrainCard]:
     """Return the four train cards, or [] when this is not its picker."""
     if frame_bgr.ndim != 3 or frame_bgr.shape[:2] != (720, 640):
         return []
@@ -125,12 +126,12 @@ def find_train_cards(frame_bgr: np.ndarray) -> list[TrainCard]:
 
 
 def find_train_template_card(
-    frame_bgr: np.ndarray,
+    frame_bgr: MatLike,
     cards: list[TrainCard],
-    template: np.ndarray,
+    template: MatLike,
     template_name: str,
     threshold: float,
-) -> Optional[tuple[TrainCard, float]]:
+) -> tuple[TrainCard, float] | None:
     """Match one name template and map it to its nearest detected card."""
     if frame_bgr.ndim != 3 or frame_bgr.shape[2] != 3 or not cards:
         return None

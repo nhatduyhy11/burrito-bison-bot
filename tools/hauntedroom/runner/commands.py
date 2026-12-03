@@ -1,7 +1,10 @@
+from __future__ import annotations
+
 import asyncio
+from collections.abc import Awaitable
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Awaitable, Callable, Optional
+from typing import Callable, Optional, Union
 
 from hauntedroom.actions.builder import (
     build_spawn_exit_lvup_actions,
@@ -11,10 +14,9 @@ from hauntedroom.actions.models import Action
 from hauntedroom.core.runtime import FlowControl
 from hauntedroom.flows.automap_support.map.model_state import MapRunState
 
-
 FlowStarter = Callable[[object, object, bool], Awaitable[object]]
 FlowResolver = Callable[[list[Action], bool, Optional[Path]], "ResolvedFlow"]
-ControlFactory = Callable[[], object]
+ControlFactory = Callable[[], Union[asyncio.Event, FlowControl]]
 
 
 @dataclass(frozen=True)
@@ -38,7 +40,7 @@ def build_flow_commands(reload_policy, start_auto_flow) -> dict[str, FlowCommand
     def resolve_spawn_exit_lvup(
         _actions: list[Action],
         dev_reload: bool,
-        _actions_path: Optional[Path],
+        _actions_path: Path | None,
     ) -> ResolvedFlow:
         action_runner = reload_policy.get_action_runner(dev_reload)
         spawn_exit_lvup_actions = build_spawn_exit_lvup_actions()
@@ -57,7 +59,7 @@ def build_flow_commands(reload_policy, start_auto_flow) -> dict[str, FlowCommand
     def resolve_automap(
         actions: list[Action],
         dev_reload: bool,
-        _actions_path: Optional[Path],
+        _actions_path: Path | None,
     ) -> ResolvedFlow:
         automap_runtime = reload_policy.get_automap_runtime(dev_reload)
 
@@ -75,7 +77,7 @@ def build_flow_commands(reload_policy, start_auto_flow) -> dict[str, FlowCommand
     def resolve_start_auto(
         actions: list[Action],
         dev_reload: bool,
-        _actions_path: Optional[Path],
+        _actions_path: Path | None,
     ) -> ResolvedFlow:
         automap_runtime = reload_policy.get_automap_runtime(dev_reload)
         start_actions = build_start_battle_actions()
@@ -97,7 +99,7 @@ def build_flow_commands(reload_policy, start_auto_flow) -> dict[str, FlowCommand
     def resolve_train(
         actions: list[Action],
         dev_reload: bool,
-        _actions_path: Optional[Path],
+        _actions_path: Path | None,
     ) -> ResolvedFlow:
         automap_runtime = reload_policy.get_automap_runtime(dev_reload)
         train_flow = reload_policy.get_train_flow(dev_reload)
@@ -118,7 +120,7 @@ def build_flow_commands(reload_policy, start_auto_flow) -> dict[str, FlowCommand
     def resolve_train_ad_exit(
         actions: list[Action],
         dev_reload: bool,
-        _actions_path: Optional[Path],
+        _actions_path: Path | None,
     ) -> ResolvedFlow:
         train_ad_exit_flow = reload_policy.get_train_ad_exit_flow(dev_reload)
 
@@ -134,7 +136,7 @@ def build_flow_commands(reload_policy, start_auto_flow) -> dict[str, FlowCommand
     def resolve_train_exit_immediately(
         actions: list[Action],
         dev_reload: bool,
-        _actions_path: Optional[Path],
+        _actions_path: Path | None,
     ) -> ResolvedFlow:
         train_ad_exit_flow = reload_policy.get_train_ad_exit_flow(dev_reload)
 
@@ -151,7 +153,7 @@ def build_flow_commands(reload_policy, start_auto_flow) -> dict[str, FlowCommand
     def resolve_json_actions(
         actions: list[Action],
         dev_reload: bool,
-        actions_path: Optional[Path],
+        actions_path: Path | None,
     ) -> ResolvedFlow:
         if actions_path is None:
             raise ValueError("Shift+5 requires an action JSON path.")
@@ -172,7 +174,7 @@ def build_flow_commands(reload_policy, start_auto_flow) -> dict[str, FlowCommand
     def resolve_research(
         actions: list[Action],
         dev_reload: bool,
-        _actions_path: Optional[Path],
+        _actions_path: Path | None,
     ) -> ResolvedFlow:
         research_flow = reload_policy.get_research_flow(dev_reload)
 
@@ -184,7 +186,7 @@ def build_flow_commands(reload_policy, start_auto_flow) -> dict[str, FlowCommand
     def resolve_artifact(
         actions: list[Action],
         dev_reload: bool,
-        _actions_path: Optional[Path],
+        _actions_path: Path | None,
     ) -> ResolvedFlow:
         artifact_flow = reload_policy.get_artifact_flow(dev_reload)
 
@@ -196,7 +198,7 @@ def build_flow_commands(reload_policy, start_auto_flow) -> dict[str, FlowCommand
     def resolve_diamond_collection(
         actions: list[Action],
         dev_reload: bool,
-        _actions_path: Optional[Path],
+        _actions_path: Path | None,
     ) -> ResolvedFlow:
         diamond_collection_flow = reload_policy.get_diamond_collection_flow(
             dev_reload
@@ -210,7 +212,7 @@ def build_flow_commands(reload_policy, start_auto_flow) -> dict[str, FlowCommand
     def resolve_exp_available(
         actions: list[Action],
         dev_reload: bool,
-        _actions_path: Optional[Path],
+        _actions_path: Path | None,
     ) -> ResolvedFlow:
         exp_available_flow = reload_policy.get_exp_available_flow(dev_reload)
 
@@ -222,7 +224,7 @@ def build_flow_commands(reload_policy, start_auto_flow) -> dict[str, FlowCommand
     def resolve_hero_up_available(
         actions: list[Action],
         dev_reload: bool,
-        _actions_path: Optional[Path],
+        _actions_path: Path | None,
     ) -> ResolvedFlow:
         hero_up_available_flow = reload_policy.get_hero_up_available_flow(dev_reload)
 
@@ -234,7 +236,7 @@ def build_flow_commands(reload_policy, start_auto_flow) -> dict[str, FlowCommand
     def resolve_new_account(
         actions: list[Action],
         dev_reload: bool,
-        _actions_path: Optional[Path],
+        _actions_path: Path | None,
     ) -> ResolvedFlow:
         automap_runtime = reload_policy.get_automap_runtime(dev_reload)
         new_account_flow = reload_policy.get_new_account_flow(dev_reload)

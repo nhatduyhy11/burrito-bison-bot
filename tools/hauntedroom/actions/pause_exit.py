@@ -1,11 +1,11 @@
 """Language-agnostic detection for the pause popup's exit controls."""
+from __future__ import annotations
 
 import asyncio
 from pathlib import Path
-from typing import Optional
 
 import cv2
-import numpy as np
+from cv2.typing import MatLike
 
 from hauntedroom.core.mouse import bot_click
 from hauntedroom.core.runtime import (
@@ -20,7 +20,6 @@ from hauntedroom.core.vision import (
     capture_page_bgr,
 )
 from hauntedroom.vision.buttons import ButtonGeometry, find_colored_button
-
 
 PAUSE_EXIT_RED_REGION = (180, 600, 325, 665)
 PAUSE_EXIT_RED_GEOMETRY = ButtonGeometry(
@@ -64,8 +63,8 @@ MAX_MAP_EXIT_BACK_Y = 625
 
 
 def find_pause_exit_button(
-    image: np.ndarray,
-) -> Optional[ColorComponentMatch]:
+    image: MatLike,
+) -> ColorComponentMatch | None:
     """Return red exit only when its adjacent yellow button also matches."""
     red = find_colored_button(
         image,
@@ -93,8 +92,8 @@ def find_pause_exit_button(
 
 
 def find_map_exit_back_button(
-    image: np.ndarray,
-) -> Optional[ColorComponentMatch]:
+    image: MatLike,
+) -> ColorComponentMatch | None:
     """Find the complete popup button without accepting the button below it."""
     button = find_colored_button(
         image,
@@ -114,16 +113,16 @@ def find_map_exit_back_button(
 
 async def click_pause_exit(
     page,
-    retry_template: Optional[np.ndarray],
-    retry_template_name: Optional[str],
+    retry_template: MatLike | None,
+    retry_template_name: str | None,
     retry_template_threshold: float,
     retry_template_scales: tuple[float, ...],
-    retry_template_region: Optional[tuple[int, int, int, int]],
+    retry_template_region: tuple[int, int, int, int] | None,
     timeout_ms: int,
     poll_ms: int,
     delay_ms: int,
     label: str,
-    stop_event: Optional[asyncio.Event] = None,
+    stop_event: asyncio.Event | None = None,
 ) -> bool:
     """Wait for pause controls, retrying the pause trigger until they appear."""
     deadline = flow_time(stop_event) + timeout_ms / 1000
@@ -184,14 +183,14 @@ async def click_pause_exit(
 
 async def click_map_exit_back(
     page,
-    skip_if_template_path: Optional[Path],
-    templates: dict[Path, np.ndarray],
+    skip_if_template_path: Path | None,
+    templates: dict[Path, MatLike],
     threshold: float,
     timeout_ms: int,
     poll_ms: int,
     delay_ms: int,
     label: str,
-    stop_event: Optional[asyncio.Event] = None,
+    stop_event: asyncio.Event | None = None,
 ) -> bool:
     """Click the popup's yellow back button, or skip if HOME is ready."""
     deadline = flow_time(stop_event) + timeout_ms / 1000

@@ -4,13 +4,13 @@ The click_hero_select_battle action keeps lobby_map's recovery loop (popup
 tabs, blockers, re-clicking the HOME entry after an interrupted transition);
 detection delegates to the shared hauntedroom.flows.hero_select package.
 """
+from __future__ import annotations
 
 import asyncio
 from pathlib import Path
-from typing import Optional
 
 import cv2
-import numpy as np
+from cv2.typing import MatLike
 
 from hauntedroom.control_events.new_tab_blocker import close_profile_popup_tabs
 from hauntedroom.core.mouse import bot_click, click_and_wait
@@ -34,7 +34,7 @@ async def click_hero_select_battle(
     blocker_paths: tuple[Path, ...],
     header_template_path: Path,
     entry_template_path: Path,
-    templates: dict[Path, np.ndarray],
+    templates: dict[Path, MatLike],
     threshold: float,
     timeout_ms: int,
     poll_ms: int,
@@ -43,7 +43,7 @@ async def click_hero_select_battle(
     entry_click_position: ClickPosition,
     entry_template_scales: tuple[float, ...],
     label: str,
-    stop_event: Optional[asyncio.Event] = None,
+    stop_event: asyncio.Event | None = None,
 ) -> bool:
     """Clear overlays, confirm hero-select, then click its yellow button."""
     deadline = flow_time(stop_event) + timeout_ms / 1000

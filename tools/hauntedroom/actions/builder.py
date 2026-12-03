@@ -1,4 +1,5 @@
 from pathlib import Path
+
 from hauntedroom.actions.models import (
     Action,
     ClearBlockersAction,

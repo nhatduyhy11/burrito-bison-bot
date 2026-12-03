@@ -4,9 +4,10 @@ from __future__ import annotations
 
 import asyncio
 from collections.abc import Awaitable, Callable
+from typing import Any
 
 import cv2
-import numpy as np
+from cv2.typing import MatLike
 
 from hauntedroom.actions.pause_exit import find_pause_exit_button
 from hauntedroom.core.mouse import bot_click
@@ -39,6 +40,8 @@ from hauntedroom.flows.automap_support.map.model_state import (
 )
 from hauntedroom.flows.automap_support.new_account_lubu import (
     LUBU_CLOSE_TEMPLATE_NAME,
+)
+from hauntedroom.flows.automap_support.new_account_lubu import (
     handle_new_account_lubu_close as _handle_new_account_lubu_close,
 )
 from hauntedroom.flows.automap_support.templates import AutomapTemplates
@@ -68,14 +71,14 @@ from hauntedroom.flows.automap_support.vision.template_config import AutomapConf
 
 BOSS_RECHECK_INTERVAL_MS = 400
 
-SituationHandler = Callable[[np.ndarray, np.ndarray], Awaitable[bool]]
+SituationHandler = Callable[[MatLike, MatLike], Awaitable[bool]]
 
 
 async def _click(page, x: int, y: int) -> None:
     await bot_click(page, (x, y))
 
 
-def _to_grayscale(image: np.ndarray) -> np.ndarray:
+def _to_grayscale(image: MatLike) -> MatLike:
     return cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
 
 
@@ -93,7 +96,7 @@ class AutomapFlow:
         on_win: Callable[[], int] | None = None,
         *,
         battle_mode: str = "map",
-        end_lifecycle: object | None = None,
+        end_lifecycle: Any = None,
     ) -> None:
         self.page = page
         self.stop_event = stop_event
@@ -110,6 +113,8 @@ class AutomapFlow:
             ),
             None,
         )
+        # Map and train lifecycles support different handle_map_end signatures.
+        self.end_lifecycle: Any
         if end_lifecycle is not None:
             self.end_lifecycle = end_lifecycle
         elif battle_mode == "train":
@@ -137,8 +142,8 @@ class AutomapFlow:
 
     async def handle_new_account_lubu_close(
         self,
-        _frame_bgr: np.ndarray,
-        frame_gray: np.ndarray,
+        _frame_bgr: MatLike,
+        frame_gray: MatLike,
     ) -> bool:
         """Dismiss the one-time Lu Bu popup during the new-account map."""
         if (
@@ -158,7 +163,7 @@ class AutomapFlow:
             wait_for_flow_timeout_fn=wait_for_flow_timeout,
         )
 
-    async def click_level_spin_if_present(self, frame_gray: np.ndarray) -> bool:
+    async def click_level_spin_if_present(self, frame_gray: MatLike) -> bool:
         return await _click_level_spin_if_present(
             self.page,
             self.stop_event,
@@ -172,8 +177,8 @@ class AutomapFlow:
 
     async def handle_level_spin_interrupt(
         self,
-        _frame_bgr: np.ndarray,
-        frame_gray: np.ndarray,
+        _frame_bgr: MatLike,
+        frame_gray: MatLike,
     ) -> bool:
         handled = await self.click_level_spin_if_present(frame_gray)
         if handled:
@@ -182,8 +187,8 @@ class AutomapFlow:
 
     async def handle_map_end(
         self,
-        frame_bgr: np.ndarray,
-        frame_gray: np.ndarray,
+        frame_bgr: MatLike,
+        frame_gray: MatLike,
     ) -> bool:
         if self.battle_mode == "train":
             outcome = await self.end_lifecycle.handle_map_end(frame_gray, frame_bgr)
@@ -193,8 +198,8 @@ class AutomapFlow:
 
     async def hero_levelup(
         self,
-        frame_bgr: np.ndarray,
-        _frame_gray: np.ndarray,
+        frame_bgr: MatLike,
+        _frame_gray: MatLike,
     ) -> bool:
         outcome = await _handle_hero_levelup(
             self.page,
@@ -220,8 +225,8 @@ class AutomapFlow:
 
     async def handle_initial_gear(
         self,
-        frame_bgr: np.ndarray,
-        _frame_gray: np.ndarray,
+        frame_bgr: MatLike,
+        _frame_gray: MatLike,
     ) -> bool:
         """Place the first gear once, after the first stable upgrade milestone."""
         outcome = await _handle_initial_gear(
@@ -237,8 +242,8 @@ class AutomapFlow:
 
     async def handle_boss_critical(
         self,
-        frame_bgr: np.ndarray,
-        frame_gray: np.ndarray,
+        frame_bgr: MatLike,
+        frame_gray: MatLike,
     ) -> bool:
         outcome = await _handle_boss_critical(
             self.page,
@@ -268,8 +273,8 @@ class AutomapFlow:
 
     async def handle_level_up(
         self,
-        _frame_bgr: np.ndarray,
-        frame_gray: np.ndarray,
+        _frame_bgr: MatLike,
+        frame_gray: MatLike,
     ) -> bool:
         outcome = await _handle_level_up(
             self.page,
@@ -293,8 +298,8 @@ class AutomapFlow:
 
     async def handle_build_structure(
         self,
-        _frame_bgr: np.ndarray,
-        frame_gray: np.ndarray,
+        _frame_bgr: MatLike,
+        frame_gray: MatLike,
     ) -> bool:
         handled = await _handle_build_structure(
             self.page,

@@ -4,6 +4,7 @@ import time
 
 import cv2
 import numpy as np
+from cv2.typing import MatLike
 
 from hauntedroom.core.terminal import GREEN, YELLOW, colorize
 
@@ -30,7 +31,7 @@ REWARD_LIST_DISMISS_RATIO = (0.50, 0.33)
 
 
 def relative_position(
-    frame: np.ndarray,
+    frame: MatLike,
     position_ratio: tuple[float, float],
 ) -> tuple[int, int]:
     height, width = frame.shape[:2]
@@ -38,7 +39,7 @@ def relative_position(
     return round(width * x_ratio), round(height * y_ratio)
 
 
-def reward_list_popup_visible(frame_bgr: np.ndarray) -> bool:
+def reward_list_popup_visible(frame_bgr: MatLike) -> bool:
     """Detect the red reward-list panel without matching localized text."""
     if frame_bgr.ndim != 3 or frame_bgr.shape[2] != 3:
         return False
@@ -118,7 +119,7 @@ async def _wait_after_reward_click(context: MapRewardContext) -> MapLifecycleSte
 async def handle_win_reward(
     context: MapRewardContext,
     state: MapState,
-    frame_gray: np.ndarray,
+    frame_gray: MatLike,
 ) -> MapLifecycleStep:
     if state.reward_click_position is not None:
         return MapLifecycleStep.NOT_HANDLED
@@ -150,8 +151,8 @@ async def handle_win_reward(
 async def handle_reward_list(
     context: MapRewardContext,
     state: MapState,
-    frame_bgr: np.ndarray,
-    frame_gray: np.ndarray,
+    frame_bgr: MatLike,
+    frame_gray: MatLike,
 ) -> MapLifecycleStep:
     popup_visible = reward_list_popup_visible(frame_bgr)
     if popup_visible:
@@ -194,7 +195,7 @@ async def handle_reward_list(
 async def handle_reward_followup(
     context: MapRewardContext,
     state: MapState,
-    frame: np.ndarray,
+    frame: MatLike,
 ) -> MapLifecycleStep:
     if state.reward_followup_click_count >= WIN_REWARD_FOLLOWUP_CLICK_COUNT:
         return MapLifecycleStep.NOT_HANDLED
@@ -223,7 +224,7 @@ async def handle_reward_followup(
 async def handle_reward_retry(
     context: MapRewardContext,
     state: MapState,
-    frame_gray: np.ndarray,
+    frame_gray: MatLike,
 ) -> MapLifecycleStep:
     """Retry the fixed point; after a confirmed popup require visible chests.
 

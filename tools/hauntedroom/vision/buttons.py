@@ -1,9 +1,10 @@
 """Game-level color vocabulary for clickable red and yellow buttons."""
+from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Literal, Optional
+from typing import Literal
 
-import numpy as np
+from cv2.typing import MatLike
 
 from hauntedroom.core.template_matching import Region
 from hauntedroom.core.vision import (
@@ -11,7 +12,6 @@ from hauntedroom.core.vision import (
     ColorComponentPattern,
     find_color_component,
 )
-
 
 ButtonColor = Literal["yellow", "red"]
 
@@ -36,18 +36,18 @@ class ButtonGeometry:
 
     min_area: int
     min_width: int = 1
-    max_width: Optional[int] = None
+    max_width: int | None = None
     min_height: int = 1
-    max_height: Optional[int] = None
+    max_height: int | None = None
     min_fill_ratio: float = 0.0
 
 
 def find_colored_button(
-    image: np.ndarray,
+    image: MatLike,
     region: Region,
     color: ButtonColor,
     geometry: ButtonGeometry,
-) -> Optional[ColorComponentMatch]:
+) -> ColorComponentMatch | None:
     """Return the largest game-button component matching color and geometry."""
     matches: list[ColorComponentMatch] = []
     for lower_hsv, upper_hsv in BUTTON_HSV_RANGES[color]:

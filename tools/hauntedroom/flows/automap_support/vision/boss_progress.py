@@ -1,9 +1,9 @@
 """Visual queries for the boss progress bar."""
-
-from typing import Optional
+from __future__ import annotations
 
 import cv2
 import numpy as np
+from cv2.typing import MatLike
 
 from hauntedroom.core.vision import ColorComponentMatch
 
@@ -36,7 +36,7 @@ BOSS_PROGRESS_MIN_YELLOW_RATIO = 0.85
 
 
 def _valid_region(
-    image: np.ndarray,
+    image: MatLike,
     region: tuple[int, int, int, int],
 ) -> bool:
     x1, y1, x2, y2 = region
@@ -52,9 +52,9 @@ def _valid_region(
 
 
 def find_boss_progress_anchor(
-    frame_bgr: np.ndarray,
+    frame_bgr: MatLike,
     region: tuple[int, int, int, int] = BOSS_PROGRESS_ANCHOR_SEARCH_REGION,
-) -> Optional[ColorComponentMatch]:
+) -> ColorComponentMatch | None:
     """Locate the red boss icon component at the end of the progress bar."""
     if frame_bgr.ndim != 3 or frame_bgr.shape[2] != 3:
         return None
@@ -142,8 +142,8 @@ def progress_end_region_from_anchor(
 
 
 def boss_progress_is_full(
-    frame_bgr: np.ndarray,
-    region: Optional[tuple[int, int, int, int]] = None,
+    frame_bgr: MatLike,
+    region: tuple[int, int, int, int] | None = None,
 ) -> bool:
     """Return whether the progress endpoint anchored before the icon is yellow."""
     if frame_bgr.ndim != 3 or frame_bgr.shape[2] != 3:

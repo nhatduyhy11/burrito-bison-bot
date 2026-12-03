@@ -1,9 +1,9 @@
 """Boss-specific actions used by the auto-map battle flow."""
+from __future__ import annotations
 
 from pathlib import Path
-from typing import Optional
 
-import numpy as np
+from cv2.typing import MatLike
 
 from hauntedroom.core.mouse import bot_click, click_and_wait
 from hauntedroom.core.runtime import flow_checkpoint
@@ -30,7 +30,7 @@ PET_ACTIVE_TEMPLATE_THRESHOLD = 0.90
 async def activate_boss_spell(
     page,
     boss_position: tuple[int, int],
-    frame_bgr: Optional[np.ndarray] = None,
+    frame_bgr: MatLike | None = None,
 ) -> bool:
     """Select and target the boss spell when its electric glow is ready."""
     if frame_bgr is None:
@@ -46,9 +46,9 @@ async def activate_boss_spell(
 
 async def deploy_boss_pet(
     page,
-    boss_position: Optional[tuple[int, int]] = None,
-    frame_bgr: Optional[np.ndarray] = None,
-    active_reference: Optional[np.ndarray] = None,
+    boss_position: tuple[int, int] | None = None,
+    frame_bgr: MatLike | None = None,
+    active_reference: MatLike | None = None,
     stop_event=None,
 ) -> bool:
     """Open the ready pet menu, confirm its summon action, and close it.

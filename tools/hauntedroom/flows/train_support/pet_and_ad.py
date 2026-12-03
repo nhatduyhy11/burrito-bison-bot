@@ -1,7 +1,7 @@
 """Pet activation, summon loop, and level spin dismissal sub-phase for train flows."""
+from __future__ import annotations
 
 import asyncio
-from typing import Optional
 
 import cv2
 
@@ -29,7 +29,7 @@ from hauntedroom.flows.train_support.common import (
 
 async def wait_for_match_start(
     page,
-    stop_event: Optional[asyncio.Event] = None,
+    stop_event: asyncio.Event | None = None,
     *,
     poll_ms: int = 200,
 ) -> bool:
@@ -57,7 +57,7 @@ async def wait_for_match_start(
 
 async def activate_middle_pet_and_summon(
     page,
-    stop_event: Optional[asyncio.Event] = None,
+    stop_event: asyncio.Event | None = None,
     *,
     pet_click: tuple[int, int] = MIDDLE_PET_CLICK,
     summon_click: tuple[int, int] = SUMMON_PET_CLICK,
@@ -106,7 +106,7 @@ async def activate_middle_pet_and_summon(
 
 async def wait_and_dismiss_level_spin(
     page,
-    stop_event: Optional[asyncio.Event] = None,
+    stop_event: asyncio.Event | None = None,
 ) -> bool:
     """Wait for level spin to appear, then click it repeatedly to dismiss until it disappears."""
     print("Waiting for level spin to appear...", flush=True)
@@ -164,7 +164,7 @@ async def wait_and_dismiss_level_spin(
 
 async def run_pet_and_ad_phase(
     page,
-    stop_event: Optional[asyncio.Event] = None,
+    stop_event: asyncio.Event | None = None,
 ) -> bool:
     """Run the complete pet initialization and ad-skip/spin dismissal sub-phase."""
     if not await activate_middle_pet_and_summon(page, stop_event):

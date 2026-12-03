@@ -1,18 +1,17 @@
 import asyncio
 from pathlib import Path
 
-from playwright.async_api import Error as PlaywrightError
-from playwright.async_api import async_playwright
-
 from hauntedroom.control_events.new_tab_blocker import (
     install_game_core_frame_guard_after_delay,
     install_profile_popup_guard,
 )
-from hauntedroom.core.cli import prepare_runner
 from hauntedroom.core.browser_hook import start_user_click_logger
+from hauntedroom.core.cli import prepare_runner
 from hauntedroom.runner.default_commands import FLOW_COMMANDS, SCREEN_FLOW_COMMANDS
 from hauntedroom.runner.navigation import navigate_to_game
 from hauntedroom.runner.standby import run_standby_controller
+from playwright.async_api import Error as PlaywrightError
+from playwright.async_api import async_playwright
 
 
 async def main() -> None:
@@ -20,22 +19,18 @@ async def main() -> None:
     game_core_guard_task = None
 
     async with async_playwright() as playwright:
-        launch_options = {
-            "user_data_dir": str(profile_dir),
-            "headless": args.headless,
-            "viewport": {"width": args.width, "height": args.height},
-            "args": [
+        context = await playwright.chromium.launch_persistent_context(
+            user_data_dir=str(profile_dir),
+            headless=args.headless,
+            viewport={"width": args.width, "height": args.height},
+            args=[
                 "--disable-blink-features=AutomationControlled",
                 "--hide-crash-restore-bubble",
             ],
-            # The runner only needs cookies/local storage from this profile. A
-            # stale game worker can otherwise interfere with a fresh navigation.
-            "service_workers": "block",
-        }
-        if args.browser != "chromium":
-            launch_options["channel"] = args.browser
-
-        context = await playwright.chromium.launch_persistent_context(**launch_options)
+            # Stale game workers can interfere with a fresh navigation.
+            service_workers="block",
+            channel=args.browser if args.browser != "chromium" else None,
+        )
 
         try:
             page = context.pages[0] if context.pages else await context.new_page()

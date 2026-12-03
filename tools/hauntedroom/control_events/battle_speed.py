@@ -1,3 +1,5 @@
+from playwright.async_api import Error as PlaywrightError
+
 """Temporarily override the live speed of the current battle loop."""
 
 _FIND_MAIN_LOOP = """
@@ -64,7 +66,7 @@ async def find_game_frame(page):
                 "() => typeof window.__require === 'function' && typeof cc !== 'undefined'"
             ):
                 return frame
-        except Exception:
+        except PlaywrightError:
             continue
     return None
 

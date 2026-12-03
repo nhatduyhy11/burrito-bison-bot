@@ -1,7 +1,7 @@
 """Train battle entry phase: availability checking and yellow-button start."""
+from __future__ import annotations
 
 import asyncio
-from typing import Optional
 
 from hauntedroom.core.mouse import click_and_wait
 from hauntedroom.core.runtime import (
@@ -26,7 +26,7 @@ from hauntedroom.flows.train_support.common import (
 
 async def check_and_click_train_start(
     page,
-    stop_event: Optional[asyncio.Event] = None,
+    stop_event: asyncio.Event | None = None,
     *,
     settle_ms: int = TRAIN_ENTRY_SETTLE_MS,
 ) -> bool:
@@ -55,7 +55,7 @@ async def check_and_click_train_start(
 
 async def wait_for_train_start_available(
     page,
-    stop_event: Optional[asyncio.Event] = None,
+    stop_event: asyncio.Event | None = None,
     *,
     poll_ms: int = 1000,
     settle_ms: int = TRAIN_ENTRY_SETTLE_MS,
@@ -82,7 +82,7 @@ async def wait_for_train_start_available(
 
 async def start_train_battle(
     page,
-    stop_event: Optional[asyncio.Event] = None,
+    stop_event: asyncio.Event | None = None,
     *,
     scan_interval_ms: int = TRAIN_BOTTOM_SCAN_INTERVAL_MS,
     screen_timeout_ms: int = HERO_SELECT_SCREEN_TIMEOUT_MS,
@@ -144,7 +144,7 @@ async def start_train_battle(
 
 async def wait_and_click_hero_select_battle(
     page,
-    stop_event: Optional[asyncio.Event] = None,
+    stop_event: asyncio.Event | None = None,
     *,
     screen_timeout_ms: int = HERO_SELECT_SCREEN_TIMEOUT_MS,
     screen_poll_ms: int = HERO_SELECT_SCREEN_POLL_MS,

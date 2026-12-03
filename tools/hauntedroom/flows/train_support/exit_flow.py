@@ -1,7 +1,7 @@
 """Train battle pause-exit, train screen return, and composite ad-exit flows."""
+from __future__ import annotations
 
 import asyncio
-from typing import Optional
 
 import cv2
 
@@ -34,7 +34,7 @@ from hauntedroom.flows.train_support.pet_and_ad import (
 
 
 def _failure_result(
-    stop_event: Optional[asyncio.Event],
+    stop_event: asyncio.Event | None,
     *,
     retryable: bool,
 ) -> TrainCycleResult:
@@ -47,7 +47,7 @@ def _failure_result(
 
 async def exit_train_match(
     page,
-    stop_event: Optional[asyncio.Event] = None,
+    stop_event: asyncio.Event | None = None,
 ) -> bool:
     """Click pause button and click red Exit button to leave the train battle."""
     print("Clicking pause button and exiting match...", flush=True)
@@ -69,7 +69,7 @@ async def exit_train_match(
 
 async def wait_for_train_screen(
     page,
-    stop_event: Optional[asyncio.Event] = None,
+    stop_event: asyncio.Event | None = None,
     *,
     dismiss_click: tuple[int, int] = TRAIN_OVERLAY_DISMISS_CLICK,
 ) -> bool:
@@ -97,7 +97,7 @@ async def wait_for_train_screen(
 
 async def run_train_ad_exit_cycle(
     page,
-    stop_event: Optional[asyncio.Event] = None,
+    stop_event: asyncio.Event | None = None,
     *,
     pet_and_ad: bool = True,
 ) -> TrainCycleResult:
@@ -128,9 +128,8 @@ async def run_train_ad_exit_cycle(
         return _failure_result(stop_event, retryable=False)
 
     # 5. Pet and ad phase (if enabled)
-    if pet_and_ad:
-        if not await run_pet_and_ad_phase(page, stop_event):
-            return _failure_result(stop_event, retryable=False)
+    if pet_and_ad and not await run_pet_and_ad_phase(page, stop_event):
+        return _failure_result(stop_event, retryable=False)
 
     # 6. Exit match
     if not await exit_train_match(page, stop_event):
@@ -144,7 +143,7 @@ async def run_train_ad_exit_cycle(
 
 async def run_train_ad_exit_loop(
     page,
-    stop_event: Optional[asyncio.Event] = None,
+    stop_event: asyncio.Event | None = None,
     debug: bool = False,
     *,
     pet_and_ad: bool = True,

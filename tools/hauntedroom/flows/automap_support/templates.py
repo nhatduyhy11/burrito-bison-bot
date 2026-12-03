@@ -6,30 +6,30 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
-import numpy as np
+from cv2.typing import MatLike
 
 from hauntedroom.core.template_matching import load_template
 from hauntedroom.flows.automap_support.vision.template_config import AutomapConfig
 
-TemplateLoader = Callable[[Path], np.ndarray]
+TemplateLoader = Callable[[Path], MatLike]
 
 
 @dataclass
 class AutomapTemplates:
-    lv_up: np.ndarray
-    built: np.ndarray
-    lv_spin: np.ndarray
-    map_end: np.ndarray
-    win_reward: np.ndarray
-    reward_list_title: np.ndarray
-    daily_first_win_header: np.ndarray
-    daily_first_win_checkbox: np.ndarray
-    daily_first_win_checked: np.ndarray
-    boss_hp: np.ndarray
-    start_home: np.ndarray
-    exit_click: np.ndarray
-    map_blockers: tuple[tuple[Path, np.ndarray], ...]
-    hero_levelup: dict[Path, np.ndarray]
+    lv_up: MatLike
+    built: MatLike
+    lv_spin: MatLike
+    map_end: MatLike
+    win_reward: MatLike
+    reward_list_title: MatLike
+    daily_first_win_header: MatLike
+    daily_first_win_checkbox: MatLike
+    daily_first_win_checked: MatLike
+    boss_hp: MatLike
+    start_home: MatLike
+    exit_click: MatLike
+    map_blockers: tuple[tuple[Path, MatLike], ...]
+    hero_levelup: dict[Path, MatLike]
 
     @classmethod
     def load(

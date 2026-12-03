@@ -2,10 +2,9 @@
 
 from dataclasses import dataclass
 
-import numpy as np
+from cv2.typing import MatLike
 
 from hauntedroom.core.terminal import BLUE, colorize
-
 
 BUILT_TEMPLATE_THRESHOLD = 0.80
 AUTOMAP_POLL_MS = 600
@@ -26,9 +25,9 @@ class UpgradeOutcome:
 async def click_level_spin_if_present(
     page,
     stop_event,
-    frame_gray: np.ndarray,
+    frame_gray: MatLike,
     *,
-    lv_spin_template: np.ndarray,
+    lv_spin_template: MatLike,
     lv_spin_template_name: str,
     find_template_fn,
     click_fn,
@@ -63,9 +62,9 @@ async def click_level_spin_if_present(
 async def handle_level_up(
     page,
     stop_event,
-    frame_gray: np.ndarray,
+    frame_gray: MatLike,
     *,
-    lv_up_template: np.ndarray,
+    lv_up_template: MatLike,
     lv_up_template_name: str,
     lv_up_threshold: float,
     capture_page_bgr_fn,
@@ -109,9 +108,9 @@ async def handle_level_up(
 async def handle_build_structure(
     page,
     stop_event,
-    frame_gray: np.ndarray,
+    frame_gray: MatLike,
     *,
-    built_template: np.ndarray,
+    built_template: MatLike,
     built_template_name: str,
     capture_page_bgr_fn,
     find_template_matches_fn,

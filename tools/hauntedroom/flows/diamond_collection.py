@@ -1,7 +1,7 @@
 """Collect every available diamond across the three collection tabs."""
+from __future__ import annotations
 
 import asyncio
-from typing import Optional
 
 import cv2
 
@@ -17,7 +17,6 @@ from hauntedroom.flows.diamond_collection_vision import (
     find_diamond_popup_reward,
     find_diamond_tabs,
 )
-
 
 DIAMOND_SETTLE_MS = 800
 DIAMOND_SCROLL_AMOUNT = 527
@@ -35,7 +34,7 @@ async def _collect_detail_popup(
     reward_template,
     stop_event,
     delay_ms: int,
-) -> Optional[int]:
+) -> int | None:
     """Collect a popup reward if present, then close the detail popup."""
     reward_collected = False
     for attempt in range(1, DIAMOND_POPUP_MAX_ATTEMPTS + 1):
@@ -110,7 +109,7 @@ async def _collect_detail_popup(
 
 async def run_diamond_collection_flow(
     page,
-    stop_event: Optional[asyncio.Event] = None,
+    stop_event: asyncio.Event | None = None,
     delay_ms: int = DIAMOND_SETTLE_MS,
 ) -> bool:
     """Drain marked cards tab-by-tab, scrolling until each tab badge clears."""

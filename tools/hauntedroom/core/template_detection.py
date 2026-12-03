@@ -3,13 +3,13 @@
 Dependency direction: this module builds on ``template_matching``; matching
 must never import this higher-level detection module.
 """
+from __future__ import annotations
 
 import asyncio
 from dataclasses import dataclass
 from enum import Enum, auto
-from typing import Optional
 
-import numpy as np
+from cv2.typing import MatLike
 
 from hauntedroom.core.runtime import (
     flow_checkpoint,
@@ -36,23 +36,23 @@ class TemplateWaitStatus(Enum):
 @dataclass(frozen=True)
 class TemplateWaitResult:
     status: TemplateWaitStatus
-    match: Optional[TemplateMatch] = None
+    match: TemplateMatch | None = None
 
 
 async def wait_for_template(
     page,
-    template: np.ndarray,
+    template: MatLike,
     template_name: str,
     threshold: float,
     timeout_ms: int,
     poll_ms: int,
-    stop_event: Optional[asyncio.Event] = None,
-    skip_template: Optional[np.ndarray] = None,
-    skip_template_name: Optional[str] = None,
+    stop_event: asyncio.Event | None = None,
+    skip_template: MatLike | None = None,
+    skip_template_name: str | None = None,
     click_position: ClickPosition = "center",
     template_scales: tuple[float, ...] = TEMPLATE_SCALES,
     skip_template_scales: tuple[float, ...] = TEMPLATE_SCALES,
-    region: Optional[Region] = None,
+    region: Region | None = None,
 ) -> TemplateWaitResult:
     deadline = flow_time(stop_event) + timeout_ms / 1000
     best_score = -1.0

@@ -1,6 +1,8 @@
+from __future__ import annotations
+
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import ClassVar, Literal, Optional, Union
+from typing import ClassVar, Literal, Union
 
 from hauntedroom.core.mouse import MouseButton
 from hauntedroom.core.template_matching import (
@@ -22,7 +24,7 @@ class ClickAction:
     x: int
     y: int
     button: MouseButton = "left"
-    note: Optional[str] = None
+    note: str | None = None
 
     type: ClassVar[Literal["click"]] = "click"
 
@@ -34,16 +36,16 @@ class ClickTemplateAction:
     timeout_ms: int = DEFAULT_TEMPLATE_TIMEOUT_MS
     poll_ms: int = DEFAULT_TEMPLATE_POLL_MS
     delay_ms: int = DEFAULT_CLICK_DELAY_MS
-    repeat_delay_ms: Optional[int] = None
+    repeat_delay_ms: int | None = None
     click_count: int = 1
     recheck_before_repeat: bool = False
     button: MouseButton = "left"
-    note: Optional[str] = None
-    skip_if_template_path: Optional[Path] = None
+    note: str | None = None
+    skip_if_template_path: Path | None = None
     click_position: ClickPosition = "center"
     template_scales: tuple[float, ...] = TEMPLATE_SCALES
     skip_template_scales: tuple[float, ...] = TEMPLATE_SCALES
-    region: Optional[Region] = None
+    region: Region | None = None
 
     type: ClassVar[Literal["click_template"]] = "click_template"
 
@@ -61,7 +63,7 @@ class ClearBlockersAction:
     poll_ms: int = DEFAULT_TEMPLATE_POLL_MS
     delay_ms: int = DEFAULT_CLICK_DELAY_MS
     click_positions: dict[str, ClickPosition] = field(default_factory=dict)
-    note: Optional[str] = None
+    note: str | None = None
     until_template_scales: tuple[float, ...] = TEMPLATE_SCALES
 
     type: ClassVar[Literal["clear_blockers"]] = "clear_blockers"
@@ -81,7 +83,7 @@ class ClickHeroSelectBattleAction:
     poll_ms: int = DEFAULT_TEMPLATE_POLL_MS
     delay_ms: int = DEFAULT_CLICK_DELAY_MS
     click_positions: dict[str, ClickPosition] = field(default_factory=dict)
-    note: Optional[str] = None
+    note: str | None = None
 
     type: ClassVar[Literal["click_hero_select_battle"]] = (
         "click_hero_select_battle"
@@ -92,14 +94,14 @@ class ClickHeroSelectBattleAction:
 class ClickPauseExitAction:
     """Wait for the pause popup's button pair and click its red exit button."""
 
-    retry_template_path: Optional[Path] = None
+    retry_template_path: Path | None = None
     retry_template_threshold: float = DEFAULT_TEMPLATE_THRESHOLD
     retry_template_scales: tuple[float, ...] = (1.0,)
-    retry_template_region: Optional[Region] = None
+    retry_template_region: Region | None = None
     timeout_ms: int = DEFAULT_TEMPLATE_TIMEOUT_MS
     poll_ms: int = DEFAULT_TEMPLATE_POLL_MS
     delay_ms: int = DEFAULT_CLICK_DELAY_MS
-    note: Optional[str] = None
+    note: str | None = None
 
     type: ClassVar[Literal["click_pause_exit"]] = "click_pause_exit"
 
@@ -108,12 +110,12 @@ class ClickPauseExitAction:
 class ClickMapExitBackAction:
     """Click the centered yellow button on the post-exit map popup."""
 
-    skip_if_template_path: Optional[Path] = None
+    skip_if_template_path: Path | None = None
     threshold: float = DEFAULT_TEMPLATE_THRESHOLD
     timeout_ms: int = DEFAULT_TEMPLATE_TIMEOUT_MS
     poll_ms: int = DEFAULT_TEMPLATE_POLL_MS
     delay_ms: int = DEFAULT_CLICK_DELAY_MS
-    note: Optional[str] = None
+    note: str | None = None
 
     type: ClassVar[Literal["click_map_exit_back"]] = "click_map_exit_back"
 
@@ -121,7 +123,7 @@ class ClickMapExitBackAction:
 @dataclass(frozen=True)
 class WaitAction:
     ms: int
-    note: Optional[str] = None
+    note: str | None = None
 
     type: ClassVar[Literal["wait"]] = "wait"
 

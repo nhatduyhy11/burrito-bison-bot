@@ -1,10 +1,11 @@
 """Generic OpenCV helpers that are not tied to Haunted Room flow rules."""
+from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Optional
 
 import cv2
 import numpy as np
+from cv2.typing import MatLike
 
 
 @dataclass(frozen=True)
@@ -15,9 +16,9 @@ class ColorComponentPattern:
     upper_hsv: tuple[int, int, int]
     min_area: int
     min_width: int = 1
-    max_width: Optional[int] = None
+    max_width: int | None = None
     min_height: int = 1
-    max_height: Optional[int] = None
+    max_height: int | None = None
     min_fill_ratio: float = 0.0
 
 
@@ -36,7 +37,7 @@ class ColorComponentMatch:
         return self.x + self.width // 2, self.y + self.height // 2
 
 
-async def capture_page_grayscale(page) -> np.ndarray:
+async def capture_page_grayscale(page) -> MatLike:
     screenshot = await page.screenshot(type="png", scale="css")
     encoded = np.frombuffer(screenshot, dtype=np.uint8)
     image = cv2.imdecode(encoded, cv2.IMREAD_GRAYSCALE)
@@ -45,7 +46,7 @@ async def capture_page_grayscale(page) -> np.ndarray:
     return image
 
 
-async def capture_page_bgr(page) -> np.ndarray:
+async def capture_page_bgr(page) -> MatLike:
     screenshot = await page.screenshot(type="png", scale="css")
     encoded = np.frombuffer(screenshot, dtype=np.uint8)
     image = cv2.imdecode(encoded, cv2.IMREAD_COLOR)
@@ -55,10 +56,10 @@ async def capture_page_bgr(page) -> np.ndarray:
 
 
 def find_color_component(
-    image: np.ndarray,
+    image: MatLike,
     region: tuple[int, int, int, int],
     pattern: ColorComponentPattern,
-) -> Optional[ColorComponentMatch]:
+) -> ColorComponentMatch | None:
     """Return the largest region component matching color and shape."""
     if image.ndim != 3 or image.shape[2] != 3:
         return None
@@ -118,7 +119,7 @@ def find_color_component(
 
 
 def region_has_color_component(
-    image: np.ndarray,
+    image: MatLike,
     region: tuple[int, int, int, int],
     pattern: ColorComponentPattern,
 ) -> bool:
@@ -127,7 +128,7 @@ def region_has_color_component(
 
 
 def region_has_enough_white(
-    image: np.ndarray,
+    image: MatLike,
     region: tuple[int, int, int, int],
     min_pixels: int,
     max_saturation: int,

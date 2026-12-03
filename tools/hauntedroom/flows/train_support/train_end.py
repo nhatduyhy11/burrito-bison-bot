@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 import asyncio
+from collections.abc import Awaitable
 from pathlib import Path
 from typing import Callable
 
-import numpy as np
+from cv2.typing import MatLike
 
 from hauntedroom.core.mouse import bot_click
 from hauntedroom.core.runtime import wait_for_flow_timeout
@@ -43,7 +44,7 @@ class TrainEndLifecycle:
         template_threshold: float = TRAIN_WIN_TEMPLATE_THRESHOLD,
         button_region: tuple[int, int, int, int] = TRAIN_WIN_BUTTON_REGION,
         button_geometry: ButtonGeometry = TRAIN_WIN_BUTTON_GEOMETRY,
-        click_fn: Callable[[object, int, int], object] = _click,
+        click_fn: Callable[[object, int, int], Awaitable[None]] = _click,
         wait_for_flow_timeout_fn=wait_for_flow_timeout,
         find_template_fn=find_template,
         find_colored_button_fn=find_colored_button,
@@ -65,8 +66,8 @@ class TrainEndLifecycle:
 
     async def handle_map_end(
         self,
-        frame_gray: np.ndarray,
-        frame_bgr: np.ndarray,
+        frame_gray: MatLike,
+        frame_bgr: MatLike,
     ) -> MapEndOutcome:
         if self.state.completed:
             return MapEndOutcome(handled=True, completed=True)

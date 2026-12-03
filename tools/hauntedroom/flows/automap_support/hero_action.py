@@ -1,10 +1,10 @@
 """Hero level-up orchestration for the auto-map battle flow."""
+from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Optional
 
-import numpy as np
+from cv2.typing import MatLike
 
 from hauntedroom.flows.automap_support.vision.hero_levelup import (
     HERO_ASCEND_TEMPLATE_NAME,
@@ -44,13 +44,13 @@ class HeroLevelupOutcome:
 class HeroLevelupChoice:
     x: int
     y: int
-    template_name: Optional[str] = None
-    score: Optional[float] = None
-    priority: Optional[float] = None
-    fallback_color: Optional[str] = None
-    fallback_option_count: Optional[int] = None
-    fallback_has_yellow: Optional[bool] = None
-    fallback_has_purple: Optional[bool] = None
+    template_name: str | None = None
+    score: float | None = None
+    priority: float | None = None
+    fallback_color: str | None = None
+    fallback_option_count: int | None = None
+    fallback_has_yellow: bool | None = None
+    fallback_has_purple: bool | None = None
 
     @property
     def is_prioritized(self) -> bool:
@@ -65,7 +65,7 @@ def choose_hero_levelup_option(
     find_ascend_fn=find_hero_ascend_matches,
     find_template_fn=find_hero_template_match,
     find_options_fn=find_hero_options,
-) -> Optional[HeroLevelupChoice]:
+) -> HeroLevelupChoice | None:
     """Ask vision in business order and stop after the first chosen case."""
     ascend_path = next(
         (
@@ -163,7 +163,7 @@ def choose_hero_levelup_option(
 async def handle_hero_levelup(
     page,
     stop_event,
-    frame_bgr: np.ndarray,
+    frame_bgr: MatLike,
     *,
     hero_levelup_template_paths,
     hero_levelup_templates,

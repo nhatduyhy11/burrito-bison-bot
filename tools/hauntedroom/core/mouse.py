@@ -1,10 +1,10 @@
 """Reusable mouse gestures for browser automation."""
+from __future__ import annotations
 
-from typing import Literal, Optional
+from typing import Literal
 
 from .browser_hook import suppress_next_click_log
 from .runtime import wait_for_flow_timeout
-
 
 MouseButton = Literal["left", "middle", "right"]
 SUPPORTED_MOUSE_BUTTONS: frozenset[MouseButton] = frozenset(
@@ -16,7 +16,7 @@ async def bot_click(
     page,
     position: tuple[int, int],
     *,
-    button: Optional[MouseButton] = None,
+    button: MouseButton | None = None,
 ) -> None:
     """Click without recording the bot-generated input as a user action."""
     await suppress_next_click_log(page)
@@ -32,7 +32,7 @@ async def click_and_wait(
     wait_ms: int,
     stop_event=None,
     *,
-    button: Optional[MouseButton] = None,
+    button: MouseButton | None = None,
     click_count: int = 1,
 ) -> bool:
     """Bot-click one or more times, waiting cooperatively after each click."""

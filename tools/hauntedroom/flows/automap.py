@@ -6,6 +6,17 @@ import asyncio
 from collections.abc import Callable
 from pathlib import Path
 
+from hauntedroom.flows.automap_support.flow import (
+    AutomapFlow,
+)
+from hauntedroom.flows.automap_support.map.model_state import (
+    MapRunState,
+    MapState,
+)
+from hauntedroom.flows.automap_support.templates import AutomapTemplates
+from hauntedroom.flows.automap_support.vision.hero_levelup import (
+    HERO_LEVELUP_TEMPLATE_PATHS,
+)
 from hauntedroom.flows.automap_support.vision.template_config import (
     AUTOMAP_TEMPLATE_THRESHOLD,
     BOSS_HP_TEMPLATE_PATH,
@@ -22,17 +33,6 @@ from hauntedroom.flows.automap_support.vision.template_config import (
     START_HOME_TEMPLATE_PATH,
     WIN_REWARD_TEMPLATE_PATH,
     AutomapConfig,
-)
-from hauntedroom.flows.automap_support.flow import (
-    AutomapFlow,
-)
-from hauntedroom.flows.automap_support.map.model_state import (
-    MapRunState,
-    MapState,
-)
-from hauntedroom.flows.automap_support.templates import AutomapTemplates
-from hauntedroom.flows.automap_support.vision.hero_levelup import (
-    HERO_LEVELUP_TEMPLATE_PATHS,
 )
 from hauntedroom.settings import CAPTURE_HERO_FALLBACK_SCREENSHOTS
 

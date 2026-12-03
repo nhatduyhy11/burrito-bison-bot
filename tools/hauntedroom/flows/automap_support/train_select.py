@@ -1,10 +1,10 @@
 """Detect and choose the two cards in the train-mode hero picker."""
+from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Optional
 
-import numpy as np
+from cv2.typing import MatLike
 
 from hauntedroom.core.template_matching import load_template
 from hauntedroom.flows.automap_support.vision.hero_levelup import (
@@ -37,8 +37,8 @@ class TrainChoice:
     x: int
     y: int
     confirm: bool = False
-    template_name: Optional[str] = None
-    score: Optional[float] = None
+    template_name: str | None = None
+    score: float | None = None
 
 
 class TrainHeroMatcher:
@@ -53,7 +53,7 @@ class TrainHeroMatcher:
             for path in sorted(template_paths, key=_train_template_priority)
         )
 
-    def find_choice(self, frame_bgr: np.ndarray) -> Optional[TrainChoice]:
+    def find_choice(self, frame_bgr: MatLike) -> TrainChoice | None:
         cards = find_train_cards(frame_bgr)
         if not cards:
             return None

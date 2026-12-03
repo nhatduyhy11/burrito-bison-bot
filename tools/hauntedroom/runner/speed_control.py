@@ -1,7 +1,7 @@
 """Shift+] / Shift+' / Shift+[ battle speed control (POC) with a battle watcher."""
+from __future__ import annotations
 
 import asyncio
-from typing import Optional
 
 from hauntedroom.control_events.battle_speed import (
     apply_battle_speed,
@@ -41,7 +41,7 @@ class BattleSpeedController:
         self._scale = scale
         self._interval_s = interval_s
         self._frame = None
-        self._watcher: Optional[asyncio.Task] = None
+        self._watcher: asyncio.Task | None = None
 
     @property
     def active(self) -> bool:
@@ -59,7 +59,7 @@ class BattleSpeedController:
             return True
         return False
 
-    async def enable(self, scale: Optional[float] = None) -> None:
+    async def enable(self, scale: float | None = None) -> None:
         if self.active:
             _log(f"already x{self._scale}; Shift+[ to disable.", YELLOW)
             return
@@ -125,7 +125,7 @@ class BattleSpeedController:
         self._frame = None
         try:
             result = await restore_battle_speed(frame)
-        except Exception as error:
+        except Exception as error:  # noqa: BLE001 - isolate failures at the recovery boundary
             _log(f"restore failed ({reason}): {error}", ORANGE)
             return
         if result.get("restored"):
@@ -145,6 +145,6 @@ class BattleSpeedController:
                     _log(f"game reset speed to x{result.get('before')}; re-applied.", YELLOW)
         except asyncio.CancelledError:
             raise
-        except Exception as error:
+        except Exception as error:  # noqa: BLE001 - isolate failures at the recovery boundary
             _log(f"watcher error: {error}", ORANGE)
             await self.disable("watcher error")

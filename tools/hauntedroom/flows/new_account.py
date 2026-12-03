@@ -1,7 +1,9 @@
 """Clear the two new-account prompts, then hand off to normal auto-map."""
+from __future__ import annotations
 
 import asyncio
-from typing import Awaitable, Callable, Optional
+from collections.abc import Awaitable
+from typing import Callable
 
 from hauntedroom.actions.builder import build_spawn_exit_lvup_actions
 from hauntedroom.actions.runner import run_actions
@@ -14,7 +16,6 @@ from hauntedroom.screen_detect import (
     detect_screen,
 )
 
-
 NEW_ACCOUNT_CLICK_DELAY_MS = 1_000
 NEW_ACCOUNT_POLL_MS = 500
 NEW_ACCOUNT_TIMEOUT_MS = 60_000
@@ -23,10 +24,10 @@ NEW_ACCOUNT_TIMEOUT_MS = 60_000
 async def run_new_account_flow(
     page,
     automap_flow: Callable[..., Awaitable[bool]],
-    stop_event: Optional[asyncio.Event] = None,
+    stop_event: asyncio.Event | None = None,
     debug: bool = False,
     *,
-    run_state: Optional[object] = None,
+    run_state: object | None = None,
 ) -> bool:
     """Click the shared action point until the normal auto-map screen appears."""
     deadline = flow_time(stop_event) + NEW_ACCOUNT_TIMEOUT_MS / 1_000

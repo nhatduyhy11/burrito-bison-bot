@@ -1,16 +1,15 @@
 """Image detection helpers for the artifact flow."""
+from __future__ import annotations
 
 from pathlib import Path
-from typing import Optional
 
-import numpy as np
+from cv2.typing import MatLike
 
 from hauntedroom.core.template_matching import (
     TemplateMatch,
     find_template,
     find_template_in_region,
 )
-
 
 ROOMS_DIR = Path(__file__).resolve().parents[2] / "rooms"
 ARTIFACT_MARK_TEMPLATE_PATH = ROOMS_DIR / "misc" / "research_available.png"
@@ -39,8 +38,8 @@ ARTIFACT_CLOSE_THRESHOLD = 0.90
 
 
 def find_artifact_tabs(
-    frame: np.ndarray,
-    mark_template: np.ndarray,
+    frame: MatLike,
+    mark_template: MatLike,
 ) -> list[tuple[int, int, int, float]]:
     """Return marked rarity tabs from left to right."""
     matches = []
@@ -60,9 +59,9 @@ def find_artifact_tabs(
 
 
 def find_artifact_item(
-    frame: np.ndarray,
-    mark_template: np.ndarray,
-) -> Optional[TemplateMatch]:
+    frame: MatLike,
+    mark_template: MatLike,
+) -> TemplateMatch | None:
     """Return one marked artifact card, offset into the card for clicking."""
     return find_template_in_region(
         frame,
@@ -76,9 +75,9 @@ def find_artifact_item(
 
 
 def find_artifact_activation(
-    frame: np.ndarray,
-    mark_template: np.ndarray,
-) -> Optional[TemplateMatch]:
+    frame: MatLike,
+    mark_template: MatLike,
+) -> TemplateMatch | None:
     """Return the marked Activate button inside the artifact popup."""
     return find_template_in_region(
         frame,
@@ -92,9 +91,9 @@ def find_artifact_activation(
 
 
 def find_artifact_popup_close(
-    frame: np.ndarray,
-    close_template: np.ndarray,
-) -> Optional[TemplateMatch]:
+    frame: MatLike,
+    close_template: MatLike,
+) -> TemplateMatch | None:
     """Use the existing Lu Bu close icon to detect and close the popup."""
     if frame.ndim != 2 or frame.shape != (720, 640):
         return None

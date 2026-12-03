@@ -1,8 +1,9 @@
+from __future__ import annotations
+
 import asyncio
 import re
 from datetime import datetime
 from pathlib import Path
-from typing import Optional
 
 from hauntedroom.core.terminal import GREEN, ORANGE, colorize
 
@@ -23,9 +24,9 @@ class FlowControl:
         self._stop_event = asyncio.Event()
         self._resume_event = asyncio.Event()
         self._resume_event.set()
-        self._pause_started: Optional[float] = None
+        self._pause_started: float | None = None
         self._paused_seconds = 0.0
-        self._boss_pause_target: Optional[str] = None
+        self._boss_pause_target: str | None = None
 
     def is_set(self) -> bool:
         return self._stop_event.is_set()
@@ -61,7 +62,7 @@ class FlowControl:
         return True
 
     @property
-    def boss_pause_target(self) -> Optional[str]:
+    def boss_pause_target(self) -> str | None:
         return self._boss_pause_target
 
     def pause_at_next_boss(self, *, final_only: bool) -> bool:
@@ -100,7 +101,7 @@ class FlowControl:
         return not self.is_set()
 
 
-async def flow_checkpoint(stop_event: Optional[asyncio.Event]) -> bool:
+async def flow_checkpoint(stop_event: asyncio.Event | FlowControl | None) -> bool:
     """Wait while a pausable flow is paused and report whether it may continue."""
     if stop_event is None:
         return True
@@ -110,7 +111,7 @@ async def flow_checkpoint(stop_event: Optional[asyncio.Event]) -> bool:
     return not stop_event.is_set()
 
 
-def flow_time(stop_event: Optional[asyncio.Event]) -> float:
+def flow_time(stop_event: asyncio.Event | FlowControl | None) -> float:
     """Monotonic flow time which does not advance while paused."""
     active_time = getattr(stop_event, "active_time", None)
     if active_time is not None:
@@ -121,7 +122,7 @@ def flow_time(stop_event: Optional[asyncio.Event]) -> float:
 async def wait_for_flow_timeout(
     page,
     ms: int,
-    stop_event: Optional[asyncio.Event] = None,
+    stop_event: asyncio.Event | FlowControl | None = None,
 ) -> bool:
     """Wait without allowing a paused flow to advance to its next action."""
     # Keep the original one-shot wait behavior for ordinary stop events. Only
@@ -140,7 +141,7 @@ async def save_screenshot(
     label: str,
     directory: Path,
     description: str,
-) -> Optional[Path]:
+) -> Path | None:
     safe_label = re.sub(r"[^A-Za-z0-9_.-]+", "-", label).strip("-_")
     safe_label = safe_label or description.lower().replace(" ", "-")
     if safe_label.lower().endswith(".png"):
@@ -155,7 +156,7 @@ async def save_screenshot(
             type="png",
             scale="css",
         )
-    except Exception as error:
+    except Exception as error:  # noqa: BLE001 - isolate failures at the recovery boundary
         print(f"Failed to save {description.lower()} screenshot: {error}", flush=True)
         return None
 
@@ -169,15 +170,15 @@ async def save_screenshot(
     return resolved_path
 
 
-async def save_timeout_screenshot(page, label: str) -> Optional[Path]:
+async def save_timeout_screenshot(page, label: str) -> Path | None:
     return await save_screenshot(page, label, TIMEOUT_SCREENSHOT_DIR, "Timeout")
 
 
-async def save_fallback_screenshot(page, label: str) -> Optional[Path]:
+async def save_fallback_screenshot(page, label: str) -> Path | None:
     return await save_screenshot(page, label, FALLBACK_SCREENSHOT_DIR, "Fallback")
 
 
-async def save_live_screenshot(page, label: str = "live") -> Optional[Path]:
+async def save_live_screenshot(page, label: str = "live") -> Path | None:
     return await save_screenshot(page, label, LIVE_SCREENSHOT_DIR, "Live")
 
 
@@ -185,7 +186,7 @@ async def wait_with_countdown(
     page,
     ms: int,
     label: str,
-    stop_event: Optional[asyncio.Event] = None,
+    stop_event: asyncio.Event | FlowControl | None = None,
 ) -> bool:
     if ms <= COUNTDOWN_WAIT_THRESHOLD_MS:
         print(f"{label}: wait {ms}ms")

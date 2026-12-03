@@ -4,7 +4,6 @@ import os
 import sys
 import threading
 
-
 REINJECT_COMMAND = "__reinject_hotkeys__"
 TERMINAL_KEYS = {"A": "a", "D": "d"}
 
@@ -47,10 +46,13 @@ class TerminalInput:
             else:
                 import select
 
-                ready, _, _ = select.select([self._fd], [], [], 0.1)
+                fd = self._fd
+                if fd is None:
+                    return
+                ready, _, _ = select.select([fd], [], [], 0.1)
                 if not ready:
                     continue
-                char = os.read(self._fd, 1).decode(errors="ignore")
+                char = os.read(fd, 1).decode(errors="ignore")
                 if not char:
                     return
             command = REINJECT_COMMAND if char == "|" else TERMINAL_KEYS.get(char)
@@ -61,7 +63,7 @@ class TerminalInput:
         self._stop.set()
         if self._thread is not None:
             self._thread.join(timeout=0.5)
-        if self._terminal_state is not None:
+        if self._terminal_state is not None and self._fd is not None:
             import termios
 
             termios.tcsetattr(self._fd, termios.TCSADRAIN, self._terminal_state)

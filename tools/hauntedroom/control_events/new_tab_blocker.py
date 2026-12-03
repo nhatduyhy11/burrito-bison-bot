@@ -1,7 +1,8 @@
 from urllib.parse import urlsplit
 
-from hauntedroom.settings import ENABLE_SCRIPT_INJECTION
+from playwright.async_api import Error as PlaywrightError
 
+from hauntedroom.settings import ENABLE_SCRIPT_INJECTION
 
 PROFILE_POPUP_HOST = "cp.hhgame.vn"
 PROFILE_POPUP_PATH_PREFIX = "/v2/user/profile/"
@@ -73,7 +74,7 @@ async def install_profile_popup_guard(page) -> None:
     for frame in page.frames:
         try:
             await frame.evaluate(PROFILE_POPUP_GUARD_SCRIPT)
-        except Exception:
+        except PlaywrightError:
             # A frame can navigate or detach while the guard is being installed.
             continue
 
@@ -113,7 +114,7 @@ async def close_profile_popup_tabs(page, label: str = "blocker") -> int:
     for popup_page in popup_pages:
         try:
             await popup_page.close()
-        except Exception:
+        except PlaywrightError:
             # The popup may already have been closed by the browser/user.
             pass
 

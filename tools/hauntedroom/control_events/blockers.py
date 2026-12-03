@@ -1,8 +1,10 @@
-import asyncio
-from pathlib import Path
-from typing import Optional
+from __future__ import annotations
 
-import numpy as np
+import asyncio
+from collections.abc import Sequence
+from pathlib import Path
+
+from cv2.typing import MatLike
 
 from hauntedroom.control_events.new_tab_blocker import close_profile_popup_tabs
 from hauntedroom.core.mouse import click_and_wait
@@ -23,16 +25,16 @@ from hauntedroom.core.vision import capture_page_grayscale
 
 async def clear_blockers(
     page,
-    blocker_paths: list[Path],
+    blocker_paths: Sequence[Path],
     until_template_path: Path,
-    templates: dict[Path, np.ndarray],
+    templates: dict[Path, MatLike],
     threshold: float,
     timeout_ms: int,
     poll_ms: int,
     delay_ms: int,
     click_positions: dict[str, ClickPosition],
     label: str,
-    stop_event: Optional[asyncio.Event] = None,
+    stop_event: asyncio.Event | None = None,
     until_template_scales: tuple[float, ...] = TEMPLATE_SCALES,
 ) -> bool:
     deadline = flow_time(stop_event) + timeout_ms / 1000

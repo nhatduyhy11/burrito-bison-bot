@@ -5,12 +5,12 @@ signal: the locale-free top banner plus the yellow start button in the same
 frame. This module is the single source for that detection; lobby recovery
 and wait loops stay with the callers.
 """
+from __future__ import annotations
 
 from pathlib import Path
-from typing import Optional
 
 import cv2
-import numpy as np
+from cv2.typing import MatLike
 
 from hauntedroom.core.template_matching import find_template
 from hauntedroom.core.vision import ColorComponentMatch
@@ -39,9 +39,9 @@ HERO_SELECT_BATTLE_BUTTON_GEOMETRY = ButtonGeometry(
 
 
 def find_battle_button(
-    image: np.ndarray,
-    header_template: np.ndarray,
-) -> Optional[ColorComponentMatch]:
+    image: MatLike,
+    header_template: MatLike,
+) -> ColorComponentMatch | None:
     """Return the yellow start button only on the hero-select screen."""
     if image.ndim != 3 or image.shape[2] != 3:
         return None

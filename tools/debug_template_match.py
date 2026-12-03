@@ -3,8 +3,7 @@ import json
 from pathlib import Path
 
 import cv2
-import numpy as np
-
+from cv2.typing import MatLike
 from hauntedroom.core.template_matching import TEMPLATE_SCALES, find_template
 
 
@@ -18,8 +17,8 @@ def parse_scales(raw: str) -> tuple[float, ...]:
 
 
 def find_best_rect(
-    screenshot: np.ndarray,
-    template: np.ndarray,
+    screenshot: MatLike,
+    template: MatLike,
     scales: tuple[float, ...],
 ) -> tuple[int, int, int, int, float]:
     screenshot_height, screenshot_width = screenshot.shape
@@ -63,7 +62,7 @@ def find_best_rect(
 
 def write_annotation(
     screenshot_path: Path,
-    color: np.ndarray,
+    color: MatLike,
     rect: tuple[int, int, int, int],
     click: tuple[int, int],
     output_dir: Path,

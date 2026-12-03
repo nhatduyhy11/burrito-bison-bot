@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import asyncio
 from pathlib import Path
-from typing import Callable, Optional
+from typing import Callable
 
 import cv2
-import numpy as np
+from cv2.typing import MatLike
 
 from hauntedroom.core.mouse import bot_click
 from hauntedroom.core.runtime import flow_checkpoint, wait_for_flow_timeout
@@ -39,7 +39,7 @@ async def _click(page, x: int, y: int) -> None:
     await bot_click(page, (x, y))
 
 
-def _to_grayscale(image: np.ndarray) -> np.ndarray:
+def _to_grayscale(image: MatLike) -> MatLike:
     return cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
 
 
@@ -72,7 +72,7 @@ class MapLifecycle:
         self.find_template_matches_fn = find_template_matches_fn
         self.loop = asyncio.get_running_loop()
 
-    async def handle_map_end(self, frame_gray: np.ndarray) -> MapEndOutcome:
+    async def handle_map_end(self, frame_gray: MatLike) -> MapEndOutcome:
         if (
             self.run_state.new_account_lubu_popup_active
             and not self.state.map_end_armed
@@ -125,8 +125,8 @@ class MapLifecycle:
 
 
 def find_start_home(
-    frame_gray: np.ndarray,
-    start_home_template: np.ndarray,
+    frame_gray: MatLike,
+    start_home_template: MatLike,
     start_home_template_path: Path,
     find_template_fn,
 ) -> tuple[int, int, float, Path]:
@@ -142,8 +142,8 @@ def find_start_home(
 def _complete_if_home_ready(
     context: MapLifecycleContext,
     state: MapState,
-    frame_gray: np.ndarray,
-) -> Optional[MapOutcome]:
+    frame_gray: MatLike,
+) -> MapOutcome | None:
     x, y, score, template_path = find_start_home(
         frame_gray,
         context.start_home_template,
@@ -176,7 +176,7 @@ async def finish_map(
     config: AutomapConfig,
     templates: AutomapTemplates,
     state: MapState,
-    on_win: Optional[Callable[[], int]],
+    on_win: Callable[[], int] | None,
     capture_page_bgr_fn=capture_page_bgr,
     find_template_fn=find_template,
     find_template_matches_fn=find_template_matches,

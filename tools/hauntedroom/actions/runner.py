@@ -1,6 +1,7 @@
+from __future__ import annotations
+
 import asyncio
 from pathlib import Path
-from typing import Optional
 
 from hauntedroom.actions.models import (
     Action,
@@ -36,9 +37,8 @@ def collect_template_paths(actions: list[Action]) -> set[Path]:
         elif isinstance(action, ClickMapExitBackAction):
             if action.skip_if_template_path is not None:
                 template_paths.add(action.skip_if_template_path)
-        elif isinstance(action, ClickPauseExitAction):
-            if action.retry_template_path is not None:
-                template_paths.add(action.retry_template_path)
+        elif isinstance(action, ClickPauseExitAction) and action.retry_template_path is not None:
+            template_paths.add(action.retry_template_path)
     return template_paths
 
 
@@ -48,7 +48,7 @@ def log_action_timeout(
     loop_total: str,
     label: str,
     timeout_count: int,
-    loop_count: Optional[int],
+    loop_count: int | None,
     loop_label: str,
 ) -> bool:
     print(
@@ -89,8 +89,8 @@ def log_action_timeout(
 async def run_actions(
     page,
     actions: list[Action],
-    loop_count: Optional[int] = ACTION_LOOP_COUNT,
-    stop_event: Optional[asyncio.Event] = None,
+    loop_count: int | None = ACTION_LOOP_COUNT,
+    stop_event: asyncio.Event | None = None,
     stop_after_success: bool = False,
     loop_label: str = "Action loop",
 ) -> bool:
