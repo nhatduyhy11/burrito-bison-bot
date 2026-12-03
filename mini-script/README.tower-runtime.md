@@ -67,30 +67,13 @@ ffmpeg -n -nostdin -i "$video_dir/too-heavy.mov" \
   -map_metadata -1 -movflags +faststart "$video_dir/too-heavy-4x-small.mp4"
 ```
 
-Tăng tốc **output ×4 thêm ×2** → bản **×8 so với gốc**:
-
-```sh
-ffmpeg -n -nostdin -i "$video_dir/too-heavy-4x-small.mp4" \
-  -map 0:v:0 -vf 'setpts=(PTS-STARTPTS)/2,fps=30' -an \
-  -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p \
-  -map_metadata -1 -movflags +faststart "$video_dir/too-heavy-8x-small.mp4"
 ```
+video_dir="$HOME/Pictures/screenshot"
 
-Nếu làm lại từ đầu, dùng thẳng file gốc với `setpts=(PTS-STARTPTS)/8,fps=30`
-để tránh nén qua hai lần. Clip ×4 dài khoảng 1/4 gốc, ×8 dài khoảng 1/8 gốc;
-30 FPS ở đây là FPS của video sau khi tăng tốc.
-
-Xem metadata và kiểm tra giải mã, toàn bộ vẫn local:
-
-```sh
-ffprobe -v error -show_entries format=duration,size:stream=codec_type,width,height,avg_frame_rate \
-  -of json "$video_dir/too-heavy-8x-small.mp4"
-ffmpeg -nostdin -v error -i "$video_dir/too-heavy-8x-small.mp4" -f null -
+ffmpeg -n -nostdin -i "$video_dir/too-heavy.mov" \
+  -map 0:v:0 -map '0:a?' \
+  -c:v libx264 -preset slow -crf 23 -pix_fmt yuv420p \
+  -c:a aac -b:a 128k \
+  -map_metadata -1 -movflags +faststart \
+  "$video_dir/reduce-size.mp4"
 ```
-
-Lượt thử 2026-12-03: file native macOS `too-heavy.mov` 1,685 GB, 18:32,81,
-788×1354 → bản ×4 83,6 MB, 4:38,20, cùng độ phân giải và không có audio
-(giảm khoảng 95%). Kiểm tra giải mã không lỗi; SSIM trên mẫu 2 giây so với
-bản gốc đã đồng bộ ×4 là 0,9961, chỉ phản ánh mẫu đó.
-Bản ×8 tạo từ output ×4: 45,1 MB, 2:19,10, 788×1354, 30 FPS, không có audio;
-kiểm tra giải mã không lỗi. Cả ba file được giữ riêng.

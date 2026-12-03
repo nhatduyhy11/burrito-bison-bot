@@ -11,8 +11,76 @@ import math
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from typing import Callable, Protocol, TypedDict, cast
 
-from playwright.sync_api import Error as PlaywrightError, sync_playwright
+from playwright.sync_api import Error as PlaywrightError
+from playwright.sync_api import Page, sync_playwright
+
+
+class Position(TypedDict):
+    x: float
+    y: float
+
+
+class RuntimeState(TypedDict):
+    now: float
+    angle: float
+    rope: float
+    hx: float
+    hy: float
+    w: float
+    h: float
+    height: float
+    lx: float
+    ly: float
+    sum: float
+    bias: float
+    fps: float
+    frameMs: float
+    n: int
+    id: int
+    code: int
+    started: bool
+    failed: int
+    result: bool
+    swing: bool
+    normal: bool
+    moving: bool
+    tap: Position
+
+
+class ReleasePrediction(TypedDict):
+    at: float
+    x: float
+    line: float
+    fall: float
+    tolerance: float
+    residual: float
+    slope: float
+
+
+class ReleasePlan(ReleasePrediction):
+    immediate: bool
+
+
+class PendingRelease(TypedDict):
+    n: int
+    sum: float
+    plan: ReleasePlan
+
+
+class Args(Protocol):
+    profile: Path
+    url: str
+    games: int
+    latency: float
+    timeout: float
+    cdp_port: int
+
+
+class Recorder(Protocol):
+    def __call__(self, kind: str, **data: object) -> None: ...
+
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -55,11 +123,11 @@ SNAPSHOT = r"""() => {
 }"""
 
 
-def swing(s: dict, at: float) -> float:
+def swing(s: RuntimeState, at: float) -> float:
     return -s['hx'] - s['rope'] * math.sin(s['angle'] * math.sin(at / 400))
 
 
-def drift(s: dict, until: float) -> float:
+def drift(s: RuntimeState, until: float) -> float:
     """Discrete per-frame cos sum, rather than assuming the sway uses dt."""
     if s['n'] < 5:
         return 0.0
@@ -72,7 +140,7 @@ def drift(s: dict, until: float) -> float:
             * math.cos(s['now'] / 200 + (frames + 1) * step / 2))
 
 
-def prediction(s: dict, at: float) -> tuple[float, float, float]:
+def prediction(s: RuntimeState, at: float) -> tuple[float, float, float]:
     x = swing(s, at)
     theta = s['angle'] * math.sin(at / 400)
     y = s['hy'] - s['rope'] * math.cos(theta) + 10
@@ -87,7 +155,7 @@ def prediction(s: dict, at: float) -> tuple[float, float, float]:
     return x - target, line, fall
 
 
-def plan(s: dict, lead: float = 0) -> dict:
+def plan(s: RuntimeState, lead: float = 0) -> ReleasePlan:
     """Earliest safe target window, including the current instant if already safe."""
     for key in ('angle', 'rope', 'hx', 'hy', 'w', 'h', 'height', 'lx', 'ly',
                 'sum', 'bias', 'fps', 'frameMs', 'now', 'n'):
@@ -97,7 +165,7 @@ def plan(s: dict, lead: float = 0) -> dict:
         raise ValueError('Unstable FPS or invalid geometry; refusing to tap')
     tolerance = .08 * s['w']
 
-    def candidate(at: float) -> tuple[float, dict]:
+    def candidate(at: float) -> tuple[float, ReleasePrediction]:
         error, line, fall = prediction(s, at)
         x = swing(s, at)
         # Worst possible displacement after this landing, for constant current FPS.
@@ -106,9 +174,9 @@ def plan(s: dict, lead: float = 0) -> dict:
         excursion = .004 * abs(next_bias) / abs(math.sin(s['frameMs'] / 400))
         margin = min(tolerance - abs(error), .40 * s['w'] - abs(x - line),
                      350 - abs(x) - s['w'] / 2 - excursion)
-        return margin, dict(at=at, x=x, line=line, fall=fall,
-                            tolerance=tolerance, residual=s['sum'] + x,
-                            slope=(swing(s, at + 1) - swing(s, at - 1)) / 2)
+        return margin, {'at': at, 'x': x, 'line': line, 'fall': fall,
+                        'tolerance': tolerance, 'residual': s['sum'] + x,
+                        'slope': (swing(s, at + 1) - swing(s, at - 1)) / 2}
 
     # Permit immediate release when readiness occurs just past the exact target.
     # Positive lead means the effective release is later than the mouse command.
@@ -116,7 +184,7 @@ def plan(s: dict, lead: float = 0) -> dict:
     a = start
     margin, chosen = candidate(a)
     if margin >= 0:
-        return dict(chosen, immediate=True)
+        return {**chosen, 'immediate': True}
     for i in range(1, 652):
         b = start + i * 4
         if candidate(b)[0] >= 0:
@@ -127,12 +195,13 @@ def plan(s: dict, lead: float = 0) -> dict:
                     hi = mid
                 else:
                     lo = mid
-            return dict(candidate(hi)[1], immediate=False)
+            return {**candidate(hi)[1], 'immediate': False}
         a = b
     raise RuntimeError('No safe release in the next swing period')
 
 
-def wait_for_round(page, read, timeout: float, record) -> dict:
+def wait_for_round(page: Page, read: Callable[[], tuple[RuntimeState, float]],
+                   timeout: float, record: Recorder) -> RuntimeState | None:
     """Observe only: navigation, starting and closing results belong to the user."""
     deadline = time.monotonic() + timeout if timeout else None
     while not page.is_closed():
@@ -145,18 +214,18 @@ def wait_for_round(page, read, timeout: float, record) -> dict:
         if deadline and time.monotonic() > deadline:
             raise TimeoutError('Waiting for you to start a TowerGame round')
         page.wait_for_timeout(100)
-    return {}
+    return None
 
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--profile', required=True, type=Path)
-    p.add_argument('--url', default='https://hauntedroomvnh5.joynetgame.com/')
-    p.add_argument('--games', type=int, default=0, help='rounds to observe; 0 = keep waiting for manual starts')
-    p.add_argument('--latency', type=float, default=0, help='click lead in ms; adapted from release error')
-    p.add_argument('--timeout', type=float, default=0, help='seconds to wait for your start; 0 = unlimited')
-    p.add_argument('--cdp-port', type=int, default=0, help='optional local debug port')
-    args = p.parse_args()
+    _ = p.add_argument('--profile', required=True, type=Path)
+    _ = p.add_argument('--url', default='https://hauntedroomvnh5.joynetgame.com/')
+    _ = p.add_argument('--games', type=int, default=0, help='rounds to observe; 0 = keep waiting for manual starts')
+    _ = p.add_argument('--latency', type=float, default=0, help='click lead in ms; adapted from release error')
+    _ = p.add_argument('--timeout', type=float, default=0, help='seconds to wait for your start; 0 = unlimited')
+    _ = p.add_argument('--cdp-port', type=int, default=0, help='optional local debug port')
+    args = cast(Args, cast(object, p.parse_args()))
     if args.games < 0 or args.timeout < 0 or not math.isfinite(args.latency):
         p.error('games/timeout must be non-negative and latency finite')
     stamp = datetime.now(timezone(timedelta(hours=7))).strftime('%Y%m%d-%H%M%S')
@@ -170,19 +239,19 @@ def main() -> None:
             args=[f'--remote-debugging-port={args.cdp_port}'] if args.cdp_port else [],
             ignore_default_args=['--enable-automation'])
         page = ctx.pages[0] if ctx.pages else ctx.new_page()
-        page.goto(args.url, wait_until='domcontentloaded')
+        _ = page.goto(args.url, wait_until='domcontentloaded')
         page.bring_to_front()
 
-        def read() -> tuple[dict, float]:
+        def read() -> tuple[RuntimeState, float]:
             before = time.perf_counter() * 1000
-            state = page.evaluate(SNAPSHOT) or {}
+            state = cast(RuntimeState, page.evaluate(SNAPSHOT) or {})
             after = time.perf_counter() * 1000
             return state, (before + after) / 2 - state.get('now', 0)
 
-        def record(kind: str, **data) -> None:
-            log.write(json.dumps(dict(kind=kind, **data)) + '\n')
+        def record(kind: str, **data: object) -> None:
+            _ = log.write(json.dumps(dict(kind=kind, **data)) + '\n')
 
-        def click(pos: dict) -> None:
+        def click(pos: Position) -> None:
             page.mouse.click(pos['x'], pos['y'])
 
         lead = args.latency
@@ -193,7 +262,7 @@ def main() -> None:
                     break
                 game += 1
                 print(f'GAME {game}: detected your start', flush=True)
-                pending = None
+                pending: PendingRelease | None = None
                 ready_id = None
                 deadline = time.monotonic() + 15
                 while True:
@@ -227,7 +296,7 @@ def main() -> None:
                         if wait_ms > 0:
                             time.sleep(wait_ms / 1000)
                         click(s['tap'])
-                        pending = dict(n=s['n'], sum=s['sum'], plan=chosen)
+                        pending = {'n': s['n'], 'sum': s['sum'], 'plan': chosen}
                         record('tap', state=s, plan=chosen, lead=lead)
                         deadline = time.monotonic() + 15
                     if time.monotonic() > deadline:

@@ -32,17 +32,26 @@ class MiniScriptTest(TestCase):
                     self.assertEqual(result.returncode, 0, result.stderr)
                     self.assertIn('--profile', result.stdout)
 
-    def test_branch_c_still_rejects_real_profiles(self):
+    def test_branch_c_accepts_all_profiles_before_browser_start(self):
         for script, options in [('override.py', ['--target', '1']), ('submit.py', ['--scores', '1'])]:
-            for profile in ['pdd', 'pmain']:
-                with self.subTest(script=script, profile=profile):
-                    result = subprocess.run(
-                        [sys.executable, str(SCRIPTS / 'tower-c' / script),
-                         '--profile', f'.tmp/{profile}', *options],
-                        capture_output=True, text=True, timeout=15, check=False,
-                    )
-                    self.assertEqual(result.returncode, 2, result.stderr)
-                    self.assertIn('throwaway', result.stderr)
+            module = load_script(f'{Path(script).stem}_profiles', SCRIPTS / 'tower-c' / script)
+            for profile in ['pdd', 'pmain', 'throwaway']:
+                with self.subTest(script=script, profile=profile), tempfile.TemporaryDirectory() as temp:
+                    root = Path(temp)
+                    hook = root / 'mini-script/capture/battle-hook.js'
+                    hook.parent.mkdir(parents=True)
+                    hook.write_text('// test hook')
+                    manager = MagicMock()
+                    launch = manager.__enter__.return_value.chromium.launch_persistent_context
+                    # Stop at browser startup: no real account or browser is touched.
+                    launch.side_effect = RuntimeError('browser startup intercepted')
+                    argv = [script, '--profile', str(root / profile), *options]
+                    with patch.object(module, 'ROOT', root), \
+                            patch.object(module, 'sync_playwright', return_value=manager), \
+                            patch.object(sys, 'argv', argv), \
+                            self.assertRaisesRegex(RuntimeError, 'browser startup intercepted'):
+                        module.main()
+                    self.assertEqual(launch.call_args.args[0], str((root / profile).resolve()))
 
     def test_swing_fit_and_scalar_vector_predictions_agree(self):
         tower = load_script('tower_under_test', SCRIPTS / 'tower-cv/tower_cv.py')
