@@ -9,10 +9,13 @@
 // Each pack the page requested is rebuilt from the original (mirror/cache) with only the
 // entries listed in dist/loaded.json, and the bundle config's pack list is cut to match.
 // Packs the page never requested are left alone (they are not in dist either).
+// Fonts over 1MB (the game's CJK label fonts) are cut to the characters the page can
+// show: every string in lang.json plus printable ASCII (fonttools via uvx).
 // dist itself is not changed, so recording can go on there.
 // Options: --dist <dir>, --out <dir>.
 const fs = require("fs");
 const path = require("path");
+const { spawnSync } = require("child_process");
 const assets = require("./lib/assets");
 
 const ROOT = path.join(__dirname, "..");
@@ -25,6 +28,39 @@ function parseArgs(argv) {
     else throw new Error(`unknown option ${argv[i]}`);
   }
   return args;
+}
+
+function listFiles(dir, out = []) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const f = path.join(dir, e.name);
+    if (e.isDirectory()) listFiles(f, out);
+    else out.push(f);
+  }
+  return out;
+}
+
+function subsetFonts(out) {
+  const chars = new Set();
+  const add = (v) => {
+    if (typeof v === "string") for (const c of v) chars.add(c);
+    else if (v && typeof v === "object") Object.values(v).forEach(add);
+  };
+  add(JSON.parse(fs.readFileSync(path.join(out, "lang.json"), "utf8")));
+  for (let i = 32; i < 127; i += 1) chars.add(String.fromCharCode(i));
+  const textFile = path.join(out, "font-chars.txt");
+  fs.writeFileSync(textFile, [...chars].join(""));
+  for (const font of listFiles(path.join(out, "assets")).filter((f) => /\.ttf$/i.test(f) && fs.statSync(f).size > 1048576)) {
+    const before = fs.statSync(font).size;
+    const tmp = `${font}.subset`;
+    const r = spawnSync("uvx", ["--from", "fonttools", "pyftsubset", font, `--text-file=${textFile}`, `--output-file=${tmp}`, "--layout-features=*", "--notdef-outline"], { encoding: "utf8" });
+    if (r.status !== 0 || !fs.existsSync(tmp)) {
+      console.log(`[freeze] WARN font kept whole (${(r.stderr || r.error || "").toString().trim().split("\n").pop()}): ${path.basename(font)}`);
+      continue;
+    }
+    fs.renameSync(tmp, font);
+    console.log(`[freeze] font ${path.basename(font)}: ${(before / 1048576).toFixed(1)}MB -> ${(fs.statSync(font).size / 1024) | 0}KB`);
+  }
+  fs.rmSync(textFile);
 }
 
 async function main() {
@@ -75,6 +111,7 @@ async function main() {
     }
     if (fs.existsSync(path.join(args.out, cfgRel))) fs.writeFileSync(path.join(args.out, cfgRel), JSON.stringify(cfg));
   }
+  subsetFonts(args.out);
   console.log(`[freeze] ${path.relative(ROOT, args.out)}: packs ${(before / 1048576).toFixed(1)}MB -> ${(after / 1048576).toFixed(1)}MB`);
 }
 

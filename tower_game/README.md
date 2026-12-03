@@ -27,8 +27,10 @@ node tower_game/serve.js --dist .tmp/tower_game/frozen   # offline, http://127.0
   `.tmp/tower_game/cache`, then the game host), saves it into dist and lists it in
   `dist/record.json`. The page also reports the uuids it loaded (`dist/loaded.json`).
 - `freeze.js` rebuilds every requested import pack with only the loaded entries and
-  trims the bundle configs to match (about 9.6MB of packs down to 0.3MB). dist is not
-  changed, so recording can go on there.
+  trims the bundle configs to match (about 9.6MB of packs down to 0.3MB). Fonts over
+  1MB (the game's CJK label fonts, 24MB) are cut to the characters in `lang.json` plus
+  ASCII with fonttools `pyftsubset` via `uvx` (about 170KB); without `uvx` they stay
+  whole. The frozen build is about 4MB. dist is not changed, so recording can go on there.
 - The frozen folder is static files. Any static server works; only `serve.js` answers
   the page's `__record` probe, so other servers show one harmless 404 for it.
 - `?fps=30` sets the frame rate (default 60).
@@ -52,4 +54,5 @@ node tower_game/serve.js --dist .tmp/tower_game/frozen   # offline, http://127.0
 - No audio, no help popup (`!` button), no rewards.
 - A new game deploy needs a new mirror, then build, record and freeze again. An asset
   the recording run never loaded is missing from the frozen build and shows as a 404.
-- About 25MB of the frozen build is the game's two CJK fonts, which the labels use.
+- Text outside `lang.json` (a new string in a new deploy) would miss glyphs in the
+  cut fonts until the next build + freeze.
