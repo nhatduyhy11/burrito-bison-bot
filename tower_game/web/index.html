@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+  <title>Xây Nhà Mơ Ước</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+    #GameDiv { position: absolute; inset: 0; }
+    #GameCanvas { width: 100%; height: 100%; }
+    #status { position: absolute; left: 6px; top: 6px; color: #ddd; font: 12px/1.4 monospace; pointer-events: none; z-index: 10; }
+  </style>
+</head>
+<body>
+  <div id="GameDiv"><canvas id="GameCanvas" oncontextmenu="event.preventDefault()" tabindex="0"></canvas></div>
+  <div id="status">loading…</div>
+  <script src="boot.js"></script>
+</body>
+</html>
