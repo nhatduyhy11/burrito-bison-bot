@@ -4,7 +4,6 @@ mirror origin reachable (other requests aborted and logged, WebSockets closed)."
 import re
 from dataclasses import dataclass, field
 
-
 RESOLUTIONS = ("640x720", "720x810", "800x900", "960x1080")
 
 

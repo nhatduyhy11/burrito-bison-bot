@@ -21,17 +21,18 @@
 
 import argparse
 import asyncio
-from contextlib import AsyncExitStack
+import io
 import json
 import sys
 import tempfile
 import time
+from contextlib import AsyncExitStack
 from pathlib import Path
-
-from playwright.async_api import async_playwright
 
 import browser
 import server
+from playwright.async_api import Error as PlaywrightError
+from playwright.async_api import async_playwright
 from report import TERMINAL, print_summary, save_played
 from setup import SetupPage
 
@@ -75,7 +76,7 @@ async def run(args) -> int:
                 ok = True
                 while True:
                     region = "vn"
-                    if args.setup:
+                    if setup is not None:
                         chosen = await setup.choose()
                         if chosen is None:
                             print("setup page closed without starting a battle")
@@ -103,7 +104,7 @@ async def run(args) -> int:
                     while time.time() < deadline:
                         try:
                             sim = await page.evaluate("() => window.__sim && JSON.parse(JSON.stringify(window.__sim))")
-                        except Exception as e:  # window closed by the player
+                        except PlaywrightError as e:  # window closed by the player
                             print(f"page gone: {str(e).splitlines()[0]}")
                             break
                         if sim and sim.get("state") in TERMINAL:
@@ -128,7 +129,7 @@ async def run(args) -> int:
                         while ctx.pages and not page.is_closed():
                             try:
                                 leave = await page.evaluate("() => window.__simLeave || null")
-                            except Exception:  # window closed / navigating
+                            except PlaywrightError:  # window closed / navigating
                                 leave = None
                             if leave:
                                 break
@@ -150,7 +151,8 @@ async def run(args) -> int:
 
 
 def main() -> int:
-    sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # game logs are Chinese
+    if isinstance(sys.stdout, io.TextIOWrapper):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # game logs are Chinese
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--page", default="/sim.html")
     ap.add_argument("--battle", help="captured battle uuid to replay in the battle view")

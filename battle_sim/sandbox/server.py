@@ -24,6 +24,7 @@ def start_server(root, port) -> subprocess.Popen:
         [find_node(), str(root / "battle_sim" / "serve.js"), "--port", str(port)],
         cwd=root, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8",
     )
+    assert proc.stdout is not None
     seen = []
     while len(seen) < 20:  # skip stray startup lines (debugger notices etc.) until the ready line
         line = proc.stdout.readline()
@@ -42,12 +43,14 @@ async def mirror(root, port, emit):
     """Run serve.js for the duration of the block. Its output goes to `emit("server", line)`; the
     yielded list collects the paths it answered 404 (clear it between runs)."""
     proc = start_server(root, port)
+    assert proc.stdout is not None
+    output = proc.stdout
     misses = []
 
     async def pump():
         loop = asyncio.get_running_loop()
         while True:
-            line = await loop.run_in_executor(None, proc.stdout.readline)
+            line = await loop.run_in_executor(None, output.readline)
             if not line:
                 return
             line = line.rstrip()
