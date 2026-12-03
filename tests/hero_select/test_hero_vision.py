@@ -1,13 +1,6 @@
 import unittest
 
 import cv2
-
-from tests.hero_select.hero_test_helpers import (
-    CAPTURES_DIR,
-    TOOLS_DIR,
-    WRONG_FALLBACK_FIXTURES_DIR,
-    load_hero_fixture,
-)
 from hauntedroom.flows.automap_support.vision.hero_levelup import (
     HERO_ASCEND_TEMPLATE_NAME,
     HERO_LEVELUP_SEARCH_TOP,
@@ -17,6 +10,13 @@ from hauntedroom.flows.automap_support.vision.hero_levelup import (
     hero_option_color,
     hero_option_is_purple,
     load_hero_levelup_templates,
+)
+
+from tests.hero_select.hero_test_helpers import (
+    CAPTURES_DIR,
+    TOOLS_DIR,
+    WRONG_FALLBACK_FIXTURES_DIR,
+    load_hero_fixture,
 )
 
 
@@ -75,6 +75,7 @@ class HeroVisionTest(unittest.TestCase):
 
     def test_bridges_narrow_gap_and_finds_purple(self):
         popup = cv2.imread(str(WRONG_FALLBACK_FIXTURES_DIR / "wrong_fallback.png"))
+        assert popup is not None, "Could not load image fixture"
         centers = find_hero_option_centers(popup)
 
         self.assertEqual(centers, [(193, 632), (319, 632), (446, 632)])
@@ -87,6 +88,7 @@ class HeroVisionTest(unittest.TestCase):
         for fixture_path in fixture_paths:
             with self.subTest(fixture=fixture_path.name):
                 popup = cv2.imread(str(fixture_path))
+                assert popup is not None, "Could not load image fixture"
                 centers = find_hero_option_centers(popup)
                 self.assertEqual(len(centers), 3)
                 self.assertTrue(
@@ -95,6 +97,7 @@ class HeroVisionTest(unittest.TestCase):
 
     def test_hero_ascend_crop_matches_both_new_options(self):
         popup = cv2.imread(str(CAPTURES_DIR / "ascend_2_option.png"))
+        assert popup is not None, "Could not load image fixture"
         template = cv2.imread(
             str(
                 TOOLS_DIR
@@ -105,6 +108,7 @@ class HeroVisionTest(unittest.TestCase):
             ),
             cv2.IMREAD_GRAYSCALE,
         )
+        assert template is not None, "Could not load image fixture"
 
         options = find_hero_ascend_options(
             cv2.cvtColor(popup, cv2.COLOR_BGR2GRAY), template

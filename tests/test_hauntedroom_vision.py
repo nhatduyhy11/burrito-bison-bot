@@ -40,8 +40,10 @@ class ColorComponentTest(TestCase):
         self.assertTrue(
             region_has_color_component(frame, (0, 0, 60, 40), pattern)
         )
+        match = find_color_component(frame, (0, 0, 60, 40), pattern)
+        assert match is not None
         self.assertEqual(
-            find_color_component(frame, (0, 0, 60, 40), pattern).center,
+            match.center,
             (28, 20),
         )
 
@@ -205,11 +207,13 @@ class FindTemplateScaleTest(TestCase):
             str(TOOLS_DIR / "rooms" / template_name),
             cv2.IMREAD_GRAYSCALE,
         )
+        assert template is not None, "Could not load image fixture"
         for fixture_name in ("start_home_block.png", "start_home_clean.png"):
             screenshot = cv2.imread(
                 str(FIXTURES_DIR / fixture_name),
                 cv2.IMREAD_GRAYSCALE,
             )
+            assert screenshot is not None, "Could not load image fixture"
             with self.subTest(fixture_name=fixture_name):
                 x, y, score = find_template(
                     screenshot,

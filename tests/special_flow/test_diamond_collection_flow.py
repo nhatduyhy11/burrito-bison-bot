@@ -6,23 +6,21 @@ from unittest.mock import AsyncMock, Mock, call, patch
 import cv2
 import numpy as np
 
-
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT / "tools"))
 
-from hauntedroom.core.template_matching import load_template  # noqa: E402
-from hauntedroom.flows.diamond_collection import (  # noqa: E402
+from hauntedroom.core.template_matching import load_template
+from hauntedroom.flows.diamond_collection import (
     DIAMOND_CLOSE_TEMPLATE_PATH,
     DIAMOND_REWARD_TEMPLATE_PATH,
     run_diamond_collection_flow,
 )
-from hauntedroom.flows.diamond_collection_vision import (  # noqa: E402
+from hauntedroom.flows.diamond_collection_vision import (
     find_diamond_content_mark,
     find_diamond_popup_close,
     find_diamond_popup_reward,
     find_diamond_tabs,
 )
-
 
 FIXTURE_DIR = PROJECT_ROOT / "tests" / "fixtures" / "special_flow"
 
@@ -35,7 +33,7 @@ class DiamondCollectionDetectorTest(TestCase):
 
     def test_collection_fixture_finds_tabs_and_first_content_mark(self):
         frame = cv2.imread(str(FIXTURE_DIR / "diamond_collection.png"))
-        self.assertIsNotNone(frame)
+        assert frame is not None, "Could not load image fixture"
 
         self.assertEqual(
             find_diamond_tabs(frame),
@@ -45,17 +43,17 @@ class DiamondCollectionDetectorTest(TestCase):
 
     def test_detail_fixture_finds_reward_and_foreground_close(self):
         frame = cv2.imread(str(FIXTURE_DIR / "diamond_collect_detail.png"))
-        self.assertIsNotNone(frame)
+        assert frame is not None, "Could not load image fixture"
 
         frame_gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
         reward = find_diamond_popup_reward(frame_gray, self.reward_template)
-        self.assertIsNotNone(reward)
+        assert reward is not None
         self.assertEqual(reward[:2], (452, 236))
         self.assertGreaterEqual(reward[2], 0.90)
         close = find_diamond_popup_close(
             frame_gray, self.close_template
         )
-        self.assertIsNotNone(close)
+        assert close is not None
         self.assertEqual(close[:2], (478, 149))
         self.assertGreaterEqual(close[2], 0.90)
 

@@ -18,7 +18,6 @@ from hauntedroom.flows.automap_support.map.blocker import (
     MAP_BLOCKER_THRESHOLD,
     find_map_blocker,
 )
-
 from hauntedroom.flows.automap_support.map.reward import (
     WIN_REWARD_FOLLOWUP_CLICK,
     WIN_REWARD_FOLLOWUP_CLICK_COUNT,
@@ -61,7 +60,7 @@ class MapBlockerTest(IsolatedAsyncioTestCase):
                     str(FIXTURES_DIR / "hauntedroom-captures" / fixture_name),
                     cv2.IMREAD_GRAYSCALE,
                 )
-                self.assertIsNotNone(frame)
+                assert frame is not None, "Could not load image fixture"
 
                 match = find_map_blocker(
                     frame,
@@ -69,7 +68,7 @@ class MapBlockerTest(IsolatedAsyncioTestCase):
                     find_real_template,
                 )
 
-                self.assertIsNotNone(match)
+                assert match is not None
                 x, y, score, path = match
                 self.assertEqual(path.name, "overlay_newbie.png")
                 # The screen closes on "tap empty area", so the click is the

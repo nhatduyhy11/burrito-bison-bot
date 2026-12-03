@@ -5,6 +5,7 @@ from unittest.mock import AsyncMock, Mock, call, patch
 
 import cv2
 import numpy as np
+from cv2.typing import MatLike
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT / "tools"))
@@ -20,7 +21,6 @@ from hauntedroom.flows.artifact import (
     run_artifact_flow,
 )
 
-
 FIXTURE_DIR = PROJECT_ROOT / "tests" / "fixtures" / "special_flow"
 
 
@@ -30,9 +30,9 @@ class ArtifactDetectorTest(TestCase):
         cls.mark_template = load_template(ARTIFACT_MARK_TEMPLATE_PATH)
         cls.close_template = load_template(ARTIFACT_CLOSE_TEMPLATE_PATH)
 
-    def _fixture(self, name: str) -> np.ndarray:
+    def _fixture(self, name: str) -> MatLike:
         frame = cv2.imread(str(FIXTURE_DIR / name), cv2.IMREAD_GRAYSCALE)
-        self.assertIsNotNone(frame)
+        assert frame is not None, "Could not load image fixture"
         return frame
 
     def test_first_available_fixture_finds_tabs_and_content_click(self):
@@ -43,7 +43,7 @@ class ArtifactDetectorTest(TestCase):
 
         self.assertEqual([match[0] for match in tabs], [0, 1, 2])
         self.assertEqual((tabs[0][1], tabs[0][2]), (225, 361))
-        self.assertIsNotNone(item)
+        assert item is not None
         self.assertEqual(item[:2], (417, 411))
 
     def test_second_available_fixture_finds_tabs_and_content_click(self):
@@ -54,7 +54,7 @@ class ArtifactDetectorTest(TestCase):
 
         self.assertEqual([match[0] for match in tabs], [0, 1, 2])
         self.assertEqual((tabs[0][1], tabs[0][2]), (225, 361))
-        self.assertIsNotNone(item)
+        assert item is not None
         self.assertEqual(item[:2], (186, 411))
 
     def test_active_fixture_reuses_mark_and_lubu_close_templates(self):
@@ -63,10 +63,10 @@ class ArtifactDetectorTest(TestCase):
         activation = find_artifact_activation(frame, self.mark_template)
         close = find_artifact_popup_close(frame, self.close_template)
 
-        self.assertIsNotNone(activation)
+        assert activation is not None
         self.assertEqual(activation[:2], (364, 587))
         self.assertGreaterEqual(activation[2], 0.60)
-        self.assertIsNotNone(close)
+        assert close is not None
         self.assertEqual(close[:2], (491, 87))
         self.assertGreaterEqual(close[2], 0.90)
 

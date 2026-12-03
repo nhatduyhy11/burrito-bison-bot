@@ -6,14 +6,15 @@ from unittest.mock import MagicMock
 
 PATH = Path(__file__).resolve().parents[1] / 'mini-script/tower-runtime/tower_runtime.py'
 spec = importlib.util.spec_from_file_location('tower_runtime', PATH)
+assert spec is not None and spec.loader is not None
 tower = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(tower)
 
 
 def state(**changes):
-    s = dict(now=10000., angle=.4, rope=430., hx=0., hy=600.,
-             w=400., h=100., height=1000., lx=0., ly=-200.,
-             sum=0., bias=0., fps=60., frameMs=1000 / 60, n=0)
+    s = {'now': 10000., 'angle': .4, 'rope': 430., 'hx': 0., 'hy': 600.,
+             'w': 400., 'h': 100., 'height': 1000., 'lx': 0., 'ly': -200.,
+             'sum': 0., 'bias': 0., 'fps': 60., 'frameMs': 1000 / 60, 'n': 0}
     s.update(changes)
     return s
 

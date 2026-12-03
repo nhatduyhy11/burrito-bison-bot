@@ -4,13 +4,6 @@ from unittest.mock import Mock, patch
 
 import cv2
 import numpy as np
-
-from tests.hero_select.hero_test_helpers import (
-    CAPTURES_DIR,
-    WRONG_FALLBACK_FIXTURES_DIR,
-    find_choice,
-    load_hero_fixture,
-)
 from hauntedroom.flows.automap_support.hero_action import (
     choose_hero_levelup_option,
 )
@@ -21,6 +14,13 @@ from hauntedroom.flows.automap_support.vision.hero_levelup import (
     hero_option_is_purple,
     load_hero_levelup_templates,
     prepare_hero_levelup_frame,
+)
+
+from tests.hero_select.hero_test_helpers import (
+    CAPTURES_DIR,
+    WRONG_FALLBACK_FIXTURES_DIR,
+    find_choice,
+    load_hero_fixture,
 )
 
 
@@ -42,6 +42,7 @@ class HeroChoicePolicyTest(unittest.TestCase):
             find_options_fn=find_options,
         )
 
+        assert choice is not None
         self.assertEqual(choice.template_name, HERO_ASCEND_TEMPLATE_NAME)
         self.assertEqual(choice.priority, 0.0)
         self.assertEqual((choice.x, choice.y), (320, 632))
@@ -72,6 +73,7 @@ class HeroChoicePolicyTest(unittest.TestCase):
             find_options_fn=find_options,
         )
 
+        assert choice is not None
         self.assertEqual(choice.template_name, "01_dark_lubu.png")
         self.assertEqual(choice.priority, 1.0)
         find_ascend.assert_not_called()
@@ -98,13 +100,15 @@ class HeroChoicePolicyTest(unittest.TestCase):
         popup[610:655, 196:309] = (0, 0, 180)
         popup[610:655, 331:444] = (0, 0, 180)
 
+        frame = prepare_hero_levelup_frame(popup)
+        assert frame is not None
         choice = choose_hero_levelup_option(
             template_paths,
             load_hero_levelup_templates(template_paths),
-            prepare_hero_levelup_frame(popup),
+            frame,
         )
 
-        self.assertIsNotNone(choice)
+        assert choice is not None
         self.assertFalse(choice.is_prioritized)
         self.assertEqual((choice.x, choice.y), (387, 632))
 
@@ -127,6 +131,7 @@ class HeroChoicePolicyTest(unittest.TestCase):
                     Mock(),
                     find_options_fn=Mock(return_value=options),
                 )
+                assert choice is not None
                 self.assertEqual(choice.fallback_color, expected_color)
                 self.assertEqual((choice.x, choice.y), expected_position)
                 self.assertEqual(choice.fallback_option_count, len(options))
@@ -145,7 +150,7 @@ class HeroChoicePolicyTest(unittest.TestCase):
                     template_paths,
                 )
 
-                self.assertIsNotNone(choice)
+                assert choice is not None
                 self.assertFalse(choice.is_prioritized)
                 self.assertEqual(choice.fallback_color, expected_color)
                 self.assertEqual(choice.fallback_option_count, 3)
@@ -158,7 +163,7 @@ class HeroChoicePolicyTest(unittest.TestCase):
 
         choice = find_choice(popup, ())
 
-        self.assertIsNotNone(choice)
+        assert choice is not None
         self.assertFalse(choice.is_prioritized)
         self.assertEqual(choice.fallback_color, "purple")
         self.assertEqual((choice.x, choice.y), (387, 632))
@@ -166,15 +171,18 @@ class HeroChoicePolicyTest(unittest.TestCase):
     def test_ascend_fixture_uses_leftmost_option_at_priority_zero(self):
         choice = find_choice(load_hero_fixture("hero_ascend_option.png"))
 
+        assert choice is not None
         self.assertEqual(choice.template_name, HERO_ASCEND_TEMPLATE_NAME)
         self.assertEqual(choice.priority, 0.0)
         self.assertEqual((choice.x, choice.y), (194, 632))
 
     def test_two_ascend_options_choose_leftmost(self):
         popup = cv2.imread(str(CAPTURES_DIR / "ascend_2_option.png"))
+        assert popup is not None, "Could not load image fixture"
 
         choice = find_choice(popup)
 
+        assert choice is not None
         self.assertEqual(choice.template_name, HERO_ASCEND_TEMPLATE_NAME)
         self.assertEqual(choice.priority, 0.0)
         self.assertEqual((choice.x, choice.y), (320, 632))
@@ -188,6 +196,7 @@ class HeroChoicePolicyTest(unittest.TestCase):
         for fixture, option_count, position in cases:
             with self.subTest(fixture=fixture):
                 choice = find_choice(load_hero_fixture(fixture))
+                assert choice is not None
                 self.assertFalse(choice.is_prioritized)
                 self.assertEqual(choice.fallback_option_count, option_count)
                 self.assertEqual((choice.x, choice.y), position)
@@ -199,12 +208,14 @@ class HeroChoicePolicyTest(unittest.TestCase):
         for fixture_path in fixture_paths:
             with self.subTest(fixture=fixture_path.name):
                 popup = cv2.imread(str(fixture_path))
+                assert popup is not None, "Could not load image fixture"
                 purple_centers = [
                     center
                     for center in find_hero_option_centers(popup)
                     if hero_option_is_purple(popup, center)
                 ]
                 choice = find_choice(popup)
+                assert choice is not None
                 self.assertFalse(choice.is_prioritized)
                 self.assertEqual(choice.fallback_color, "purple")
                 self.assertEqual(choice.fallback_option_count, 3)
@@ -217,13 +228,15 @@ class HeroChoicePolicyTest(unittest.TestCase):
             fixture_path = fixture_dir / f"lubu_miss_{index}.png"
             with self.subTest(fixture=fixture_path.name):
                 popup = cv2.imread(str(fixture_path))
-                self.assertIsNotNone(popup)
+                assert popup is not None, "Could not load image fixture"
 
                 choice = find_choice(popup)
 
+                assert choice is not None
                 self.assertEqual(choice.template_name, "01_dark_lubu.png")
                 self.assertEqual(choice.priority, 1.0)
                 self.assertEqual((choice.x, choice.y), (331, 597))
+                assert choice.score is not None
                 self.assertGreaterEqual(choice.score, 0.69)
                 self.assertLess(choice.score, 0.70)
 
@@ -270,6 +283,7 @@ class HeroChoicePolicyTest(unittest.TestCase):
                     )
                 )
                 choice = find_choice(load_hero_fixture(fixture), paths)
+                assert choice is not None
                 self.assertEqual(choice.template_name, template_name)
                 self.assertEqual(choice.priority, priority)
                 self.assertEqual((choice.x, choice.y), position)

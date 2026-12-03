@@ -65,11 +65,13 @@ class StandbyFlowLifecycleTest(IsolatedAsyncioTestCase):
                 await started.wait()
                 resumed.clear()
                 command_queue.put_nowait("1")
+                assert observed_control is not None
                 while not observed_control.is_paused:
                     await asyncio.sleep(0)
                 command_queue.put_nowait("1")
                 await resumed.wait()
                 command_queue.put_nowait("0")
+                assert observed_control is not None
                 await observed_control.wait()
                 command_queue.put_nowait("8")
 
@@ -83,7 +85,7 @@ class StandbyFlowLifecycleTest(IsolatedAsyncioTestCase):
         with self.assertRaisesRegex(RuntimeError, "stop test loop"):
             await run_standby_controller(page, [], FLOW_COMMANDS)
 
-        self.assertIsInstance(observed_control, FlowControl)
+        assert isinstance(observed_control, FlowControl)
         self.assertTrue(observed_control.is_set())
         run_start_automap_loop.assert_awaited_once()
 

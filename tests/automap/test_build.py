@@ -5,6 +5,7 @@ from unittest import IsolatedAsyncioTestCase
 from unittest.mock import AsyncMock, Mock, call, patch
 
 import numpy as np
+from cv2.typing import MatLike
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 TOOLS_DIR = PROJECT_ROOT / "tools"
@@ -31,7 +32,7 @@ class BuildTest(IsolatedAsyncioTestCase):
 
     @staticmethod
     def make_build_button(
-        popup: np.ndarray,
+        popup: MatLike,
         top: int,
         price_color: tuple[int, int, int],
     ) -> tuple[int, int]:

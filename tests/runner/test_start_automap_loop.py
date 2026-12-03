@@ -4,7 +4,6 @@ from pathlib import Path
 from unittest import IsolatedAsyncioTestCase
 from unittest.mock import ANY, AsyncMock, Mock, call, patch
 
-
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT / "tools"))
 
@@ -17,12 +16,12 @@ from hauntedroom.actions.models import (
 )
 from hauntedroom.core.runtime import FlowControl
 from hauntedroom.core.terminal import ORANGE
+from hauntedroom.flows.automap_support.map.model_state import MapRunState
 from hauntedroom.flows.start_auto import (
     BETWEEN_MAPS_WAIT_MS,
     map_was_lost,
     run_start_automap_loop,
 )
-from hauntedroom.flows.automap_support.map.model_state import MapRunState
 from hauntedroom.runner.commands import (
     build_spawn_exit_lvup_actions,
     build_start_battle_actions,
@@ -33,10 +32,10 @@ class StartAutomapLoopTest(IsolatedAsyncioTestCase):
     def test_start_actions_are_fixed_in_python(self):
         actions = build_start_battle_actions()
         self.assertEqual(len(actions), 3)
-        self.assertIsInstance(actions[0], ClearBlockersAction)
-        self.assertIsInstance(actions[1], ClickTemplateAction)
+        assert isinstance(actions[0], ClearBlockersAction)
+        assert isinstance(actions[1], ClickTemplateAction)
         self.assertEqual(actions[1].template_path.name, "start_home.png")
-        self.assertIsInstance(actions[2], ClickHeroSelectBattleAction)
+        assert isinstance(actions[2], ClickHeroSelectBattleAction)
         self.assertEqual(
             actions[2].header_template_path.name,
             "hero_select_battle_banner_top.png",
@@ -50,11 +49,13 @@ class StartAutomapLoopTest(IsolatedAsyncioTestCase):
     def test_spawn_exit_uses_language_agnostic_pause_button_pair(self):
         actions = build_spawn_exit_lvup_actions()
 
+        assert isinstance(actions[3], ClickTemplateAction)
         self.assertEqual(actions[3].region, (120, 125, 175, 175))
-        self.assertIsInstance(actions[4], ClickPauseExitAction)
+        assert isinstance(actions[4], ClickPauseExitAction)
+        assert actions[4].retry_template_path is not None
         self.assertEqual(actions[4].retry_template_path.name, "exit_click.png")
         self.assertEqual(actions[4].retry_template_region, (120, 125, 175, 175))
-        self.assertIsInstance(actions[5], ClickMapExitBackAction)
+        assert isinstance(actions[5], ClickMapExitBackAction)
         self.assertNotIn(
             "exit_confirm.png",
             {
@@ -191,12 +192,13 @@ class StartAutomapLoopTest(IsolatedAsyncioTestCase):
         _wait_with_countdown,
     ):
         async def complete_map(_page, _stop_event, **kwargs):
-            if complete_map.call_count == 0:
+            nonlocal map_calls
+            if map_calls == 0:
                 kwargs["on_win"]()
-            complete_map.call_count += 1
+            map_calls += 1
             return True
 
-        complete_map.call_count = 0
+        map_calls = 0
         automap_flow = AsyncMock(side_effect=complete_map)
         action_runner = AsyncMock(return_value=True)
 
@@ -237,15 +239,16 @@ class StartAutomapLoopTest(IsolatedAsyncioTestCase):
         stop_event = FlowControl()
 
         async def complete_map(_page, flow_control, **_kwargs):
-            if complete_map.call_count == 1:
+            nonlocal map_calls
+            if map_calls == 1:
                 self.assertEqual(
                     flow_control.boss_pause_target,
                     FlowControl.PAUSE_AT_ANY_BOSS,
                 )
-            complete_map.call_count += 1
+            map_calls += 1
             return True
 
-        complete_map.call_count = 0
+        map_calls = 0
 
         completed = await run_start_automap_loop(
             Mock(),
@@ -257,7 +260,7 @@ class StartAutomapLoopTest(IsolatedAsyncioTestCase):
         )
 
         self.assertTrue(completed)
-        self.assertEqual(complete_map.call_count, 2)
+        self.assertEqual(map_calls, 2)
         colorize_mock.assert_called_once_with(
             "Map completed without a detected win reward; treating it as a "
             "loss and arming a one-shot pause at the first boss of the next "

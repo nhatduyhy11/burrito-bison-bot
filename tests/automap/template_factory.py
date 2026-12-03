@@ -1,12 +1,11 @@
 from __future__ import annotations
 
 import numpy as np
-
-from hauntedroom.flows.automap_support.vision.template_config import AutomapConfig
 from hauntedroom.flows.automap_support.templates import AutomapTemplates
 from hauntedroom.flows.automap_support.vision.hero_levelup import (
     load_hero_levelup_templates,
 )
+from hauntedroom.flows.automap_support.vision.template_config import AutomapConfig
 
 
 def build_test_automap_templates(

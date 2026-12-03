@@ -4,19 +4,19 @@ from unittest.mock import AsyncMock, Mock, call, patch
 
 import cv2
 import numpy as np
-
-from tests.hero_select.hero_test_helpers import (
-    TOOLS_DIR,  # noqa: F401
-    find_choice,
-    load_hero_fixture,
-    make_levelup_available,
-)
-from tests.automap.template_factory import build_test_automap_templates
 from hauntedroom.flows.automap import AutomapConfig, AutomapFlow
 from hauntedroom.flows.automap_support.hero_action import (
     HERO_LEVELUP_OPEN_CLICK,
     HERO_LEVELUP_OPTION_SETTLE_MS,
     HERO_LEVELUP_SELECTION_SETTLE_MS,
+)
+
+from tests.automap.template_factory import build_test_automap_templates
+from tests.hero_select.hero_test_helpers import (
+    TOOLS_DIR,  # noqa: F401
+    find_choice,
+    load_hero_fixture,
+    make_levelup_available,
 )
 
 
@@ -142,7 +142,7 @@ class HeroFlowIntegrationRegressionTest(IsolatedAsyncioTestCase):
     ):
         battle_frame = np.zeros((720, 640, 3), dtype=np.uint8)
         battle_frame[610:655, 120:520] = (80, 20, 60)
-        self.assertIsNotNone(find_choice(battle_frame))
+        assert find_choice(battle_frame) is not None
         flow = self.make_flow(AutomapConfig(), load_templates=True)
 
         handled = await flow.hero_levelup(

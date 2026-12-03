@@ -25,7 +25,6 @@ from unittest.mock import ANY, AsyncMock, Mock, call, patch
 import cv2
 import numpy as np
 
-
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT / "tools"))
 
@@ -38,7 +37,6 @@ from hauntedroom.actions.models import (
 from hauntedroom.flows.autotrain import run_normal_train_loop
 from hauntedroom.flows.start_auto import run_start_automap_loop
 from hauntedroom.flows.train_support.entry import start_train_battle
-
 
 PACKAGE_DIR = PROJECT_ROOT / "tools" / "hauntedroom"
 HERO_SELECT_FIXTURE = (
@@ -116,6 +114,8 @@ class AutomapFlowPhaseOrderTest(IsolatedAsyncioTestCase):
             [type(action) for action in actions],
             [ClearBlockersAction, ClickTemplateAction, ClickHeroSelectBattleAction],
         )
+        assert isinstance(actions[1], ClickTemplateAction)
+        assert isinstance(actions[2], ClickHeroSelectBattleAction)
         self.assertEqual(actions[1].template_path.name, "start_home.png")
         self.assertEqual(
             actions[2].header_template_path.name,
@@ -232,6 +232,7 @@ class TrainLobbyHandoffTest(IsolatedAsyncioTestCase):
         lobby_click = (274, 662)
         lobby_frame = np.full((4, 4, 3), 1, dtype=np.uint8)
         hero_select_frame = cv2.imread(str(HERO_SELECT_FIXTURE))
+        assert hero_select_frame is not None, "Could not load image fixture"
 
         with patch(
             "hauntedroom.flows.train_support.entry.capture_page_bgr",

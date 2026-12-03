@@ -19,15 +19,17 @@ from hauntedroom.flows.automap_support.vision.boss_hp import (
 
 class BossHealthBarTest(TestCase):
     def setUp(self):
-        self.template = cv2.imread(
+        template_image = cv2.imread(
             str(BOSS_HP_TEMPLATE_PATH),
             cv2.IMREAD_GRAYSCALE,
         )
-        self.assertIsNotNone(self.template)
+        assert template_image is not None, "Could not load image fixture"
+        self.template = template_image
+        assert self.template is not None
 
     def _load_boss_capture(self, name: str):
         frame = cv2.imread(str(CAPTURES_DIR / "boss_screen" / name))
-        self.assertIsNotNone(frame)
+        assert frame is not None, "Could not load image fixture"
         return frame
 
     def test_finds_boss_sized_hp_bar_in_upper_region_without_color(self):
@@ -40,7 +42,7 @@ class BossHealthBarTest(TestCase):
 
         match = find_boss_health_bar(frame, self.template)
 
-        self.assertIsNotNone(match)
+        assert match is not None
         match_x, match_y, score = match
         self.assertEqual((match_x, match_y), (x + width // 2, y + height // 2))
         self.assertGreaterEqual(score, 0.85)
@@ -77,7 +79,7 @@ class BossHealthBarTest(TestCase):
 
         match = find_boss_health_bar(frame, self.template)
 
-        self.assertIsNotNone(match)
+        assert match is not None
         self.assertEqual(match[:2], (438, 268))
 
     def test_accepts_occluded_boss_bar_with_geometry_confirmation(self):
@@ -93,7 +95,7 @@ class BossHealthBarTest(TestCase):
 
                 match = find_boss_health_bar(frame_gray, self.template)
 
-                self.assertIsNotNone(match)
+                assert match is not None
                 self.assertEqual(match[:2], expected_position)
 
     def test_rejects_live_frame_after_boss_bar_disappears(self):

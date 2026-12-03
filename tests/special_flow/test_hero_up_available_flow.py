@@ -10,7 +10,7 @@ import numpy as np
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT / "tools"))
 
-from hauntedroom.flows.hero_up_available import (  # noqa: E402
+from hauntedroom.flows.hero_up_available import (
     BREAKTHROUGH_CLICK_POSITION,
     BREAKTHROUGH_MARK_REGION,
     BREAKTHROUGH_RECHECK_DELAY_MS,
@@ -20,12 +20,11 @@ from hauntedroom.flows.hero_up_available import (  # noqa: E402
     find_breakthrough_available,
     run_hero_up_available_flow,
 )
-from hauntedroom.runner.default_commands import (  # noqa: E402
+from hauntedroom.runner.default_commands import (
     FLOW_COMMANDS,
     SCREEN_FLOW_COMMANDS,
 )
-from hauntedroom.screen_detect import ScreenName  # noqa: E402
-
+from hauntedroom.screen_detect import ScreenName
 
 AVAILABLE_FIXTURE_PATH = (
     PROJECT_ROOT / "tests" / "fixtures" / "special_flow" / "heroup_available.png"
@@ -42,6 +41,7 @@ UNAVAILABLE_FIXTURE_PATH = (
 class HeroUpAvailableDetectionTest(TestCase):
     def test_detects_breakthrough_button_with_red_mark(self):
         frame = cv2.imread(str(AVAILABLE_FIXTURE_PATH))
+        assert frame is not None, "Could not load image fixture"
 
         self.assertEqual(
             find_breakthrough_available(frame),
@@ -50,11 +50,13 @@ class HeroUpAvailableDetectionTest(TestCase):
 
     def test_yellow_button_without_red_mark_is_unavailable(self):
         frame = cv2.imread(str(UNAVAILABLE_FIXTURE_PATH))
+        assert frame is not None, "Could not load image fixture"
 
         self.assertIsNone(find_breakthrough_available(frame))
 
     def test_does_not_treat_lower_breakthrough_tab_as_available(self):
         frame = cv2.imread(str(AVAILABLE_FIXTURE_PATH))
+        assert frame is not None, "Could not load image fixture"
         left, top, right, bottom = BREAKTHROUGH_MARK_REGION
         frame[top:bottom, left:right] = 0
         frame[640:680, 244:336] = (0, 255, 255)
@@ -84,7 +86,9 @@ class HeroUpAvailableFlowTest(IsolatedAsyncioTestCase):
         capture_page_bgr,
     ):
         available = cv2.imread(str(AVAILABLE_FIXTURE_PATH))
+        assert available is not None, "Could not load image fixture"
         unavailable = cv2.imread(str(UNAVAILABLE_FIXTURE_PATH))
+        assert unavailable is not None, "Could not load image fixture"
         capture_page_bgr.side_effect = [
             available,
             unavailable,

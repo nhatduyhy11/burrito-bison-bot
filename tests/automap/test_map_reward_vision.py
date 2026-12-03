@@ -62,7 +62,7 @@ class MapRewardVisionTest(IsolatedAsyncioTestCase):
                     str(fixture_path),
                     cv2.IMREAD_GRAYSCALE,
                 )
-                self.assertIsNotNone(frame)
+                assert frame is not None, "Could not load image fixture"
                 matches = find_real_template_matches(
                     frame,
                     template,
@@ -79,7 +79,7 @@ class MapRewardVisionTest(IsolatedAsyncioTestCase):
             str(MAP_WIN_FIXTURES_DIR / "reward_list_screen.png"),
             cv2.IMREAD_GRAYSCALE,
         )
-        self.assertIsNotNone(frame)
+        assert frame is not None, "Could not load image fixture"
 
         x, y, score = find_real_template(
             frame,
@@ -97,12 +97,12 @@ class MapRewardVisionTest(IsolatedAsyncioTestCase):
             str(MAP_WIN_FIXTURES_DIR / "reward_list_screen.png"),
             cv2.IMREAD_COLOR,
         )
+        assert popup is not None, "Could not load image fixture"
         missed_reward = cv2.imread(
             str(SPECIAL_FLOW_FIXTURES_DIR / "reward_fail_detect.png"),
             cv2.IMREAD_COLOR,
         )
-        self.assertIsNotNone(popup)
-        self.assertIsNotNone(missed_reward)
+        assert missed_reward is not None, "Could not load image fixture"
 
         self.assertTrue(reward_list_popup_visible(popup))
         self.assertFalse(reward_list_popup_visible(missed_reward))
@@ -124,6 +124,7 @@ class MapRewardVisionTest(IsolatedAsyncioTestCase):
             str(MAP_WIN_FIXTURES_DIR / "reward_list_screen.png"),
             cv2.IMREAD_COLOR,
         )
+        assert popup is not None, "Could not load image fixture"
         popup_gray = cv2.cvtColor(popup, cv2.COLOR_BGR2GRAY)
         on_win = Mock(return_value=7)
         find_template = Mock()

@@ -5,7 +5,6 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 
-
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT / "tools"))
 
@@ -24,13 +23,13 @@ class ActionLoaderTest(TestCase):
             PROJECT_ROOT / "tools/json_macro/hauntedroom_actions.sample.json"
         )
 
-        self.assertIsInstance(actions[0], ClearBlockersAction)
-        self.assertIsInstance(actions[1], ClickTemplateAction)
+        assert isinstance(actions[0], ClearBlockersAction)
+        assert isinstance(actions[1], ClickTemplateAction)
         self.assertEqual(actions[1].type, "click_template")
         self.assertEqual(actions[1].template_path.name, "start_home.png")
         self.assertEqual(actions[1].delay_ms, 400)
         self.assertEqual(actions[1].template_scales, (1.0,))
-        self.assertIsInstance(actions[-1], ClearBlockersAction)
+        assert isinstance(actions[-1], ClearBlockersAction)
         self.assertEqual(actions[-1].until_template_path.name, "start_home.png")
 
     def test_load_tracked_macro_examples(self):
@@ -80,6 +79,7 @@ class ActionLoaderTest(TestCase):
 
             actions = load_actions(action_path)
 
+        assert isinstance(actions[0], ClickTemplateAction)
         self.assertEqual(actions[0].region, (10, 20, 110, 220))
 
     def test_load_click_template_rejects_invalid_search_region(self):

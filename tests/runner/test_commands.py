@@ -4,6 +4,8 @@ from pathlib import Path
 from unittest import IsolatedAsyncioTestCase
 from unittest.mock import AsyncMock, Mock, patch
 
+from hauntedroom.actions.models import WaitAction
+
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT / "tools"))
 
@@ -101,7 +103,7 @@ class CommandPolicyTest(IsolatedAsyncioTestCase):
         get_action_runner.return_value = action_runner
 
         resolved = FLOW_COMMANDS["9"].resolve(
-            [{"type": "unrelated-json-macro"}],
+            [WaitAction(ms=1)],
             False,
             Path("tools/json_macro/macro.env.json"),
         )

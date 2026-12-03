@@ -3,6 +3,8 @@ from pathlib import Path
 from unittest import IsolatedAsyncioTestCase
 from unittest.mock import AsyncMock, Mock, patch
 
+from hauntedroom.actions.models import Action, WaitAction
+
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT / "tools"))
 
@@ -35,7 +37,7 @@ class StandbyDispatchTest(IsolatedAsyncioTestCase):
         load_actions,
     ):
         page = Mock()
-        actions = [{"type": "test-action"}]
+        actions: list[Action] = [WaitAction(ms=1)]
         automap_flow = AsyncMock()
         action_runner = AsyncMock()
         get_automap_runtime.return_value = AutomapRuntime(automap_flow, action_runner)
@@ -89,7 +91,7 @@ class StandbyDispatchTest(IsolatedAsyncioTestCase):
         load_actions,
     ):
         page = Mock()
-        original_actions = [{"type": "old-action"}]
+        original_actions: list[Action] = [WaitAction(ms=1)]
         train_ad_exit_flow = AsyncMock()
         get_train_ad_exit_flow.return_value = train_ad_exit_flow
 
@@ -116,6 +118,7 @@ class StandbyDispatchTest(IsolatedAsyncioTestCase):
 
         get_train_ad_exit_flow.assert_called_once_with(True)
         train_ad_exit_flow.assert_awaited_once()
+        assert train_ad_exit_flow.await_args is not None
         self.assertEqual(
             train_ad_exit_flow.await_args.args[0],
             page,
@@ -134,7 +137,7 @@ class StandbyDispatchTest(IsolatedAsyncioTestCase):
         load_actions,
     ):
         page = Mock()
-        original_actions = [{"type": "old-action"}]
+        original_actions: list[Action] = [WaitAction(ms=1)]
         train_ad_exit_flow = AsyncMock()
         get_train_ad_exit_flow.return_value = train_ad_exit_flow
 
@@ -168,6 +171,7 @@ class StandbyDispatchTest(IsolatedAsyncioTestCase):
 
         get_train_ad_exit_flow.assert_called_once_with(True)
         train_ad_exit_flow.assert_awaited_once()
+        assert train_ad_exit_flow.await_args is not None
         self.assertEqual(train_ad_exit_flow.await_args.args[0], page)
         self.assertFalse(train_ad_exit_flow.await_args.kwargs["pet_and_ad"])
         load_actions.assert_not_called()
@@ -212,7 +216,7 @@ class StandbyDispatchTest(IsolatedAsyncioTestCase):
         with self.assertRaisesRegex(RuntimeError, "stop test loop"):
             await run_standby_controller(
                 page,
-                [{"type": "old-action"}],
+                [WaitAction(ms=1)],
                 FLOW_COMMANDS,
                 dev_reload=True,
                 actions_path=Path("tools/json_macro/macro.env.json"),
@@ -222,5 +226,6 @@ class StandbyDispatchTest(IsolatedAsyncioTestCase):
         get_automap_runtime.assert_called_once_with(True)
         get_train_flow.assert_called_once_with(True)
         train_flow.assert_awaited_once()
+        assert train_flow.await_args is not None
         self.assertEqual(train_flow.await_args.args[:2], (page, automap_flow))
         load_actions.assert_not_called()

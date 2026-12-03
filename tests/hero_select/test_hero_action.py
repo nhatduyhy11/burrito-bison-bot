@@ -3,8 +3,6 @@ from unittest import IsolatedAsyncioTestCase
 from unittest.mock import AsyncMock, Mock, call, patch
 
 import numpy as np
-
-from tests.hero_select.hero_test_helpers import make_levelup_available
 from hauntedroom.flows.automap_support.hero_action import (
     HERO_LEVELUP_OPEN_CLICK,
     HERO_LEVELUP_OPTION_SETTLE_MS,
@@ -12,6 +10,8 @@ from hauntedroom.flows.automap_support.hero_action import (
     HeroLevelupChoice,
     handle_hero_levelup,
 )
+
+from tests.hero_select.hero_test_helpers import make_levelup_available
 
 
 class HeroActionTest(IsolatedAsyncioTestCase):

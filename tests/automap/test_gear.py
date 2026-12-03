@@ -26,15 +26,25 @@ from hauntedroom.flows.automap_support.gear_action import (
     GEAR_MENU_SETTLE_MS,
     deploy_initial_gear,
 )
+
 from tests.automap.template_factory import build_test_automap_templates
 
 
 class GearActionTest(IsolatedAsyncioTestCase):
     @classmethod
     def setUpClass(cls):
-        cls.gear_open = cv2.imread(str(FIXTURES_DIR / "gear_open.png"))
-        cls.gear_place = cv2.imread(str(FIXTURES_DIR / "gear_place.png"))
-        cls.miniboss = cv2.imread(str(FIXTURES_DIR.parent / "miniboss_bar.png"))
+        gear_open_loaded = cv2.imread(str(FIXTURES_DIR / "gear_open.png"))
+        assert gear_open_loaded is not None, "Could not load image fixture"
+        cls.gear_open = gear_open_loaded
+        assert cls.gear_open is not None, "Could not load image fixture"
+        gear_place_loaded = cv2.imread(str(FIXTURES_DIR / "gear_place.png"))
+        assert gear_place_loaded is not None, "Could not load image fixture"
+        cls.gear_place = gear_place_loaded
+        assert cls.gear_place is not None, "Could not load image fixture"
+        miniboss_loaded = cv2.imread(str(FIXTURES_DIR.parent / "miniboss_bar.png"))
+        assert miniboss_loaded is not None, "Could not load image fixture"
+        cls.miniboss = miniboss_loaded
+        assert cls.miniboss is not None, "Could not load image fixture"
 
     def setUp(self):
         self.page = Mock()

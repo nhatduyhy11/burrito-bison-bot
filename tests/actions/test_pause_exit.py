@@ -7,7 +7,6 @@ from unittest.mock import AsyncMock, Mock, call
 import cv2
 import numpy as np
 
-
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT / "tools"))
 
@@ -17,7 +16,6 @@ from hauntedroom.actions.pause_exit import (
     find_map_exit_back_button,
     find_pause_exit_button,
 )
-
 
 FIXTURE_PATH = (
     PROJECT_ROOT
@@ -34,14 +32,16 @@ NEW_ACCOUNT_FAIL_MAP_FIXTURE_PATH = FIXTURE_PATH.with_name("new_account_fail_map
 class PauseExitVisionTest(TestCase):
     def test_cn_pause_popup_finds_red_exit_from_button_pair(self):
         image = cv2.imread(str(FIXTURE_PATH))
+        assert image is not None, "Could not load image fixture"
 
         button = find_pause_exit_button(image)
 
-        self.assertIsNotNone(button)
+        assert button is not None
         self.assertEqual(button.center, (251, 633))
 
     def test_red_button_without_yellow_neighbor_is_rejected(self):
         image = cv2.imread(str(FIXTURE_PATH))
+        assert image is not None, "Could not load image fixture"
         image[600:665, 320:465] = 0
 
         self.assertIsNone(find_pause_exit_button(image))
@@ -57,22 +57,25 @@ class PauseExitVisionTest(TestCase):
 class MapExitBackVisionTest(TestCase):
     def test_cn_fail_map_finds_centered_popup_button(self):
         image = cv2.imread(str(FAIL_MAP_FIXTURE_PATH))
+        assert image is not None, "Could not load image fixture"
 
         button = find_map_exit_back_button(image)
 
-        self.assertIsNotNone(button)
+        assert button is not None
         self.assertEqual(button.center, (319, 637))
 
     def test_new_account_fail_map_finds_centered_popup_button(self):
         image = cv2.imread(str(NEW_ACCOUNT_FAIL_MAP_FIXTURE_PATH))
+        assert image is not None, "Could not load image fixture"
 
         button = find_map_exit_back_button(image)
 
-        self.assertIsNotNone(button)
+        assert button is not None
         self.assertEqual(button.center, (319, 576))
 
     def test_underlying_yellow_button_is_rejected_when_popup_button_is_gone(self):
         image = cv2.imread(str(FAIL_MAP_FIXTURE_PATH))
+        assert image is not None, "Could not load image fixture"
         image[615:655, 255:385] = 0
 
         self.assertIsNone(find_map_exit_back_button(image))
@@ -107,9 +110,11 @@ class PauseExitActionTest(IsolatedAsyncioTestCase):
             str(PROJECT_ROOT / "tools" / "rooms" / "exit_click.png"),
             cv2.IMREAD_GRAYSCALE,
         )
+        assert pause_icon is not None, "Could not load image fixture"
         pause_icon_color = cv2.imread(
             str(PROJECT_ROOT / "tools" / "rooms" / "exit_click.png")
         )
+        assert pause_icon_color is not None, "Could not load image fixture"
         game_image = np.zeros((720, 640, 3), dtype=np.uint8)
         game_image[137:161, 134:156] = pause_icon_color
         _ok, game_screenshot = cv2.imencode(".png", game_image)
@@ -171,6 +176,7 @@ class MapExitBackActionTest(IsolatedAsyncioTestCase):
             str(PROJECT_ROOT / "tools" / "rooms" / "start_home.png"),
             cv2.IMREAD_GRAYSCALE,
         )
+        assert home_template is not None, "Could not load image fixture"
         page = Mock()
         page.screenshot = AsyncMock(return_value=home_fixture_path.read_bytes())
         page.mouse.click = AsyncMock()

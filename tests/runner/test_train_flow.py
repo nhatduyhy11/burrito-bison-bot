@@ -7,16 +7,14 @@ from unittest.mock import AsyncMock, Mock, call, patch
 import cv2
 import numpy as np
 
-
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT / "tools"))
 FIXTURES = PROJECT_ROOT / "tests" / "fixtures" / "train_flow"
 HERO_CAPTURES = PROJECT_ROOT / "tests" / "fixtures" / "hauntedroom-captures"
 
-from hauntedroom.flows.automap_support.train_select import TrainChoice
 from hauntedroom.flows.automap_support.map.model_state import MapRunState
+from hauntedroom.flows.automap_support.train_select import TrainChoice
 from hauntedroom.flows.autotrain import TrainMode, run_train_flow
-from hauntedroom.flows.train_support.common import TrainCycleResult
 from hauntedroom.flows.train_support import (
     TRAIN_BOTTOM_BUTTON_REGION,
     TRAIN_BOTTOM_SCAN_INTERVAL_MS,
@@ -26,6 +24,7 @@ from hauntedroom.flows.train_support import (
     find_train_bottom_button_click,
     train_is_available,
 )
+from hauntedroom.flows.train_support.common import TrainCycleResult
 
 
 class TrainFlowTest(IsolatedAsyncioTestCase):
@@ -38,42 +37,52 @@ class TrainFlowTest(IsolatedAsyncioTestCase):
 
     def test_available_fixture_is_detected(self):
         frame = cv2.imread(str(FIXTURES / "train_available.png"))
+        assert frame is not None, "Could not load image fixture"
         self.assertTrue(train_is_available(frame))
 
     def test_unavailable_fixture_keeps_yellow_button_but_rejects_entry(self):
         frame = cv2.imread(str(FIXTURES / "train_unavailable.png"))
+        assert frame is not None, "Could not load image fixture"
         self.assertEqual(find_train_bottom_button_click(frame), (400, 646))
         self.assertFalse(train_is_available(frame))
 
     def test_reward_actions_remain_available(self):
         for name in ("train_reward.png", "train_reward_collect.png", "train_screen_station22.png"):
             with self.subTest(name=name):
-                self.assertTrue(train_is_available(cv2.imread(str(FIXTURES / name))))
+                frame = cv2.imread(str(FIXTURES / name))
+                assert frame is not None
+                self.assertTrue(train_is_available(frame))
 
     def test_other_notifications_cannot_enable_an_unmarked_challenge(self):
         frame = cv2.imread(str(FIXTURES / "train_unavailable.png"))
+        assert frame is not None, "Could not load image fixture"
         available = cv2.imread(str(FIXTURES / "train_available.png"))
+        assert available is not None, "Could not load image fixture"
         # Give the exhausted lobby the available screenshot's AFK badge.
         frame[260:295, 490:520] = available[260:295, 490:520]
         self.assertFalse(train_is_available(frame))
 
     def test_finds_challenge_button_center_in_bottom_strip(self):
         frame = cv2.imread(str(FIXTURES / "train_available.png"))
+        assert frame is not None, "Could not load image fixture"
 
         self.assertEqual(find_train_bottom_button_click(frame), (400, 646))
 
     def test_finds_reward_claim_button_center_in_bottom_strip(self):
         frame = cv2.imread(str(FIXTURES / "train_reward.png"))
+        assert frame is not None, "Could not load image fixture"
 
         self.assertEqual(find_train_bottom_button_click(frame), (319, 646))
 
     def test_finds_dimmed_challenge_button_behind_reward_popup(self):
         frame = cv2.imread(str(FIXTURES / "train_reward_collect.png"))
+        assert frame is not None, "Could not load image fixture"
 
         self.assertEqual(find_train_bottom_button_click(frame), (405, 645))
 
     def test_does_not_invent_click_when_bottom_strip_is_clear(self):
         frame = cv2.imread(str(FIXTURES / "train_available.png"))
+        assert frame is not None, "Could not load image fixture"
         left, top, right, bottom = TRAIN_BOTTOM_BUTTON_REGION
         frame[top:bottom, left:right] = 0
 
@@ -108,8 +117,10 @@ class TrainFlowTest(IsolatedAsyncioTestCase):
     ):
         """Mode 1: Normal train flow."""
         available = cv2.imread(str(FIXTURES / "train_available.png"))
+        assert available is not None, "Could not load image fixture"
         clear = np.zeros((720, 640, 3), dtype=np.uint8)
         hero_select = cv2.imread(str(HERO_CAPTURES / "hero_select_screen_vn.png"))
+        assert hero_select is not None, "Could not load image fixture"
         entry_capture_page_bgr.side_effect = [
             available,
             available,

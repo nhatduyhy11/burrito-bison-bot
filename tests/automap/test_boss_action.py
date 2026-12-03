@@ -28,7 +28,7 @@ class BossActionTest(IsolatedAsyncioTestCase):
 
     def _load_capture(self, name: str):
         frame = cv2.imread(str(CAPTURES_DIR / name))
-        self.assertIsNotNone(frame)
+        assert frame is not None, "Could not load image fixture"
         return frame
 
     @patch(

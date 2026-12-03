@@ -5,18 +5,19 @@ from unittest import TestCase
 import cv2
 import numpy as np
 
-
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT / "tools"))
 
 from hauntedroom.flows.hero_select import find_battle_button
 
-
 FIXTURES_DIR = PROJECT_ROOT / "tests" / "fixtures"
-HEADER_TEMPLATE = cv2.imread(
+header_template_loaded = cv2.imread(
     str(PROJECT_ROOT / "tools" / "rooms" / "hero_select_battle_banner_top.png"),
     cv2.IMREAD_GRAYSCALE,
 )
+assert header_template_loaded is not None, "Could not load image fixture"
+HEADER_TEMPLATE = header_template_loaded
+assert HEADER_TEMPLATE is not None, "Could not load image fixture"
 
 
 class HeroSelectBattleVisionTest(TestCase):
@@ -24,10 +25,11 @@ class HeroSelectBattleVisionTest(TestCase):
         image = cv2.imread(
             str(FIXTURES_DIR / "train_flow" / "hero_select_assets_loading.png")
         )
+        assert image is not None, "Could not load image fixture"
 
         button = find_battle_button(image, HEADER_TEMPLATE)
 
-        self.assertIsNotNone(button)
+        assert button is not None
         self.assertEqual(button.center, (319, 689))
 
     def test_train_lobby_buttons_are_rejected(self):
@@ -36,6 +38,7 @@ class HeroSelectBattleVisionTest(TestCase):
                 image = cv2.imread(
                     str(FIXTURES_DIR / "train_flow" / f"{name}.png")
                 )
+                assert image is not None, "Could not load image fixture"
                 self.assertIsNone(find_battle_button(image, HEADER_TEMPLATE))
 
     def test_vn_hero_select_screen_finds_yellow_button_without_reading_text(self):
@@ -46,10 +49,11 @@ class HeroSelectBattleVisionTest(TestCase):
                 / "hero_select_screen_vn.png"
             )
         )
+        assert image is not None, "Could not load image fixture"
 
         button = find_battle_button(image, HEADER_TEMPLATE)
 
-        self.assertIsNotNone(button)
+        assert button is not None
         self.assertEqual(button.center, (319, 689))
 
     def test_cn_hero_select_screen_finds_yellow_button_without_reading_text(self):
@@ -61,10 +65,11 @@ class HeroSelectBattleVisionTest(TestCase):
                 / "hero_select_screen_bell.png"
             )
         )
+        assert image is not None, "Could not load image fixture"
 
         button = find_battle_button(image, HEADER_TEMPLATE)
 
-        self.assertIsNotNone(button)
+        assert button is not None
         self.assertEqual(button.center, (319, 689))
 
     def test_yellow_button_without_top_header_is_rejected(self):
@@ -82,6 +87,7 @@ class HeroSelectBattleVisionTest(TestCase):
                 / "hero_select_screen_bell.png"
             )
         )
+        assert image is not None, "Could not load image fixture"
         image[650:719, 230:410] = 0
 
         self.assertIsNone(find_battle_button(image, HEADER_TEMPLATE))

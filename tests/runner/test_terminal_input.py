@@ -30,6 +30,7 @@ class TerminalInputTest(unittest.IsolatedAsyncioTestCase):
                 mask = termios.ICANON | termios.ECHO | termios.ISIG
                 self.assertEqual(restored[3] & mask, original[3] & mask)
                 self.assertEqual(restored[6], original[6])
+                assert reader._thread is not None
                 self.assertFalse(reader._thread.is_alive())
         finally:
             reader.close()

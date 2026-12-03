@@ -22,7 +22,7 @@ from hauntedroom.flows.automap_support.vision.boss_progress import (
 class BossProgressTest(TestCase):
     def _load_capture(self, name: str):
         frame = cv2.imread(str(CAPTURES_DIR / "boss_screen" / name))
-        self.assertIsNotNone(frame)
+        assert frame is not None, "Could not load image fixture"
         return frame
 
     def test_full_progress_is_detected_from_standard_icon_position(self):
@@ -30,7 +30,7 @@ class BossProgressTest(TestCase):
 
         anchor = find_boss_progress_anchor(frame)
 
-        self.assertIsNotNone(anchor)
+        assert anchor is not None
         self.assertEqual((anchor.x, anchor.y), (410, 58))
         self.assertEqual(
             progress_end_region_from_anchor(anchor),
@@ -43,7 +43,7 @@ class BossProgressTest(TestCase):
 
         anchor = find_boss_progress_anchor(frame)
 
-        self.assertIsNotNone(anchor)
+        assert anchor is not None
         self.assertEqual((anchor.x, anchor.y), (408, 56))
         self.assertEqual(
             progress_end_region_from_anchor(anchor),
@@ -66,7 +66,7 @@ class BossProgressTest(TestCase):
         approaching = cv2.imread(
             str(TOOLS_DIR / "rooms" / "boss" / "boss_approaching.png")
         )
-        self.assertIsNotNone(approaching)
+        assert approaching is not None, "Could not load image fixture"
 
         # boss_approaching.png is the global (378, 46)-(430, 89) crop.
         anchor = find_boss_progress_anchor(
@@ -74,7 +74,7 @@ class BossProgressTest(TestCase):
             region=(17, 0, 52, 43),
         )
 
-        self.assertIsNotNone(anchor)
+        assert anchor is not None
         endpoint = progress_end_region_from_anchor(anchor)
         self.assertEqual(endpoint, (22, 15, 31, 26))
         self.assertFalse(boss_progress_is_full(approaching, region=endpoint))

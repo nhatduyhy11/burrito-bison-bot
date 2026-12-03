@@ -13,17 +13,17 @@ FIXTURES_DIR = PROJECT_ROOT / "tests" / "fixtures"
 sys.path.insert(0, str(TOOLS_DIR))
 HERO_SELECT_FIXTURES_DIR = FIXTURES_DIR / "hauntedroom-captures" / "hero_select"
 
-from hauntedroom.flows.automap import run_automap_flow
 from hauntedroom.core.template_matching import load_template as load_real_template
+from hauntedroom.core.vision import region_has_enough_white
+from hauntedroom.flows.automap import run_automap_flow
 from hauntedroom.flows.automap_support.upgrade_action import (
     AUTOMAP_POLL_MS,
     LV_SPIN_CLICK_OFFSET_X,
     UPGRADE_CONFIRM_CLICK,
 )
-from hauntedroom.core.vision import region_has_enough_white
 from hauntedroom.flows.automap_support.vision.hero_levelup import (
-    HERO_LEVELUP_TEMPLATE_PATHS,
     HERO_LEVELUP_PRICE_REGION,
+    HERO_LEVELUP_TEMPLATE_PATHS,
     HERO_PRICE_WHITE_MAX_SATURATION,
     HERO_PRICE_WHITE_MIN_PIXELS,
     HERO_PRICE_WHITE_MIN_VALUE,
@@ -73,7 +73,9 @@ class LevelUpTest(IsolatedAsyncioTestCase):
     def test_available_and_unavailable_reference_colors(self):
         misc_dir = TOOLS_DIR / "rooms" / "misc"
         available = cv2.imread(str(misc_dir / "white_available.png"))
+        assert available is not None, "Could not load image fixture"
         unavailable = cv2.imread(str(misc_dir / "red_unavailable.png"))
+        assert unavailable is not None, "Could not load image fixture"
 
         self.assertTrue(
             region_has_enough_white(
@@ -204,6 +206,7 @@ class LevelUpTest(IsolatedAsyncioTestCase):
                 / "3_option_hanu_xlubu.png"
             )
         )
+        assert option_popup is not None, "Could not load image fixture"
         hero_levelup_available = self.make_protect_available(
             np.zeros_like(option_popup)
         )

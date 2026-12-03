@@ -1,24 +1,25 @@
 import sys
 from asyncio import Event
 from pathlib import Path
-from unittest import IsolatedAsyncioTestCase, TestCase
+from unittest import IsolatedAsyncioTestCase
 from unittest.mock import AsyncMock, Mock, call, patch
 
 import cv2
 import numpy as np
-
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT / "tools"))
 
 from hauntedroom.actions.hero_select_battle import click_hero_select_battle
 
-
 FIXTURES_DIR = PROJECT_ROOT / "tests" / "fixtures"
-HEADER_TEMPLATE = cv2.imread(
+header_template_loaded = cv2.imread(
     str(PROJECT_ROOT / "tools" / "rooms" / "hero_select_battle_banner_top.png"),
     cv2.IMREAD_GRAYSCALE,
 )
+assert header_template_loaded is not None, "Could not load image fixture"
+HEADER_TEMPLATE = header_template_loaded
+assert HEADER_TEMPLATE is not None, "Could not load image fixture"
 
 
 class HeroSelectBattleActionTest(IsolatedAsyncioTestCase):

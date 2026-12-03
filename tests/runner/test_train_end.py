@@ -6,7 +6,6 @@ from unittest import IsolatedAsyncioTestCase
 from unittest.mock import AsyncMock, Mock
 
 import cv2
-
 from hauntedroom.flows.automap_support.flow import AutomapFlow
 from hauntedroom.flows.automap_support.map.lifecycle import MapLifecycle
 from hauntedroom.flows.automap_support.map.model_state import MapState
@@ -19,16 +18,16 @@ FIXTURES = Path(__file__).resolve().parents[1] / "fixtures" / "train_flow"
 
 def _load_fixture(name: str) -> tuple:
     img_bgr = cv2.imread(str(FIXTURES / name))
-    assert img_bgr is not None, f"Fixture {name} must exist"
+    assert img_bgr is not None, "Could not load image fixture"
     return img_bgr, cv2.cvtColor(img_bgr, cv2.COLOR_BGR2GRAY)
 
 
 def _build_lifecycle(page, stop_event, state, **overrides) -> TrainEndLifecycle:
-    defaults = dict(
-        state=state,
-        click_fn=AsyncMock(),
-        wait_for_flow_timeout_fn=AsyncMock(),
-    )
+    defaults = {
+        "state": state,
+        "click_fn": AsyncMock(),
+        "wait_for_flow_timeout_fn": AsyncMock(),
+    }
     defaults.update(overrides)
     return TrainEndLifecycle(page, stop_event, **defaults)
 
@@ -55,6 +54,7 @@ class TrainEndLifecycleTest(IsolatedAsyncioTestCase):
         self.assertEqual(state.total_win, 1)
         on_win.assert_called_once()
 
+        assert isinstance(lifecycle.click_fn, AsyncMock)
         lifecycle.click_fn.assert_awaited_once_with(self.page, 319, 556)
         lifecycle.wait_for_flow_timeout_fn.assert_awaited_once()
 
@@ -70,6 +70,7 @@ class TrainEndLifecycleTest(IsolatedAsyncioTestCase):
         self.assertTrue(state.completed)
         self.assertTrue(state.win_recorded)
 
+        assert isinstance(lifecycle.click_fn, AsyncMock)
         lifecycle.click_fn.assert_awaited_once_with(self.page, 319, 508)
         lifecycle.wait_for_flow_timeout_fn.assert_awaited_once()
 
@@ -89,6 +90,7 @@ class TrainEndLifecycleTest(IsolatedAsyncioTestCase):
         self.assertFalse(outcome.completed)
         self.assertFalse(state.completed)
         self.assertFalse(state.win_recorded)
+        assert isinstance(lifecycle.click_fn, AsyncMock)
         lifecycle.click_fn.assert_not_awaited()
 
     async def test_returns_not_handled_on_non_win_frame(self):
@@ -102,6 +104,7 @@ class TrainEndLifecycleTest(IsolatedAsyncioTestCase):
         self.assertFalse(outcome.completed)
         self.assertFalse(state.completed)
         self.assertFalse(state.win_recorded)
+        assert isinstance(lifecycle.click_fn, AsyncMock)
         lifecycle.click_fn.assert_not_awaited()
 
     async def test_automap_flow_with_train_mode_uses_train_end(self):
@@ -119,7 +122,7 @@ class TrainEndLifecycleTest(IsolatedAsyncioTestCase):
             state=state,
             battle_mode="train",
         )
-        self.assertIsInstance(flow.end_lifecycle, TrainEndLifecycle)
+        assert isinstance(flow.end_lifecycle, TrainEndLifecycle)
 
         flow.end_lifecycle.click_fn = AsyncMock()
         flow.end_lifecycle.wait_for_flow_timeout_fn = AsyncMock()
@@ -136,4 +139,4 @@ class TrainEndLifecycleTest(IsolatedAsyncioTestCase):
             AutomapConfig(),
             AutomapTemplates.load(AutomapConfig()),
         )
-        self.assertIsInstance(flow.end_lifecycle, MapLifecycle)
+        assert isinstance(flow.end_lifecycle, MapLifecycle)

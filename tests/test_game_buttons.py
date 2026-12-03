@@ -4,7 +4,6 @@ from unittest import TestCase
 
 import numpy as np
 
-
 TOOLS_DIR = Path(__file__).resolve().parents[1] / "tools"
 sys.path.insert(0, str(TOOLS_DIR))
 
@@ -33,7 +32,7 @@ class GameButtonVisionTest(TestCase):
             self.geometry,
         )
 
-        self.assertIsNotNone(button)
+        assert button is not None
         self.assertEqual(button.center, (20, 20))
 
     def test_red_palette_supports_both_hue_ends(self):
@@ -49,7 +48,7 @@ class GameButtonVisionTest(TestCase):
                     self.geometry,
                 )
 
-                self.assertIsNotNone(button)
+                assert button is not None
                 self.assertEqual(button.center, (20, 20))
 
     def test_rejects_component_outside_button_geometry(self):

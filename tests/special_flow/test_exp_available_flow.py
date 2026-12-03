@@ -10,12 +10,11 @@ import numpy as np
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT / "tools"))
 
-from hauntedroom.flows.exp_available import (  # noqa: E402
+from hauntedroom.flows.exp_available import (
     EXP_CLICK_SETTLE_MS,
     find_exp_available_matches,
     run_exp_available_flow,
 )
-
 
 FIXTURE_DIR = PROJECT_ROOT / "tests" / "fixtures" / "special_flow"
 
@@ -23,6 +22,7 @@ FIXTURE_DIR = PROJECT_ROOT / "tests" / "fixtures" / "special_flow"
 class ExpAvailableDetectionTest(TestCase):
     def test_detects_all_exp_badges_in_first_fixture(self):
         frame = cv2.imread(str(FIXTURE_DIR / "exp_available.png"))
+        assert frame is not None, "Could not load image fixture"
 
         matches = find_exp_available_matches(frame)
 
@@ -43,6 +43,7 @@ class ExpAvailableDetectionTest(TestCase):
 
     def test_detects_exp_badges_in_second_fixture(self):
         frame = cv2.imread(str(FIXTURE_DIR / "exp_available_2.png"))
+        assert frame is not None, "Could not load image fixture"
 
         matches = find_exp_available_matches(frame)
 
@@ -59,6 +60,7 @@ class ExpAvailableDetectionTest(TestCase):
 
     def test_ignores_yellow_character_artwork(self):
         frame = cv2.imread(str(FIXTURE_DIR / "exp_avail_3.png"))
+        assert frame is not None, "Could not load image fixture"
 
         matches = find_exp_available_matches(frame)
 
@@ -77,6 +79,7 @@ class ExpAvailableDetectionTest(TestCase):
 
     def test_ignores_orange_card_and_character_artwork(self):
         frame = cv2.imread(str(FIXTURE_DIR / "exp_avail_4.png"))
+        assert frame is not None, "Could not load image fixture"
 
         matches = find_exp_available_matches(frame)
 
@@ -93,6 +96,7 @@ class ExpAvailableDetectionTest(TestCase):
 
     def test_ignores_dim_orange_card_background(self):
         frame = cv2.imread(str(FIXTURE_DIR / "exp_avail_5.png"))
+        assert frame is not None, "Could not load image fixture"
 
         matches = find_exp_available_matches(frame)
 
@@ -109,6 +113,7 @@ class ExpAvailableDetectionTest(TestCase):
 
     def test_detects_exp_badges_after_grid_is_scrolled(self):
         frame = cv2.imread(str(FIXTURE_DIR / "exp_avail_scroll.png"))
+        assert frame is not None, "Could not load image fixture"
 
         matches = find_exp_available_matches(frame)
 
@@ -136,6 +141,7 @@ class ExpAvailableFlowTest(IsolatedAsyncioTestCase):
         page.mouse = Mock()
         page.mouse.click = AsyncMock()
         first_frame = cv2.imread(str(FIXTURE_DIR / "exp_available.png"))
+        assert first_frame is not None, "Could not load image fixture"
         empty_frame = np.zeros_like(first_frame)
         capture_page_bgr.side_effect = [first_frame, empty_frame]
 

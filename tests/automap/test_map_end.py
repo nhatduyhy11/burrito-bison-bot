@@ -17,11 +17,11 @@ from hauntedroom.flows.automap import (
     WIN_REWARD_TEMPLATE_PATH,
     run_automap_flow,
 )
-from hauntedroom.flows.automap_support.upgrade_action import AUTOMAP_POLL_MS
 from hauntedroom.flows.automap_support.map.lifecycle import (
     MAP_END_CHECK_INTERVAL_SEC,
     MAP_END_TEMPLATE_THRESHOLD,
 )
+from hauntedroom.flows.automap_support.upgrade_action import AUTOMAP_POLL_MS
 from hauntedroom.flows.automap_support.vision.template_config import (
     MAP_WIN_TEMPLATE_DIR,
 )

@@ -19,10 +19,10 @@ from hauntedroom.flows.automap import (
 from hauntedroom.flows.automap_support.flow import (
     BOSS_RECHECK_INTERVAL_MS,
 )
+from hauntedroom.flows.automap_support.map.model_state import MapRunState, MapState
 from hauntedroom.flows.automap_support.new_account_lubu import (
     LUBU_CLOSE_TEMPLATE_THRESHOLD,
 )
-from hauntedroom.flows.automap_support.map.model_state import MapRunState, MapState
 from hauntedroom.flows.automap_support.templates import AutomapTemplates
 from hauntedroom.flows.automap_support.upgrade_action import (
     AUTOMAP_ACTION_DELAY_MS,
@@ -124,16 +124,16 @@ class AutomapFlowTest(IsolatedAsyncioTestCase):
             "hauntedroom.flows.automap_support.map.lifecycle.finish_map",
             new_callable=AsyncMock,
             return_value=outcome,
-        ) as finish_map:
-            with patch(
-                "hauntedroom.flows.automap_support.map.lifecycle.find_template",
-                return_value=(10, 20, 0.99),
-            ):
-                result = await flow.end_lifecycle.handle_map_end(
-                    np.zeros((2, 2), dtype=np.uint8)
-                )
+        ) as finish_map, patch(
+            "hauntedroom.flows.automap_support.map.lifecycle.find_template",
+            return_value=(10, 20, 0.99),
+        ):
+            result = await flow.end_lifecycle.handle_map_end(
+                np.zeros((2, 2), dtype=np.uint8)
+            )
 
         self.assertTrue(result.completed)
+        assert finish_map.await_args is not None
         self.assertIs(finish_map.await_args.kwargs["on_win"], on_win)
         self.assertTrue(flow.state.win_recorded)
         self.assertEqual(flow.state.total_win, 3)

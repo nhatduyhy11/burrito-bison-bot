@@ -6,11 +6,10 @@ from unittest.mock import AsyncMock, Mock, patch
 import cv2
 import numpy as np
 
-
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT / "tools"))
 
-from hauntedroom.screen_detect import (  # noqa: E402
+from hauntedroom.screen_detect import (
     NEW_ACCOUNT_ACTION_CLICK,
     ScreenName,
     detect_current_screen,
@@ -61,7 +60,7 @@ class ScreenDetectionTest(TestCase):
         for relative_path, expected in self.CASES:
             with self.subTest(path=relative_path, expected=expected.value):
                 frame = cv2.imread(str(PROJECT_ROOT / "tests" / relative_path))
-                self.assertIsNotNone(frame)
+                assert frame is not None, "Could not load image fixture"
 
                 self.assertEqual(detect_screen(frame), expected)
 
@@ -82,6 +81,7 @@ class ScreenDetectionTest(TestCase):
                         / filename
                     )
                 )
+                assert frame is not None, "Could not load image fixture"
                 self.assertEqual(
                     find_new_account_action_click(frame),
                     NEW_ACCOUNT_ACTION_CLICK,
@@ -120,6 +120,7 @@ class CurrentScreenDetectionTest(IsolatedAsyncioTestCase):
                 / "artifact_avail.png"
             )
         )
+        assert frame is not None, "Could not load image fixture"
         capture_page_bgr.return_value = frame
         page = Mock()
 

@@ -58,7 +58,7 @@ class DailyFirstWinTest(IsolatedAsyncioTestCase):
                     str(MAP_WIN_FIXTURES_DIR / fixture_name),
                     cv2.IMREAD_GRAYSCALE,
                 )
-                self.assertIsNotNone(frame)
+                assert frame is not None, "Could not load image fixture"
                 banner_x, banner_y, header_score = find_real_template(
                     frame,
                     header_template,
@@ -157,6 +157,7 @@ class DailyFirstWinTest(IsolatedAsyncioTestCase):
             str(MAP_WIN_FIXTURES_DIR / "daily_first_win_checked.png"),
             cv2.IMREAD_GRAYSCALE,
         )
+        assert frame is not None, "Could not load image fixture"
         click = AsyncMock()
         wait = AsyncMock(return_value=True)
 

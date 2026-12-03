@@ -13,21 +13,18 @@ FIXTURES = PROJECT_ROOT / "tests" / "fixtures" / "train_flow"
 CAPTURES = PROJECT_ROOT / "tests" / "fixtures" / "train_ad_exit_screen"
 HERO_CAPTURES = PROJECT_ROOT / "tests" / "fixtures" / "hauntedroom-captures"
 
-from hauntedroom.core.runtime import FlowControl
 from hauntedroom.core.template_matching import load_template
-from hauntedroom.flows.automap_support.train_select import TrainChoice
 from hauntedroom.flows.autotrain import run_train_flow
+from hauntedroom.flows.train_support.common import (
+    TRAIN_BOTTOM_SCAN_INTERVAL_MS,
+    TRAIN_SCREEN_ANCHOR_PATH,
+    TrainCycleResult,
+    is_train_screen,
+)
 from hauntedroom.flows.train_support.entry import (
     check_and_click_train_start,
     start_train_battle,
     wait_for_train_start_available,
-)
-from hauntedroom.flows.train_support.hero_selection import select_train_heroes
-from hauntedroom.flows.train_support.pet_and_ad import (
-    activate_middle_pet_and_summon,
-    run_pet_and_ad_phase,
-    wait_and_dismiss_level_spin,
-    wait_for_match_start,
 )
 from hauntedroom.flows.train_support.exit_flow import (
     exit_train_match,
@@ -35,11 +32,11 @@ from hauntedroom.flows.train_support.exit_flow import (
     run_train_ad_exit_loop,
     wait_for_train_screen,
 )
-from hauntedroom.flows.train_support.common import (
-    TRAIN_BOTTOM_SCAN_INTERVAL_MS,
-    TRAIN_SCREEN_ANCHOR_PATH,
-    TrainCycleResult,
-    is_train_screen,
+from hauntedroom.flows.train_support.hero_selection import select_train_heroes
+from hauntedroom.flows.train_support.pet_and_ad import (
+    activate_middle_pet_and_summon,
+    wait_and_dismiss_level_spin,
+    wait_for_match_start,
 )
 
 
@@ -87,13 +84,17 @@ class TrainSupportTest(IsolatedAsyncioTestCase):
     @patch("hauntedroom.flows.train_support.entry.capture_page_bgr", new_callable=AsyncMock)
     async def test_check_and_click_train_start_success(self, capture_page_bgr):
         available = cv2.imread(str(FIXTURES / "train_available.png"))
+        assert available is not None, "Could not load image fixture"
         capture_page_bgr.return_value = available
         self.assertTrue(await check_and_click_train_start(self.page))
         self.page.mouse.click.assert_awaited_once_with(400, 646)
 
     @patch("hauntedroom.flows.train_support.entry.capture_page_bgr", new_callable=AsyncMock)
     async def test_unavailable_lobby_stops_all_entry_paths_without_clicking(self, capture_page_bgr):
-        capture_page_bgr.return_value = cv2.imread(str(FIXTURES / "train_unavailable.png"))
+        return_value_loaded = cv2.imread(str(FIXTURES / "train_unavailable.png"))
+        assert return_value_loaded is not None, "Could not load image fixture"
+        capture_page_bgr.return_value = return_value_loaded
+        assert capture_page_bgr.return_value is not None, "Could not load image fixture"
         for entry in (check_and_click_train_start, wait_for_train_start_available, start_train_battle):
             with self.subTest(entry=entry.__name__):
                 self.assertFalse(await entry(self.page))
@@ -111,8 +112,11 @@ class TrainSupportTest(IsolatedAsyncioTestCase):
     @patch("hauntedroom.flows.train_support.entry.capture_page_bgr", new_callable=AsyncMock)
     async def test_reward_chain_stops_at_exhausted_challenge(self, capture_page_bgr):
         reward = cv2.imread(str(FIXTURES / "train_reward.png"))
+        assert reward is not None, "Could not load image fixture"
         collect = cv2.imread(str(FIXTURES / "train_reward_collect.png"))
+        assert collect is not None, "Could not load image fixture"
         exhausted = cv2.imread(str(FIXTURES / "train_unavailable.png"))
+        assert exhausted is not None, "Could not load image fixture"
         capture_page_bgr.side_effect = [reward, reward, collect, collect, exhausted]
         self.assertFalse(await start_train_battle(self.page))
         self.assertEqual(self.page.mouse.click.await_args_list, [call(319, 646), call(405, 645)])
@@ -120,7 +124,10 @@ class TrainSupportTest(IsolatedAsyncioTestCase):
     @patch("hauntedroom.flows.train_support.entry.save_timeout_screenshot", new_callable=AsyncMock)
     @patch("hauntedroom.flows.train_support.entry.capture_page_bgr", new_callable=AsyncMock)
     async def test_stuck_marked_button_has_bounded_clicks(self, capture_page_bgr, save_screenshot):
-        capture_page_bgr.return_value = cv2.imread(str(FIXTURES / "train_available.png"))
+        return_value_loaded = cv2.imread(str(FIXTURES / "train_available.png"))
+        assert return_value_loaded is not None, "Could not load image fixture"
+        capture_page_bgr.return_value = return_value_loaded
+        assert capture_page_bgr.return_value is not None, "Could not load image fixture"
         self.assertFalse(await start_train_battle(self.page, max_start_clicks=3))
         self.assertEqual(self.page.mouse.click.await_count, 3)
         save_screenshot.assert_awaited_once_with(self.page, "train_start_stalled.png")
@@ -131,7 +138,9 @@ class TrainSupportTest(IsolatedAsyncioTestCase):
         capture_page_bgr,
     ):
         available = cv2.imread(str(FIXTURES / "train_available.png"))
+        assert available is not None, "Could not load image fixture"
         hero_select = cv2.imread(str(HERO_CAPTURES / "hero_select_screen_vn.png"))
+        assert hero_select is not None, "Could not load image fixture"
         capture_page_bgr.side_effect = [
             available,
             available,
@@ -155,10 +164,12 @@ class TrainSupportTest(IsolatedAsyncioTestCase):
         self, capture_page_bgr,
     ):
         available = cv2.imread(str(FIXTURES / "train_available.png"))
+        assert available is not None, "Could not load image fixture"
         loading = np.zeros((720, 640, 3), dtype=np.uint8)
         partial_hero_select = cv2.imread(
             str(FIXTURES / "hero_select_assets_loading.png")
         )
+        assert partial_hero_select is not None, "Could not load image fixture"
         capture_page_bgr.side_effect = [
             available, available, loading, loading, partial_hero_select,
         ]
@@ -172,7 +183,9 @@ class TrainSupportTest(IsolatedAsyncioTestCase):
     @patch("hauntedroom.flows.train_support.entry.capture_page_bgr", new_callable=AsyncMock)
     async def test_start_train_battle_claims_reward_button_first(self, capture_page_bgr):
         reward = cv2.imread(str(FIXTURES / "train_reward.png"))
+        assert reward is not None, "Could not load image fixture"
         hero_select = cv2.imread(str(HERO_CAPTURES / "hero_select_screen_vn.png"))
+        assert hero_select is not None, "Could not load image fixture"
         capture_page_bgr.side_effect = [
             reward,
             reward,
@@ -190,7 +203,9 @@ class TrainSupportTest(IsolatedAsyncioTestCase):
         capture_page_bgr,
     ):
         collect = cv2.imread(str(FIXTURES / "train_reward_collect.png"))
+        assert collect is not None, "Could not load image fixture"
         hero_select = cv2.imread(str(HERO_CAPTURES / "hero_select_screen_vn.png"))
+        assert hero_select is not None, "Could not load image fixture"
         capture_page_bgr.side_effect = [
             collect,
             collect,
@@ -341,7 +356,9 @@ class TrainSupportTest(IsolatedAsyncioTestCase):
         station22 = cv2.imread(
             str(FIXTURES / "train_screen_station22.png"), cv2.IMREAD_GRAYSCALE
         )
+        assert station22 is not None, "Could not load image fixture"
         available = cv2.imread(str(FIXTURES / "train_available.png"), cv2.IMREAD_GRAYSCALE)
+        assert available is not None, "Could not load image fixture"
 
         self.assertTrue(is_train_screen(station22, anchor))
         self.assertTrue(is_train_screen(available, anchor))
@@ -351,6 +368,7 @@ class TrainSupportTest(IsolatedAsyncioTestCase):
         hero_select = cv2.imread(
             str(HERO_CAPTURES / "hero_select_screen_vn.png"), cv2.IMREAD_GRAYSCALE
         )
+        assert hero_select is not None, "Could not load image fixture"
         zeros = np.zeros((720, 640), dtype=np.uint8)
 
         self.assertFalse(is_train_screen(hero_select, anchor))

@@ -6,11 +6,10 @@ from unittest.mock import AsyncMock, Mock, call, patch
 
 import cv2
 
-
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT / "tools"))
 
-from hauntedroom.flows.new_account import (  # noqa: E402
+from hauntedroom.flows.new_account import (
     NEW_ACCOUNT_ACTION_CLICK,
     NEW_ACCOUNT_CLICK_DELAY_MS,
     run_new_account_flow,
@@ -48,7 +47,9 @@ class NewAccountFlowTest(IsolatedAsyncioTestCase):
 
         fixture_dir = PROJECT_ROOT / "tests" / "fixtures" / "special_flow"
         step1 = cv2.imread(str(fixture_dir / "new_acc_step1.png"))
+        assert step1 is not None, "Could not load image fixture"
         step2 = cv2.imread(str(fixture_dir / "new_acc_step2.png"))
+        assert step2 is not None, "Could not load image fixture"
         automap = cv2.imread(
             str(
                 PROJECT_ROOT
@@ -59,6 +60,7 @@ class NewAccountFlowTest(IsolatedAsyncioTestCase):
                 / "final_boss_miss.png"
             )
         )
+        assert automap is not None, "Could not load image fixture"
         capture_page_bgr.side_effect = [step1, step2, automap]
         automap_flow = AsyncMock(return_value=True)
         stop_event = asyncio.Event()

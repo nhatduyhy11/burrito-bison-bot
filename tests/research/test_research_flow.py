@@ -113,7 +113,7 @@ class ResearchActiveTemplateTest(TestCase):
             / "research_available_cn.png"
         )
         screenshot = cv2.imread(str(fixture_path), cv2.IMREAD_GRAYSCALE)
-        self.assertIsNotNone(screenshot)
+        assert screenshot is not None, "Could not load image fixture"
         active_template = load_template(RESEARCH_ACTIVE_TEMPLATE_PATH)
 
         x, y, score = find_template(

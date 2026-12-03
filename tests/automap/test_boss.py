@@ -11,6 +11,7 @@ sys.path.insert(0, str(PROJECT_ROOT / "tools"))
 
 from hauntedroom.flows.automap import AutomapConfig, AutomapFlow
 from hauntedroom.flows.automap_support.boss_flow import BossCriticalOutcome
+
 from tests.automap.template_factory import build_test_automap_templates
 
 

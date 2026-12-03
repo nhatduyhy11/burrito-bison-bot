@@ -8,17 +8,17 @@ import numpy as np
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT / "tools"))
 
-from hauntedroom.flows.automap_support.map.model_state import (  # noqa: E402
+from hauntedroom.flows.automap_support.map.model_state import (
     MapLifecycleStep,
     MapRewardContext,
     MapState,
 )
-from hauntedroom.flows.automap_support.map.reward import (  # noqa: E402
+from hauntedroom.flows.automap_support.map.reward import (
+    WIN_REWARD_EMPTY_DELAY_MS,
     WIN_REWARD_FOLLOWUP_CLICK,
     WIN_REWARD_FOLLOWUP_CLICK_COUNT,
     WIN_REWARD_MAX_CLICK_COUNT,
     WIN_REWARD_RECHECK_MS,
-    WIN_REWARD_EMPTY_DELAY_MS,
     handle_reward_retry,
 )
 
@@ -68,6 +68,7 @@ class RewardRetryTest(IsolatedAsyncioTestCase):
         step = await handle_reward_retry(context, state, FRAME[:360, :320])
         self.assertIs(step, MapLifecycleStep.CONTINUE)
         self.click.assert_awaited_once_with(context.page, 341, 414)
+        assert isinstance(context.find_template_matches_fn, Mock)
         context.find_template_matches_fn.assert_not_called()
 
     async def test_retries_until_cap_then_stops(self):
@@ -116,6 +117,7 @@ class RewardRetryTest(IsolatedAsyncioTestCase):
             call(context.page, WIN_REWARD_EMPTY_DELAY_MS, context.stop_event),
             call(context.page, WIN_REWARD_RECHECK_MS, context.stop_event),
         ])
+        assert isinstance(context.find_template_matches_fn, Mock)
         self.assertEqual(context.find_template_matches_fn.call_count, 2)
         self.assertEqual(state.reward_followup_click_count, 3)
         messages = [c.args[0] for c in log.call_args_list]
@@ -126,6 +128,7 @@ class RewardRetryTest(IsolatedAsyncioTestCase):
         context = self.make_context(chests_visible=True)
         state = MapState(reward_followup_click_count=2, reward_list_title_seen=True)
         await handle_reward_retry(context, state, FRAME)
+        assert isinstance(context.find_template_matches_fn, Mock)
         context.find_template_matches_fn.return_value = []
         self.assertIs(await handle_reward_retry(context, state, FRAME), MapLifecycleStep.NOT_HANDLED)
         self.click.assert_not_awaited()
@@ -135,9 +138,8 @@ class RewardRetryTest(IsolatedAsyncioTestCase):
         context = self.make_context(chests_visible=True)
         self.click.side_effect = RuntimeError("mouse disconnected")
         state = MapState(reward_followup_click_count=2, reward_retry_armed=True)
-        with patch("builtins.print") as log:
-            with self.assertRaisesRegex(RuntimeError, "mouse disconnected"):
-                await handle_reward_retry(context, state, FRAME)
+        with patch("builtins.print") as log, self.assertRaisesRegex(RuntimeError, "mouse disconnected"):
+            await handle_reward_retry(context, state, FRAME)
         messages = [c.args[0] for c in log.call_args_list]
         self.assertTrue(any("click failed:" in m for m in messages))
         self.assertFalse(any("click sent:" in m for m in messages))
