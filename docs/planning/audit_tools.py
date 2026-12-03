@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Inventory the tools directory and flag similarly named Python functions."""
 
 from __future__ import annotations
@@ -6,11 +5,10 @@ from __future__ import annotations
 import argparse
 import ast
 import re
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from difflib import SequenceMatcher
 from pathlib import Path
-from typing import Iterable, List, Optional, Sequence, Tuple, Union
-
 
 DEFAULT_TREE_OUTPUT = "tools_tree.txt"
 DEFAULT_FUNCTIONS_OUTPUT = "tools_python_functions.txt"
@@ -34,8 +32,8 @@ class FunctionCollector(ast.NodeVisitor):
 
     def __init__(self, relative_file: Path) -> None:
         self.relative_file = relative_file
-        self.scope: List[str] = []
-        self.functions: List[FunctionInfo] = []
+        self.scope: list[str] = []
+        self.functions: list[FunctionInfo] = []
 
     def visit_ClassDef(self, node: ast.ClassDef) -> None:
         self.scope.append(node.name)
@@ -49,7 +47,7 @@ class FunctionCollector(ast.NodeVisitor):
         self._visit_function(node, is_async=True)
 
     def _visit_function(
-        self, node: Union[ast.FunctionDef, ast.AsyncFunctionDef], *, is_async: bool
+        self, node: ast.FunctionDef | ast.AsyncFunctionDef, *, is_async: bool
     ) -> None:
         qualified_name = ".".join([*self.scope, node.name])
         self.functions.append(
@@ -66,7 +64,7 @@ class FunctionCollector(ast.NodeVisitor):
         self.scope.pop()
 
 
-def visible_entries(directory: Path) -> List[Path]:
+def visible_entries(directory: Path) -> list[Path]:
     return sorted(
         (entry for entry in directory.iterdir() if entry.suffix.lower() != ".png"),
         key=lambda entry: (not entry.is_dir(), entry.name.casefold()),
@@ -99,10 +97,10 @@ def python_files(root: Path) -> Iterable[Path]:
 
 def collect_functions(
     root: Path,
-) -> Tuple[List[FunctionInfo], List[str], List[Path]]:
-    functions: List[FunctionInfo] = []
-    errors: List[str] = []
-    scanned_files: List[Path] = []
+) -> tuple[list[FunctionInfo], list[str], list[Path]]:
+    functions: list[FunctionInfo] = []
+    errors: list[str] = []
+    scanned_files: list[Path] = []
     base = root.parent
 
     for path in python_files(root):
@@ -121,13 +119,13 @@ def collect_functions(
     return functions, errors, scanned_files
 
 
-def split_name(name: str) -> List[str]:
+def split_name(name: str) -> list[str]:
     without_dunders = name.strip("_")
     camel_split = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", without_dunders)
     return [token for token in re.split(r"[^a-zA-Z0-9]+", camel_split.lower()) if token]
 
 
-def duplicate_score(left: str, right: str) -> Optional[Tuple[float, str]]:
+def duplicate_score(left: str, right: str) -> tuple[float, str] | None:
     if left == right:
         return 1.0, "exact same function name"
 
@@ -161,8 +159,8 @@ def duplicate_score(left: str, right: str) -> Optional[Tuple[float, str]]:
 
 def possible_duplicates(
     functions: Sequence[FunctionInfo],
-) -> List[Tuple[float, str, FunctionInfo, FunctionInfo]]:
-    matches: List[Tuple[float, str, FunctionInfo, FunctionInfo]] = []
+) -> list[tuple[float, str, FunctionInfo, FunctionInfo]]:
+    matches: list[tuple[float, str, FunctionInfo, FunctionInfo]] = []
     candidates = [function for function in functions if not function.name.startswith("__")]
     for index, left in enumerate(candidates):
         for right in candidates[index + 1 :]:
@@ -213,7 +211,7 @@ def render_functions(
 
 
 def render_duplicates(
-    matches: Sequence[Tuple[float, str, FunctionInfo, FunctionInfo]],
+    matches: Sequence[tuple[float, str, FunctionInfo, FunctionInfo]],
 ) -> str:
     lines = [
         "Possible duplicate-function candidates (name-only heuristic)",
