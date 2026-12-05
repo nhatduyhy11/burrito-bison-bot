@@ -7,7 +7,7 @@ from dotenv import dotenv_values
 
 CN_URL = "https://hauntheroesweb.acenetgame.com/"
 VN_URL = "https://hauntedroomvnh5.joynetgame.com/"
-YGKKSY_URL = "http://sy.betainc.store/ygkksy/index.php"
+YGKKSY_URL = "http://sy.betainc.store/ygkksy2/index.php"
 YGKKSY_ENV_FILE = Path(__file__).resolve().parents[3] / "env.ygkksy"
 YGKKSY_QUERY_ENV = {
     "pass": "YGKKSY_PASS",
