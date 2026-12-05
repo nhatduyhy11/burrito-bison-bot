@@ -17,16 +17,21 @@ from playwright.async_api import async_playwright
 async def main() -> None:
     args, profile_dir = prepare_runner()
     game_core_guard_task = None
+    browser_args = [
+        "--disable-blink-features=AutomationControlled",
+        "--hide-crash-restore-bubble",
+    ]
+    if args.ygkksy and args.url.startswith("http://"):
+        # This entry requires HTTP. Chrome's automatic HTTPS-first mode blocks
+        # it with ERR_BLOCKED_BY_CLIENT; the site's HTTPS certificate is invalid.
+        browser_args.append("--disable-features=HttpsFirstBalancedModeAutoEnable")
 
     async with async_playwright() as playwright:
         context = await playwright.chromium.launch_persistent_context(
             user_data_dir=str(profile_dir),
             headless=args.headless,
             viewport={"width": args.width, "height": args.height},
-            args=[
-                "--disable-blink-features=AutomationControlled",
-                "--hide-crash-restore-bubble",
-            ],
+            args=browser_args,
             # Stale game workers can interfere with a fresh navigation.
             service_workers="block",
             channel=args.browser if args.browser != "chromium" else None,
