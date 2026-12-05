@@ -115,7 +115,7 @@ Các macro tham khảo được track trong `tools/json_macro/`:
   blocker clearing.
 - `--profile`: browser profile, mặc định `.tmp/hauntedroom-profile`.
 - `--cn`: dùng server Trung Quốc (`https://hauntheroesweb.acenetgame.com/`). Mặc định runner dùng server Việt Nam (`https://hauntedroomvnh5.joynetgame.com/`).
-- `--ygkksy` mở game tại `http://sy.betainc.store/ygkksy/index.php` với profile riêng `.tmp/ygkksy-profile`. Đặt `YGKKSY_PASS`, `YGKKSY_ACCOUNT`, `YGKKSY_TOKEN` và `YGKKSY_TIMESTAMP` trong file local `env.ygkksy`, rồi chạy `uv run --env-file env.ygkksy python tools/hauntedroom_runner.py --ygkksy`. Điền giá trị gốc của các tham số, runner tự mã hóa URL và dùng đúng timestamp đã cấp.
+- `--ygkksy` mở game tại `http://sy.betainc.store/ygkksy/index.php` với profile riêng `.tmp/ygkksy-profile`. Đặt `YGKKSY_PASS`, `YGKKSY_ACCOUNT`, `YGKKSY_TOKEN` và `YGKKSY_TIMESTAMP` trong file local `env.ygkksy` ở gốc repo, rồi chạy `uv run python tools/hauntedroom_runner.py --ygkksy`. Runner tự nạp file này dù chạy từ thư mục khác; biến môi trường đã có được ưu tiên. Không cần truyền secret trên CLI hoặc thêm `--env-file`. Điền giá trị gốc của các tham số, runner tự mã hóa URL và dùng đúng timestamp đã cấp; giá trị trong file không được nội suy `${...}`.
 - `--url` ghi đè URL đã chọn theo `--cn`, `--ygkksy` hoặc VN mặc định.
 - `--browser {chrome,msedge,chromium}`: Chrome là mặc định; `chromium` cần
   browser binary do Playwright quản lý (`uv run playwright install chromium`).

@@ -3,9 +3,12 @@ import os
 from pathlib import Path
 from urllib.parse import urlencode
 
+from dotenv import dotenv_values
+
 CN_URL = "https://hauntheroesweb.acenetgame.com/"
 VN_URL = "https://hauntedroomvnh5.joynetgame.com/"
 YGKKSY_URL = "http://sy.betainc.store/ygkksy/index.php"
+YGKKSY_ENV_FILE = Path(__file__).resolve().parents[3] / "env.ygkksy"
 YGKKSY_QUERY_ENV = {
     "pass": "YGKKSY_PASS",
     "account": "YGKKSY_ACCOUNT",
@@ -48,7 +51,7 @@ def prepare_runner() -> tuple[argparse.Namespace, Path]:
     server.add_argument(
         "--ygkksy",
         action="store_true",
-        help=f"Open YGKKSY from environment credentials ({YGKKSY_PROFILE_DIR}).",
+        help=f"Open YGKKSY using env.ygkksy or environment credentials ({YGKKSY_PROFILE_DIR}).",
     )
     parser.add_argument(
         "--url",
@@ -81,10 +84,17 @@ def prepare_runner() -> tuple[argparse.Namespace, Path]:
     )
     args = parser.parse_args()
     if args.url is None and args.ygkksy:
-        missing = [name for name in YGKKSY_QUERY_ENV.values() if not os.getenv(name)]
+        credentials = {
+            **dotenv_values(YGKKSY_ENV_FILE, interpolate=False),
+            **os.environ,
+        }
+        missing = [name for name in YGKKSY_QUERY_ENV.values() if not credentials.get(name)]
         if missing:
-            parser.error(f"--ygkksy requires environment variables: {', '.join(missing)}")
-        query = urlencode({key: os.environ[name] for key, name in YGKKSY_QUERY_ENV.items()})
+            parser.error(
+                f"--ygkksy requires environment variables: {', '.join(missing)}; "
+                "set them in env.ygkksy or the environment"
+            )
+        query = urlencode({key: credentials[name] for key, name in YGKKSY_QUERY_ENV.items()})
         args.url = f"{YGKKSY_URL}?{query}"
     elif args.url is None:
         args.url = CN_URL if args.cn else VN_URL

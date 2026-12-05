@@ -8,6 +8,7 @@ dependencies = [
     "numpy",
     "opencv-python",
     "playwright>=1.60.0",
+    "python-dotenv>=1.2.1",
 ]
 
 [tool.uv]

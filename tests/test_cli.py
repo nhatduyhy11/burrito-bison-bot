@@ -11,6 +11,38 @@ sys.path.insert(0, str(PROJECT_ROOT / "tools"))
 from hauntedroom.core.cli import CN_URL, VN_URL, YGKKSY_URL, prepare_runner
 
 
+@pytest.fixture(autouse=True)
+def isolate_ygkksy_credentials(tmp_path, monkeypatch):
+    monkeypatch.setattr("hauntedroom.core.cli.YGKKSY_ENV_FILE", tmp_path / "env.ygkksy")
+    for name in ("YGKKSY_PASS", "YGKKSY_ACCOUNT", "YGKKSY_TOKEN", "YGKKSY_TIMESTAMP"):
+        monkeypatch.delenv(name, raising=False)
+
+
+def test_prepare_runner_loads_local_credentials_from_another_directory(tmp_path, monkeypatch):
+    (tmp_path / "env.ygkksy").write_text(
+        "YGKKSY_PASS='a+b&c${LITERAL}'\n"
+        "YGKKSY_ACCOUNT=1234\n"
+        "YGKKSY_TOKEN='token/='# comment\n"
+        "YGKKSY_TIMESTAMP=0012345678\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setenv("YGKKSY_ACCOUNT", "override")
+    elsewhere = tmp_path / "elsewhere"
+    elsewhere.mkdir()
+    monkeypatch.chdir(elsewhere)
+
+    with patch.object(sys, "argv", ["hauntedroom", "--ygkksy", "--profile", "pyg"]):
+        args, profile = prepare_runner()
+
+    assert parse_qs(args.url.split("?", 1)[1]) == {
+        "pass": ["a+b&c${LITERAL}"],
+        "account": ["override"],
+        "token": ["token/="],
+        "timestamp": ["0012345678"],
+    }
+    assert profile == Path("pyg")
+
+
 def test_prepare_runner_uses_vn_url_by_default(tmp_path):
     profile = tmp_path / "profile"
 
