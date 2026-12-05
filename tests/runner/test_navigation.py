@@ -3,12 +3,40 @@ from pathlib import Path
 from unittest import IsolatedAsyncioTestCase
 from unittest.mock import AsyncMock, call, patch
 
+import pytest
+from playwright.async_api import Error as PlaywrightError
 from playwright.async_api import TimeoutError as PlaywrightTimeoutError
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT / "tools"))
 
-from hauntedroom.runner.navigation import navigate_to_game
+from hauntedroom.runner.navigation import navigate_to_game, navigation_error_summary
+
+
+@pytest.mark.parametrize(
+    ("error", "expected"),
+    [
+        (
+            PlaywrightError(
+                "Page.goto: net::ERR_BLOCKED_BY_CLIENT at http://example.test/?pass=secret\nCall log: secret"
+            ),
+            "net::ERR_BLOCKED_BY_CLIENT",
+        ),
+        (
+            PlaywrightError(
+                "Page.goto: net::ERR_CERT_COMMON_NAME_INVALID at https://example.test/?token=secret"
+            ),
+            "net::ERR_CERT_COMMON_NAME_INVALID",
+        ),
+        (
+            PlaywrightTimeoutError("Page.goto: Timeout 15000ms exceeded; secret"),
+            "navigation timed out",
+        ),
+        (PlaywrightError("unexpected secret"), "browser navigation failed"),
+    ],
+)
+def test_navigation_error_summary_hides_credentials(error, expected):
+    assert navigation_error_summary(error) == expected
 
 
 class NavigateToGameTest(IsolatedAsyncioTestCase):

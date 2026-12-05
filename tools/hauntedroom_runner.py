@@ -8,7 +8,7 @@ from hauntedroom.control_events.new_tab_blocker import (
 from hauntedroom.core.browser_hook import start_user_click_logger
 from hauntedroom.core.cli import prepare_runner
 from hauntedroom.runner.default_commands import FLOW_COMMANDS, SCREEN_FLOW_COMMANDS
-from hauntedroom.runner.navigation import navigate_to_game
+from hauntedroom.runner.navigation import navigate_to_game, navigation_error_summary
 from hauntedroom.runner.standby import run_standby_controller
 from playwright.async_api import Error as PlaywrightError
 from playwright.async_api import async_playwright
@@ -41,9 +41,12 @@ async def main() -> None:
                     args.url,
                     prepare_page=install_profile_popup_guard,
                 )
-            except PlaywrightError:
+            except PlaywrightError as error:
                 if args.ygkksy:
-                    raise SystemExit("Could not open the YGKKSY game entry.") from None
+                    raise SystemExit(
+                        "Could not open the YGKKSY game entry: "
+                        f"{navigation_error_summary(error)}."
+                    ) from None
                 raise
             game_core_guard_task = asyncio.create_task(
                 install_game_core_frame_guard_after_delay(page)

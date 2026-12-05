@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import re
 from collections.abc import Awaitable
 from typing import Callable
 
@@ -14,6 +15,14 @@ NAVIGATION_ATTEMPTS = 3
 NAVIGATION_TIMEOUT_MS = 15_000
 NAVIGATION_RETRY_DELAY_SECONDS = 2.0
 PageInitializer = Callable[[Page], Awaitable[None]]
+
+
+def navigation_error_summary(error: PlaywrightError) -> str:
+    """Report a network code without exposing credential URLs in browser errors."""
+    if isinstance(error, PlaywrightTimeoutError):
+        return "navigation timed out"
+    match = re.match(r"Page\.goto: (net::ERR_[A-Z0-9_]+)(?= at |$)", str(error))
+    return match.group(1) if match else "browser navigation failed"
 
 
 async def navigate_to_game(
