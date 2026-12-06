@@ -83,6 +83,6 @@ export async function capturedArtifact(region, battle, heroCode) {
     || listItems(capture?.roster?.heros).find((h) => h.code === heroCode);
   const artifact = hero?.artifact;
   if (!artifact) return null;
-  const entries = listItems(artifact.battleEntryInfos).map(({ code, value }) => ({ code, value }));
+  const entries = listItems(artifact.battleEntryInfos);
   return artifactState({ quality: Math.floor(artifact.code / 1000) % 100, stage: artifact.code % 1000, entries });
 }

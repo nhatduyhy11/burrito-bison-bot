@@ -489,3 +489,36 @@ test('custom off ignores every hero override; importing gear-only profiles enabl
   state.heroes[0].avatar = 5;
   assert.deepEqual(toProfile(state, dict).heroes, ['hanuman']);
 });
+
+test('Thần Khí: clipped capture rolls and null profile codes become empty warned slots', async () => {
+  const { artifactState } = await import('../web/setup/profile/state.js');
+  const artifact = { quality: 7, stage: 1, entries: ['<deep>', { code: null, value: 0 }] };
+  const state = fromProfile({ heroes: [{ name: 'archangel', artifact }] }, base, dict);
+  assert.deepEqual(state.heroes[0].artifact.slots, [null, null, null]);
+  assert.deepEqual(state.heroes[0].artifact.incompleteSlots, [0, 1]);
+  assert.deepEqual(toProfile(state, dict).heroes[0].artifact, { quality: 7, stage: 1, entries: [] });
+  // Selecting a real roll clears only that slot's warning and preserves its value.
+  state.heroes[0].artifact.slots[0] = { code: 130000108, value: 0 };
+  normalize(state, dict);
+  assert.deepEqual(state.heroes[0].artifact.incompleteSlots, [1]);
+  state.heroes[0].artifact.slots[1] = { code: 130000208, value: 0 };
+  normalize(state, dict);
+  assert.equal(state.heroes[0].artifact.incompleteSlots, undefined);
+  assert.deepEqual(toProfile(state, dict).heroes[0].artifact.entries,
+    [{ code: 130000108, value: 0 }, { code: 130000208, value: 0 }]);
+  const mixed = artifactState({ quality: 7, stage: 5, entries: [null, { code: NaN }, { code: 80003005, value: 704 }] });
+  assert.deepEqual(mixed.slots, [null, null, { code: 80003005, value: 704 }]);
+});
+
+test('Thần Khí: roster prefill preserves clipped-entry warnings instead of manufacturing codes', async (t) => {
+  const previous = globalThis.fetch;
+  t.after(() => { globalThis.fetch = previous; });
+  globalThis.fetch = async () => ({ ok: true, json: async () => ({
+    start: { playerInfos: { 0: { heros: { _length: 0 } }, _length: 1 } },
+    roster: { heros: { 0: { code: 50000026, artifact: { code: 11307001,
+      battleEntryInfos: { 0: '<deep>', 1: '<deep>', _length: 2 } } }, _length: 1 } },
+  }) });
+  const { capturedArtifact } = await import('../web/setup/capture.js');
+  const artifact = await capturedArtifact('ygg', 'artifact-clipped-regression', 50000026);
+  assert.deepEqual(artifact, { quality: 7, stage: 1, slots: [null, null], incompleteSlots: [0, 1] });
+});

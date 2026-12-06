@@ -70,6 +70,9 @@ export function ArtifactBody({ artifact, heroCode, heroDict, pool, artifactDict,
       <label>Stage <${Select} aria-label="Stage" options=${stageOptions} value=${String(artifact.stage)} onChange=${setStage} /></label>
       <span class="note">${`${artifact.slots.length} ô roll`}</span>
     </div>
+    ${artifact.incompleteSlots?.length > 0 && html`
+      <div class="note warn" role="status">${`Capture/profile thiếu mã của ${artifact.incompleteSlots.length} dòng Thần Khí. Các ô này đang để trống; chọn lại dòng nếu cần.`}</div>
+    `}
     ${slots}
   `;
 }

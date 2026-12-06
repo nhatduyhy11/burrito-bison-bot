@@ -64,7 +64,8 @@ không phải kết quả đánh giá đội hình hoặc so khớp trận thậ
   Vì vậy đây là bản sao dữ liệu capture hiện có, không phải trạng thái tài khoản mới nhất.
 - Hook cũ cắt một số dòng chi tiết Thần Khí thành `<deep>`. Sim dùng quy tắc `rosterHero`
   hiện có: giữ code và chỉ số đã capture, bỏ các dòng entry bị cắt; chưa phục hồi được hiệu ứng
-  thiếu từ dữ liệu đó. Tướng trong lineup có payload battle đầy đủ được ưu tiên.
+  thiếu từ dữ liệu đó. Setup để trống các dòng bị cắt hoặc có mã `null` trong profile cũ,
+  hiện cảnh báo để chọn lại và không xuất chúng thành dòng roll. Tướng trong lineup có payload battle đầy đủ được ưu tiên.
 - Nhãn và mô tả trong dict Setup được Việt hóa bằng `scripts/ygg-vi.json`; bảng kỹ năng và thông số lấy từ YGG.
   Khóa profile và mã nội dung được giữ nguyên, kể cả khóa `id_50000038` của Hậu Nghệ.
   Bộ sinh dict báo lỗi nếu xuất hiện chuỗi tiếng Trung chưa dịch. Client YGG trong màn battle vẫn có chữ Trung gắn sẵn trong code/asset.

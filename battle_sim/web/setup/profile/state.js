@@ -88,7 +88,18 @@ function normalize(state, dict) {
 export function artifactState(artifact) {
   if (!artifact) return artifact;
   const { quality, stage, entries = [] } = artifact;
-  return { quality, stage, slots: entries.map(({ code, value = 0 }) => ({ code, value })) };
+  // Old capture hooks clipped nested entries to "<deep>"; old saved profiles may
+  // contain null/NaN codes as a result. An unknown roll is an empty slot, never
+  // a guessed buff. Keep its position so the editor can warn until it is filled.
+  const incompleteSlots = [];
+  const slots = entries.map((entry, index) => {
+    if (!Number.isSafeInteger(entry?.code) || entry.code <= 0) {
+      incompleteSlots.push(index);
+      return null;
+    }
+    return { code: entry.code, value: entry.value ?? 0 };
+  });
+  return { quality, stage, slots, ...(incompleteSlots.length ? { incompleteSlots } : {}) };
 }
 
 // Stage within the quality's range; slots cut or padded to the holes open at that quality + stage.
@@ -97,6 +108,10 @@ function normalizeArtifact(artifact) {
   artifact.stage = Math.min(Math.max(artifact.stage || 1, 1), MAX_STAGE[artifact.quality]);
   const holes = holeNum(artifact.quality, artifact.stage);
   artifact.slots = Array.from({ length: holes }, (_, i) => artifact.slots[i] || null);
+  if (artifact.incompleteSlots) {
+    artifact.incompleteSlots = artifact.incompleteSlots.filter((i) => i < holes && !artifact.slots[i]);
+    if (!artifact.incompleteSlots.length) delete artifact.incompleteSlots;
+  }
 }
 
 export {
