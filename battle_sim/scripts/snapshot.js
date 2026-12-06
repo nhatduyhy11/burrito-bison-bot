@@ -12,7 +12,7 @@ const cocos = require("../lib/cocos_bundle");
 const { liveDeploy } = require("../lib/deploy");
 const regions = require("../lib/versions");
 const { bundleVersion } = regions;
-const versions = regions[process.argv.includes("--gat") ? "gat" : "vn"];
+const versions = regions[process.argv.includes("--ygg") ? "ygg" : process.argv.includes("--gat") ? "gat" : "vn"];
 
 async function fetchMainBundle(hash) {
   const dest = path.join(versions.CACHE, "bundles", `index.${hash}.js`);

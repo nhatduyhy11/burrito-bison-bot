@@ -8,7 +8,8 @@ const path = require("path");
 const DICT_DIR = path.join(__dirname, "..", "..", "web", "dict");
 const CJK = /[一-鿿]/;
 
-function makeWriter(stamp) {
+function makeWriter(stamp, outputDir = DICT_DIR) {
+  fs.mkdirSync(outputDir, { recursive: true });
   const { _note, ...vnFixes } = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "vn-fixes.json"), "utf8"));
   const fixVn = (o, file, at) => {
     if (typeof o === "string") {
@@ -22,7 +23,7 @@ function makeWriter(stamp) {
   };
   // write("hero-dict.json", data) -> web/dict/hero-dict.json; returns the path relative to cwd.
   return (name, data) => {
-    const file = path.join(DICT_DIR, name);
+    const file = path.join(outputDir, name);
     fs.writeFileSync(file, JSON.stringify(fixVn({ _generated: stamp, ...data }, file, ""), null, 2) + "\n");
     return path.relative(process.cwd(), file);
   };

@@ -33,15 +33,18 @@ const { antiqueCatalog } = require("./gen_dict/antiques");
 const { relicCatalog } = require("./gen_dict/relics");
 const { beautyBagCatalog } = require("./gen_dict/beautybag");
 const { artifactCatalog } = require("./gen_dict/artifacts");
+const { navalCatalogs } = require("./gen_naval_dict");
 const { makeWriter } = require("./gen_dict/output");
 
-const CONFIG_VERSION = process.argv[2] || "sea_65553";
-const BATTLE_VERSION = process.argv[3] || "2.3.1-2_E64067_P63528_C64067";
-const ASSETS = { battleVersion: BATTLE_VERSION, configVersion: CONFIG_VERSION, mapVersion: "trunk_61543" };
+const args = process.argv.slice(2).filter((arg) => arg !== "--ygg");
+const isYgg = process.argv.includes("--ygg");
+const CONFIG_VERSION = args[0] || "sea_65553";
+const BATTLE_VERSION = args[1] || "2.3.1-2_E64067_P63528_C64067";
+const ASSETS = { battleVersion: BATTLE_VERSION, configVersion: CONFIG_VERSION, mapVersion: args[2] || "trunk_61543" };
 
 async function main() {
-  const assets = await versions.resolveAssets(ASSETS);
-  const { M, V } = await loadTables(assets, CONFIG_VERSION);
+  const assets = await (isYgg ? versions.ygg : versions).resolveAssets(ASSETS);
+  const { M, V } = await loadTables(assets, CONFIG_VERSION, isYgg ? "sea_67321" : CONFIG_VERSION);
   const ctx = makeContext(M, V);
 
   const derma = dermaTables(ctx);
@@ -61,7 +64,9 @@ async function main() {
   const beautyBags = beautyBagCatalog(ctx);
   const artifacts = await artifactCatalog(ctx);
 
-  const write = makeWriter(`node battle_sim/scripts/gen_profile_dict.js ${CONFIG_VERSION} (names: lang_en, vi: lang_vi, desc fallback: lang_en)`);
+  const write = makeWriter(`Config ${CONFIG_VERSION}; ${isYgg ? "YGG2 mechanics/descriptions, VN sea_67321 name labels" : "names: lang_en, vi: lang_vi"}`,
+    isYgg ? require("path").join(__dirname, "../web/dict/ygg") : undefined);
+  if (isYgg) write("naval-boss-dict.json", navalCatalogs(M, V));
   const out = {
     hero: write("hero-dict.json", { heroes }),
     support: write("support-dict.json", support),

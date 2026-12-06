@@ -7,7 +7,7 @@ const path = require("path");
 const versions = require("./versions");
 const capture = require("./capture");
 
-const PORTS = { 8091: "gat" };
+const PORTS = { 8091: "gat", 8092: "ygg" };
 
 // Per-region behaviour that differs from VN.
 const REGIONS = {
@@ -32,6 +32,15 @@ const REGIONS = {
       const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((file) => /^events-.*\.jsonl$/.test(file)) : [];
       return capture.loadAll(files.map((file) => path.join(dir, file)));
     },
+  },
+};
+
+REGIONS.ygg = {
+  name: "ygg", versions: versions.ygg, alwaysFill: true, liveBoot: true, locale: "cn",
+  loadBattles() {
+    const dir = versions.ygg.CACHE;
+    const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((file) => /^events-.*\.jsonl$/.test(file)) : [];
+    return capture.loadAll(files.map((file) => path.join(dir, file)));
   },
 };
 

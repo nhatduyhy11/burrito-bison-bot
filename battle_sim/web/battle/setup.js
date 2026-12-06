@@ -18,7 +18,7 @@ export function setupMain({ M, R, step }) {
   if (!sideCover) {
     cc.view.setDesignResolutionSize(DESIGN.width, DESIGN.height, cc.ResolutionPolicy.FIXED_WIDTH);
   } else {
-    M("DeviceUtils").Ins.statusBarHeight = 30;
+    Object.defineProperty(M("DeviceUtils").Ins, "statusBarHeight", { get: () => 30, configurable: true });
     cc.view.setDesignResolutionSize(DESIGN.width, DESIGN.height, cc.ResolutionPolicy.FIXED_HEIGHT);
   }
   const canvas = cc.director.getScene().getChildByName("Canvas");

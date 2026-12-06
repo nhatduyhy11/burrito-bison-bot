@@ -1,0 +1,5232 @@
+{
+  "_generated": "Config weixin_150360; YGG2 mechanics/descriptions, VN sea_67321 name labels",
+  "battleType": 42,
+  "bosses": {
+    "cursed_botchling_70070101": {
+      "code": 70070101,
+      "name": "Cursed Botchling",
+      "name_vn": "U Linh Nhi",
+      "avatar": "head/head_boss_001",
+      "desc": "弱点：无 · 抗性：无 · 特点：血量低于一定值时进入狂暴状态，极大提高攻速",
+      "desc_vn": "弱点：无 · 抗性：无 · 特点：血量低于一定值时进入狂暴状态，极大提高攻速",
+      "presets": [
+        {
+          "level": 1010101,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 1,
+          "position": 1,
+          "creeps": [
+            70080801,
+            70080901,
+            70081901
+          ]
+        },
+        {
+          "level": 1020101,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 2,
+          "position": 1,
+          "creeps": [
+            70081001,
+            70081701,
+            70082301
+          ]
+        },
+        {
+          "level": 1030101,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 3,
+          "position": 1,
+          "creeps": [
+            70080501,
+            70081701,
+            70082001
+          ]
+        },
+        {
+          "level": 1040101,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 4,
+          "position": 1,
+          "creeps": [
+            70081101,
+            70081201,
+            70082001
+          ]
+        },
+        {
+          "level": 1050101,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 5,
+          "position": 1,
+          "creeps": [
+            70081001,
+            70081701,
+            70082301
+          ]
+        },
+        {
+          "level": 1060101,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 6,
+          "position": 1,
+          "creeps": [
+            70080501,
+            70081701,
+            70082001
+          ]
+        },
+        {
+          "level": 1070101,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 7,
+          "position": 1,
+          "creeps": [
+            70081101,
+            70081201,
+            70082001
+          ]
+        },
+        {
+          "level": 2010101,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 1,
+          "position": 1,
+          "creeps": [
+            70080801,
+            70080901,
+            70081901
+          ]
+        },
+        {
+          "level": 2020101,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 2,
+          "position": 1,
+          "creeps": [
+            70081001,
+            70081701,
+            70082301
+          ]
+        },
+        {
+          "level": 2030101,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 3,
+          "position": 1,
+          "creeps": [
+            70080501,
+            70081701,
+            70082001
+          ]
+        },
+        {
+          "level": 2040101,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 4,
+          "position": 1,
+          "creeps": [
+            70081101,
+            70081201,
+            70082001
+          ]
+        },
+        {
+          "level": 2050101,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 5,
+          "position": 1,
+          "creeps": [
+            70081001,
+            70081701,
+            70082301
+          ]
+        },
+        {
+          "level": 2060101,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 6,
+          "position": 1,
+          "creeps": [
+            70080501,
+            70081701,
+            70082001
+          ]
+        },
+        {
+          "level": 2070101,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 7,
+          "position": 1,
+          "creeps": [
+            70081101,
+            70081201,
+            70082001
+          ]
+        },
+        {
+          "level": 3010101,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 1,
+          "position": 1,
+          "creeps": [
+            70080801,
+            70080901,
+            70081901
+          ]
+        },
+        {
+          "level": 3020101,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 2,
+          "position": 1,
+          "creeps": [
+            70081001,
+            70081701,
+            70082301
+          ]
+        },
+        {
+          "level": 3030101,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 3,
+          "position": 1,
+          "creeps": [
+            70080501,
+            70081701,
+            70082001
+          ]
+        },
+        {
+          "level": 3040101,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 4,
+          "position": 1,
+          "creeps": [
+            70081101,
+            70081201,
+            70082001
+          ]
+        },
+        {
+          "level": 3050101,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 5,
+          "position": 1,
+          "creeps": [
+            70081001,
+            70081701,
+            70082301
+          ]
+        },
+        {
+          "level": 3060101,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 6,
+          "position": 1,
+          "creeps": [
+            70080501,
+            70081701,
+            70082001
+          ]
+        },
+        {
+          "level": 3070101,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 7,
+          "position": 1,
+          "creeps": [
+            70081101,
+            70081201,
+            70082001
+          ]
+        }
+      ]
+    },
+    "masked_spirit_70070201": {
+      "code": 70070201,
+      "name": "Masked Spirit",
+      "name_vn": "Mặt Nạ Oán Linh",
+      "avatar": "head/head_boss_003",
+      "desc": "弱点：流血 · 抗性：灼烧 击退 眩晕 · 特点：受到灼烧时有概率回复生命",
+      "desc_vn": "弱点：流血 · 抗性：灼烧 击退 眩晕 · 特点：受到灼烧时有概率回复生命",
+      "presets": [
+        {
+          "level": 1010201,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 1,
+          "position": 2,
+          "creeps": [
+            70080901,
+            70081701,
+            70082301
+          ]
+        },
+        {
+          "level": 1020201,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 2,
+          "position": 2,
+          "creeps": [
+            70080501,
+            70081601,
+            70081701
+          ]
+        },
+        {
+          "level": 1030201,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 3,
+          "position": 2,
+          "creeps": [
+            70080401,
+            70080701,
+            70081601
+          ]
+        },
+        {
+          "level": 1040201,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 4,
+          "position": 2,
+          "creeps": [
+            70080201,
+            70080301,
+            70080801
+          ]
+        },
+        {
+          "level": 1050201,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 5,
+          "position": 2,
+          "creeps": [
+            70080501,
+            70081601,
+            70081701
+          ]
+        },
+        {
+          "level": 1060201,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 6,
+          "position": 2,
+          "creeps": [
+            70080401,
+            70080701,
+            70081601
+          ]
+        },
+        {
+          "level": 1070201,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 7,
+          "position": 2,
+          "creeps": [
+            70080201,
+            70080301,
+            70080801
+          ]
+        },
+        {
+          "level": 2010201,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 1,
+          "position": 2,
+          "creeps": [
+            70080901,
+            70081701,
+            70082301
+          ]
+        },
+        {
+          "level": 2020201,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 2,
+          "position": 2,
+          "creeps": [
+            70080501,
+            70081601,
+            70081701
+          ]
+        },
+        {
+          "level": 2030201,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 3,
+          "position": 2,
+          "creeps": [
+            70080401,
+            70080701,
+            70081601
+          ]
+        },
+        {
+          "level": 2040201,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 4,
+          "position": 2,
+          "creeps": [
+            70080201,
+            70080301,
+            70080801
+          ]
+        },
+        {
+          "level": 2050201,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 5,
+          "position": 2,
+          "creeps": [
+            70080501,
+            70081601,
+            70081701
+          ]
+        },
+        {
+          "level": 2060201,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 6,
+          "position": 2,
+          "creeps": [
+            70080401,
+            70080701,
+            70081601
+          ]
+        },
+        {
+          "level": 2070201,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 7,
+          "position": 2,
+          "creeps": [
+            70080201,
+            70080301,
+            70080801
+          ]
+        },
+        {
+          "level": 3010201,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 1,
+          "position": 2,
+          "creeps": [
+            70080901,
+            70081701,
+            70082301
+          ]
+        },
+        {
+          "level": 3020201,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 2,
+          "position": 2,
+          "creeps": [
+            70080501,
+            70081601,
+            70081701
+          ]
+        },
+        {
+          "level": 3030201,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 3,
+          "position": 2,
+          "creeps": [
+            70080401,
+            70080701,
+            70081601
+          ]
+        },
+        {
+          "level": 3040201,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 4,
+          "position": 2,
+          "creeps": [
+            70080201,
+            70080301,
+            70080801
+          ]
+        },
+        {
+          "level": 3050201,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 5,
+          "position": 2,
+          "creeps": [
+            70080501,
+            70081601,
+            70081701
+          ]
+        },
+        {
+          "level": 3060201,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 6,
+          "position": 2,
+          "creeps": [
+            70080401,
+            70080701,
+            70081601
+          ]
+        },
+        {
+          "level": 3070201,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 7,
+          "position": 2,
+          "creeps": [
+            70080201,
+            70080301,
+            70080801
+          ]
+        }
+      ]
+    },
+    "voodoo_doll_70070301": {
+      "code": 70070301,
+      "name": "Voodoo Doll",
+      "name_vn": "Búp Bê Hắc Ám",
+      "avatar": "head/head_boss_004",
+      "desc": "弱点：麻痹 · 抗性：流血 霜寒 冰冻 牵引 击退 · 特点：受到击退时提升自身25%双抗，持续10秒",
+      "desc_vn": "弱点：麻痹 · 抗性：流血 霜寒 冰冻 牵引 击退 · 特点：受到击退时提升自身25%双抗，持续10秒",
+      "presets": [
+        {
+          "level": 1010301,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 1,
+          "position": 3,
+          "creeps": [
+            70080301,
+            70080701,
+            70081201
+          ]
+        },
+        {
+          "level": 1020301,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 2,
+          "position": 3,
+          "creeps": [
+            70080801,
+            70080901,
+            70081501
+          ]
+        },
+        {
+          "level": 1030301,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 3,
+          "position": 3,
+          "creeps": [
+            70080701,
+            70081901,
+            70082001
+          ]
+        },
+        {
+          "level": 1040301,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 4,
+          "position": 3,
+          "creeps": [
+            70080201,
+            70080301,
+            70081701
+          ]
+        },
+        {
+          "level": 1050301,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 5,
+          "position": 3,
+          "creeps": [
+            70080801,
+            70080901,
+            70081501
+          ]
+        },
+        {
+          "level": 1060301,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 6,
+          "position": 3,
+          "creeps": [
+            70080701,
+            70081901,
+            70082001
+          ]
+        },
+        {
+          "level": 1070301,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 7,
+          "position": 3,
+          "creeps": [
+            70080201,
+            70080301,
+            70081701
+          ]
+        },
+        {
+          "level": 2010301,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 1,
+          "position": 3,
+          "creeps": [
+            70080301,
+            70080701,
+            70081201
+          ]
+        },
+        {
+          "level": 2020301,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 2,
+          "position": 3,
+          "creeps": [
+            70080801,
+            70080901,
+            70081501
+          ]
+        },
+        {
+          "level": 2030301,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 3,
+          "position": 3,
+          "creeps": [
+            70080701,
+            70081901,
+            70082001
+          ]
+        },
+        {
+          "level": 2040301,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 4,
+          "position": 3,
+          "creeps": [
+            70080201,
+            70080301,
+            70081701
+          ]
+        },
+        {
+          "level": 2050301,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 5,
+          "position": 3,
+          "creeps": [
+            70080801,
+            70080901,
+            70081501
+          ]
+        },
+        {
+          "level": 2060301,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 6,
+          "position": 3,
+          "creeps": [
+            70080701,
+            70081901,
+            70082001
+          ]
+        },
+        {
+          "level": 2070301,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 7,
+          "position": 3,
+          "creeps": [
+            70080201,
+            70080301,
+            70081701
+          ]
+        },
+        {
+          "level": 3010301,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 1,
+          "position": 3,
+          "creeps": [
+            70080301,
+            70080701,
+            70081201
+          ]
+        },
+        {
+          "level": 3020301,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 2,
+          "position": 3,
+          "creeps": [
+            70080801,
+            70080901,
+            70081501
+          ]
+        },
+        {
+          "level": 3030301,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 3,
+          "position": 3,
+          "creeps": [
+            70080701,
+            70081901,
+            70082001
+          ]
+        },
+        {
+          "level": 3040301,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 4,
+          "position": 3,
+          "creeps": [
+            70080201,
+            70080301,
+            70081701
+          ]
+        },
+        {
+          "level": 3050301,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 5,
+          "position": 3,
+          "creeps": [
+            70080801,
+            70080901,
+            70081501
+          ]
+        },
+        {
+          "level": 3060301,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 6,
+          "position": 3,
+          "creeps": [
+            70080701,
+            70081901,
+            70082001
+          ]
+        },
+        {
+          "level": 3070301,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 7,
+          "position": 3,
+          "creeps": [
+            70080201,
+            70080301,
+            70081701
+          ]
+        }
+      ]
+    },
+    "hell_flytrap_70070401": {
+      "code": 70070401,
+      "name": "Hell Flytrap",
+      "name_vn": "Hắc Hoa U Vực",
+      "avatar": "head/head_boss_005",
+      "desc": "弱点：灼烧 · 抗性：麻痹 击退 眩晕 · 特点：大门损失生命越多，自身伤害越高",
+      "desc_vn": "弱点：灼烧 · 抗性：麻痹 击退 眩晕 · 特点：大门损失生命越多，自身伤害越高",
+      "presets": [
+        {
+          "level": 1010401,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 1,
+          "position": 4,
+          "creeps": [
+            70080901,
+            70081101,
+            70081301
+          ]
+        },
+        {
+          "level": 1020401,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 2,
+          "position": 4,
+          "creeps": [
+            70080201,
+            70080301,
+            70080801
+          ]
+        },
+        {
+          "level": 1030401,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 3,
+          "position": 4,
+          "creeps": [
+            70080401,
+            70081301,
+            70081701
+          ]
+        },
+        {
+          "level": 1040401,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 4,
+          "position": 4,
+          "creeps": [
+            70081501,
+            70081601,
+            70081901
+          ]
+        },
+        {
+          "level": 1050401,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 5,
+          "position": 4,
+          "creeps": [
+            70080201,
+            70080301,
+            70080801
+          ]
+        },
+        {
+          "level": 1060401,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 6,
+          "position": 4,
+          "creeps": [
+            70080401,
+            70081301,
+            70081701
+          ]
+        },
+        {
+          "level": 1070401,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 7,
+          "position": 4,
+          "creeps": [
+            70081501,
+            70081601,
+            70081901
+          ]
+        },
+        {
+          "level": 2010401,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 1,
+          "position": 4,
+          "creeps": [
+            70080901,
+            70081101,
+            70081301
+          ]
+        },
+        {
+          "level": 2020401,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 2,
+          "position": 4,
+          "creeps": [
+            70080201,
+            70080301,
+            70080801
+          ]
+        },
+        {
+          "level": 2030401,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 3,
+          "position": 4,
+          "creeps": [
+            70080401,
+            70081301,
+            70081701
+          ]
+        },
+        {
+          "level": 2040401,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 4,
+          "position": 4,
+          "creeps": [
+            70081501,
+            70081601,
+            70081901
+          ]
+        },
+        {
+          "level": 2050401,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 5,
+          "position": 4,
+          "creeps": [
+            70080201,
+            70080301,
+            70080801
+          ]
+        },
+        {
+          "level": 2060401,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 6,
+          "position": 4,
+          "creeps": [
+            70080401,
+            70081301,
+            70081701
+          ]
+        },
+        {
+          "level": 2070401,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 7,
+          "position": 4,
+          "creeps": [
+            70081501,
+            70081601,
+            70081901
+          ]
+        },
+        {
+          "level": 3010401,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 1,
+          "position": 4,
+          "creeps": [
+            70080901,
+            70081101,
+            70081301
+          ]
+        },
+        {
+          "level": 3020401,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 2,
+          "position": 4,
+          "creeps": [
+            70080201,
+            70080301,
+            70080801
+          ]
+        },
+        {
+          "level": 3030401,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 3,
+          "position": 4,
+          "creeps": [
+            70080401,
+            70081301,
+            70081701
+          ]
+        },
+        {
+          "level": 3040401,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 4,
+          "position": 4,
+          "creeps": [
+            70081501,
+            70081601,
+            70081901
+          ]
+        },
+        {
+          "level": 3050401,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 5,
+          "position": 4,
+          "creeps": [
+            70080201,
+            70080301,
+            70080801
+          ]
+        },
+        {
+          "level": 3060401,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 6,
+          "position": 4,
+          "creeps": [
+            70080401,
+            70081301,
+            70081701
+          ]
+        },
+        {
+          "level": 3070401,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 7,
+          "position": 4,
+          "creeps": [
+            70081501,
+            70081601,
+            70081901
+          ]
+        }
+      ]
+    },
+    "master_dread_70070501": {
+      "code": 70070501,
+      "name": "Master Dread",
+      "name_vn": "Tâm Khiếp Giả",
+      "avatar": "head/head_boss_006",
+      "desc": "弱点：物理伤害 · 抗性：击退 霜寒 眩晕 牵引 · 特点：当受到法术伤害时，自身获得4秒伤害免疫,冷却10秒",
+      "desc_vn": "弱点：物理伤害 · 抗性：击退 霜寒 眩晕 牵引 · 特点：当受到法术伤害时，自身获得4秒伤害免疫,冷却10秒",
+      "presets": [
+        {
+          "level": 1010501,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 1,
+          "position": 5,
+          "creeps": [
+            70080201,
+            70080401,
+            70081301
+          ]
+        },
+        {
+          "level": 1020501,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 2,
+          "position": 5,
+          "creeps": [
+            70081301,
+            70081601,
+            70081701
+          ]
+        },
+        {
+          "level": 1030501,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 3,
+          "position": 5,
+          "creeps": [
+            70080201,
+            70080501,
+            70081001
+          ]
+        },
+        {
+          "level": 1040501,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 4,
+          "position": 5,
+          "creeps": [
+            70080401,
+            70080701,
+            70081601
+          ]
+        },
+        {
+          "level": 1050501,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 5,
+          "position": 5,
+          "creeps": [
+            70081301,
+            70081601,
+            70081701
+          ]
+        },
+        {
+          "level": 1060501,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 6,
+          "position": 5,
+          "creeps": [
+            70080201,
+            70080501,
+            70081001
+          ]
+        },
+        {
+          "level": 1070501,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 7,
+          "position": 5,
+          "creeps": [
+            70080401,
+            70080701,
+            70081601
+          ]
+        },
+        {
+          "level": 2010501,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 1,
+          "position": 5,
+          "creeps": [
+            70080201,
+            70080401,
+            70081301
+          ]
+        },
+        {
+          "level": 2020501,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 2,
+          "position": 5,
+          "creeps": [
+            70081301,
+            70081601,
+            70081701
+          ]
+        },
+        {
+          "level": 2030501,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 3,
+          "position": 5,
+          "creeps": [
+            70080201,
+            70080501,
+            70081001
+          ]
+        },
+        {
+          "level": 2040501,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 4,
+          "position": 5,
+          "creeps": [
+            70080401,
+            70080701,
+            70081601
+          ]
+        },
+        {
+          "level": 2050501,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 5,
+          "position": 5,
+          "creeps": [
+            70081301,
+            70081601,
+            70081701
+          ]
+        },
+        {
+          "level": 2060501,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 6,
+          "position": 5,
+          "creeps": [
+            70080201,
+            70080501,
+            70081001
+          ]
+        },
+        {
+          "level": 2070501,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 7,
+          "position": 5,
+          "creeps": [
+            70080401,
+            70080701,
+            70081601
+          ]
+        },
+        {
+          "level": 3010501,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 1,
+          "position": 5,
+          "creeps": [
+            70080201,
+            70080401,
+            70081301
+          ]
+        },
+        {
+          "level": 3020501,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 2,
+          "position": 5,
+          "creeps": [
+            70081301,
+            70081601,
+            70081701
+          ]
+        },
+        {
+          "level": 3030501,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 3,
+          "position": 5,
+          "creeps": [
+            70080201,
+            70080501,
+            70081001
+          ]
+        },
+        {
+          "level": 3040501,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 4,
+          "position": 5,
+          "creeps": [
+            70080401,
+            70080701,
+            70081601
+          ]
+        },
+        {
+          "level": 3050501,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 5,
+          "position": 5,
+          "creeps": [
+            70081301,
+            70081601,
+            70081701
+          ]
+        },
+        {
+          "level": 3060501,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 6,
+          "position": 5,
+          "creeps": [
+            70080201,
+            70080501,
+            70081001
+          ]
+        },
+        {
+          "level": 3070501,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 7,
+          "position": 5,
+          "creeps": [
+            70080401,
+            70080701,
+            70081601
+          ]
+        }
+      ]
+    },
+    "lady_boggart_70070601": {
+      "code": 70070601,
+      "name": "Lady Boggart",
+      "name_vn": "Hắc Ám Phu Nhân",
+      "avatar": "head/head_boss_007",
+      "desc": "弱点：法术伤害 · 抗性：物理 冰冻 击退 · 特点：每间隔15秒为自己生成一个抵挡10次伤害的护盾",
+      "desc_vn": "弱点：法术伤害 · 抗性：物理 冰冻 击退 · 特点：每间隔15秒为自己生成一个抵挡10次伤害的护盾",
+      "presets": [
+        {
+          "level": 1010601,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 1,
+          "position": 6,
+          "creeps": [
+            70080501,
+            70081101,
+            70081701
+          ]
+        },
+        {
+          "level": 1020601,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 2,
+          "position": 6,
+          "creeps": [
+            70080201,
+            70080501,
+            70080801
+          ]
+        },
+        {
+          "level": 1030601,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 3,
+          "position": 6,
+          "creeps": [
+            70081201,
+            70081501,
+            70082001
+          ]
+        },
+        {
+          "level": 1040601,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 4,
+          "position": 6,
+          "creeps": [
+            70080701,
+            70081901,
+            70082001
+          ]
+        },
+        {
+          "level": 1050601,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 5,
+          "position": 6,
+          "creeps": [
+            70080201,
+            70080501,
+            70080801
+          ]
+        },
+        {
+          "level": 1060601,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 6,
+          "position": 6,
+          "creeps": [
+            70081201,
+            70081501,
+            70082001
+          ]
+        },
+        {
+          "level": 1070601,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 7,
+          "position": 6,
+          "creeps": [
+            70080701,
+            70081901,
+            70082001
+          ]
+        },
+        {
+          "level": 2010601,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 1,
+          "position": 6,
+          "creeps": [
+            70080501,
+            70081101,
+            70081701
+          ]
+        },
+        {
+          "level": 2020601,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 2,
+          "position": 6,
+          "creeps": [
+            70080201,
+            70080501,
+            70080801
+          ]
+        },
+        {
+          "level": 2030601,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 3,
+          "position": 6,
+          "creeps": [
+            70081201,
+            70081501,
+            70082001
+          ]
+        },
+        {
+          "level": 2040601,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 4,
+          "position": 6,
+          "creeps": [
+            70080701,
+            70081901,
+            70082001
+          ]
+        },
+        {
+          "level": 2050601,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 5,
+          "position": 6,
+          "creeps": [
+            70080201,
+            70080501,
+            70080801
+          ]
+        },
+        {
+          "level": 2060601,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 6,
+          "position": 6,
+          "creeps": [
+            70081201,
+            70081501,
+            70082001
+          ]
+        },
+        {
+          "level": 2070601,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 7,
+          "position": 6,
+          "creeps": [
+            70080701,
+            70081901,
+            70082001
+          ]
+        },
+        {
+          "level": 3010601,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 1,
+          "position": 6,
+          "creeps": [
+            70080501,
+            70081101,
+            70081701
+          ]
+        },
+        {
+          "level": 3020601,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 2,
+          "position": 6,
+          "creeps": [
+            70080201,
+            70080501,
+            70080801
+          ]
+        },
+        {
+          "level": 3030601,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 3,
+          "position": 6,
+          "creeps": [
+            70081201,
+            70081501,
+            70082001
+          ]
+        },
+        {
+          "level": 3040601,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 4,
+          "position": 6,
+          "creeps": [
+            70080701,
+            70081901,
+            70082001
+          ]
+        },
+        {
+          "level": 3050601,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 5,
+          "position": 6,
+          "creeps": [
+            70080201,
+            70080501,
+            70080801
+          ]
+        },
+        {
+          "level": 3060601,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 6,
+          "position": 6,
+          "creeps": [
+            70081201,
+            70081501,
+            70082001
+          ]
+        },
+        {
+          "level": 3070601,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 7,
+          "position": 6,
+          "creeps": [
+            70080701,
+            70081901,
+            70082001
+          ]
+        }
+      ]
+    },
+    "xenoqueen_70071201": {
+      "code": 70071201,
+      "name": "Xenoqueen",
+      "name_vn": "Nữ Hoàng Alien",
+      "avatar": "head/head_boss_008",
+      "desc": "弱点：麻痹 · 抗性：流血 灼烧 眩晕 牵引 · 特点：阻挡弹道,每间隔一段时间在背后召唤5个小蛇",
+      "desc_vn": "弱点：麻痹 · 抗性：流血 灼烧 眩晕 牵引 · 特点：阻挡弹道,每间隔一段时间在背后召唤5个小蛇",
+      "presets": [
+        {
+          "level": 1010701,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 1,
+          "position": 7,
+          "creeps": [
+            70080201,
+            70080301,
+            70080901
+          ]
+        },
+        {
+          "level": 1021801,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 2,
+          "position": 18,
+          "creeps": [
+            70081501,
+            70081601,
+            70082301
+          ]
+        },
+        {
+          "level": 1031601,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 3,
+          "position": 16,
+          "creeps": [
+            70081601,
+            70082101,
+            70082301
+          ]
+        },
+        {
+          "level": 1041401,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 4,
+          "position": 14,
+          "creeps": [
+            70080601,
+            70081101,
+            70081601
+          ]
+        },
+        {
+          "level": 1051201,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 5,
+          "position": 12,
+          "creeps": [
+            70080201,
+            70080601,
+            70081101
+          ]
+        },
+        {
+          "level": 1061001,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 6,
+          "position": 10,
+          "creeps": [
+            70080201,
+            70081001,
+            70081701
+          ]
+        },
+        {
+          "level": 1070801,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 7,
+          "position": 8,
+          "creeps": [
+            70081001,
+            70081101,
+            70081201
+          ]
+        },
+        {
+          "level": 2011501,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 1,
+          "position": 15,
+          "creeps": [
+            70080601,
+            70081101,
+            70081601
+          ]
+        },
+        {
+          "level": 2021301,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 2,
+          "position": 13,
+          "creeps": [
+            70081201,
+            70081701,
+            70082301
+          ]
+        },
+        {
+          "level": 2031101,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 3,
+          "position": 11,
+          "creeps": [
+            70080301,
+            70081901,
+            70082001
+          ]
+        },
+        {
+          "level": 2040901,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 4,
+          "position": 9,
+          "creeps": [
+            70081401,
+            70081601,
+            70082101
+          ]
+        },
+        {
+          "level": 2050701,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 5,
+          "position": 7,
+          "creeps": [
+            70080201,
+            70080301,
+            70081701
+          ]
+        },
+        {
+          "level": 2061801,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 6,
+          "position": 18,
+          "creeps": [
+            70082001,
+            70082101,
+            70082301
+          ]
+        },
+        {
+          "level": 2071601,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 7,
+          "position": 16,
+          "creeps": [
+            70081201,
+            70081701,
+            70082301
+          ]
+        }
+      ]
+    },
+    "olden_lord_70071801": {
+      "code": 70071801,
+      "name": "Olden Lord",
+      "name_vn": "Cổ Thần",
+      "avatar": "head/head_boss_021",
+      "desc": "弱点：持续伤害 · 抗性：直接伤害 冻结 击退 · 特点：每次攻击发射9枚子弹，但自身命中降低35%",
+      "desc_vn": "弱点：持续伤害 · 抗性：直接伤害 冻结 击退 · 特点：每次攻击发射9枚子弹，但自身命中降低35%",
+      "presets": [
+        {
+          "level": 1010801,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 1,
+          "position": 8,
+          "creeps": [
+            70080801,
+            70081001,
+            70081701
+          ]
+        },
+        {
+          "level": 1021901,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 2,
+          "position": 19,
+          "creeps": [
+            70081201,
+            70081801,
+            70082101
+          ]
+        },
+        {
+          "level": 1031701,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 3,
+          "position": 17,
+          "creeps": [
+            70081801,
+            70082001,
+            70082201
+          ]
+        },
+        {
+          "level": 1041501,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 4,
+          "position": 15,
+          "creeps": [
+            70081901,
+            70082101,
+            70082301
+          ]
+        },
+        {
+          "level": 1051301,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 5,
+          "position": 13,
+          "creeps": [
+            70081201,
+            70081701,
+            70082301
+          ]
+        },
+        {
+          "level": 1061101,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 6,
+          "position": 11,
+          "creeps": [
+            70080301,
+            70081901,
+            70082001
+          ]
+        },
+        {
+          "level": 1070901,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 7,
+          "position": 9,
+          "creeps": [
+            70081401,
+            70081601,
+            70082101
+          ]
+        },
+        {
+          "level": 2010801,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 1,
+          "position": 8,
+          "creeps": [
+            70080801,
+            70081001,
+            70081701
+          ]
+        },
+        {
+          "level": 2021901,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 2,
+          "position": 19,
+          "creeps": [
+            70081201,
+            70081801,
+            70082101
+          ]
+        },
+        {
+          "level": 2031701,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 3,
+          "position": 17,
+          "creeps": [
+            70081801,
+            70082001,
+            70082201
+          ]
+        },
+        {
+          "level": 2041501,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 4,
+          "position": 15,
+          "creeps": [
+            70081901,
+            70082101,
+            70082301
+          ]
+        },
+        {
+          "level": 2051301,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 5,
+          "position": 13,
+          "creeps": [
+            70081201,
+            70081701,
+            70082301
+          ]
+        },
+        {
+          "level": 2061101,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 6,
+          "position": 11,
+          "creeps": [
+            70080301,
+            70081901,
+            70082001
+          ]
+        },
+        {
+          "level": 2070901,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 7,
+          "position": 9,
+          "creeps": [
+            70081401,
+            70081601,
+            70082101
+          ]
+        },
+        {
+          "level": 3010701,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 1,
+          "position": 7,
+          "creeps": [
+            70080201,
+            70080301,
+            70080901
+          ]
+        },
+        {
+          "level": 3021801,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 2,
+          "position": 18,
+          "creeps": [
+            70081501,
+            70081601,
+            70082301
+          ]
+        },
+        {
+          "level": 3031601,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 3,
+          "position": 16,
+          "creeps": [
+            70081601,
+            70082101,
+            70082301
+          ]
+        },
+        {
+          "level": 3041401,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 4,
+          "position": 14,
+          "creeps": [
+            70080601,
+            70081101,
+            70081601
+          ]
+        },
+        {
+          "level": 3051201,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 5,
+          "position": 12,
+          "creeps": [
+            70080201,
+            70080601,
+            70081101
+          ]
+        },
+        {
+          "level": 3061001,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 6,
+          "position": 10,
+          "creeps": [
+            70080201,
+            70081001,
+            70081701
+          ]
+        },
+        {
+          "level": 3070801,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 7,
+          "position": 8,
+          "creeps": [
+            70081001,
+            70081101,
+            70081201
+          ]
+        }
+      ]
+    },
+    "grudge_cauldron_70071301": {
+      "code": 70071301,
+      "name": "Grudge Cauldron",
+      "name_vn": "Oán Khí Chi Oa",
+      "avatar": "head/head_boss_009",
+      "desc": "弱点：流血 · 抗性：灼烧 麻痹 击退 霜寒 · 特点：周围怪物死亡时回复自身生命",
+      "desc_vn": "弱点：流血 · 抗性：灼烧 麻痹 击退 霜寒 · 特点：周围怪物死亡时回复自身生命",
+      "presets": [
+        {
+          "level": 1010901,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 1,
+          "position": 9,
+          "creeps": [
+            70080401,
+            70081201,
+            70081801
+          ]
+        },
+        {
+          "level": 1020701,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 2,
+          "position": 7,
+          "creeps": [
+            70080201,
+            70080301,
+            70081701
+          ]
+        },
+        {
+          "level": 1031801,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 3,
+          "position": 18,
+          "creeps": [
+            70082001,
+            70082101,
+            70082301
+          ]
+        },
+        {
+          "level": 1041601,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 4,
+          "position": 16,
+          "creeps": [
+            70081201,
+            70081701,
+            70082301
+          ]
+        },
+        {
+          "level": 1051401,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 5,
+          "position": 14,
+          "creeps": [
+            70080701,
+            70082101,
+            70082201
+          ]
+        },
+        {
+          "level": 1061201,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 6,
+          "position": 12,
+          "creeps": [
+            70080601,
+            70080701,
+            70081501
+          ]
+        },
+        {
+          "level": 1071001,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 7,
+          "position": 10,
+          "creeps": [
+            70080201,
+            70080301,
+            70081401
+          ]
+        },
+        {
+          "level": 2010701,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 1,
+          "position": 7,
+          "creeps": [
+            70080201,
+            70080301,
+            70080901
+          ]
+        },
+        {
+          "level": 2051201,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 5,
+          "position": 12,
+          "creeps": [
+            70080201,
+            70080601,
+            70081101
+          ]
+        },
+        {
+          "level": 2061001,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 6,
+          "position": 10,
+          "creeps": [
+            70080201,
+            70081001,
+            70081701
+          ]
+        },
+        {
+          "level": 2070801,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 7,
+          "position": 8,
+          "creeps": [
+            70081001,
+            70081101,
+            70081201
+          ]
+        },
+        {
+          "level": 3051101,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 5,
+          "position": 11,
+          "creeps": [
+            70081001,
+            70081601,
+            70082301
+          ]
+        },
+        {
+          "level": 3060901,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 6,
+          "position": 9,
+          "creeps": [
+            70080601,
+            70081801,
+            70081901
+          ]
+        },
+        {
+          "level": 3070701,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 7,
+          "position": 7,
+          "creeps": [
+            70080401,
+            70081301,
+            70081701
+          ]
+        }
+      ]
+    },
+    "chainsaw_lynx_70071601": {
+      "code": 70071601,
+      "name": "Chainsaw Lynx",
+      "name_vn": "Hắc Linh Cưa Giả",
+      "avatar": "head/head_boss_019",
+      "desc": "弱点：无 · 抗性：击退 眩晕 · 特点：免疫物理伤害与持续伤害",
+      "desc_vn": "弱点：无 · 抗性：击退 眩晕 · 特点：免疫物理伤害与持续伤害",
+      "presets": [
+        {
+          "level": 1011001,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 1,
+          "position": 10,
+          "creeps": [
+            70080201,
+            70080501,
+            70080601
+          ]
+        },
+        {
+          "level": 1020801,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 2,
+          "position": 8,
+          "creeps": [
+            70081501,
+            70081601,
+            70081901
+          ]
+        },
+        {
+          "level": 1031901,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 3,
+          "position": 19,
+          "creeps": [
+            70080501,
+            70081701,
+            70082201
+          ]
+        },
+        {
+          "level": 1041701,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 4,
+          "position": 17,
+          "creeps": [
+            70081201,
+            70081501,
+            70082301
+          ]
+        },
+        {
+          "level": 1051501,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 5,
+          "position": 15,
+          "creeps": [
+            70081201,
+            70081501,
+            70082301
+          ]
+        },
+        {
+          "level": 1061301,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 6,
+          "position": 13,
+          "creeps": [
+            70080901,
+            70082101,
+            70082201
+          ]
+        },
+        {
+          "level": 1071101,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 7,
+          "position": 11,
+          "creeps": [
+            70080501,
+            70081401,
+            70081701
+          ]
+        },
+        {
+          "level": 2011201,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 1,
+          "position": 12,
+          "creeps": [
+            70080401,
+            70080601,
+            70080801
+          ]
+        },
+        {
+          "level": 2021001,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 2,
+          "position": 10,
+          "creeps": [
+            70080601,
+            70081601,
+            70082301
+          ]
+        },
+        {
+          "level": 2030801,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 3,
+          "position": 8,
+          "creeps": [
+            70080201,
+            70080301,
+            70081401
+          ]
+        },
+        {
+          "level": 2041901,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 4,
+          "position": 19,
+          "creeps": [
+            70081101,
+            70081701,
+            70082301
+          ]
+        },
+        {
+          "level": 2051701,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 5,
+          "position": 17,
+          "creeps": [
+            70080501,
+            70080901,
+            70081401
+          ]
+        },
+        {
+          "level": 2061501,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 6,
+          "position": 15,
+          "creeps": [
+            70081101,
+            70081701,
+            70082001
+          ]
+        },
+        {
+          "level": 2071301,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 7,
+          "position": 13,
+          "creeps": [
+            70081501,
+            70081701,
+            70082301
+          ]
+        },
+        {
+          "level": 3011001,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 1,
+          "position": 10,
+          "creeps": [
+            70080201,
+            70080501,
+            70080601
+          ]
+        },
+        {
+          "level": 3020801,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 2,
+          "position": 8,
+          "creeps": [
+            70081501,
+            70081601,
+            70081901
+          ]
+        },
+        {
+          "level": 3031901,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 3,
+          "position": 19,
+          "creeps": [
+            70080501,
+            70081701,
+            70082201
+          ]
+        },
+        {
+          "level": 3041701,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 4,
+          "position": 17,
+          "creeps": [
+            70081201,
+            70081501,
+            70082301
+          ]
+        },
+        {
+          "level": 3051501,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 5,
+          "position": 15,
+          "creeps": [
+            70081201,
+            70081501,
+            70082301
+          ]
+        },
+        {
+          "level": 3061301,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 6,
+          "position": 13,
+          "creeps": [
+            70080901,
+            70082101,
+            70082201
+          ]
+        },
+        {
+          "level": 3071101,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 7,
+          "position": 11,
+          "creeps": [
+            70080501,
+            70081401,
+            70081701
+          ]
+        }
+      ]
+    },
+    "faceless_chomper_70071401": {
+      "code": 70071401,
+      "name": "Faceless Chomper",
+      "name_vn": "Vô Diện Giả",
+      "avatar": "head/head_boss_010",
+      "desc": "弱点：灼烧 · 抗性：麻痹 流血 霜寒 冻结 牵引 击退 · 特点：每隔十秒进行一次蓄力攻击，眩晕全体神将",
+      "desc_vn": "弱点：灼烧 · 抗性：麻痹 流血 霜寒 冻结 牵引 击退 · 特点：每隔十秒进行一次蓄力攻击，眩晕全体神将",
+      "presets": [
+        {
+          "level": 1011101,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 1,
+          "position": 11,
+          "creeps": [
+            70081001,
+            70081601,
+            70082001
+          ]
+        },
+        {
+          "level": 1020901,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 2,
+          "position": 9,
+          "creeps": [
+            70080501,
+            70080801,
+            70081801
+          ]
+        },
+        {
+          "level": 1030701,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 3,
+          "position": 7,
+          "creeps": [
+            70081401,
+            70081601,
+            70082101
+          ]
+        },
+        {
+          "level": 1041801,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 4,
+          "position": 18,
+          "creeps": [
+            70080501,
+            70080901,
+            70081401
+          ]
+        },
+        {
+          "level": 1051601,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 5,
+          "position": 16,
+          "creeps": [
+            70080901,
+            70081001,
+            70082101
+          ]
+        },
+        {
+          "level": 1061401,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 6,
+          "position": 14,
+          "creeps": [
+            70081101,
+            70081801,
+            70082301
+          ]
+        },
+        {
+          "level": 1071201,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 7,
+          "position": 12,
+          "creeps": [
+            70080401,
+            70081701,
+            70082101
+          ]
+        },
+        {
+          "level": 2051101,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 5,
+          "position": 11,
+          "creeps": [
+            70081001,
+            70081601,
+            70082301
+          ]
+        },
+        {
+          "level": 2060901,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 6,
+          "position": 9,
+          "creeps": [
+            70080601,
+            70081801,
+            70081901
+          ]
+        },
+        {
+          "level": 2070701,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 7,
+          "position": 7,
+          "creeps": [
+            70080401,
+            70081301,
+            70081701
+          ]
+        },
+        {
+          "level": 3010901,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 1,
+          "position": 9,
+          "creeps": [
+            70080401,
+            70081201,
+            70081801
+          ]
+        },
+        {
+          "level": 3020701,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 2,
+          "position": 7,
+          "creeps": [
+            70080201,
+            70080301,
+            70081701
+          ]
+        },
+        {
+          "level": 3061201,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 6,
+          "position": 12,
+          "creeps": [
+            70080601,
+            70080701,
+            70081501
+          ]
+        },
+        {
+          "level": 3071001,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 7,
+          "position": 10,
+          "creeps": [
+            70080201,
+            70080301,
+            70081401
+          ]
+        }
+      ]
+    },
+    "clawman_70072101": {
+      "code": 70072101,
+      "name": "Clawman",
+      "name_vn": "Hắc Trảo",
+      "avatar": "head/head_boss_025",
+      "desc": "弱点：无 · 抗性：麻痹伤害 灼烧伤害 眩晕 牵引 · 特点：每0.1秒吞噬召唤物或小怪",
+      "desc_vn": "弱点：无 · 抗性：麻痹伤害 灼烧伤害 眩晕 牵引 · 特点：每0.1秒吞噬召唤物或小怪",
+      "presets": [
+        {
+          "level": 1011201,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 1,
+          "position": 12,
+          "creeps": [
+            70080401,
+            70080601,
+            70080801
+          ]
+        },
+        {
+          "level": 1021001,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 2,
+          "position": 10,
+          "creeps": [
+            70080601,
+            70081601,
+            70082301
+          ]
+        },
+        {
+          "level": 1030801,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 3,
+          "position": 8,
+          "creeps": [
+            70080201,
+            70080301,
+            70081401
+          ]
+        },
+        {
+          "level": 1041901,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 4,
+          "position": 19,
+          "creeps": [
+            70081101,
+            70081701,
+            70082301
+          ]
+        },
+        {
+          "level": 1051701,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 5,
+          "position": 17,
+          "creeps": [
+            70080501,
+            70080901,
+            70081401
+          ]
+        },
+        {
+          "level": 1061501,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 6,
+          "position": 15,
+          "creeps": [
+            70081101,
+            70081701,
+            70082001
+          ]
+        },
+        {
+          "level": 1071301,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 7,
+          "position": 13,
+          "creeps": [
+            70081501,
+            70081701,
+            70082301
+          ]
+        },
+        {
+          "level": 2011301,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 1,
+          "position": 13,
+          "creeps": [
+            70081501,
+            70081701,
+            70082301
+          ]
+        },
+        {
+          "level": 2021101,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 2,
+          "position": 11,
+          "creeps": [
+            70081001,
+            70081601,
+            70082301
+          ]
+        },
+        {
+          "level": 2030901,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 3,
+          "position": 9,
+          "creeps": [
+            70080601,
+            70081801,
+            70081901
+          ]
+        },
+        {
+          "level": 2040701,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 4,
+          "position": 7,
+          "creeps": [
+            70080401,
+            70081301,
+            70081701
+          ]
+        },
+        {
+          "level": 2051801,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 5,
+          "position": 18,
+          "creeps": [
+            70081501,
+            70081601,
+            70082301
+          ]
+        },
+        {
+          "level": 2061601,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 6,
+          "position": 16,
+          "creeps": [
+            70081601,
+            70082101,
+            70082301
+          ]
+        },
+        {
+          "level": 2071401,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 7,
+          "position": 14,
+          "creeps": [
+            70080601,
+            70081101,
+            70081601
+          ]
+        },
+        {
+          "level": 3011401,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 1,
+          "position": 14,
+          "creeps": [
+            70080901,
+            70081501,
+            70082101
+          ]
+        },
+        {
+          "level": 3021201,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 2,
+          "position": 12,
+          "creeps": [
+            70080201,
+            70080601,
+            70081101
+          ]
+        },
+        {
+          "level": 3031001,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 3,
+          "position": 10,
+          "creeps": [
+            70080201,
+            70081001,
+            70081701
+          ]
+        },
+        {
+          "level": 3040801,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 4,
+          "position": 8,
+          "creeps": [
+            70081001,
+            70081101,
+            70081201
+          ]
+        },
+        {
+          "level": 3051901,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 5,
+          "position": 19,
+          "creeps": [
+            70081201,
+            70081801,
+            70082101
+          ]
+        },
+        {
+          "level": 3061701,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 6,
+          "position": 17,
+          "creeps": [
+            70081801,
+            70082001,
+            70082201
+          ]
+        },
+        {
+          "level": 3071501,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 7,
+          "position": 15,
+          "creeps": [
+            70081901,
+            70082101,
+            70082301
+          ]
+        }
+      ]
+    },
+    "headless_knight_70071501": {
+      "code": 70071501,
+      "name": "Headless Knight",
+      "name_vn": "Ẩn Diện Kỵ Sĩ",
+      "avatar": "head/head_boss_017",
+      "desc": "弱点：无 · 抗性：霜寒 冻结 牵引 · 特点：免疫法术伤害与持续伤害",
+      "desc_vn": "弱点：无 · 抗性：霜寒 冻结 牵引 · 特点：免疫法术伤害与持续伤害",
+      "presets": [
+        {
+          "level": 1011301,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 1,
+          "position": 13,
+          "creeps": [
+            70081501,
+            70081701,
+            70082301
+          ]
+        },
+        {
+          "level": 1021101,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 2,
+          "position": 11,
+          "creeps": [
+            70081001,
+            70081601,
+            70082301
+          ]
+        },
+        {
+          "level": 1030901,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 3,
+          "position": 9,
+          "creeps": [
+            70080601,
+            70081801,
+            70081901
+          ]
+        },
+        {
+          "level": 1040701,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 4,
+          "position": 7,
+          "creeps": [
+            70080401,
+            70081301,
+            70081701
+          ]
+        },
+        {
+          "level": 1051801,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 5,
+          "position": 18,
+          "creeps": [
+            70081501,
+            70081601,
+            70082301
+          ]
+        },
+        {
+          "level": 1061601,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 6,
+          "position": 16,
+          "creeps": [
+            70081601,
+            70082101,
+            70082301
+          ]
+        },
+        {
+          "level": 1071401,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 7,
+          "position": 14,
+          "creeps": [
+            70080601,
+            70081101,
+            70081601
+          ]
+        },
+        {
+          "level": 2010901,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 1,
+          "position": 9,
+          "creeps": [
+            70080401,
+            70081201,
+            70081801
+          ]
+        },
+        {
+          "level": 2020701,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 2,
+          "position": 7,
+          "creeps": [
+            70080201,
+            70080301,
+            70081701
+          ]
+        },
+        {
+          "level": 2031801,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 3,
+          "position": 18,
+          "creeps": [
+            70082001,
+            70082101,
+            70082301
+          ]
+        },
+        {
+          "level": 2041601,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 4,
+          "position": 16,
+          "creeps": [
+            70081201,
+            70081701,
+            70082301
+          ]
+        },
+        {
+          "level": 2051401,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 5,
+          "position": 14,
+          "creeps": [
+            70080701,
+            70082101,
+            70082201
+          ]
+        },
+        {
+          "level": 2061201,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 6,
+          "position": 12,
+          "creeps": [
+            70080601,
+            70080701,
+            70081501
+          ]
+        },
+        {
+          "level": 2071001,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 7,
+          "position": 10,
+          "creeps": [
+            70080201,
+            70080301,
+            70081401
+          ]
+        },
+        {
+          "level": 3011301,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 1,
+          "position": 13,
+          "creeps": [
+            70081501,
+            70081701,
+            70082301
+          ]
+        },
+        {
+          "level": 3021101,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 2,
+          "position": 11,
+          "creeps": [
+            70081001,
+            70081601,
+            70082301
+          ]
+        },
+        {
+          "level": 3030901,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 3,
+          "position": 9,
+          "creeps": [
+            70080601,
+            70081801,
+            70081901
+          ]
+        },
+        {
+          "level": 3040701,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 4,
+          "position": 7,
+          "creeps": [
+            70080401,
+            70081301,
+            70081701
+          ]
+        },
+        {
+          "level": 3051801,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 5,
+          "position": 18,
+          "creeps": [
+            70081501,
+            70081601,
+            70082301
+          ]
+        },
+        {
+          "level": 3061601,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 6,
+          "position": 16,
+          "creeps": [
+            70081601,
+            70082101,
+            70082301
+          ]
+        },
+        {
+          "level": 3071401,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 7,
+          "position": 14,
+          "creeps": [
+            70080601,
+            70081101,
+            70081601
+          ]
+        }
+      ]
+    },
+    "overtime_hex_70072001": {
+      "code": 70072001,
+      "name": "Overtime Hex",
+      "name_vn": "Hắc Nữ Tăng Ca",
+      "avatar": "head/head_boss_024",
+      "desc": "弱点：无 · 抗性：霜寒 冰冻 击退 · 特点：受到物理伤害时无敌5秒，无敌期间攻击提升70%，冷却10秒",
+      "desc_vn": "弱点：无 · 抗性：霜寒 冰冻 击退 · 特点：受到物理伤害时无敌5秒，无敌期间攻击提升70%，冷却10秒",
+      "presets": [
+        {
+          "level": 1011401,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 1,
+          "position": 14,
+          "creeps": [
+            70080901,
+            70081501,
+            70082101
+          ]
+        },
+        {
+          "level": 1021201,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 2,
+          "position": 12,
+          "creeps": [
+            70080201,
+            70080601,
+            70081101
+          ]
+        },
+        {
+          "level": 1031001,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 3,
+          "position": 10,
+          "creeps": [
+            70080201,
+            70081001,
+            70081701
+          ]
+        },
+        {
+          "level": 1040801,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 4,
+          "position": 8,
+          "creeps": [
+            70081001,
+            70081101,
+            70081201
+          ]
+        },
+        {
+          "level": 1051901,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 5,
+          "position": 19,
+          "creeps": [
+            70081201,
+            70081801,
+            70082101
+          ]
+        },
+        {
+          "level": 1061701,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 6,
+          "position": 17,
+          "creeps": [
+            70081801,
+            70082001,
+            70082201
+          ]
+        },
+        {
+          "level": 1071501,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 7,
+          "position": 15,
+          "creeps": [
+            70081901,
+            70082101,
+            70082301
+          ]
+        },
+        {
+          "level": 2011001,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 1,
+          "position": 10,
+          "creeps": [
+            70080201,
+            70080501,
+            70080601
+          ]
+        },
+        {
+          "level": 2020801,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 2,
+          "position": 8,
+          "creeps": [
+            70081501,
+            70081601,
+            70081901
+          ]
+        },
+        {
+          "level": 2031901,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 3,
+          "position": 19,
+          "creeps": [
+            70080501,
+            70081701,
+            70082201
+          ]
+        },
+        {
+          "level": 2041701,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 4,
+          "position": 17,
+          "creeps": [
+            70081201,
+            70081501,
+            70082301
+          ]
+        },
+        {
+          "level": 2051501,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 5,
+          "position": 15,
+          "creeps": [
+            70081201,
+            70081501,
+            70082301
+          ]
+        },
+        {
+          "level": 2061301,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 6,
+          "position": 13,
+          "creeps": [
+            70080901,
+            70082101,
+            70082201
+          ]
+        },
+        {
+          "level": 2071101,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 7,
+          "position": 11,
+          "creeps": [
+            70080501,
+            70081401,
+            70081701
+          ]
+        },
+        {
+          "level": 3011101,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 1,
+          "position": 11,
+          "creeps": [
+            70081001,
+            70081601,
+            70082001
+          ]
+        },
+        {
+          "level": 3020901,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 2,
+          "position": 9,
+          "creeps": [
+            70080501,
+            70080801,
+            70081801
+          ]
+        },
+        {
+          "level": 3030701,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 3,
+          "position": 7,
+          "creeps": [
+            70081401,
+            70081601,
+            70082101
+          ]
+        },
+        {
+          "level": 3041801,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 4,
+          "position": 18,
+          "creeps": [
+            70080501,
+            70080901,
+            70081401
+          ]
+        },
+        {
+          "level": 3051601,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 5,
+          "position": 16,
+          "creeps": [
+            70080901,
+            70081001,
+            70082101
+          ]
+        },
+        {
+          "level": 3061401,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 6,
+          "position": 14,
+          "creeps": [
+            70081101,
+            70081801,
+            70082301
+          ]
+        },
+        {
+          "level": 3071201,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 7,
+          "position": 12,
+          "creeps": [
+            70080401,
+            70081701,
+            70082101
+          ]
+        }
+      ]
+    },
+    "drum_monkey_70072201": {
+      "code": 70072201,
+      "name": "Drum Monkey",
+      "name_vn": "Khỉ Điên Đánh Trống",
+      "avatar": "head/head_boss_029",
+      "desc": "弱点：无 · 抗性：近战伤害 牵引 击退 · 特点：腐败全场的大门，对大门每8秒造成一次伤害",
+      "desc_vn": "弱点：无 · 抗性：近战伤害 牵引 击退 · 特点：腐败全场的大门，对大门每8秒造成一次伤害",
+      "presets": [
+        {
+          "level": 1011501,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 1,
+          "position": 15,
+          "creeps": [
+            70080601,
+            70081101,
+            70081601
+          ]
+        },
+        {
+          "level": 1021301,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 2,
+          "position": 13,
+          "creeps": [
+            70081201,
+            70081701,
+            70082301
+          ]
+        },
+        {
+          "level": 1031101,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 3,
+          "position": 11,
+          "creeps": [
+            70080301,
+            70081901,
+            70082001
+          ]
+        },
+        {
+          "level": 1040901,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 4,
+          "position": 9,
+          "creeps": [
+            70081401,
+            70081601,
+            70082101
+          ]
+        },
+        {
+          "level": 1050701,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 5,
+          "position": 7,
+          "creeps": [
+            70080201,
+            70080301,
+            70081701
+          ]
+        },
+        {
+          "level": 1061801,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 6,
+          "position": 18,
+          "creeps": [
+            70082001,
+            70082101,
+            70082301
+          ]
+        },
+        {
+          "level": 1071601,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 7,
+          "position": 16,
+          "creeps": [
+            70081201,
+            70081701,
+            70082301
+          ]
+        }
+      ]
+    },
+    "headless_reaper_70072401": {
+      "code": 70072401,
+      "name": "Headless Reaper",
+      "name_vn": "Vô Diện Tử Thần",
+      "avatar": "head/head_boss_026",
+      "desc": "弱点：无 · 抗性：灼烧 · 特点：攻击距离极长",
+      "desc_vn": "弱点：无 · 抗性：灼烧 · 特点：攻击距离极长",
+      "presets": [
+        {
+          "level": 1011601,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 1,
+          "position": 16,
+          "creeps": [
+            70081001,
+            70082001,
+            70082101
+          ]
+        },
+        {
+          "level": 1021401,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 2,
+          "position": 14,
+          "creeps": [
+            70080701,
+            70082101,
+            70082201
+          ]
+        },
+        {
+          "level": 1031201,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 3,
+          "position": 12,
+          "creeps": [
+            70080601,
+            70080701,
+            70081501
+          ]
+        },
+        {
+          "level": 1041001,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 4,
+          "position": 10,
+          "creeps": [
+            70080201,
+            70080301,
+            70081401
+          ]
+        },
+        {
+          "level": 1050801,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 5,
+          "position": 8,
+          "creeps": [
+            70081501,
+            70081601,
+            70081901
+          ]
+        },
+        {
+          "level": 1061901,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 6,
+          "position": 19,
+          "creeps": [
+            70080501,
+            70081701,
+            70082201
+          ]
+        },
+        {
+          "level": 1071701,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 7,
+          "position": 17,
+          "creeps": [
+            70081201,
+            70081501,
+            70082301
+          ]
+        },
+        {
+          "level": 3011501,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 1,
+          "position": 15,
+          "creeps": [
+            70080601,
+            70081101,
+            70081601
+          ]
+        },
+        {
+          "level": 3021301,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 2,
+          "position": 13,
+          "creeps": [
+            70081201,
+            70081701,
+            70082301
+          ]
+        },
+        {
+          "level": 3031101,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 3,
+          "position": 11,
+          "creeps": [
+            70080301,
+            70081901,
+            70082001
+          ]
+        },
+        {
+          "level": 3040901,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 4,
+          "position": 9,
+          "creeps": [
+            70081401,
+            70081601,
+            70082101
+          ]
+        },
+        {
+          "level": 3050701,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 5,
+          "position": 7,
+          "creeps": [
+            70080201,
+            70080301,
+            70081701
+          ]
+        },
+        {
+          "level": 3061801,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 6,
+          "position": 18,
+          "creeps": [
+            70082001,
+            70082101,
+            70082301
+          ]
+        },
+        {
+          "level": 3071601,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 7,
+          "position": 16,
+          "creeps": [
+            70081201,
+            70081701,
+            70082301
+          ]
+        }
+      ]
+    },
+    "ghost_in_white_70072301": {
+      "code": 70072301,
+      "name": "Ghost in White",
+      "name_vn": "Bạch Y Nữ",
+      "avatar": "head/head_boss_016",
+      "desc": "弱点：无 · 抗性：所有控制特点：BOSS来袭后，封印场上所有的大门，被封印的大门无法升级",
+      "desc_vn": "弱点：无 · 抗性：所有控制特点：BOSS来袭后，封印场上所有的大门，被封印的大门无法升级",
+      "presets": [
+        {
+          "level": 1011701,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 1,
+          "position": 17,
+          "creeps": [
+            70081901,
+            70082101,
+            70082301
+          ]
+        },
+        {
+          "level": 1021501,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 2,
+          "position": 15,
+          "creeps": [
+            70081201,
+            70081501,
+            70082301
+          ]
+        },
+        {
+          "level": 1031301,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 3,
+          "position": 13,
+          "creeps": [
+            70080901,
+            70082101,
+            70082201
+          ]
+        },
+        {
+          "level": 1041101,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 4,
+          "position": 11,
+          "creeps": [
+            70080501,
+            70081401,
+            70081701
+          ]
+        },
+        {
+          "level": 1050901,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 5,
+          "position": 9,
+          "creeps": [
+            70080501,
+            70080801,
+            70081801
+          ]
+        },
+        {
+          "level": 1060701,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 6,
+          "position": 7,
+          "creeps": [
+            70081401,
+            70081601,
+            70082101
+          ]
+        },
+        {
+          "level": 1071801,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 7,
+          "position": 18,
+          "creeps": [
+            70080501,
+            70080901,
+            70081401
+          ]
+        }
+      ]
+    },
+    "scorpion_queen_70072801": {
+      "code": 70072801,
+      "name": "Scorpion Queen",
+      "name_vn": "Bọ Cạp Hoàng Tuyền",
+      "avatar": "head/head_boss_034",
+      "desc": "弱点：召唤物伤害 · 抗性：非召唤物伤害 霜寒  冰冻  牵引  击退 · 特点：每隔15秒召唤5只小蝎子",
+      "desc_vn": "弱点：召唤物伤害 · 抗性：非召唤物伤害 霜寒  冰冻  牵引  击退 · 特点：每隔15秒召唤5只小蝎子",
+      "presets": [
+        {
+          "level": 1011801,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 1,
+          "position": 18,
+          "creeps": [
+            70081201,
+            70082101,
+            70082201
+          ]
+        },
+        {
+          "level": 1021601,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 2,
+          "position": 16,
+          "creeps": [
+            70080901,
+            70081001,
+            70082101
+          ]
+        },
+        {
+          "level": 1031401,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 3,
+          "position": 14,
+          "creeps": [
+            70081101,
+            70081801,
+            70082301
+          ]
+        },
+        {
+          "level": 1041201,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 4,
+          "position": 12,
+          "creeps": [
+            70080401,
+            70081701,
+            70082101
+          ]
+        },
+        {
+          "level": 1051001,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 5,
+          "position": 10,
+          "creeps": [
+            70080601,
+            70081601,
+            70082301
+          ]
+        },
+        {
+          "level": 1060801,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 6,
+          "position": 8,
+          "creeps": [
+            70080201,
+            70080301,
+            70081401
+          ]
+        },
+        {
+          "level": 1071901,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 7,
+          "position": 19,
+          "creeps": [
+            70081101,
+            70081701,
+            70082301
+          ]
+        },
+        {
+          "level": 2011401,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 1,
+          "position": 14,
+          "creeps": [
+            70080901,
+            70081501,
+            70082101
+          ]
+        },
+        {
+          "level": 2021201,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 2,
+          "position": 12,
+          "creeps": [
+            70080201,
+            70080601,
+            70081101
+          ]
+        },
+        {
+          "level": 2031001,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 3,
+          "position": 10,
+          "creeps": [
+            70080201,
+            70081001,
+            70081701
+          ]
+        },
+        {
+          "level": 2040801,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 4,
+          "position": 8,
+          "creeps": [
+            70081001,
+            70081101,
+            70081201
+          ]
+        },
+        {
+          "level": 2051901,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 5,
+          "position": 19,
+          "creeps": [
+            70081201,
+            70081801,
+            70082101
+          ]
+        },
+        {
+          "level": 2061701,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 6,
+          "position": 17,
+          "creeps": [
+            70081801,
+            70082001,
+            70082201
+          ]
+        },
+        {
+          "level": 2071501,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 7,
+          "position": 15,
+          "creeps": [
+            70081901,
+            70082101,
+            70082301
+          ]
+        },
+        {
+          "level": 3011201,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 1,
+          "position": 12,
+          "creeps": [
+            70080401,
+            70080601,
+            70080801
+          ]
+        },
+        {
+          "level": 3021001,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 2,
+          "position": 10,
+          "creeps": [
+            70080601,
+            70081601,
+            70082301
+          ]
+        },
+        {
+          "level": 3030801,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 3,
+          "position": 8,
+          "creeps": [
+            70080201,
+            70080301,
+            70081401
+          ]
+        },
+        {
+          "level": 3041901,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 4,
+          "position": 19,
+          "creeps": [
+            70081101,
+            70081701,
+            70082301
+          ]
+        },
+        {
+          "level": 3051701,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 5,
+          "position": 17,
+          "creeps": [
+            70080501,
+            70080901,
+            70081401
+          ]
+        },
+        {
+          "level": 3061501,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 6,
+          "position": 15,
+          "creeps": [
+            70081101,
+            70081701,
+            70082001
+          ]
+        },
+        {
+          "level": 3071301,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 7,
+          "position": 13,
+          "creeps": [
+            70081501,
+            70081701,
+            70082301
+          ]
+        }
+      ]
+    },
+    "ghost_train_70071901": {
+      "code": 70071901,
+      "name": "Ghost Train",
+      "name_vn": "Hắc Hạm",
+      "avatar": "head/head_boss_023",
+      "desc": "弱点：无 · 抗性：眩晕 牵引 · 特点：自身处于持续伤害中时，每秒回复5%最大生命",
+      "desc_vn": "弱点：无 · 抗性：眩晕 牵引 · 特点：自身处于持续伤害中时，每秒回复5%最大生命",
+      "presets": [
+        {
+          "level": 1011901,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 1,
+          "position": 19,
+          "creeps": [
+            70081901,
+            70082001,
+            70082201
+          ]
+        },
+        {
+          "level": 1021701,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 2,
+          "position": 17,
+          "creeps": [
+            70080501,
+            70080901,
+            70081401
+          ]
+        },
+        {
+          "level": 1031501,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 3,
+          "position": 15,
+          "creeps": [
+            70081101,
+            70081701,
+            70082001
+          ]
+        },
+        {
+          "level": 1041301,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 4,
+          "position": 13,
+          "creeps": [
+            70081501,
+            70081701,
+            70082301
+          ]
+        },
+        {
+          "level": 1051101,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 5,
+          "position": 11,
+          "creeps": [
+            70081001,
+            70081601,
+            70082301
+          ]
+        },
+        {
+          "level": 1060901,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 6,
+          "position": 9,
+          "creeps": [
+            70080601,
+            70081801,
+            70081901
+          ]
+        },
+        {
+          "level": 1070701,
+          "phase": "rooms",
+          "subType": 1,
+          "day": 7,
+          "position": 7,
+          "creeps": [
+            70080401,
+            70081301,
+            70081701
+          ]
+        },
+        {
+          "level": 2011101,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 1,
+          "position": 11,
+          "creeps": [
+            70081001,
+            70081601,
+            70082001
+          ]
+        },
+        {
+          "level": 2020901,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 2,
+          "position": 9,
+          "creeps": [
+            70080501,
+            70080801,
+            70081801
+          ]
+        },
+        {
+          "level": 2030701,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 3,
+          "position": 7,
+          "creeps": [
+            70081401,
+            70081601,
+            70082101
+          ]
+        },
+        {
+          "level": 2041801,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 4,
+          "position": 18,
+          "creeps": [
+            70080501,
+            70080901,
+            70081401
+          ]
+        },
+        {
+          "level": 2051601,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 5,
+          "position": 16,
+          "creeps": [
+            70080901,
+            70081001,
+            70082101
+          ]
+        },
+        {
+          "level": 2061401,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 6,
+          "position": 14,
+          "creeps": [
+            70081101,
+            70081801,
+            70082301
+          ]
+        },
+        {
+          "level": 2071201,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 7,
+          "position": 12,
+          "creeps": [
+            70080401,
+            70081701,
+            70082101
+          ]
+        },
+        {
+          "level": 3010801,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 1,
+          "position": 8,
+          "creeps": [
+            70080801,
+            70081001,
+            70081701
+          ]
+        },
+        {
+          "level": 3021901,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 2,
+          "position": 19,
+          "creeps": [
+            70081201,
+            70081801,
+            70082101
+          ]
+        },
+        {
+          "level": 3031701,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 3,
+          "position": 17,
+          "creeps": [
+            70081801,
+            70082001,
+            70082201
+          ]
+        },
+        {
+          "level": 3041501,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 4,
+          "position": 15,
+          "creeps": [
+            70081901,
+            70082101,
+            70082301
+          ]
+        },
+        {
+          "level": 3051301,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 5,
+          "position": 13,
+          "creeps": [
+            70081201,
+            70081701,
+            70082301
+          ]
+        },
+        {
+          "level": 3061101,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 6,
+          "position": 11,
+          "creeps": [
+            70080301,
+            70081901,
+            70082001
+          ]
+        },
+        {
+          "level": 3070901,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 7,
+          "position": 9,
+          "creeps": [
+            70081401,
+            70081601,
+            70082101
+          ]
+        }
+      ]
+    },
+    "shining_twins_70073001": {
+      "code": 70073001,
+      "name": "Shining Twins",
+      "name_vn": "Song Sinh",
+      "avatar": "head/head_boss_018",
+      "desc": "弱点：无 · 抗性：近战伤害 法术伤害 控制效果 · 特点：每隔一段时间召唤剥皮鬼童",
+      "desc_vn": "弱点：无 · 抗性：近战伤害 法术伤害 控制效果 · 特点：每隔一段时间召唤剥皮鬼童",
+      "presets": [
+        {
+          "level": 2011601,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 1,
+          "position": 16,
+          "creeps": [
+            70081001,
+            70082001,
+            70082101
+          ]
+        },
+        {
+          "level": 2021401,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 2,
+          "position": 14,
+          "creeps": [
+            70080701,
+            70082101,
+            70082201
+          ]
+        },
+        {
+          "level": 2031201,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 3,
+          "position": 12,
+          "creeps": [
+            70080601,
+            70080701,
+            70081501
+          ]
+        },
+        {
+          "level": 2041001,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 4,
+          "position": 10,
+          "creeps": [
+            70080201,
+            70080301,
+            70081401
+          ]
+        },
+        {
+          "level": 2050801,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 5,
+          "position": 8,
+          "creeps": [
+            70081501,
+            70081601,
+            70081901
+          ]
+        },
+        {
+          "level": 2061901,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 6,
+          "position": 19,
+          "creeps": [
+            70080501,
+            70081701,
+            70082201
+          ]
+        },
+        {
+          "level": 2071701,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 7,
+          "position": 17,
+          "creeps": [
+            70081201,
+            70081501,
+            70082301
+          ]
+        }
+      ]
+    },
+    "mummy_pharaoh_70071001": {
+      "code": 70071001,
+      "name": "Mummy Pharaoh",
+      "name_vn": "Cổ Thi",
+      "avatar": "head/head_boss_014",
+      "desc": "弱点：物理伤害 · 抗性：灼烧 牵引 霜寒 · 特点：当受到法术伤害时，自身获得6秒伤害免疫",
+      "desc_vn": "弱点：物理伤害 · 抗性：灼烧 牵引 霜寒 · 特点：当受到法术伤害时，自身获得6秒伤害免疫",
+      "presets": [
+        {
+          "level": 2011701,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 1,
+          "position": 17,
+          "creeps": [
+            70081901,
+            70082101,
+            70082301
+          ]
+        },
+        {
+          "level": 2021501,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 2,
+          "position": 15,
+          "creeps": [
+            70081201,
+            70081501,
+            70082301
+          ]
+        },
+        {
+          "level": 2031301,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 3,
+          "position": 13,
+          "creeps": [
+            70080901,
+            70082101,
+            70082201
+          ]
+        },
+        {
+          "level": 2041101,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 4,
+          "position": 11,
+          "creeps": [
+            70080501,
+            70081401,
+            70081701
+          ]
+        },
+        {
+          "level": 2050901,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 5,
+          "position": 9,
+          "creeps": [
+            70080501,
+            70080801,
+            70081801
+          ]
+        },
+        {
+          "level": 2060701,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 6,
+          "position": 7,
+          "creeps": [
+            70081401,
+            70081601,
+            70082101
+          ]
+        },
+        {
+          "level": 2071801,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 7,
+          "position": 18,
+          "creeps": [
+            70080501,
+            70080901,
+            70081401
+          ]
+        },
+        {
+          "level": 3011701,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 1,
+          "position": 17,
+          "creeps": [
+            70081901,
+            70082101,
+            70082301
+          ]
+        },
+        {
+          "level": 3021501,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 2,
+          "position": 15,
+          "creeps": [
+            70081201,
+            70081501,
+            70082301
+          ]
+        },
+        {
+          "level": 3031301,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 3,
+          "position": 13,
+          "creeps": [
+            70080901,
+            70082101,
+            70082201
+          ]
+        },
+        {
+          "level": 3041101,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 4,
+          "position": 11,
+          "creeps": [
+            70080501,
+            70081401,
+            70081701
+          ]
+        },
+        {
+          "level": 3050901,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 5,
+          "position": 9,
+          "creeps": [
+            70080501,
+            70080801,
+            70081801
+          ]
+        },
+        {
+          "level": 3060701,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 6,
+          "position": 7,
+          "creeps": [
+            70081401,
+            70081601,
+            70082101
+          ]
+        },
+        {
+          "level": 3071801,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 7,
+          "position": 18,
+          "creeps": [
+            70080501,
+            70080901,
+            70081401
+          ]
+        }
+      ]
+    },
+    "skinnerette_70073201": {
+      "code": 70073201,
+      "name": "Skinnerette",
+      "name_vn": "Búp Bê Da",
+      "avatar": "head/head_boss_022",
+      "desc": "弱点：近战伤害 直接伤害 · 抗性：持续伤害 击退 打断 传送 · 特点：场上召唤物大于10个时立即暴怒，并使自身受到伤害大幅度降低,攻速攻击大幅度提高",
+      "desc_vn": "弱点：近战伤害 直接伤害 · 抗性：持续伤害 击退 打断 传送 · 特点：场上召唤物大于10个时立即暴怒，并使自身受到伤害大幅度降低,攻速攻击大幅度提高",
+      "presets": [
+        {
+          "level": 2011801,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 1,
+          "position": 18,
+          "creeps": [
+            70081201,
+            70082101,
+            70082201
+          ]
+        },
+        {
+          "level": 2021601,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 2,
+          "position": 16,
+          "creeps": [
+            70080901,
+            70081001,
+            70082101
+          ]
+        },
+        {
+          "level": 2031401,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 3,
+          "position": 14,
+          "creeps": [
+            70081101,
+            70081801,
+            70082301
+          ]
+        },
+        {
+          "level": 2041201,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 4,
+          "position": 12,
+          "creeps": [
+            70080401,
+            70081701,
+            70082101
+          ]
+        },
+        {
+          "level": 2051001,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 5,
+          "position": 10,
+          "creeps": [
+            70080601,
+            70081601,
+            70082301
+          ]
+        },
+        {
+          "level": 2060801,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 6,
+          "position": 8,
+          "creeps": [
+            70080201,
+            70080301,
+            70081401
+          ]
+        },
+        {
+          "level": 2071901,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 7,
+          "position": 19,
+          "creeps": [
+            70081101,
+            70081701,
+            70082301
+          ]
+        }
+      ]
+    },
+    "boss_70073301": {
+      "code": 70073301,
+      "name": "四鬼抬轿",
+      "name_vn": "四鬼抬轿",
+      "avatar": "head/head_boss_036",
+      "desc": "弱点：灼烧伤害 · 抗性：近战伤害 冰冻 传送 · 特点：每20秒，将蓄力8秒并获得15秒流血伤害,麻痹伤害伤害免疫，若期间受5次眩晕或牵引，则进入8秒无首状态",
+      "desc_vn": "弱点：灼烧伤害 · 抗性：近战伤害 冰冻 传送 · 特点：每20秒，将蓄力8秒并获得15秒流血伤害,麻痹伤害伤害免疫，若期间受5次眩晕或牵引，则进入8秒无首状态",
+      "presets": [
+        {
+          "level": 2011901,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 1,
+          "position": 19,
+          "creeps": [
+            70081901,
+            70082001,
+            70082201
+          ]
+        },
+        {
+          "level": 2021701,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 2,
+          "position": 17,
+          "creeps": [
+            70080501,
+            70080901,
+            70081401
+          ]
+        },
+        {
+          "level": 2031501,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 3,
+          "position": 15,
+          "creeps": [
+            70081101,
+            70081701,
+            70082001
+          ]
+        },
+        {
+          "level": 2041301,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 4,
+          "position": 13,
+          "creeps": [
+            70081501,
+            70081701,
+            70082301
+          ]
+        },
+        {
+          "level": 3031801,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 3,
+          "position": 18,
+          "creeps": [
+            70082001,
+            70082101,
+            70082301
+          ]
+        },
+        {
+          "level": 3041601,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 4,
+          "position": 16,
+          "creeps": [
+            70081201,
+            70081701,
+            70082301
+          ]
+        },
+        {
+          "level": 3051401,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 5,
+          "position": 14,
+          "creeps": [
+            70080701,
+            70082101,
+            70082201
+          ]
+        }
+      ]
+    },
+    "boss_70073401": {
+      "code": 70073401,
+      "name": "诡道十三幺",
+      "name_vn": "诡道十三幺",
+      "avatar": "head/head_boss_037",
+      "desc": "弱点：流血伤害 · 抗性：直接伤害  法术伤害  眩晕  击退  · 特点：在场时全场受到的法术伤害降低70%",
+      "desc_vn": "弱点：流血伤害 · 抗性：直接伤害  法术伤害  眩晕  击退  · 特点：在场时全场受到的法术伤害降低70%",
+      "presets": [
+        {
+          "level": 2021801,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 2,
+          "position": 18,
+          "creeps": [
+            70081501,
+            70081601,
+            70082301
+          ]
+        },
+        {
+          "level": 2031601,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 3,
+          "position": 16,
+          "creeps": [
+            70081601,
+            70082101,
+            70082301
+          ]
+        },
+        {
+          "level": 2041401,
+          "phase": "rooms",
+          "subType": 2,
+          "day": 4,
+          "position": 14,
+          "creeps": [
+            70080601,
+            70081101,
+            70081601
+          ]
+        },
+        {
+          "level": 3011901,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 1,
+          "position": 19,
+          "creeps": [
+            70081901,
+            70082001,
+            70082201
+          ]
+        },
+        {
+          "level": 3021701,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 2,
+          "position": 17,
+          "creeps": [
+            70080501,
+            70080901,
+            70081401
+          ]
+        },
+        {
+          "level": 3031501,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 3,
+          "position": 15,
+          "creeps": [
+            70081101,
+            70081701,
+            70082001
+          ]
+        },
+        {
+          "level": 3041301,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 4,
+          "position": 13,
+          "creeps": [
+            70081501,
+            70081701,
+            70082301
+          ]
+        }
+      ]
+    },
+    "bonescorcher_70073101": {
+      "code": 70073101,
+      "name": "Bonescorcher",
+      "name_vn": "Tướng Quân Phần Cốt",
+      "avatar": "head/head_boss_033",
+      "desc": "弱点：灼烧伤害 麻痹伤害 · 抗性：物理 击退 霜寒 眩晕 · 特点：攻击时将无视并破坏大门免疫效果，每对大门造成30次伤害，将立即斩杀一名输出最低的武将，并提高20%伤害",
+      "desc_vn": "弱点：灼烧伤害 麻痹伤害 · 抗性：物理 击退 霜寒 眩晕 · 特点：攻击时将无视并破坏大门免疫效果，每对大门造成30次伤害，将立即斩杀一名输出最低的武将，并提高20%伤害",
+      "presets": [
+        {
+          "level": 3011601,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 1,
+          "position": 16,
+          "creeps": [
+            70081001,
+            70082001,
+            70082101
+          ]
+        },
+        {
+          "level": 3021401,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 2,
+          "position": 14,
+          "creeps": [
+            70080701,
+            70082101,
+            70082201
+          ]
+        },
+        {
+          "level": 3031201,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 3,
+          "position": 12,
+          "creeps": [
+            70080601,
+            70080701,
+            70081501
+          ]
+        },
+        {
+          "level": 3041001,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 4,
+          "position": 10,
+          "creeps": [
+            70080201,
+            70080301,
+            70081401
+          ]
+        },
+        {
+          "level": 3050801,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 5,
+          "position": 8,
+          "creeps": [
+            70081501,
+            70081601,
+            70081901
+          ]
+        },
+        {
+          "level": 3061901,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 6,
+          "position": 19,
+          "creeps": [
+            70080501,
+            70081701,
+            70082201
+          ]
+        },
+        {
+          "level": 3071701,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 7,
+          "position": 17,
+          "creeps": [
+            70081201,
+            70081501,
+            70082301
+          ]
+        }
+      ]
+    },
+    "banded_curselord_70072901": {
+      "code": 70072901,
+      "name": "Banded Curselord",
+      "name_vn": "Khế Ước Quỷ Vương",
+      "avatar": "head/head_boss_031",
+      "desc": "弱点：流血伤害 麻痹伤害 · 抗性：暴击 击退 冰冻 · 特点：受到暴击时伤害变为0",
+      "desc_vn": "弱点：流血伤害 麻痹伤害 · 抗性：暴击 击退 冰冻 · 特点：受到暴击时伤害变为0",
+      "presets": [
+        {
+          "level": 3011801,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 1,
+          "position": 18,
+          "creeps": [
+            70081201,
+            70082101,
+            70082201
+          ]
+        },
+        {
+          "level": 3021601,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 2,
+          "position": 16,
+          "creeps": [
+            70080901,
+            70081001,
+            70082101
+          ]
+        },
+        {
+          "level": 3031401,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 3,
+          "position": 14,
+          "creeps": [
+            70081101,
+            70081801,
+            70082301
+          ]
+        },
+        {
+          "level": 3041201,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 4,
+          "position": 12,
+          "creeps": [
+            70080401,
+            70081701,
+            70082101
+          ]
+        },
+        {
+          "level": 3051001,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 5,
+          "position": 10,
+          "creeps": [
+            70080601,
+            70081601,
+            70082301
+          ]
+        },
+        {
+          "level": 3060801,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 6,
+          "position": 8,
+          "creeps": [
+            70080201,
+            70080301,
+            70081401
+          ]
+        },
+        {
+          "level": 3071901,
+          "phase": "rooms",
+          "subType": 3,
+          "day": 7,
+          "position": 19,
+          "creeps": [
+            70081101,
+            70081701,
+            70082301
+          ]
+        }
+      ]
+    }
+  },
+  "creeps": {
+    "70080201": {
+      "code": 70080201,
+      "name": "Common Zombie",
+      "name_vn": "Zombie Thường",
+      "avatar": "head/touxiang_img_205",
+      "desc": "弱点：无 · 抗性：无 · 特点：无",
+      "desc_vn": "弱点：无 · 抗性：无 · 特点：无"
+    },
+    "70080301": {
+      "code": 70080301,
+      "name": "Twin Zombie",
+      "name_vn": "Zombie Song Sinh",
+      "avatar": "head/touxiang_img_205",
+      "desc": "弱点：灼烧 流血 · 抗性：无 · 特点：死亡后将分裂成两个僵尸",
+      "desc_vn": "弱点：灼烧 流血 · 抗性：无 · 特点：死亡后将分裂成两个僵尸"
+    },
+    "70080401": {
+      "code": 70080401,
+      "name": "Zombie Wolf",
+      "name_vn": "Sói Zombie",
+      "avatar": "head/touxiang_img_206",
+      "desc": "弱点：麻痹 · 抗性：无 · 特点：开始会快速冲刺",
+      "desc_vn": "弱点：麻痹 · 抗性：无 · 特点：开始会快速冲刺"
+    },
+    "70080501": {
+      "code": 70080501,
+      "name": "Ghost Bird",
+      "name_vn": "Chim Mặt Quỷ",
+      "avatar": "head/touxiang_img_206",
+      "desc": "弱点：法术伤害 · 抗性：物理伤害 · 特点：远程 飞行单位",
+      "desc_vn": "弱点：法术伤害 · 抗性：物理伤害 · 特点：远程 飞行单位"
+    },
+    "70080601": {
+      "code": 70080601,
+      "name": "Thief Zombie",
+      "name_vn": "Zombie Trộm",
+      "avatar": "head/touxiang_img_207",
+      "desc": "弱点：物理伤害 · 抗性：无 · 特点：攻击时会偷取金钱",
+      "desc_vn": "弱点：物理伤害 · 抗性：无 · 特点：攻击时会偷取金钱"
+    },
+    "70080701": {
+      "code": 70080701,
+      "name": "Demon Hag",
+      "name_vn": "Quỷ Bà Bà",
+      "avatar": "head/touxiang_img_205",
+      "desc": "弱点：灼烧 · 抗性：无 · 特点：远程 残血时会持续回复自身生命",
+      "desc_vn": "弱点：灼烧 · 抗性：无 · 特点：远程 残血时会持续回复自身生命"
+    },
+    "70080801": {
+      "code": 70080801,
+      "name": "Flame Zombie",
+      "name_vn": "Zombie Lửa",
+      "avatar": "head/touxiang_img_206",
+      "desc": "弱点：麻痹 寒霜 · 抗性：灼烧 眩晕 牵引 · 特点：无",
+      "desc_vn": "弱点：麻痹 寒霜 · 抗性：灼烧 眩晕 牵引 · 特点：无"
+    },
+    "70080901": {
+      "code": 70080901,
+      "name": "Gorilla Zombie",
+      "name_vn": "Zombie Khỉ Đột",
+      "avatar": "head/touxiang_img_207",
+      "desc": "弱点：麻痹 · 抗性：物理伤害 击退 眩晕 · 特点：无",
+      "desc_vn": "弱点：麻痹 · 抗性：物理伤害 击退 眩晕 · 特点：无"
+    },
+    "70081001": {
+      "code": 70081001,
+      "name": "Xenom Zombie",
+      "name_vn": "Zombie Biến Dị",
+      "avatar": "head/touxiang_img_205",
+      "desc": "弱点：流血 · 抗性：法术伤害 麻痹 牵引 · 特点：远程",
+      "desc_vn": "弱点：流血 · 抗性：法术伤害 麻痹 牵引 · 特点：远程"
+    },
+    "70081101": {
+      "code": 70081101,
+      "name": "Yeti Zombie",
+      "name_vn": "Zombie Người Tuyết",
+      "avatar": "head/touxiang_img_206",
+      "desc": "弱点：灼烧 · 抗性：霜寒 流血 麻痹 · 特点：无",
+      "desc_vn": "弱点：灼烧 · 抗性：霜寒 流血 麻痹 · 特点：无"
+    },
+    "70081201": {
+      "code": 70081201,
+      "name": "Antenna Zombie",
+      "name_vn": "Zombie Ăng-ten",
+      "avatar": "head/touxiang_img_207",
+      "desc": "弱点：灼烧 · 抗性：麻痹 打断 眩晕 · 特点：远程 攻击时会偷取电力",
+      "desc_vn": "弱点：灼烧 · 抗性：麻痹 打断 眩晕 · 特点：远程 攻击时会偷取电力"
+    },
+    "70081301": {
+      "code": 70081301,
+      "name": "Explosive Spider",
+      "name_vn": "Nhện Nổ",
+      "avatar": "head/touxiang_img_207",
+      "desc": "弱点：物理 · 抗性：灼烧 流血  · 特点：残血将提高移动速度会自爆",
+      "desc_vn": "弱点：物理 · 抗性：灼烧 流血  · 特点：残血将提高移动速度会自爆"
+    },
+    "70081401": {
+      "code": 70081401,
+      "name": "Clumsy Zombie",
+      "name_vn": "Zombie Nặng Nề",
+      "avatar": "head/touxiang_img_205",
+      "desc": "弱点：无 · 抗性：流血 击退 霜寒 · 特点：远程",
+      "desc_vn": "弱点：无 · 抗性：流血 击退 霜寒 · 特点：远程"
+    },
+    "70081501": {
+      "code": 70081501,
+      "name": "Zombie Bloom",
+      "name_vn": "Minh Hoa Hoán Thi",
+      "avatar": "head/touxiang_img_206",
+      "desc": "弱点：法术伤害 · 抗性：流血 麻痹 眩晕 · 特点：远程 每隔一段时间会孵化小僵尸",
+      "desc_vn": "弱点：法术伤害 · 抗性：流血 麻痹 眩晕 · 特点：远程 每隔一段时间会孵化小僵尸"
+    },
+    "70081601": {
+      "code": 70081601,
+      "name": "Shield Zombie",
+      "name_vn": "Zombie Khiên",
+      "avatar": "head/touxiang_img_207",
+      "desc": "弱点：灼烧 · 抗性：打断 击退 · 特点：会用盾牌阻挡弹道",
+      "desc_vn": "弱点：灼烧 · 抗性：打断 击退 · 特点：会用盾牌阻挡弹道"
+    },
+    "70081701": {
+      "code": 70081701,
+      "name": "Coffin Zombie",
+      "name_vn": "Zombie Quan Tài",
+      "avatar": "head/touxiang_img_205",
+      "desc": "弱点：法术伤害 · 抗性：物理伤害 · 特点：会免疫10次伤害以及负面效果",
+      "desc_vn": "弱点：法术伤害 · 抗性：物理伤害 · 特点：会免疫10次伤害以及负面效果"
+    },
+    "70081801": {
+      "code": 70081801,
+      "name": "Bell Zombie",
+      "name_vn": "Zombie Chuông Lớn",
+      "avatar": "head/touxiang_img_206",
+      "desc": "弱点：麻痹 · 抗性：流血 击退 霜寒 · 特点：会阻挡穿透子弹",
+      "desc_vn": "弱点：麻痹 · 抗性：流血 击退 霜寒 · 特点：会阻挡穿透子弹"
+    },
+    "70081901": {
+      "code": 70081901,
+      "name": "Deathbringer",
+      "name_vn": "Quỷ Sai",
+      "avatar": "head/touxiang_img_207",
+      "desc": "弱点：流血 物理 · 抗性：牵引 · 特点：在场数量超过8个时会降低生产效率",
+      "desc_vn": "弱点：流血 物理 · 抗性：牵引 · 特点：在场数量超过8个时会降低生产效率"
+    },
+    "70082001": {
+      "code": 70082001,
+      "name": "Armored Drake",
+      "name_vn": "Thể Rồng Giáp",
+      "avatar": "head/touxiang_img_205",
+      "desc": "弱点：流血 · 抗性：法术伤害 灼烧 牵引 冰冻 · 特点：有几率闪避法术伤害",
+      "desc_vn": "弱点：流血 · 抗性：法术伤害 灼烧 牵引 冰冻 · 特点：有几率闪避法术伤害"
+    },
+    "70082101": {
+      "code": 70082101,
+      "name": "Ancient Ghoul",
+      "name_vn": "Dị Quỷ Ngàn Năm",
+      "avatar": "head/touxiang_img_206",
+      "desc": "弱点：灼烧 · 抗性：麻痹 流血 · 特点：会增加100%自身抗暴",
+      "desc_vn": "弱点：灼烧 · 抗性：麻痹 流血 · 特点：会增加100%自身抗暴"
+    },
+    "70082201": {
+      "code": 70082201,
+      "name": "Stone Lion",
+      "name_vn": "Quỷ Sư Tử Đá",
+      "avatar": "head/touxiang_img_207",
+      "desc": "弱点：直接伤害 · 抗性：灼烧 麻痹 流血 打断 击退 眩晕 霜寒 · 特点：无",
+      "desc_vn": "弱点：直接伤害 · 抗性：灼烧 麻痹 流血 打断 击退 眩晕 霜寒 · 特点：无"
+    },
+    "70082301": {
+      "code": 70082301,
+      "name": "Hundred-Eyed Zombie",
+      "name_vn": "Cuồng Thi Trăm Mắt",
+      "avatar": "head/touxiang_img_205",
+      "desc": "弱点：无 · 抗性：流血 打断 眩晕 · 特点：当自身血量低时增加攻速和移速",
+      "desc_vn": "弱点：无 · 抗性：流血 打断 眩晕 · 特点：当自身血量低时增加攻速和移速"
+    }
+  }
+}

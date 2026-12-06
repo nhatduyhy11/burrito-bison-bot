@@ -42,7 +42,7 @@ ROOT = Path(__file__).resolve().parents[2]
 async def run(args) -> int:
     cache = ROOT / ".tmp" / "battle_sim"
     gat_cache = ROOT / ".tmp" / "battle_sim_gat"  # = versions.gat.CACHE in battle_sim/lib/versions.js
-    origins = {"vn": f"http://127.0.0.1:{args.port}", "gat": "http://127.0.0.1:8091"}
+    origins = {"vn": f"http://127.0.0.1:{args.port}", "gat": "http://127.0.0.1:8091", "ygg": "http://127.0.0.1:8092"}
     cdp_port = args.cdp_port
     profiles = cache / "profiles"
     profile_data = json.loads(args.profile.read_text(encoding="utf-8")) if args.profile else None
@@ -68,7 +68,7 @@ async def run(args) -> int:
                     if region in mirrors:
                         return
                     try:
-                        mirrors[region] = await stack.enter_async_context(server.mirror(ROOT, 8091, emit))
+                        mirrors[region] = await stack.enter_async_context(server.mirror(ROOT, {"gat": 8091, "ygg": 8092}[region], emit))
                     except SystemExit as err:
                         raise RuntimeError(str(err)) from err
 
@@ -88,7 +88,7 @@ async def run(args) -> int:
 
                     origin = origins[region]
                     misses = mirrors[region]
-                    played = (gat_cache if region == "gat" else cache) / "played"
+                    played = (ROOT / ".tmp" / "battle_sim_ygg" if region == "ygg" else gat_cache if region == "gat" else cache) / "played"
                     url = origin + args.page
                     if args.battle:
                         url += ("&" if "?" in url else "?") + "battle=" + args.battle

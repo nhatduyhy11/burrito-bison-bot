@@ -19,13 +19,13 @@ export function AccountSection({ ctx, battles }) {
   const setSeed = (v) => update((s) => void (s.seed = v));
   const battleOptions = battles.length
     ? [...battles].sort((a, b) => b.level - a.level || b.uuid.slice(0, 8).localeCompare(a.uuid.slice(0, 8)))
-      .map((b) => [b.uuid, `${b.uuid.slice(0, 8)}… · ${captureWhere(b)} · ${b.ops} op`])
+      .map((b) => [b.uuid, `${b.label ? b.label + " · " : ""}${b.uuid.slice(0, 8)}… · ${captureWhere(b)} · ${b.ops} op`])
     : [["", "(không có capture)"]];
   return html`
     <div class="subsection">
       <h3>Account gốc</h3>
       <div class="row">
-        <label>Vùng <${Select} id="region" disabled=${ctx.switchingRegion} options=${[["vn", "VN"], ["gat", "GAT"]]} value=${ctx.region} onChange=${ctx.switchRegion} /></label>
+        <label>Vùng <${Select} id="region" disabled=${ctx.switchingRegion} options=${[["vn", "VN"], ["gat", "GAT"], ["ygg", "YGG2"]]} value=${ctx.region} onChange=${ctx.switchRegion} /></label>
         <label>Capture <${Select} id="battle" options=${battleOptions} value=${state.battle} onChange=${setBattle} /></label>
         <label>Seed <${Select} id="seed" options=${SEED_OPTIONS} value=${state.seed} onChange=${setSeed} /></label>
       </div>

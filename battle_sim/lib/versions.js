@@ -37,7 +37,7 @@ function listDir(dir) {
 //   cache        cache root
 //   configBase   remote config CDN
 //   researchPrefix  extra bundle dirs .tmp/bundle/<prefix>.<hash>/index.<hash>.js
-function region({ name, game, cache, configBase, researchPrefix }) {
+function region({ name, game, cache, configBase, researchPrefix, configUrls = null }) {
   function candidateBundles() {
     const out = listDir(path.join(cache, "bundles"))
       .filter((f) => /^index\.[0-9a-f]+\.js$/.test(f))
@@ -62,7 +62,7 @@ function region({ name, game, cache, configBase, researchPrefix }) {
     return idx;
   }
 
-  const snapshotHint = `Run \`node battle_sim/scripts/snapshot.js${name === "gat" ? " --gat" : ""}\` while that version is live.`;
+  const snapshotHint = `Run \`node battle_sim/scripts/snapshot.js${name === "vn" ? "" : ` --${name}`}\` while that version is live.`;
 
   function findBundle(battleVersion) {
     const idx = bundleIndex();
@@ -81,15 +81,15 @@ function region({ name, game, cache, configBase, researchPrefix }) {
     const n = configNumber(configVersion);
     const dir = path.join(cache, "config", configVersion);
     const files = { config: path.join(dir, "config.bin"), preloadConfig: path.join(dir, "preload_config.bin") };
-    await download(`${configBase}config.${n}.bin`, files.config);
-    await download(`${configBase}preload_config.${n}.bin`, files.preloadConfig);
+    await download(configUrls ? configUrls(configVersion, "config") : `${configBase}config.${n}.bin`, files.config);
+    await download(configUrls ? configUrls(configVersion, "preload_config") : `${configBase}preload_config.${n}.bin`, files.preloadConfig);
     return files;
   }
 
   async function ensureLanguage(configVersion, language) {
     const n = configNumber(configVersion);
     const file = path.join(cache, "config", configVersion, `lang_${language}.bin`);
-    await download(`${configBase}lang_${language}.${n}.bin`, file);
+    await download(configUrls ? configUrls(configVersion, `lang_${language}`) : `${configBase}lang_${language}.${n}.bin`, file);
     return file;
   }
 
@@ -140,4 +140,12 @@ const gat = region({
   configBase: "https://cdnres.bighost.games/gat/remoteConfig/trunk/", researchPrefix: "gat",
 });
 
-module.exports = { ...vn, vn, gat, bundleVersion, bundleVersionOfSource, loadedVersions };
+const ygg = region({
+  name: "ygg", game: "http://sy.betainc.store/ygkksy2/", cache: path.join(ROOT, ".tmp", "battle_sim_ygg"),
+  researchPrefix: "ygg", configUrls(version, file) {
+    if (version !== "weixin_150360") throw new Error(`Ygg config ${version} needs a matching snapshot; current endpoint is unversioned`);
+    return `http://sy.betainc.store/ygkksy2/config_all/weixin/${file}.bin`;
+  },
+});
+
+module.exports = { ...vn, vn, gat, ygg, bundleVersion, bundleVersionOfSource, loadedVersions };

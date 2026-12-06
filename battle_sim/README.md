@@ -103,6 +103,13 @@ Trong Setup, chọn vùng **GAT** rồi chọn trận theo **Capture ID** script
 Để dùng lại seed gốc của trận mẫu, nhập **GAT template seed** vào ô seed.
 Capture tạo ra dành cho chế độ **Chơi** offline và có danh sách thao tác rỗng.
 
+### Setup YGG2 với pmain và guest
+
+Chạy `uv run python battle_sim/sandbox --setup`, chọn **Vùng → YGG2** rồi chọn
+`pmain-solo`, `guest-solo` hoặc `pmain-guest-blood`. Vùng này dùng engine/config/map và
+catalog riêng của YGG: campaign 1–440, Đêm Đỏ 1–90. Hướng dẫn cache, kiểm chứng và
+các giới hạn khi chuyển account: [YGG_SIM.md](docs/YGG_SIM.md).
+
 ### Tranh Bá liên server (battleType 42)
 
 Trong **Màn chơi**, bật **Ghi đè**, chọn **Tranh Bá liên server** → **Boss** → **Bộ quái**.

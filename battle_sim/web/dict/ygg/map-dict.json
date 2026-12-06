@@ -1,0 +1,27 @@
+{
+  "_generated": "Config weixin_150360; YGG2 mechanics/descriptions, VN sea_67321 name labels",
+  "campaign": {
+    "minStage": 1,
+    "maxStage": 440,
+    "stages": 440
+  },
+  "capital": {
+    "battleType": 21,
+    "bosses": [
+      "cursed_botchling",
+      "masked_spirit",
+      "voodoo_doll",
+      "hell_flytrap",
+      "master_dread",
+      "lady_boggart",
+      "rotten_butcher",
+      "doom_doll",
+      "abyss_flytrap",
+      "nether_boggart",
+      "xenoqueen",
+      "grudge_cauldron",
+      "faceless_chomper",
+      "headless_knight"
+    ]
+  }
+}

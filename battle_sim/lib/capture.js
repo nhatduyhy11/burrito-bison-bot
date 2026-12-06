@@ -60,11 +60,13 @@ function loadCapture(file) {
   const lines = fs.readFileSync(file, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
   const battles = [];
   let cur = null;
+  let migration = null;
   let team = null; // latest refreshMemberInfosR members
   let roster = null; // explicit passive snapshot of this account, before StartGameP
   let pre = []; // lobby events outside or after a battle
   const gear = {}; // latest GetRelicInfoR / GetArtifactInfoR responses
   for (const e of lines) {
+    if (e.kind === "migration") migration = e.data;
     const msg = e.data && typeof e.data === "object" ? String(e.data.msg || "") : "";
     if (e.kind === "sock" && e.data.obj?.wearList && !e.data.obj.err) {
       if (msg.includes("GetRelicInfoR(")) gear.relic = e.data.obj;
@@ -78,7 +80,7 @@ function loadCapture(file) {
     }
     if (e.kind === "room" && msg.includes("StartGameP")) {
       const start = e.data.obj;
-      cur = { file, start, pre, events: [] };
+      cur = { file, start, pre, events: [], ...(migration ? { migration } : {}) };
       pre = [];
       const ids = listItems(start.playerInfos).map((p) => Number(p.playerId));
       const main = team?.find((m) => m.playerId === ids[0]);

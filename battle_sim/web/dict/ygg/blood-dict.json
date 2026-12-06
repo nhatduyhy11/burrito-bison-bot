@@ -1,0 +1,4146 @@
+{
+  "_generated": "Config weixin_150360; YGG2 mechanics/descriptions, VN sea_67321 name labels",
+  "battleType": 47,
+  "levels": {
+    "1001": {
+      "level": 1,
+      "battleGroundCode": 31001,
+      "boss": {
+        "monster": "cursed_botchling",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "antenna_zombie_mini",
+          "time": 40
+        },
+        {
+          "monster": "armored_drake_mini",
+          "time": 90
+        },
+        {
+          "monster": "zombie_bloom_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "antenna_zombie",
+        "zombie_bloom",
+        "armored_drake"
+      ]
+    },
+    "1002": {
+      "level": 2,
+      "battleGroundCode": 31002,
+      "boss": {
+        "monster": "rotten_butcher",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "gorilla_zombie_mini",
+          "time": 40
+        },
+        {
+          "monster": "zombie_bloom_mini",
+          "time": 90
+        },
+        {
+          "monster": "thief_zombie_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "thief_zombie",
+        "gorilla_zombie",
+        "zombie_bloom"
+      ]
+    },
+    "1003": {
+      "level": 3,
+      "battleGroundCode": 31003,
+      "boss": {
+        "monster": "abyss_flytrap",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "resentful_teen_mini",
+          "time": 40
+        },
+        {
+          "monster": "zombie_bloom_mini",
+          "time": 90
+        },
+        {
+          "monster": "clumsy_zombie_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "clumsy_zombie",
+        "zombie_bloom",
+        "resentful_teen"
+      ]
+    },
+    "1004": {
+      "level": 4,
+      "battleGroundCode": 31004,
+      "boss": {
+        "monster": "nether_boggart",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "ancient_ghoul_mini",
+          "time": 40
+        },
+        {
+          "monster": "resentful_teen_mini",
+          "time": 90
+        },
+        {
+          "monster": "coffin_zombie_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "coffin_zombie",
+        "ancient_ghoul",
+        "resentful_teen"
+      ]
+    },
+    "1005": {
+      "level": 5,
+      "battleGroundCode": 31005,
+      "boss": {
+        "monster": "mummy_pharaoh",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "coffin_zombie_mini",
+          "time": 40
+        },
+        {
+          "monster": "bronze_colossus_mini",
+          "time": 90
+        },
+        {
+          "monster": "deathbringer_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "coffin_zombie",
+        "deathbringer",
+        "bronze_colossus"
+      ]
+    },
+    "1006": {
+      "level": 6,
+      "battleGroundCode": 31006,
+      "boss": {
+        "monster": "nether_boggart",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "ghost_bird_mini",
+          "time": 40
+        },
+        {
+          "monster": "bronze_colossus_mini",
+          "time": 90
+        },
+        {
+          "monster": "soul_clown_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "ghost_bird",
+        "soul_clown",
+        "bronze_colossus"
+      ]
+    },
+    "1007": {
+      "level": 7,
+      "battleGroundCode": 31007,
+      "boss": {
+        "monster": "xenoqueen",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "deathbringer_mini",
+          "time": 40
+        },
+        {
+          "monster": "flame_zombie_mini",
+          "time": 90
+        },
+        {
+          "monster": "xenom_zombie_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "flame_zombie",
+        "xenom_zombie",
+        "deathbringer"
+      ]
+    },
+    "1008": {
+      "level": 8,
+      "battleGroundCode": 31008,
+      "boss": {
+        "monster": "grudge_cauldron",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "resentful_teen_mini",
+          "time": 40
+        },
+        {
+          "monster": "antenna_zombie_mini",
+          "time": 90
+        },
+        {
+          "monster": "clumsy_zombie_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "antenna_zombie",
+        "clumsy_zombie",
+        "resentful_teen"
+      ]
+    },
+    "1009": {
+      "level": 9,
+      "battleGroundCode": 31009,
+      "boss": {
+        "monster": "faceless_chomper",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "ghost_bird_mini",
+          "time": 40
+        },
+        {
+          "monster": "demon_nun_mini",
+          "time": 90
+        },
+        {
+          "monster": "gorilla_zombie_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "ghost_bird",
+        "gorilla_zombie",
+        "demon_nun"
+      ]
+    },
+    "1010": {
+      "level": 10,
+      "battleGroundCode": 31010,
+      "boss": {
+        "monster": "overtime_hex",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "ancient_ghoul_mini",
+          "time": 40
+        },
+        {
+          "monster": "explosive_spider_mini",
+          "time": 90
+        },
+        {
+          "monster": "bronze_colossus_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "explosive_spider",
+        "ancient_ghoul",
+        "bronze_colossus"
+      ]
+    },
+    "1011": {
+      "level": 11,
+      "battleGroundCode": 31011,
+      "boss": {
+        "monster": "doom_doll",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "witching_ghost_mini",
+          "time": 40
+        },
+        {
+          "monster": "coffin_zombie_mini",
+          "time": 90
+        },
+        {
+          "monster": "soul_clown_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "coffin_zombie",
+        "soul_clown",
+        "witching_ghost"
+      ]
+    },
+    "1012": {
+      "level": 12,
+      "battleGroundCode": 31012,
+      "boss": {
+        "monster": "abyss_flytrap",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "ancient_ghoul_mini",
+          "time": 40
+        },
+        {
+          "monster": "deathbringer_mini",
+          "time": 90
+        },
+        {
+          "monster": "resentful_teen_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "deathbringer",
+        "ancient_ghoul",
+        "resentful_teen"
+      ]
+    },
+    "1013": {
+      "level": 13,
+      "battleGroundCode": 31013,
+      "boss": {
+        "monster": "rotten_butcher",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "ghost_bird_mini",
+          "time": 40
+        },
+        {
+          "monster": "deathbringer_mini",
+          "time": 90
+        },
+        {
+          "monster": "demon_nun_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "ghost_bird",
+        "deathbringer",
+        "demon_nun"
+      ]
+    },
+    "1014": {
+      "level": 14,
+      "battleGroundCode": 31014,
+      "boss": {
+        "monster": "chainsaw_lynx",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "coffin_zombie_mini",
+          "time": 40
+        },
+        {
+          "monster": "yeti_zombie_mini",
+          "time": 90
+        },
+        {
+          "monster": "ancient_ghoul_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "yeti_zombie",
+        "coffin_zombie",
+        "ancient_ghoul"
+      ]
+    },
+    "1015": {
+      "level": 15,
+      "battleGroundCode": 31015,
+      "boss": {
+        "monster": "ghost_train",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "rotten_zombie_mini",
+          "time": 40
+        },
+        {
+          "monster": "bronze_colossus_mini",
+          "time": 90
+        },
+        {
+          "monster": "stone_lion_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "stone_lion",
+        "bronze_colossus",
+        "rotten_zombie"
+      ]
+    },
+    "1016": {
+      "level": 16,
+      "battleGroundCode": 31016,
+      "boss": {
+        "monster": "abyss_flytrap",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "soul_clown_mini",
+          "time": 40
+        },
+        {
+          "monster": "gong_ghost_mini",
+          "time": 90
+        },
+        {
+          "monster": "armored_drake_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "armored_drake",
+        "soul_clown",
+        "gong_ghost"
+      ]
+    },
+    "1017": {
+      "level": 17,
+      "battleGroundCode": 31017,
+      "boss": {
+        "monster": "headless_knight",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "soul_clown_mini",
+          "time": 40
+        },
+        {
+          "monster": "armored_drake_mini",
+          "time": 90
+        },
+        {
+          "monster": "ancient_ghoul_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "armored_drake",
+        "ancient_ghoul",
+        "soul_clown"
+      ]
+    },
+    "1018": {
+      "level": 18,
+      "battleGroundCode": 31018,
+      "boss": {
+        "monster": "xenoqueen",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "explosive_spider_mini",
+          "time": 40
+        },
+        {
+          "monster": "deathbringer_mini",
+          "time": 90
+        },
+        {
+          "monster": "gong_ghost_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "explosive_spider",
+        "deathbringer",
+        "gong_ghost"
+      ]
+    },
+    "1019": {
+      "level": 19,
+      "battleGroundCode": 31019,
+      "boss": {
+        "monster": "overtime_hex",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "ancient_ghoul_mini",
+          "time": 40
+        },
+        {
+          "monster": "rotten_zombie_mini",
+          "time": 90
+        },
+        {
+          "monster": "yeti_zombie_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "yeti_zombie",
+        "ancient_ghoul",
+        "rotten_zombie"
+      ]
+    },
+    "1020": {
+      "level": 20,
+      "battleGroundCode": 31020,
+      "boss": {
+        "monster": "drum_monkey",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "soul_clown_mini",
+          "time": 40
+        },
+        {
+          "monster": "thunder_rhino_mini",
+          "time": 90
+        },
+        {
+          "monster": "smile_butcher_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "soul_clown",
+        "smile_butcher",
+        "thunder_rhino"
+      ]
+    },
+    "1021": {
+      "level": 21,
+      "battleGroundCode": 31021,
+      "boss": {
+        "monster": "faceless_chomper",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "witching_ghost_mini",
+          "time": 40
+        },
+        {
+          "monster": "explosive_spider_mini",
+          "time": 90
+        },
+        {
+          "monster": "demon_nun_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "explosive_spider",
+        "demon_nun",
+        "witching_ghost"
+      ]
+    },
+    "1022": {
+      "level": 22,
+      "battleGroundCode": 31022,
+      "boss": {
+        "monster": "chainsaw_lynx",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "toxic_beetle_mini",
+          "time": 40
+        },
+        {
+          "monster": "shield_zombie_mini",
+          "time": 90
+        },
+        {
+          "monster": "ghost_bird_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "ghost_bird",
+        "shield_zombie",
+        "toxic_beetle"
+      ]
+    },
+    "1023": {
+      "level": 23,
+      "battleGroundCode": 31023,
+      "boss": {
+        "monster": "clawman",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "thunder_rhino_mini",
+          "time": 40
+        },
+        {
+          "monster": "coffin_zombie_mini",
+          "time": 90
+        },
+        {
+          "monster": "alien_presence_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "coffin_zombie",
+        "thunder_rhino",
+        "alien_presence"
+      ]
+    },
+    "1024": {
+      "level": 24,
+      "battleGroundCode": 31024,
+      "boss": {
+        "monster": "ghost_train",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "tongue_thief_mini",
+          "time": 40
+        },
+        {
+          "monster": "hundred_eyed_zombie_mini",
+          "time": 90
+        },
+        {
+          "monster": "profane_saiyo_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "hundred_eyed_zombie",
+        "tongue_thief",
+        "profane_saiyo"
+      ]
+    },
+    "1025": {
+      "level": 25,
+      "battleGroundCode": 31025,
+      "boss": {
+        "monster": "ghost_in_white",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "one_eyed_spirit_mini",
+          "time": 40
+        },
+        {
+          "monster": "gong_ghost_mini",
+          "time": 90
+        },
+        {
+          "monster": "rotten_zombie_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "rotten_zombie",
+        "one_eyed_spirit",
+        "gong_ghost"
+      ]
+    },
+    "1026": {
+      "level": 26,
+      "battleGroundCode": 31026,
+      "boss": {
+        "monster": "xenoqueen",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "flame_zombie_mini",
+          "time": 40
+        },
+        {
+          "monster": "yeti_zombie_mini",
+          "time": 90
+        },
+        {
+          "monster": "toxic_beetle_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "flame_zombie",
+        "yeti_zombie",
+        "toxic_beetle"
+      ]
+    },
+    "1027": {
+      "level": 27,
+      "battleGroundCode": 31027,
+      "boss": {
+        "monster": "chainsaw_lynx",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "xenom_zombie_mini",
+          "time": 40
+        },
+        {
+          "monster": "antenna_zombie_mini",
+          "time": 90
+        },
+        {
+          "monster": "coffin_zombie_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "xenom_zombie",
+        "antenna_zombie",
+        "coffin_zombie"
+      ]
+    },
+    "1028": {
+      "level": 28,
+      "battleGroundCode": 31028,
+      "boss": {
+        "monster": "clawman",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "flame_zombie_mini",
+          "time": 40
+        },
+        {
+          "monster": "resentful_teen_mini",
+          "time": 90
+        },
+        {
+          "monster": "hundred_eyed_zombie_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "flame_zombie",
+        "hundred_eyed_zombie",
+        "resentful_teen"
+      ]
+    },
+    "1029": {
+      "level": 29,
+      "battleGroundCode": 31029,
+      "boss": {
+        "monster": "rotten_butcher",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "ghost_bird_mini",
+          "time": 40
+        },
+        {
+          "monster": "bronze_colossus_mini",
+          "time": 90
+        },
+        {
+          "monster": "gorilla_zombie_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "ghost_bird",
+        "gorilla_zombie",
+        "bronze_colossus"
+      ]
+    },
+    "1030": {
+      "level": 30,
+      "battleGroundCode": 31030,
+      "boss": {
+        "monster": "olden_lord",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "soul_clown_mini",
+          "time": 40
+        },
+        {
+          "monster": "armored_drake_mini",
+          "time": 90
+        },
+        {
+          "monster": "toxic_beetle_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "armored_drake",
+        "soul_clown",
+        "toxic_beetle"
+      ]
+    },
+    "1031": {
+      "level": 31,
+      "battleGroundCode": 31031,
+      "boss": {
+        "monster": "drum_monkey",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "coffin_zombie_mini",
+          "time": 40
+        },
+        {
+          "monster": "ancient_ghoul_mini",
+          "time": 90
+        },
+        {
+          "monster": "alien_presence_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "coffin_zombie",
+        "ancient_ghoul",
+        "alien_presence"
+      ]
+    },
+    "1032": {
+      "level": 32,
+      "battleGroundCode": 31032,
+      "boss": {
+        "monster": "rotten_butcher",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "coffin_zombie_mini",
+          "time": 40
+        },
+        {
+          "monster": "hundred_eyed_zombie_mini",
+          "time": 90
+        },
+        {
+          "monster": "stone_lion_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "coffin_zombie",
+        "stone_lion",
+        "hundred_eyed_zombie"
+      ]
+    },
+    "1033": {
+      "level": 33,
+      "battleGroundCode": 31033,
+      "boss": {
+        "monster": "ghost_in_white",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "clumsy_zombie_mini",
+          "time": 40
+        },
+        {
+          "monster": "yeti_zombie_mini",
+          "time": 90
+        },
+        {
+          "monster": "profane_saiyo_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "yeti_zombie",
+        "clumsy_zombie",
+        "profane_saiyo"
+      ]
+    },
+    "1034": {
+      "level": 34,
+      "battleGroundCode": 31034,
+      "boss": {
+        "monster": "xenoqueen",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "ancient_ghoul_mini",
+          "time": 40
+        },
+        {
+          "monster": "explosive_spider_mini",
+          "time": 90
+        },
+        {
+          "monster": "hundred_eyed_zombie_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "explosive_spider",
+        "ancient_ghoul",
+        "hundred_eyed_zombie"
+      ]
+    },
+    "1035": {
+      "level": 35,
+      "battleGroundCode": 31035,
+      "boss": {
+        "monster": "drum_monkey",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "demon_nun_mini",
+          "time": 40
+        },
+        {
+          "monster": "soul_clown_mini",
+          "time": 90
+        },
+        {
+          "monster": "resentful_teen_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "resentful_teen",
+        "demon_nun",
+        "soul_clown"
+      ]
+    },
+    "1036": {
+      "level": 36,
+      "battleGroundCode": 31036,
+      "boss": {
+        "monster": "skeleton_eye",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "alien_presence_mini",
+          "time": 40
+        },
+        {
+          "monster": "profane_saiyo_mini",
+          "time": 90
+        },
+        {
+          "monster": "xenom_zombie_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "xenom_zombie",
+        "profane_saiyo",
+        "alien_presence"
+      ]
+    },
+    "1037": {
+      "level": 37,
+      "battleGroundCode": 31037,
+      "boss": {
+        "monster": "mummy_pharaoh",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "xenom_zombie_mini",
+          "time": 40
+        },
+        {
+          "monster": "ancient_ghoul_mini",
+          "time": 90
+        },
+        {
+          "monster": "deathbringer_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "xenom_zombie",
+        "deathbringer",
+        "ancient_ghoul"
+      ]
+    },
+    "1038": {
+      "level": 38,
+      "battleGroundCode": 31038,
+      "boss": {
+        "monster": "abyss_flytrap",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "hundred_eyed_zombie_mini",
+          "time": 40
+        },
+        {
+          "monster": "smile_butcher_mini",
+          "time": 90
+        },
+        {
+          "monster": "resentful_teen_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "hundred_eyed_zombie",
+        "resentful_teen",
+        "smile_butcher"
+      ]
+    },
+    "1039": {
+      "level": 39,
+      "battleGroundCode": 31039,
+      "boss": {
+        "monster": "ghost_train",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "alien_presence_mini",
+          "time": 40
+        },
+        {
+          "monster": "antenna_zombie_mini",
+          "time": 90
+        },
+        {
+          "monster": "tongue_thief_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "antenna_zombie",
+        "tongue_thief",
+        "alien_presence"
+      ]
+    },
+    "1040": {
+      "level": 40,
+      "battleGroundCode": 31040,
+      "boss": {
+        "monster": "headless_reaper",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "one_eyed_spirit_mini",
+          "time": 40
+        },
+        {
+          "monster": "smile_butcher_mini",
+          "time": 90
+        },
+        {
+          "monster": "profane_saiyo_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "smile_butcher",
+        "one_eyed_spirit",
+        "profane_saiyo"
+      ]
+    },
+    "1041": {
+      "level": 41,
+      "battleGroundCode": 31041,
+      "boss": {
+        "monster": "ghost_in_white",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "coffin_zombie_mini",
+          "time": 40
+        },
+        {
+          "monster": "ancient_ghoul_mini",
+          "time": 90
+        },
+        {
+          "monster": "demon_nun_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "coffin_zombie",
+        "ancient_ghoul",
+        "demon_nun"
+      ]
+    },
+    "1042": {
+      "level": 42,
+      "battleGroundCode": 31042,
+      "boss": {
+        "monster": "xenoqueen",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "xenom_zombie_mini",
+          "time": 40
+        },
+        {
+          "monster": "explosive_spider_mini",
+          "time": 90
+        },
+        {
+          "monster": "gong_ghost_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "xenom_zombie",
+        "explosive_spider",
+        "gong_ghost"
+      ]
+    },
+    "1043": {
+      "level": 43,
+      "battleGroundCode": 31043,
+      "boss": {
+        "monster": "abyss_flytrap",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "rotten_zombie_mini",
+          "time": 40
+        },
+        {
+          "monster": "armored_drake_mini",
+          "time": 90
+        },
+        {
+          "monster": "antenna_zombie_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "antenna_zombie",
+        "armored_drake",
+        "rotten_zombie"
+      ]
+    },
+    "1044": {
+      "level": 44,
+      "battleGroundCode": 31044,
+      "boss": {
+        "monster": "ghost_train",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "rotten_zombie_mini",
+          "time": 40
+        },
+        {
+          "monster": "hundred_eyed_zombie_mini",
+          "time": 90
+        },
+        {
+          "monster": "profane_saiyo_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "hundred_eyed_zombie",
+        "rotten_zombie",
+        "profane_saiyo"
+      ]
+    },
+    "1045": {
+      "level": 45,
+      "battleGroundCode": 31045,
+      "boss": {
+        "monster": "overtime_hex",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "bell_zombie_mini",
+          "time": 40
+        },
+        {
+          "monster": "smile_butcher_mini",
+          "time": 90
+        },
+        {
+          "monster": "one_eyed_spirit_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "bell_zombie",
+        "smile_butcher",
+        "one_eyed_spirit"
+      ]
+    },
+    "1046": {
+      "level": 46,
+      "battleGroundCode": 31046,
+      "boss": {
+        "monster": "ghost_in_white",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "demon_nun_mini",
+          "time": 40
+        },
+        {
+          "monster": "witching_ghost_mini",
+          "time": 90
+        },
+        {
+          "monster": "shield_zombie_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "shield_zombie",
+        "demon_nun",
+        "witching_ghost"
+      ]
+    },
+    "1047": {
+      "level": 47,
+      "battleGroundCode": 31047,
+      "boss": {
+        "monster": "drum_monkey",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "explosive_spider_mini",
+          "time": 40
+        },
+        {
+          "monster": "demon_nun_mini",
+          "time": 90
+        },
+        {
+          "monster": "thunder_rhino_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "explosive_spider",
+        "demon_nun",
+        "thunder_rhino"
+      ]
+    },
+    "1048": {
+      "level": 48,
+      "battleGroundCode": 31048,
+      "boss": {
+        "monster": "xenoqueen",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "deathbringer_mini",
+          "time": 40
+        },
+        {
+          "monster": "hundred_eyed_zombie_mini",
+          "time": 90
+        },
+        {
+          "monster": "flame_zombie_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "flame_zombie",
+        "deathbringer",
+        "hundred_eyed_zombie"
+      ]
+    },
+    "1049": {
+      "level": 49,
+      "battleGroundCode": 31049,
+      "boss": {
+        "monster": "rotten_butcher",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "tongue_thief_mini",
+          "time": 40
+        },
+        {
+          "monster": "ghost_bird_mini",
+          "time": 90
+        },
+        {
+          "monster": "rotten_zombie_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "ghost_bird",
+        "rotten_zombie",
+        "tongue_thief"
+      ]
+    },
+    "1050": {
+      "level": 50,
+      "battleGroundCode": 31050,
+      "boss": {
+        "monster": "scorpion_queen",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "toxic_beetle_mini",
+          "time": 40
+        },
+        {
+          "monster": "stone_lion_mini",
+          "time": 90
+        },
+        {
+          "monster": "alien_presence_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "stone_lion",
+        "alien_presence",
+        "toxic_beetle"
+      ]
+    },
+    "1051": {
+      "level": 51,
+      "battleGroundCode": 31051,
+      "boss": {
+        "monster": "cursed_botchling",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "yeti_zombie_mini",
+          "time": 40
+        },
+        {
+          "monster": "smile_butcher_mini",
+          "time": 90
+        },
+        {
+          "monster": "bell_zombie_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "yeti_zombie",
+        "bell_zombie",
+        "smile_butcher"
+      ]
+    },
+    "1052": {
+      "level": 52,
+      "battleGroundCode": 31052,
+      "boss": {
+        "monster": "clawman",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "ancient_ghoul_mini",
+          "time": 40
+        },
+        {
+          "monster": "xenom_zombie_mini",
+          "time": 90
+        },
+        {
+          "monster": "deathbringer_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "xenom_zombie",
+        "deathbringer",
+        "ancient_ghoul"
+      ]
+    },
+    "1053": {
+      "level": 53,
+      "battleGroundCode": 31053,
+      "boss": {
+        "monster": "ghost_train",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "toxic_beetle_mini",
+          "time": 40
+        },
+        {
+          "monster": "gong_ghost_mini",
+          "time": 90
+        },
+        {
+          "monster": "tongue_thief_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "tongue_thief",
+        "gong_ghost",
+        "toxic_beetle"
+      ]
+    },
+    "1054": {
+      "level": 54,
+      "battleGroundCode": 31054,
+      "boss": {
+        "monster": "abyss_flytrap",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "profane_saiyo_mini",
+          "time": 40
+        },
+        {
+          "monster": "resentful_teen_mini",
+          "time": 90
+        },
+        {
+          "monster": "shield_zombie_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "shield_zombie",
+        "resentful_teen",
+        "profane_saiyo"
+      ]
+    },
+    "1055": {
+      "level": 55,
+      "battleGroundCode": 31055,
+      "boss": {
+        "monster": "olden_lord",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "soul_clown_mini",
+          "time": 40
+        },
+        {
+          "monster": "armored_drake_mini",
+          "time": 90
+        },
+        {
+          "monster": "toxic_beetle_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "armored_drake",
+        "soul_clown",
+        "toxic_beetle"
+      ]
+    },
+    "1056": {
+      "level": 56,
+      "battleGroundCode": 31056,
+      "boss": {
+        "monster": "headless_knight",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "bronze_colossus_mini",
+          "time": 40
+        },
+        {
+          "monster": "alien_presence_mini",
+          "time": 90
+        },
+        {
+          "monster": "ancient_ghoul_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "ancient_ghoul",
+        "bronze_colossus",
+        "alien_presence"
+      ]
+    },
+    "1057": {
+      "level": 57,
+      "battleGroundCode": 31057,
+      "boss": {
+        "monster": "olden_lord",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "ghost_bird_mini",
+          "time": 40
+        },
+        {
+          "monster": "yeti_zombie_mini",
+          "time": 90
+        },
+        {
+          "monster": "profane_saiyo_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "ghost_bird",
+        "yeti_zombie",
+        "profane_saiyo"
+      ]
+    },
+    "1058": {
+      "level": 58,
+      "battleGroundCode": 31058,
+      "boss": {
+        "monster": "abyss_flytrap",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "deathbringer_mini",
+          "time": 40
+        },
+        {
+          "monster": "toxic_beetle_mini",
+          "time": 90
+        },
+        {
+          "monster": "explosive_spider_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "explosive_spider",
+        "deathbringer",
+        "toxic_beetle"
+      ]
+    },
+    "1059": {
+      "level": 59,
+      "battleGroundCode": 31059,
+      "boss": {
+        "monster": "ghost_in_white",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "ancient_ghoul_mini",
+          "time": 40
+        },
+        {
+          "monster": "hundred_eyed_zombie_mini",
+          "time": 90
+        },
+        {
+          "monster": "coffin_zombie_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "coffin_zombie",
+        "ancient_ghoul",
+        "hundred_eyed_zombie"
+      ]
+    },
+    "1060": {
+      "level": 60,
+      "battleGroundCode": 31060,
+      "boss": {
+        "monster": "banded_curselord",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "smile_butcher_mini",
+          "time": 40
+        },
+        {
+          "monster": "forbidden_book_mini",
+          "time": 90
+        },
+        {
+          "monster": "soul_clown_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "soul_clown",
+        "smile_butcher",
+        "forbidden_book"
+      ]
+    },
+    "1061": {
+      "level": 61,
+      "battleGroundCode": 31061,
+      "boss": {
+        "monster": "drum_monkey",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "tongue_thief_mini",
+          "time": 40
+        },
+        {
+          "monster": "stone_lion_mini",
+          "time": 90
+        },
+        {
+          "monster": "rotten_zombie_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "stone_lion",
+        "rotten_zombie",
+        "tongue_thief"
+      ]
+    },
+    "1062": {
+      "level": 62,
+      "battleGroundCode": 31062,
+      "boss": {
+        "monster": "chainsaw_lynx",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "one_eyed_spirit_mini",
+          "time": 40
+        },
+        {
+          "monster": "deathbringer_mini",
+          "time": 90
+        },
+        {
+          "monster": "gong_ghost_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "deathbringer",
+        "one_eyed_spirit",
+        "gong_ghost"
+      ]
+    },
+    "1063": {
+      "level": 63,
+      "battleGroundCode": 31063,
+      "boss": {
+        "monster": "olden_lord",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "ancient_ghoul_mini",
+          "time": 40
+        },
+        {
+          "monster": "smile_butcher_mini",
+          "time": 90
+        },
+        {
+          "monster": "shield_zombie_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "shield_zombie",
+        "ancient_ghoul",
+        "smile_butcher"
+      ]
+    },
+    "1064": {
+      "level": 64,
+      "battleGroundCode": 31064,
+      "boss": {
+        "monster": "rotten_butcher",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "hundred_eyed_zombie_mini",
+          "time": 40
+        },
+        {
+          "monster": "profane_saiyo_mini",
+          "time": 90
+        },
+        {
+          "monster": "alien_presence_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "hundred_eyed_zombie",
+        "profane_saiyo",
+        "alien_presence"
+      ]
+    },
+    "1065": {
+      "level": 65,
+      "battleGroundCode": 31065,
+      "boss": {
+        "monster": "drum_monkey",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "rotten_zombie_mini",
+          "time": 40
+        },
+        {
+          "monster": "bronze_colossus_mini",
+          "time": 90
+        },
+        {
+          "monster": "thunder_rhino_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "bronze_colossus",
+        "rotten_zombie",
+        "thunder_rhino"
+      ]
+    },
+    "1066": {
+      "level": 66,
+      "battleGroundCode": 31066,
+      "boss": {
+        "monster": "chainsaw_lynx",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "toxic_beetle_mini",
+          "time": 40
+        },
+        {
+          "monster": "witching_ghost_mini",
+          "time": 90
+        },
+        {
+          "monster": "ancient_ghoul_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "ancient_ghoul",
+        "witching_ghost",
+        "toxic_beetle"
+      ]
+    },
+    "1067": {
+      "level": 67,
+      "battleGroundCode": 31067,
+      "boss": {
+        "monster": "drum_monkey",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "explosive_spider_mini",
+          "time": 40
+        },
+        {
+          "monster": "soul_clown_mini",
+          "time": 90
+        },
+        {
+          "monster": "alien_presence_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "explosive_spider",
+        "soul_clown",
+        "alien_presence"
+      ]
+    },
+    "1068": {
+      "level": 68,
+      "battleGroundCode": 31068,
+      "boss": {
+        "monster": "ghost_in_white",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "shield_zombie_mini",
+          "time": 40
+        },
+        {
+          "monster": "demon_nun_mini",
+          "time": 90
+        },
+        {
+          "monster": "ancient_ghoul_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "shield_zombie",
+        "ancient_ghoul",
+        "demon_nun"
+      ]
+    },
+    "1069": {
+      "level": 69,
+      "battleGroundCode": 31069,
+      "boss": {
+        "monster": "abyss_flytrap",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "gong_ghost_mini",
+          "time": 40
+        },
+        {
+          "monster": "ancient_ghoul_mini",
+          "time": 90
+        },
+        {
+          "monster": "resentful_teen_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "ancient_ghoul",
+        "resentful_teen",
+        "gong_ghost"
+      ]
+    },
+    "1070": {
+      "level": 70,
+      "battleGroundCode": 31070,
+      "boss": {
+        "monster": "chainsaw_lynx",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "alien_presence_mini",
+          "time": 40
+        },
+        {
+          "monster": "one_eyed_spirit_mini",
+          "time": 90
+        },
+        {
+          "monster": "ancient_ghoul_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "ancient_ghoul",
+        "one_eyed_spirit",
+        "alien_presence"
+      ]
+    },
+    "1071": {
+      "level": 71,
+      "battleGroundCode": 31071,
+      "boss": {
+        "monster": "headless_reaper",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "profane_saiyo_mini",
+          "time": 40
+        },
+        {
+          "monster": "rotten_zombie_mini",
+          "time": 90
+        },
+        {
+          "monster": "alien_presence_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "rotten_zombie",
+        "profane_saiyo",
+        "alien_presence"
+      ]
+    },
+    "1072": {
+      "level": 72,
+      "battleGroundCode": 31072,
+      "boss": {
+        "monster": "scorpion_queen",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "ancient_ghoul_mini",
+          "time": 40
+        },
+        {
+          "monster": "alien_presence_mini",
+          "time": 90
+        },
+        {
+          "monster": "stone_lion_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "ancient_ghoul",
+        "stone_lion",
+        "alien_presence"
+      ]
+    },
+    "1073": {
+      "level": 73,
+      "battleGroundCode": 31073,
+      "boss": {
+        "monster": "nether_boggart",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "stone_lion_mini",
+          "time": 40
+        },
+        {
+          "monster": "toxic_beetle_mini",
+          "time": 90
+        },
+        {
+          "monster": "gong_ghost_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "stone_lion",
+        "gong_ghost",
+        "toxic_beetle"
+      ]
+    },
+    "1074": {
+      "level": 74,
+      "battleGroundCode": 31074,
+      "boss": {
+        "monster": "clawman",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "gong_ghost_mini",
+          "time": 40
+        },
+        {
+          "monster": "profane_saiyo_mini",
+          "time": 90
+        },
+        {
+          "monster": "toxic_beetle_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "gong_ghost",
+        "profane_saiyo",
+        "toxic_beetle"
+      ]
+    },
+    "1075": {
+      "level": 75,
+      "battleGroundCode": 31075,
+      "boss": {
+        "monster": "shining_twins",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "antenna_zombie_mini",
+          "time": 40
+        },
+        {
+          "monster": "bomb_ghoul_mini",
+          "time": 90
+        },
+        {
+          "monster": "cursed_nurse_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "antenna_zombie",
+        "bomb_ghoul",
+        "cursed_nurse"
+      ]
+    },
+    "1076": {
+      "level": 76,
+      "battleGroundCode": 31076,
+      "boss": {
+        "monster": "xenoqueen",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "rotten_zombie_mini",
+          "time": 40
+        },
+        {
+          "monster": "bomb_ghoul_mini",
+          "time": 90
+        },
+        {
+          "monster": "stone_lion_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "stone_lion",
+        "rotten_zombie",
+        "bomb_ghoul"
+      ]
+    },
+    "1077": {
+      "level": 77,
+      "battleGroundCode": 31077,
+      "boss": {
+        "monster": "skeleton_eye",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "thunder_rhino_mini",
+          "time": 40
+        },
+        {
+          "monster": "bomb_ghoul_mini",
+          "time": 90
+        },
+        {
+          "monster": "gong_ghost_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "bomb_ghoul",
+        "gong_ghost",
+        "thunder_rhino"
+      ]
+    },
+    "1078": {
+      "level": 78,
+      "battleGroundCode": 31078,
+      "boss": {
+        "monster": "chainsaw_lynx",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "toxic_beetle_mini",
+          "time": 40
+        },
+        {
+          "monster": "explosive_spider_mini",
+          "time": 90
+        },
+        {
+          "monster": "hundred_eyed_zombie_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "explosive_spider",
+        "hundred_eyed_zombie",
+        "toxic_beetle"
+      ]
+    },
+    "1079": {
+      "level": 79,
+      "battleGroundCode": 31079,
+      "boss": {
+        "monster": "olden_lord",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "soul_clown_mini",
+          "time": 40
+        },
+        {
+          "monster": "profane_saiyo_mini",
+          "time": 90
+        },
+        {
+          "monster": "witching_ghost_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "soul_clown",
+        "witching_ghost",
+        "profane_saiyo"
+      ]
+    },
+    "1080": {
+      "level": 80,
+      "battleGroundCode": 31080,
+      "boss": {
+        "monster": "banded_curselord",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "one_eyed_spirit_mini",
+          "time": 40
+        },
+        {
+          "monster": "armored_drake_mini",
+          "time": 90
+        },
+        {
+          "monster": "smile_butcher_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "armored_drake",
+        "smile_butcher",
+        "one_eyed_spirit"
+      ]
+    },
+    "1081": {
+      "level": 81,
+      "battleGroundCode": 31081,
+      "boss": {
+        "monster": "id_61073201",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "profane_saiyo_mini",
+          "time": 40
+        },
+        {
+          "monster": "gong_ghost_mini",
+          "time": 90
+        },
+        {
+          "monster": "toxic_beetle_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "gong_ghost",
+        "profane_saiyo",
+        "toxic_beetle"
+      ]
+    },
+    "1082": {
+      "level": 82,
+      "battleGroundCode": 31082,
+      "boss": {
+        "monster": "id_61073301",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "alien_presence_mini",
+          "time": 40
+        },
+        {
+          "monster": "soul_clown_mini",
+          "time": 90
+        },
+        {
+          "monster": "stone_lion_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "stone_lion",
+        "soul_clown",
+        "alien_presence"
+      ]
+    },
+    "1083": {
+      "level": 83,
+      "battleGroundCode": 31083,
+      "boss": {
+        "monster": "banded_curselord",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "gong_ghost_mini",
+          "time": 40
+        },
+        {
+          "monster": "forbidden_book_mini",
+          "time": 90
+        },
+        {
+          "monster": "resentful_teen_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "resentful_teen",
+        "gong_ghost",
+        "forbidden_book"
+      ]
+    },
+    "1084": {
+      "level": 84,
+      "battleGroundCode": 31084,
+      "boss": {
+        "monster": "ghost_train",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "bronze_colossus_mini",
+          "time": 40
+        },
+        {
+          "monster": "witching_ghost_mini",
+          "time": 90
+        },
+        {
+          "monster": "rotten_zombie_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "bronze_colossus",
+        "rotten_zombie",
+        "witching_ghost"
+      ]
+    },
+    "1085": {
+      "level": 85,
+      "battleGroundCode": 31085,
+      "boss": {
+        "monster": "id_61073401",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "stone_lion_mini",
+          "time": 40
+        },
+        {
+          "monster": "bronze_colossus_mini",
+          "time": 90
+        },
+        {
+          "monster": "cursed_nurse_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "stone_lion",
+        "bronze_colossus",
+        "cursed_nurse"
+      ]
+    },
+    "1086": {
+      "level": 86,
+      "battleGroundCode": 31086,
+      "boss": {
+        "monster": "clawman",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "gong_ghost_mini",
+          "time": 40
+        },
+        {
+          "monster": "profane_saiyo_mini",
+          "time": 90
+        },
+        {
+          "monster": "toxic_beetle_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "gong_ghost",
+        "profane_saiyo",
+        "toxic_beetle"
+      ]
+    },
+    "1087": {
+      "level": 87,
+      "battleGroundCode": 31087,
+      "boss": {
+        "monster": "scorpion_queen",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "profane_saiyo_mini",
+          "time": 40
+        },
+        {
+          "monster": "bomb_ghoul_mini",
+          "time": 90
+        },
+        {
+          "monster": "smile_butcher_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "smile_butcher",
+        "bomb_ghoul",
+        "profane_saiyo"
+      ]
+    },
+    "1088": {
+      "level": 88,
+      "battleGroundCode": 31088,
+      "boss": {
+        "monster": "shining_twins",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "cursed_nurse_mini",
+          "time": 40
+        },
+        {
+          "monster": "young_skinner_mini",
+          "time": 90
+        },
+        {
+          "monster": "smile_butcher_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "smile_butcher",
+        "cursed_nurse",
+        "young_skinner"
+      ]
+    },
+    "1089": {
+      "level": 89,
+      "battleGroundCode": 31089,
+      "boss": {
+        "monster": "id_61073101",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "bell_zombie_mini",
+          "time": 40
+        },
+        {
+          "monster": "explosive_spider_mini",
+          "time": 90
+        },
+        {
+          "monster": "gong_ghost_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "explosive_spider",
+        "bell_zombie",
+        "gong_ghost"
+      ]
+    },
+    "1090": {
+      "level": 90,
+      "battleGroundCode": 31090,
+      "boss": {
+        "monster": "chainsaw_lynx",
+        "time": 190
+      },
+      "miniBosses": [
+        {
+          "monster": "tongue_thief_mini",
+          "time": 40
+        },
+        {
+          "monster": "hundred_eyed_zombie_mini",
+          "time": 90
+        },
+        {
+          "monster": "alien_presence_mini",
+          "time": 140
+        }
+      ],
+      "creeps": [
+        "hundred_eyed_zombie",
+        "tongue_thief",
+        "alien_presence"
+      ]
+    }
+  },
+  "monsters": {
+    "cursed_botchling": {
+      "code": 61070101,
+      "name": "Cursed Botchling",
+      "name_vn": "U Linh Nhi",
+      "kind": "boss",
+      "avatar": "head/head_boss_001",
+      "desc": "弱点：无 · 抗性：无 · 特点：血量低于一定值时进入狂暴状态，极大提高攻速",
+      "desc_vn": "弱点：无 · 抗性：无 · 特点：血量低于一定值时进入狂暴状态，极大提高攻速",
+      "levels": [
+        1001,
+        1051
+      ]
+    },
+    "rotten_butcher": {
+      "code": 61070701,
+      "name": "Rotten Butcher",
+      "name_vn": "Tàn Đao Giả",
+      "kind": "boss",
+      "avatar": "head/head_boss_011",
+      "desc": "弱点：流血 · 抗性：灼烧 击退 眩晕 · 特点：受到灼烧时每秒回复生命",
+      "desc_vn": "弱点：流血 · 抗性：灼烧 击退 眩晕 · 特点：受到灼烧时每秒回复生命",
+      "levels": [
+        1002,
+        1013,
+        1029,
+        1032,
+        1049,
+        1064
+      ]
+    },
+    "doom_doll": {
+      "code": 61070801,
+      "name": "Doom Doll",
+      "name_vn": "Búp Bê Diệt Phạt",
+      "kind": "boss",
+      "avatar": "head/head_boss_012",
+      "desc": "弱点：麻痹 · 抗性：流血 霜寒 冰冻 牵引 击退 · 特点：受到击退时提升自身50%免伤，持续10秒",
+      "desc_vn": "弱点：麻痹 · 抗性：流血 霜寒 冰冻 牵引 击退 · 特点：受到击退时提升自身50%免伤，持续10秒",
+      "levels": [
+        1011
+      ]
+    },
+    "abyss_flytrap": {
+      "code": 61070901,
+      "name": "Abyss Flytrap",
+      "name_vn": "Liên Hoa Hắc Vực",
+      "kind": "boss",
+      "avatar": "head/head_boss_013",
+      "desc": "弱点：灼烧 · 抗性：麻痹 击退 流血 眩晕 · 特点：大门损失生命越多，自身伤害越高",
+      "desc_vn": "弱点：灼烧 · 抗性：麻痹 击退 流血 眩晕 · 特点：大门损失生命越多，自身伤害越高",
+      "levels": [
+        1003,
+        1012,
+        1016,
+        1038,
+        1043,
+        1054,
+        1058,
+        1069
+      ]
+    },
+    "mummy_pharaoh": {
+      "code": 61071001,
+      "name": "Mummy Pharaoh",
+      "name_vn": "Cổ Thi",
+      "kind": "boss",
+      "avatar": "head/head_boss_014",
+      "desc": "弱点：物理伤害 · 抗性：灼烧 牵引 霜寒 · 特点：当受到法术伤害时，自身获得6秒伤害免疫",
+      "desc_vn": "弱点：物理伤害 · 抗性：灼烧 牵引 霜寒 · 特点：当受到法术伤害时，自身获得6秒伤害免疫",
+      "levels": [
+        1005,
+        1037
+      ]
+    },
+    "nether_boggart": {
+      "code": 61071101,
+      "name": "Nether Boggart",
+      "name_vn": "U Ảnh Phu Nhân",
+      "kind": "boss",
+      "avatar": "head/head_boss_015",
+      "desc": "弱点：无 · 抗性：击退 牵引 霜寒 眩晕 · 特点：每间隔一段时间为自己生成一个抵挡15次伤害的护盾",
+      "desc_vn": "弱点：无 · 抗性：击退 牵引 霜寒 眩晕 · 特点：每间隔一段时间为自己生成一个抵挡15次伤害的护盾",
+      "levels": [
+        1004,
+        1006,
+        1073
+      ]
+    },
+    "xenoqueen": {
+      "code": 61071201,
+      "name": "Xenoqueen",
+      "name_vn": "Nữ Hoàng Alien",
+      "kind": "boss",
+      "avatar": "head/head_boss_008",
+      "desc": "弱点：麻痹 · 抗性：流血 灼烧 眩晕 牵引 · 特点：阻挡弹道,每间隔一段时间在背后召唤5个小蛇",
+      "desc_vn": "弱点：麻痹 · 抗性：流血 灼烧 眩晕 牵引 · 特点：阻挡弹道,每间隔一段时间在背后召唤5个小蛇",
+      "levels": [
+        1007,
+        1018,
+        1026,
+        1034,
+        1042,
+        1048,
+        1076
+      ]
+    },
+    "grudge_cauldron": {
+      "code": 61071301,
+      "name": "Grudge Cauldron",
+      "name_vn": "Oán Khí Chi Oa",
+      "kind": "boss",
+      "avatar": "head/head_boss_009",
+      "desc": "弱点：流血 · 抗性：灼烧 麻痹 击退 霜寒 · 特点：周围怪物死亡时回复自身生命",
+      "desc_vn": "弱点：流血 · 抗性：灼烧 麻痹 击退 霜寒 · 特点：周围怪物死亡时回复自身生命",
+      "levels": [
+        1008
+      ]
+    },
+    "faceless_chomper": {
+      "code": 61071401,
+      "name": "Faceless Chomper",
+      "name_vn": "Vô Diện Giả",
+      "kind": "boss",
+      "avatar": "head/head_boss_010",
+      "desc": "弱点：灼烧 · 抗性：麻痹 流血 霜寒 冻结 牵引 击退 · 特点：每隔十秒进行一次蓄力攻击，眩晕全体神将",
+      "desc_vn": "弱点：灼烧 · 抗性：麻痹 流血 霜寒 冻结 牵引 击退 · 特点：每隔十秒进行一次蓄力攻击，眩晕全体神将",
+      "levels": [
+        1009,
+        1021
+      ]
+    },
+    "headless_knight": {
+      "code": 61071501,
+      "name": "Headless Knight",
+      "name_vn": "Ẩn Diện Kỵ Sĩ",
+      "kind": "boss",
+      "avatar": "head/head_boss_017",
+      "desc": "弱点：无 · 抗性：霜寒 冻结 牵引 · 特点：免疫法术伤害与持续伤害",
+      "desc_vn": "弱点：无 · 抗性：霜寒 冻结 牵引 · 特点：免疫法术伤害与持续伤害",
+      "levels": [
+        1017,
+        1056
+      ]
+    },
+    "chainsaw_lynx": {
+      "code": 61071601,
+      "name": "Chainsaw Lynx",
+      "name_vn": "Hắc Linh Cưa Giả",
+      "kind": "boss",
+      "avatar": "head/head_boss_019",
+      "desc": "弱点：无 · 抗性：击退 眩晕 · 特点：免疫物理伤害与持续伤害",
+      "desc_vn": "弱点：无 · 抗性：击退 眩晕 · 特点：免疫物理伤害与持续伤害",
+      "levels": [
+        1014,
+        1022,
+        1027,
+        1062,
+        1066,
+        1070,
+        1078,
+        1090
+      ]
+    },
+    "skeleton_eye": {
+      "code": 61071701,
+      "name": "Skeleton Eye",
+      "name_vn": "Hắc Nhãn Vương",
+      "kind": "boss",
+      "avatar": "head/head_boss_020",
+      "desc": "弱点：无 · 抗性：击退 眩晕 霜寒 冰冻 牵引 · 特点：移动与攻速缓慢，但每次造成伤害高，同时血量提升",
+      "desc_vn": "弱点：无 · 抗性：击退 眩晕 霜寒 冰冻 牵引 · 特点：移动与攻速缓慢，但每次造成伤害高，同时血量提升",
+      "levels": [
+        1036,
+        1077
+      ]
+    },
+    "olden_lord": {
+      "code": 61071801,
+      "name": "Olden Lord",
+      "name_vn": "Cổ Thần",
+      "kind": "boss",
+      "avatar": "head/head_boss_021",
+      "desc": "弱点：持续伤害 · 抗性：直接伤害 冻结 击退 · 特点：每次攻击发射9枚子弹，但自身命中降低35%",
+      "desc_vn": "弱点：持续伤害 · 抗性：直接伤害 冻结 击退 · 特点：每次攻击发射9枚子弹，但自身命中降低35%",
+      "levels": [
+        1030,
+        1055,
+        1057,
+        1063,
+        1079
+      ]
+    },
+    "ghost_train": {
+      "code": 61071901,
+      "name": "Ghost Train",
+      "name_vn": "Hắc Hạm",
+      "kind": "boss",
+      "avatar": "head/head_boss_023",
+      "desc": "弱点：无 · 抗性：眩晕 牵引 · 特点：自身处于持续伤害中时，每秒回复5%最大生命",
+      "desc_vn": "弱点：无 · 抗性：眩晕 牵引 · 特点：自身处于持续伤害中时，每秒回复5%最大生命",
+      "levels": [
+        1015,
+        1024,
+        1039,
+        1044,
+        1053,
+        1084
+      ]
+    },
+    "overtime_hex": {
+      "code": 61072001,
+      "name": "Overtime Hex",
+      "name_vn": "Hắc Nữ Tăng Ca",
+      "kind": "boss",
+      "avatar": "head/head_boss_024",
+      "desc": "弱点：无 · 抗性：霜寒 冰冻 击退 · 特点：受到物理伤害时无敌5秒，无敌期间攻击提升70%，冷却10秒",
+      "desc_vn": "弱点：无 · 抗性：霜寒 冰冻 击退 · 特点：受到物理伤害时无敌5秒，无敌期间攻击提升70%，冷却10秒",
+      "levels": [
+        1010,
+        1019,
+        1045
+      ]
+    },
+    "clawman": {
+      "code": 61072101,
+      "name": "Clawman",
+      "name_vn": "Hắc Trảo",
+      "kind": "boss",
+      "avatar": "head/head_boss_025",
+      "desc": "弱点：无 · 抗性：麻痹伤害 灼烧伤害 眩晕 牵引 · 特点：每10秒吞噬召唤物或小怪,回复生命,受麻痹或灼烧伤害时召唤怪物",
+      "desc_vn": "弱点：无 · 抗性：麻痹伤害 灼烧伤害 眩晕 牵引 · 特点：每10秒吞噬召唤物或小怪,回复生命,受麻痹或灼烧伤害时召唤怪物",
+      "levels": [
+        1023,
+        1028,
+        1052,
+        1074,
+        1086
+      ]
+    },
+    "drum_monkey": {
+      "code": 61072201,
+      "name": "Drum Monkey",
+      "name_vn": "Khỉ Điên Đánh Trống",
+      "kind": "boss",
+      "avatar": "head/head_boss_029",
+      "desc": "弱点：无 · 抗性：近战伤害 牵引 击退 · 特点：腐败全场的大门，对大门每8秒造成一次伤害",
+      "desc_vn": "弱点：无 · 抗性：近战伤害 牵引 击退 · 特点：腐败全场的大门，对大门每8秒造成一次伤害",
+      "levels": [
+        1020,
+        1031,
+        1035,
+        1047,
+        1061,
+        1065,
+        1067
+      ]
+    },
+    "ghost_in_white": {
+      "code": 61072301,
+      "name": "Ghost in White",
+      "name_vn": "Bạch Y Nữ",
+      "kind": "boss",
+      "avatar": "head/head_boss_016",
+      "desc": "弱点：无 · 抗性：所有控制特点：BOSS来袭后，封印场上所有的大门，被封印的大门无法升级",
+      "desc_vn": "弱点：无 · 抗性：所有控制特点：BOSS来袭后，封印场上所有的大门，被封印的大门无法升级",
+      "levels": [
+        1025,
+        1033,
+        1041,
+        1046,
+        1059,
+        1068
+      ]
+    },
+    "headless_reaper": {
+      "code": 61072401,
+      "name": "Headless Reaper",
+      "name_vn": "Vô Diện Tử Thần",
+      "kind": "boss",
+      "avatar": "head/head_boss_026",
+      "desc": "弱点：无 · 抗性：灼烧 · 特点：攻击距离极长，每5秒会召唤1只三更锣鬼",
+      "desc_vn": "弱点：无 · 抗性：灼烧 · 特点：攻击距离极长，每5秒会召唤1只三更锣鬼",
+      "levels": [
+        1040,
+        1071
+      ]
+    },
+    "scorpion_queen": {
+      "code": 61072801,
+      "name": "Scorpion Queen",
+      "name_vn": "Bọ Cạp Hoàng Tuyền",
+      "kind": "boss",
+      "avatar": "head/head_boss_034",
+      "desc": "弱点：召唤物伤害 · 抗性：非召唤物伤害 霜寒 冰冻 牵引 击退 · 特点：血量低于80%和40%时，将召唤5只小蝎子并钻入地底，小蝎子全部死亡后重新出现",
+      "desc_vn": "弱点：召唤物伤害 · 抗性：非召唤物伤害 霜寒 冰冻 牵引 击退 · 特点：血量低于80%和40%时，将召唤5只小蝎子并钻入地底，小蝎子全部死亡后重新出现",
+      "levels": [
+        1050,
+        1072,
+        1087
+      ]
+    },
+    "banded_curselord": {
+      "code": 61072901,
+      "name": "Banded Curselord",
+      "name_vn": "Khế Ước Quỷ Vương",
+      "kind": "boss",
+      "avatar": "head/head_boss_031",
+      "desc": "弱点：流血伤害 麻痹伤害 · 抗性：暴击 击退 冰冻 · 特点：受到暴击时伤害变为0,玩家对大门回复血量时,鬼王自身回复血量",
+      "desc_vn": "弱点：流血伤害 麻痹伤害 · 抗性：暴击 击退 冰冻 · 特点：受到暴击时伤害变为0,玩家对大门回复血量时,鬼王自身回复血量",
+      "levels": [
+        1060,
+        1080,
+        1083
+      ]
+    },
+    "shining_twins": {
+      "code": 61073001,
+      "name": "Shining Twins",
+      "name_vn": "Song Sinh",
+      "kind": "boss",
+      "avatar": "head/head_boss_018",
+      "desc": "弱点：无 · 抗性：近战伤害 法术伤害 控制效果 · 特点：每隔一段时间召唤剥皮鬼童",
+      "desc_vn": "弱点：无 · 抗性：近战伤害 法术伤害 控制效果 · 特点：每隔一段时间召唤剥皮鬼童",
+      "levels": [
+        1075,
+        1088
+      ]
+    },
+    "id_61073101": {
+      "code": 61073101,
+      "name": "斩魂阎将",
+      "name_vn": "斩魂阎将",
+      "kind": "boss",
+      "avatar": "head/head_boss_033",
+      "desc": "弱点：灼烧伤害 麻痹伤害 · 抗性：物理 击退 霜寒 眩晕 · 特点：攻击时将无视并破坏大门免疫效果，每对大门造成30次伤害，将立即斩杀一名输出最低的武将，并提高20%伤害",
+      "desc_vn": "弱点：灼烧伤害 麻痹伤害 · 抗性：物理 击退 霜寒 眩晕 · 特点：攻击时将无视并破坏大门免疫效果，每对大门造成30次伤害，将立即斩杀一名输出最低的武将，并提高20%伤害",
+      "levels": [
+        1089
+      ]
+    },
+    "id_61073201": {
+      "code": 61073201,
+      "name": "千手诡佛",
+      "name_vn": "千手诡佛",
+      "kind": "boss",
+      "avatar": "head/head_boss_022",
+      "desc": "弱点：近战伤害 直接伤害 · 抗性：持续伤害 击退 打断 传送 · 特点：每秒持续回复自身生命，场上召唤物大于10个时立即暴怒，并使生命回复翻倍,攻速攻击大幅度提高",
+      "desc_vn": "弱点：近战伤害 直接伤害 · 抗性：持续伤害 击退 打断 传送 · 特点：每秒持续回复自身生命，场上召唤物大于10个时立即暴怒，并使生命回复翻倍,攻速攻击大幅度提高",
+      "levels": [
+        1081
+      ]
+    },
+    "id_61073301": {
+      "code": 61073301,
+      "name": "四鬼抬轿",
+      "name_vn": "四鬼抬轿",
+      "kind": "boss",
+      "avatar": "head/head_boss_036",
+      "desc": "弱点：灼烧伤害 · 抗性：近战伤害 冰冻 传送 · 特点：每20秒，将蓄力8秒并获得15秒流血伤害,麻痹伤害伤害免疫，若期间受5次眩晕或牵引，则进入8秒无首状态",
+      "desc_vn": "弱点：灼烧伤害 · 抗性：近战伤害 冰冻 传送 · 特点：每20秒，将蓄力8秒并获得15秒流血伤害,麻痹伤害伤害免疫，若期间受5次眩晕或牵引，则进入8秒无首状态",
+      "levels": [
+        1082
+      ]
+    },
+    "id_61073401": {
+      "code": 61073401,
+      "name": "诡道十三幺",
+      "name_vn": "诡道十三幺",
+      "kind": "boss",
+      "avatar": "head/head_boss_037",
+      "desc": "弱点：流血伤害 · 抗性：直接伤害 法术伤害 眩晕 击退 · 特点：在场时全场受到的法术伤害降低70%",
+      "desc_vn": "弱点：流血伤害 · 抗性：直接伤害 法术伤害 眩晕 击退 · 特点：在场时全场受到的法术伤害降低70%",
+      "levels": [
+        1085
+      ]
+    },
+    "ghost_bird": {
+      "code": 61080501,
+      "name": "Ghost Bird",
+      "name_vn": "Chim Mặt Quỷ",
+      "kind": "creep",
+      "avatar": "head/touxiang_img_206",
+      "desc": "弱点：法术伤害 · 抗性：物理伤害 · 特点：远程 飞行单位",
+      "desc_vn": "弱点：法术伤害 · 抗性：物理伤害 · 特点：远程 飞行单位",
+      "levels": [
+        1006,
+        1009,
+        1013,
+        1022,
+        1029,
+        1049,
+        1057
+      ]
+    },
+    "ghost_bird_mini": {
+      "code": 61080502,
+      "name": "Ghost Bird",
+      "name_vn": "Chim Mặt Quỷ",
+      "kind": "mini_boss",
+      "avatar": "head/touxiang_img_206",
+      "desc": "弱点：法术伤害 · 抗性：物理伤害 · 特点：远程 飞行单位",
+      "desc_vn": "弱点：法术伤害 · 抗性：物理伤害 · 特点：远程 飞行单位",
+      "levels": [
+        1006,
+        1009,
+        1013,
+        1022,
+        1029,
+        1049,
+        1057
+      ]
+    },
+    "thief_zombie": {
+      "code": 61080601,
+      "name": "Thief Zombie",
+      "name_vn": "Zombie Trộm",
+      "kind": "creep",
+      "avatar": "head/touxiang_img_207",
+      "desc": "弱点：物理伤害 · 抗性：无 · 特点：攻击时会偷取金钱",
+      "desc_vn": "弱点：物理伤害 · 抗性：无 · 特点：攻击时会偷取金钱",
+      "levels": [
+        1002
+      ]
+    },
+    "thief_zombie_mini": {
+      "code": 61080602,
+      "name": "Thief Zombie",
+      "name_vn": "Zombie Trộm",
+      "kind": "mini_boss",
+      "avatar": "head/touxiang_img_207",
+      "desc": "弱点：物理伤害 · 抗性：无 · 特点：攻击时会偷取金钱",
+      "desc_vn": "弱点：物理伤害 · 抗性：无 · 特点：攻击时会偷取金钱",
+      "levels": [
+        1002
+      ]
+    },
+    "flame_zombie": {
+      "code": 61080801,
+      "name": "Flame Zombie",
+      "name_vn": "Zombie Lửa",
+      "kind": "creep",
+      "avatar": "head/touxiang_img_206",
+      "desc": "弱点：麻痹 寒霜 · 抗性：灼烧 眩晕 牵引 · 特点：无",
+      "desc_vn": "弱点：麻痹 寒霜 · 抗性：灼烧 眩晕 牵引 · 特点：无",
+      "levels": [
+        1007,
+        1026,
+        1028,
+        1048
+      ]
+    },
+    "flame_zombie_mini": {
+      "code": 61080802,
+      "name": "Flame Zombie",
+      "name_vn": "Zombie Lửa",
+      "kind": "mini_boss",
+      "avatar": "head/touxiang_img_206",
+      "desc": "弱点：麻痹 寒霜 · 抗性：灼烧 眩晕 牵引 · 特点：无",
+      "desc_vn": "弱点：麻痹 寒霜 · 抗性：灼烧 眩晕 牵引 · 特点：无",
+      "levels": [
+        1007,
+        1026,
+        1028,
+        1048
+      ]
+    },
+    "gorilla_zombie": {
+      "code": 61080901,
+      "name": "Gorilla Zombie",
+      "name_vn": "Zombie Khỉ Đột",
+      "kind": "creep",
+      "avatar": "head/touxiang_img_207",
+      "desc": "弱点：麻痹 · 抗性：物理伤害 击退 眩晕 · 特点：无",
+      "desc_vn": "弱点：麻痹 · 抗性：物理伤害 击退 眩晕 · 特点：无",
+      "levels": [
+        1002,
+        1009,
+        1029
+      ]
+    },
+    "gorilla_zombie_mini": {
+      "code": 61080902,
+      "name": "Gorilla Zombie",
+      "name_vn": "Zombie Khỉ Đột",
+      "kind": "mini_boss",
+      "avatar": "head/touxiang_img_207",
+      "desc": "弱点：麻痹 · 抗性：物理伤害 击退 眩晕 · 特点：无",
+      "desc_vn": "弱点：麻痹 · 抗性：物理伤害 击退 眩晕 · 特点：无",
+      "levels": [
+        1002,
+        1009,
+        1029
+      ]
+    },
+    "xenom_zombie": {
+      "code": 61081001,
+      "name": "Xenom Zombie",
+      "name_vn": "Zombie Biến Dị",
+      "kind": "creep",
+      "avatar": "head/touxiang_img_205",
+      "desc": "弱点：流血 · 抗性：法术伤害 麻痹 牵引 · 特点：远程",
+      "desc_vn": "弱点：流血 · 抗性：法术伤害 麻痹 牵引 · 特点：远程",
+      "levels": [
+        1007,
+        1027,
+        1036,
+        1037,
+        1042,
+        1052
+      ]
+    },
+    "xenom_zombie_mini": {
+      "code": 61081002,
+      "name": "Xenom Zombie",
+      "name_vn": "Zombie Biến Dị",
+      "kind": "mini_boss",
+      "avatar": "head/touxiang_img_205",
+      "desc": "弱点：流血 · 抗性：法术伤害 麻痹 牵引 · 特点：远程",
+      "desc_vn": "弱点：流血 · 抗性：法术伤害 麻痹 牵引 · 特点：远程",
+      "levels": [
+        1007,
+        1027,
+        1036,
+        1037,
+        1042,
+        1052
+      ]
+    },
+    "yeti_zombie": {
+      "code": 61081101,
+      "name": "Yeti Zombie",
+      "name_vn": "Zombie Người Tuyết",
+      "kind": "creep",
+      "avatar": "head/touxiang_img_206",
+      "desc": "弱点：灼烧 · 抗性：霜寒 流血 麻痹 · 特点：无",
+      "desc_vn": "弱点：灼烧 · 抗性：霜寒 流血 麻痹 · 特点：无",
+      "levels": [
+        1014,
+        1019,
+        1026,
+        1033,
+        1051,
+        1057
+      ]
+    },
+    "yeti_zombie_mini": {
+      "code": 61081102,
+      "name": "Yeti Zombie",
+      "name_vn": "Zombie Người Tuyết",
+      "kind": "mini_boss",
+      "avatar": "head/touxiang_img_206",
+      "desc": "弱点：灼烧 · 抗性：霜寒 流血 麻痹 · 特点：无",
+      "desc_vn": "弱点：灼烧 · 抗性：霜寒 流血 麻痹 · 特点：无",
+      "levels": [
+        1014,
+        1019,
+        1026,
+        1033,
+        1051,
+        1057
+      ]
+    },
+    "antenna_zombie": {
+      "code": 61081201,
+      "name": "Antenna Zombie",
+      "name_vn": "Zombie Ăng-ten",
+      "kind": "creep",
+      "avatar": "head/touxiang_img_207",
+      "desc": "弱点：灼烧 · 抗性：麻痹 打断 眩晕 · 特点：远程 攻击时会偷取电力",
+      "desc_vn": "弱点：灼烧 · 抗性：麻痹 打断 眩晕 · 特点：远程 攻击时会偷取电力",
+      "levels": [
+        1001,
+        1008,
+        1027,
+        1039,
+        1043,
+        1075
+      ]
+    },
+    "antenna_zombie_mini": {
+      "code": 61081202,
+      "name": "Antenna Zombie",
+      "name_vn": "Zombie Ăng-ten",
+      "kind": "mini_boss",
+      "avatar": "head/touxiang_img_207",
+      "desc": "弱点：灼烧 · 抗性：麻痹 打断 眩晕 · 特点：远程 攻击时会偷取电力",
+      "desc_vn": "弱点：灼烧 · 抗性：麻痹 打断 眩晕 · 特点：远程 攻击时会偷取电力",
+      "levels": [
+        1001,
+        1008,
+        1027,
+        1039,
+        1043,
+        1075
+      ]
+    },
+    "explosive_spider": {
+      "code": 61081301,
+      "name": "Explosive Spider",
+      "name_vn": "Nhện Nổ",
+      "kind": "creep",
+      "avatar": "head/touxiang_img_207",
+      "desc": "弱点：物理 · 抗性：灼烧 流血 · 特点：残血将提高移动速度会自爆",
+      "desc_vn": "弱点：物理 · 抗性：灼烧 流血 · 特点：残血将提高移动速度会自爆",
+      "levels": [
+        1010,
+        1018,
+        1021,
+        1034,
+        1042,
+        1047,
+        1058,
+        1067,
+        1078,
+        1089
+      ]
+    },
+    "explosive_spider_mini": {
+      "code": 61081302,
+      "name": "Explosive Spider",
+      "name_vn": "Nhện Nổ",
+      "kind": "mini_boss",
+      "avatar": "head/touxiang_img_207",
+      "desc": "弱点：物理 · 抗性：灼烧 流血 · 特点：残血将提高移动速度会自爆",
+      "desc_vn": "弱点：物理 · 抗性：灼烧 流血 · 特点：残血将提高移动速度会自爆",
+      "levels": [
+        1010,
+        1018,
+        1021,
+        1034,
+        1042,
+        1047,
+        1058,
+        1067,
+        1078,
+        1089
+      ]
+    },
+    "clumsy_zombie": {
+      "code": 61081401,
+      "name": "Clumsy Zombie",
+      "name_vn": "Zombie Nặng Nề",
+      "kind": "creep",
+      "avatar": "head/touxiang_img_205",
+      "desc": "弱点：无 · 抗性：流血 击退 霜寒 · 特点：远程",
+      "desc_vn": "弱点：无 · 抗性：流血 击退 霜寒 · 特点：远程",
+      "levels": [
+        1003,
+        1008,
+        1033
+      ]
+    },
+    "clumsy_zombie_mini": {
+      "code": 61081402,
+      "name": "Clumsy Zombie",
+      "name_vn": "Zombie Nặng Nề",
+      "kind": "mini_boss",
+      "avatar": "head/touxiang_img_205",
+      "desc": "弱点：无 · 抗性：流血 击退 霜寒 · 特点：远程",
+      "desc_vn": "弱点：无 · 抗性：流血 击退 霜寒 · 特点：远程",
+      "levels": [
+        1003,
+        1008,
+        1033
+      ]
+    },
+    "zombie_bloom": {
+      "code": 61081501,
+      "name": "Zombie Bloom",
+      "name_vn": "Minh Hoa Hoán Thi",
+      "kind": "creep",
+      "avatar": "head/touxiang_img_206",
+      "desc": "弱点：法术伤害 · 抗性：流血 麻痹 眩晕 · 特点：远程 每隔一段时间会孵化小僵尸",
+      "desc_vn": "弱点：法术伤害 · 抗性：流血 麻痹 眩晕 · 特点：远程 每隔一段时间会孵化小僵尸",
+      "levels": [
+        1001,
+        1002,
+        1003
+      ]
+    },
+    "zombie_bloom_mini": {
+      "code": 61081502,
+      "name": "Zombie Bloom",
+      "name_vn": "Minh Hoa Hoán Thi",
+      "kind": "mini_boss",
+      "avatar": "head/touxiang_img_206",
+      "desc": "弱点：法术伤害 · 抗性：流血 麻痹 眩晕 · 特点：远程 每隔一段时间会孵化小僵尸",
+      "desc_vn": "弱点：法术伤害 · 抗性：流血 麻痹 眩晕 · 特点：远程 每隔一段时间会孵化小僵尸",
+      "levels": [
+        1001,
+        1002,
+        1003
+      ]
+    },
+    "shield_zombie": {
+      "code": 61081601,
+      "name": "Shield Zombie",
+      "name_vn": "Zombie Khiên",
+      "kind": "creep",
+      "avatar": "head/touxiang_img_207",
+      "desc": "弱点：灼烧 · 抗性：打断 击退 · 特点：会用盾牌阻挡弹道",
+      "desc_vn": "弱点：灼烧 · 抗性：打断 击退 · 特点：会用盾牌阻挡弹道",
+      "levels": [
+        1022,
+        1046,
+        1054,
+        1063,
+        1068
+      ]
+    },
+    "shield_zombie_mini": {
+      "code": 61081602,
+      "name": "Shield Zombie",
+      "name_vn": "Zombie Khiên",
+      "kind": "mini_boss",
+      "avatar": "head/touxiang_img_207",
+      "desc": "弱点：灼烧 · 抗性：打断 击退 · 特点：会用盾牌阻挡弹道",
+      "desc_vn": "弱点：灼烧 · 抗性：打断 击退 · 特点：会用盾牌阻挡弹道",
+      "levels": [
+        1022,
+        1046,
+        1054,
+        1063,
+        1068
+      ]
+    },
+    "coffin_zombie": {
+      "code": 61081701,
+      "name": "Coffin Zombie",
+      "name_vn": "Zombie Quan Tài",
+      "kind": "creep",
+      "avatar": "head/touxiang_img_205",
+      "desc": "弱点：法术伤害 · 抗性：物理伤害 · 特点：会免疫10次伤害以及负面效果",
+      "desc_vn": "弱点：法术伤害 · 抗性：物理伤害 · 特点：会免疫10次伤害以及负面效果",
+      "levels": [
+        1004,
+        1005,
+        1011,
+        1014,
+        1023,
+        1027,
+        1031,
+        1032,
+        1041,
+        1059
+      ]
+    },
+    "coffin_zombie_mini": {
+      "code": 61081702,
+      "name": "Coffin Zombie",
+      "name_vn": "Zombie Quan Tài",
+      "kind": "mini_boss",
+      "avatar": "head/touxiang_img_205",
+      "desc": "弱点：法术伤害 · 抗性：物理伤害 · 特点：会免疫10次伤害以及负面效果",
+      "desc_vn": "弱点：法术伤害 · 抗性：物理伤害 · 特点：会免疫10次伤害以及负面效果",
+      "levels": [
+        1004,
+        1005,
+        1011,
+        1014,
+        1023,
+        1027,
+        1031,
+        1032,
+        1041,
+        1059
+      ]
+    },
+    "bell_zombie": {
+      "code": 61081801,
+      "name": "Bell Zombie",
+      "name_vn": "Zombie Chuông Lớn",
+      "kind": "creep",
+      "avatar": "head/touxiang_img_206",
+      "desc": "弱点：麻痹 · 抗性：流血 击退 霜寒 · 特点：会阻挡穿透子弹",
+      "desc_vn": "弱点：麻痹 · 抗性：流血 击退 霜寒 · 特点：会阻挡穿透子弹",
+      "levels": [
+        1045,
+        1051,
+        1089
+      ]
+    },
+    "bell_zombie_mini": {
+      "code": 61081802,
+      "name": "Bell Zombie",
+      "name_vn": "Zombie Chuông Lớn",
+      "kind": "mini_boss",
+      "avatar": "head/touxiang_img_206",
+      "desc": "弱点：麻痹 · 抗性：流血 击退 霜寒 · 特点：会阻挡穿透子弹,受到穿透伤害会提高自身70%免伤",
+      "desc_vn": "弱点：麻痹 · 抗性：流血 击退 霜寒 · 特点：会阻挡穿透子弹,受到穿透伤害会提高自身70%免伤",
+      "levels": [
+        1045,
+        1051,
+        1089
+      ]
+    },
+    "deathbringer": {
+      "code": 61081901,
+      "name": "Deathbringer",
+      "name_vn": "Quỷ Sai",
+      "kind": "creep",
+      "avatar": "head/touxiang_img_207",
+      "desc": "弱点：流血 物理 · 抗性：牵引 · 特点：在场数量超过8个时会降低生产效率",
+      "desc_vn": "弱点：流血 物理 · 抗性：牵引 · 特点：在场数量超过8个时会降低生产效率",
+      "levels": [
+        1005,
+        1007,
+        1012,
+        1013,
+        1018,
+        1037,
+        1048,
+        1052,
+        1058,
+        1062
+      ]
+    },
+    "deathbringer_mini": {
+      "code": 61081902,
+      "name": "Deathbringer",
+      "name_vn": "Quỷ Sai",
+      "kind": "mini_boss",
+      "avatar": "head/touxiang_img_207",
+      "desc": "弱点：流血 物理 · 抗性：牵引 · 特点：在场数量超过8个时会降低生产效率",
+      "desc_vn": "弱点：流血 物理 · 抗性：牵引 · 特点：在场数量超过8个时会降低生产效率",
+      "levels": [
+        1005,
+        1007,
+        1012,
+        1013,
+        1018,
+        1037,
+        1048,
+        1052,
+        1058,
+        1062
+      ]
+    },
+    "armored_drake": {
+      "code": 61082001,
+      "name": "Armored Drake",
+      "name_vn": "Thể Rồng Giáp",
+      "kind": "creep",
+      "avatar": "head/touxiang_img_205",
+      "desc": "弱点：流血 · 抗性：法术伤害 灼烧 牵引 冰冻 · 特点：有几率闪避法术伤害",
+      "desc_vn": "弱点：流血 · 抗性：法术伤害 灼烧 牵引 冰冻 · 特点：有几率闪避法术伤害",
+      "levels": [
+        1001,
+        1016,
+        1017,
+        1030,
+        1043,
+        1055,
+        1080
+      ]
+    },
+    "armored_drake_mini": {
+      "code": 61082002,
+      "name": "Armored Drake",
+      "name_vn": "Thể Rồng Giáp",
+      "kind": "mini_boss",
+      "avatar": "head/touxiang_img_205",
+      "desc": "弱点：流血 · 抗性：法术伤害 灼烧 牵引 冰冻 · 特点：有几率闪避法术伤害",
+      "desc_vn": "弱点：流血 · 抗性：法术伤害 灼烧 牵引 冰冻 · 特点：有几率闪避法术伤害",
+      "levels": [
+        1001,
+        1016,
+        1017,
+        1030,
+        1043,
+        1055,
+        1080
+      ]
+    },
+    "ancient_ghoul": {
+      "code": 61082101,
+      "name": "Ancient Ghoul",
+      "name_vn": "Dị Quỷ Ngàn Năm",
+      "kind": "creep",
+      "avatar": "head/touxiang_img_206",
+      "desc": "弱点：灼烧 · 抗性：麻痹 流血 · 特点：会增加100%自身抗暴",
+      "desc_vn": "弱点：灼烧 · 抗性：麻痹 流血 · 特点：会增加100%自身抗暴",
+      "levels": [
+        1004,
+        1010,
+        1012,
+        1014,
+        1017,
+        1019,
+        1031,
+        1034,
+        1037,
+        1041,
+        1052,
+        1056,
+        1059,
+        1063,
+        1066,
+        1068,
+        1069,
+        1070,
+        1072
+      ]
+    },
+    "ancient_ghoul_mini": {
+      "code": 61082102,
+      "name": "Ancient Ghoul",
+      "name_vn": "Dị Quỷ Ngàn Năm",
+      "kind": "mini_boss",
+      "avatar": "head/touxiang_img_206",
+      "desc": "弱点：灼烧 · 抗性：麻痹 流血 · 特点：无法被暴击",
+      "desc_vn": "弱点：灼烧 · 抗性：麻痹 流血 · 特点：无法被暴击",
+      "levels": [
+        1004,
+        1010,
+        1012,
+        1014,
+        1017,
+        1019,
+        1031,
+        1034,
+        1037,
+        1041,
+        1052,
+        1056,
+        1059,
+        1063,
+        1066,
+        1068,
+        1069,
+        1070,
+        1072
+      ]
+    },
+    "stone_lion": {
+      "code": 61082201,
+      "name": "Stone Lion",
+      "name_vn": "Quỷ Sư Tử Đá",
+      "kind": "creep",
+      "avatar": "head/touxiang_img_207",
+      "desc": "弱点：直接伤害 · 抗性：灼烧 麻痹 流血 打断 击退 眩晕 霜寒 · 特点：无",
+      "desc_vn": "弱点：直接伤害 · 抗性：灼烧 麻痹 流血 打断 击退 眩晕 霜寒 · 特点：无",
+      "levels": [
+        1015,
+        1032,
+        1050,
+        1061,
+        1072,
+        1073,
+        1076,
+        1082,
+        1085
+      ]
+    },
+    "stone_lion_mini": {
+      "code": 61082202,
+      "name": "Stone Lion",
+      "name_vn": "Quỷ Sư Tử Đá",
+      "kind": "mini_boss",
+      "avatar": "head/touxiang_img_207",
+      "desc": "弱点：直接伤害 · 抗性：灼烧 麻痹 流血 打断 击退 眩晕 霜寒 · 特点：无",
+      "desc_vn": "弱点：直接伤害 · 抗性：灼烧 麻痹 流血 打断 击退 眩晕 霜寒 · 特点：无",
+      "levels": [
+        1015,
+        1032,
+        1050,
+        1061,
+        1072,
+        1073,
+        1076,
+        1082,
+        1085
+      ]
+    },
+    "hundred_eyed_zombie": {
+      "code": 61082301,
+      "name": "Hundred-Eyed Zombie",
+      "name_vn": "Cuồng Thi Trăm Mắt",
+      "kind": "creep",
+      "avatar": "head/touxiang_img_205",
+      "desc": "弱点：无 · 抗性：流血 打断 眩晕 · 特点：当自身血量低时增加攻速和移速",
+      "desc_vn": "弱点：无 · 抗性：流血 打断 眩晕 · 特点：当自身血量低时增加攻速和移速",
+      "levels": [
+        1024,
+        1028,
+        1032,
+        1034,
+        1038,
+        1044,
+        1048,
+        1059,
+        1064,
+        1078,
+        1090
+      ]
+    },
+    "hundred_eyed_zombie_mini": {
+      "code": 61082302,
+      "name": "Hundred-Eyed Zombie",
+      "name_vn": "Cuồng Thi Trăm Mắt",
+      "kind": "mini_boss",
+      "avatar": "head/touxiang_img_205",
+      "desc": "弱点：无 · 抗性：流血 打断 眩晕 · 特点：当自身血量低时增加攻速和移速",
+      "desc_vn": "弱点：无 · 抗性：流血 打断 眩晕 · 特点：当自身血量低时增加攻速和移速",
+      "levels": [
+        1024,
+        1028,
+        1032,
+        1034,
+        1038,
+        1044,
+        1048,
+        1059,
+        1064,
+        1078,
+        1090
+      ]
+    },
+    "resentful_teen": {
+      "code": 61082401,
+      "name": "Resentful Teen",
+      "name_vn": "Oan Hồn Nữ Sinh",
+      "kind": "creep",
+      "avatar": "head/touxiang_img_205",
+      "desc": "弱点：无 · 抗性：流血 眩晕 · 特点：受到流血伤害时狂暴",
+      "desc_vn": "弱点：无 · 抗性：流血 眩晕 · 特点：受到流血伤害时狂暴",
+      "levels": [
+        1003,
+        1004,
+        1008,
+        1012,
+        1028,
+        1035,
+        1038,
+        1054,
+        1069,
+        1083
+      ]
+    },
+    "resentful_teen_mini": {
+      "code": 61082402,
+      "name": "Resentful Teen",
+      "name_vn": "Oan Hồn Nữ Sinh",
+      "kind": "mini_boss",
+      "avatar": "head/touxiang_img_205",
+      "desc": "弱点：无 · 抗性：流血 眩晕 · 特点：受到流血伤害时狂暴",
+      "desc_vn": "弱点：无 · 抗性：流血 眩晕 · 特点：受到流血伤害时狂暴",
+      "levels": [
+        1003,
+        1004,
+        1008,
+        1012,
+        1028,
+        1035,
+        1038,
+        1054,
+        1069,
+        1083
+      ]
+    },
+    "demon_nun": {
+      "code": 61082501,
+      "name": "Demon Nun",
+      "name_vn": "Nữ Tu Ác Quỷ",
+      "kind": "creep",
+      "avatar": "head/touxiang_img_205",
+      "desc": "弱点：无 · 抗性：麻痹 击退 · 特点：麻痹状态下死亡概率眩晕神将",
+      "desc_vn": "弱点：无 · 抗性：麻痹 击退 · 特点：麻痹状态下死亡概率眩晕神将",
+      "levels": [
+        1009,
+        1013,
+        1021,
+        1035,
+        1041,
+        1046,
+        1047,
+        1068
+      ]
+    },
+    "demon_nun_mini": {
+      "code": 61082502,
+      "name": "Demon Nun",
+      "name_vn": "Nữ Tu Ác Quỷ",
+      "kind": "mini_boss",
+      "avatar": "head/touxiang_img_205",
+      "desc": "弱点：无 · 抗性：麻痹 击退 · 特点：麻痹状态下死亡必定眩晕神将",
+      "desc_vn": "弱点：无 · 抗性：麻痹 击退 · 特点：麻痹状态下死亡必定眩晕神将",
+      "levels": [
+        1009,
+        1013,
+        1021,
+        1035,
+        1041,
+        1046,
+        1047,
+        1068
+      ]
+    },
+    "soul_clown": {
+      "code": 61082601,
+      "name": "Soul Clown",
+      "name_vn": "Gã Hề Hút Hồn",
+      "kind": "creep",
+      "avatar": "head/touxiang_img_205",
+      "desc": "弱点：无 · 抗性：灼烧 牵引 · 特点：受到灼烧伤害后，每秒回复血量",
+      "desc_vn": "弱点：无 · 抗性：灼烧 牵引 · 特点：受到灼烧伤害后，每秒回复血量",
+      "levels": [
+        1006,
+        1011,
+        1016,
+        1017,
+        1020,
+        1030,
+        1035,
+        1055,
+        1060,
+        1067,
+        1079,
+        1082
+      ]
+    },
+    "soul_clown_mini": {
+      "code": 61082602,
+      "name": "Soul Clown",
+      "name_vn": "Gã Hề Hút Hồn",
+      "kind": "mini_boss",
+      "avatar": "head/touxiang_img_205",
+      "desc": "弱点：无 · 抗性：灼烧 牵引 · 特点：受到灼烧伤害后，每秒回复血量",
+      "desc_vn": "弱点：无 · 抗性：灼烧 牵引 · 特点：受到灼烧伤害后，每秒回复血量",
+      "levels": [
+        1006,
+        1011,
+        1016,
+        1017,
+        1020,
+        1030,
+        1035,
+        1055,
+        1060,
+        1067,
+        1079,
+        1082
+      ]
+    },
+    "bronze_colossus": {
+      "code": 61082701,
+      "name": "Bronze Colossus",
+      "name_vn": "Ma Thể Đồng",
+      "kind": "creep",
+      "avatar": "head/touxiang_img_205",
+      "desc": "弱点：近战神将伤害 · 抗性：远程神将伤害 霜寒 牵引 · 特点：死亡时尸体存留4秒，并能阻挡弹道",
+      "desc_vn": "弱点：近战神将伤害 · 抗性：远程神将伤害 霜寒 牵引 · 特点：死亡时尸体存留4秒，并能阻挡弹道",
+      "levels": [
+        1005,
+        1006,
+        1010,
+        1015,
+        1029,
+        1056,
+        1065,
+        1084,
+        1085
+      ]
+    },
+    "bronze_colossus_mini": {
+      "code": 61082702,
+      "name": "Bronze Colossus",
+      "name_vn": "Ma Thể Đồng",
+      "kind": "mini_boss",
+      "avatar": "head/touxiang_img_205",
+      "desc": "弱点：近战神将伤害 · 抗性：远程神将伤害 霜寒 牵引 · 特点：死亡时尸体存留20秒，并能阻挡弹道",
+      "desc_vn": "弱点：近战神将伤害 · 抗性：远程神将伤害 霜寒 牵引 · 特点：死亡时尸体存留20秒，并能阻挡弹道",
+      "levels": [
+        1005,
+        1006,
+        1010,
+        1015,
+        1029,
+        1056,
+        1065,
+        1084,
+        1085
+      ]
+    },
+    "smile_butcher": {
+      "code": 61082801,
+      "name": "Smile Butcher",
+      "name_vn": "Đồ Tể Mặt Cười",
+      "kind": "creep",
+      "avatar": "head/touxiang_img_206",
+      "desc": "弱点：持续伤害 · 抗性：直接伤害 击退 · 特点：首次攻击后，大幅提升自身攻速",
+      "desc_vn": "弱点：持续伤害 · 抗性：直接伤害 击退 · 特点：首次攻击后，大幅提升自身攻速",
+      "levels": [
+        1020,
+        1038,
+        1040,
+        1045,
+        1051,
+        1060,
+        1063,
+        1080,
+        1087,
+        1088
+      ]
+    },
+    "smile_butcher_mini": {
+      "code": 61082802,
+      "name": "Smile Butcher",
+      "name_vn": "Đồ Tể Mặt Cười",
+      "kind": "mini_boss",
+      "avatar": "head/touxiang_img_206",
+      "desc": "弱点：持续伤害 · 抗性：直接伤害 击退 · 特点：首次攻击后，大幅提升自身攻速与免伤",
+      "desc_vn": "弱点：持续伤害 · 抗性：直接伤害 击退 · 特点：首次攻击后，大幅提升自身攻速与免伤",
+      "levels": [
+        1020,
+        1038,
+        1040,
+        1045,
+        1051,
+        1060,
+        1063,
+        1080,
+        1087,
+        1088
+      ]
+    },
+    "rotten_zombie": {
+      "code": 61082901,
+      "name": "Rotten Zombie",
+      "name_vn": "Dị Thể Suy Tàn",
+      "kind": "creep",
+      "avatar": "head/touxiang_img_207",
+      "desc": "弱点：无 · 抗性：持续伤害 眩晕 冰冻 · 特点：移速提升",
+      "desc_vn": "弱点：无 · 抗性：持续伤害 眩晕 冰冻 · 特点：移速提升",
+      "levels": [
+        1015,
+        1019,
+        1025,
+        1043,
+        1044,
+        1049,
+        1061,
+        1065,
+        1071,
+        1076,
+        1084
+      ]
+    },
+    "rotten_zombie_mini": {
+      "code": 61082902,
+      "name": "Rotten Zombie",
+      "name_vn": "Dị Thể Suy Tàn",
+      "kind": "mini_boss",
+      "avatar": "head/touxiang_img_207",
+      "desc": "弱点：无 · 抗性：持续伤害 眩晕 冰冻 · 特点：提升自身及周围小范围怪物移速",
+      "desc_vn": "弱点：无 · 抗性：持续伤害 眩晕 冰冻 · 特点：提升自身及周围小范围怪物移速",
+      "levels": [
+        1015,
+        1019,
+        1025,
+        1043,
+        1044,
+        1049,
+        1061,
+        1065,
+        1071,
+        1076,
+        1084
+      ]
+    },
+    "bomb_ghoul": {
+      "code": 61083001,
+      "name": "Bomb Ghoul",
+      "name_vn": "Thi Ma Pháo",
+      "kind": "creep",
+      "avatar": "head/touxiang_img_205",
+      "desc": "弱点：无 · 抗性：法术伤害 · 特点：受到牵引或冰冻效果后，永久免疫所有控制效果，并提升攻击",
+      "desc_vn": "弱点：无 · 抗性：法术伤害 · 特点：受到牵引或冰冻效果后，永久免疫所有控制效果，并提升攻击",
+      "levels": [
+        1075,
+        1076,
+        1077,
+        1087
+      ]
+    },
+    "bomb_ghoul_mini": {
+      "code": 61083002,
+      "name": "Bomb Ghoul",
+      "name_vn": "Thi Ma Pháo",
+      "kind": "mini_boss",
+      "avatar": "head/touxiang_img_205",
+      "desc": "弱点：无 · 抗性：法术伤害 · 特点：受到牵引或冰冻效果后，永久免疫所有控制效果，并提升攻击",
+      "desc_vn": "弱点：无 · 抗性：法术伤害 · 特点：受到牵引或冰冻效果后，永久免疫所有控制效果，并提升攻击",
+      "levels": [
+        1075,
+        1076,
+        1077,
+        1087
+      ]
+    },
+    "one_eyed_spirit": {
+      "code": 61083101,
+      "name": "One-Eyed Spirit",
+      "name_vn": "Quái Đền Một Mắt",
+      "kind": "creep",
+      "avatar": "head/touxiang_img_205",
+      "desc": "弱点：法术伤害 · 抗性：物理伤害 牵引 击退 · 特点：死亡后给周围怪物增加6层护甲",
+      "desc_vn": "弱点：法术伤害 · 抗性：物理伤害 牵引 击退 · 特点：死亡后给周围怪物增加6层护甲",
+      "levels": [
+        1025,
+        1040,
+        1045,
+        1062,
+        1070,
+        1080
+      ]
+    },
+    "one_eyed_spirit_mini": {
+      "code": 61083102,
+      "name": "One-Eyed Spirit",
+      "name_vn": "Quái Đền Một Mắt",
+      "kind": "mini_boss",
+      "avatar": "head/touxiang_img_205",
+      "desc": "弱点：法术伤害 · 抗性：物理伤害 牵引 击退 · 特点：每隔10秒为周围怪物增加6层护甲，死亡后给周围怪物增加18层护甲",
+      "desc_vn": "弱点：法术伤害 · 抗性：物理伤害 牵引 击退 · 特点：每隔10秒为周围怪物增加6层护甲，死亡后给周围怪物增加18层护甲",
+      "levels": [
+        1025,
+        1040,
+        1045,
+        1062,
+        1070,
+        1080
+      ]
+    },
+    "tongue_thief": {
+      "code": 61083201,
+      "name": "Tongue Thief",
+      "name_vn": "Quỷ Lưỡi Dài",
+      "kind": "creep",
+      "avatar": "head/touxiang_img_205",
+      "desc": "弱点：无 · 抗性：麻痹伤害 霜寒 冰冻 · 特点：特殊移动方式，攻击会偷取钞票，受到眩晕时立刻闪现至大门前",
+      "desc_vn": "弱点：无 · 抗性：麻痹伤害 霜寒 冰冻 · 特点：特殊移动方式，攻击会偷取钞票，受到眩晕时立刻闪现至大门前",
+      "levels": [
+        1024,
+        1039,
+        1049,
+        1053,
+        1061,
+        1090
+      ]
+    },
+    "tongue_thief_mini": {
+      "code": 61083202,
+      "name": "Tongue Thief",
+      "name_vn": "Quỷ Lưỡi Dài",
+      "kind": "mini_boss",
+      "avatar": "head/touxiang_img_205",
+      "desc": "弱点：无 · 抗性：麻痹伤害 霜寒 冰冻 · 特点：特殊移动方式，攻击会偷取钞票，受到眩晕时立刻闪现至大门前",
+      "desc_vn": "弱点：无 · 抗性：麻痹伤害 霜寒 冰冻 · 特点：特殊移动方式，攻击会偷取钞票，受到眩晕时立刻闪现至大门前",
+      "levels": [
+        1024,
+        1039,
+        1049,
+        1053,
+        1061,
+        1090
+      ]
+    },
+    "witching_ghost": {
+      "code": 61083301,
+      "name": "Witching Ghost",
+      "name_vn": "Quỷ Kịch",
+      "kind": "creep",
+      "avatar": "head/touxiang_img_205",
+      "desc": "弱点：暴击伤害 · 抗性：击退 冰冻 · 特点：免疫所有非暴击伤害，场上超过12个之后，所有武将回怒效果降低25%",
+      "desc_vn": "弱点：暴击伤害 · 抗性：击退 冰冻 · 特点：免疫所有非暴击伤害，场上超过12个之后，所有武将回怒效果降低25%",
+      "levels": [
+        1011,
+        1021,
+        1046,
+        1066,
+        1079,
+        1084
+      ]
+    },
+    "witching_ghost_mini": {
+      "code": 61083302,
+      "name": "Witching Ghost",
+      "name_vn": "Quỷ Kịch",
+      "kind": "mini_boss",
+      "avatar": "head/touxiang_img_205",
+      "desc": "弱点：暴击伤害 · 抗性：击退 冰冻 · 特点：免疫所有非暴击伤害，场上超过12个之后，所有武将回怒效果降低25%",
+      "desc_vn": "弱点：暴击伤害 · 抗性：击退 冰冻 · 特点：免疫所有非暴击伤害，场上超过12个之后，所有武将回怒效果降低25%",
+      "levels": [
+        1011,
+        1021,
+        1046,
+        1066,
+        1079,
+        1084
+      ]
+    },
+    "gong_ghost": {
+      "code": 61083401,
+      "name": "Gong Ghost",
+      "name_vn": "Quỷ Canh Ba",
+      "kind": "creep",
+      "avatar": "head/touxiang_img_205",
+      "desc": "弱点：无 · 抗性：灼烧伤害 眩晕 霜寒 · 特点：死亡后为周围怪物回复生命",
+      "desc_vn": "弱点：无 · 抗性：灼烧伤害 眩晕 霜寒 · 特点：死亡后为周围怪物回复生命",
+      "levels": [
+        1016,
+        1018,
+        1025,
+        1042,
+        1053,
+        1062,
+        1069,
+        1073,
+        1074,
+        1077,
+        1081,
+        1083,
+        1086,
+        1089
+      ]
+    },
+    "gong_ghost_mini": {
+      "code": 61083402,
+      "name": "Gong Ghost",
+      "name_vn": "Quỷ Canh Ba",
+      "kind": "mini_boss",
+      "avatar": "head/touxiang_img_205",
+      "desc": "弱点：无 · 抗性：灼烧伤害 眩晕 霜寒 · 特点：死亡后为周围怪物回复生命",
+      "desc_vn": "弱点：无 · 抗性：灼烧伤害 眩晕 霜寒 · 特点：死亡后为周围怪物回复生命",
+      "levels": [
+        1016,
+        1018,
+        1025,
+        1042,
+        1053,
+        1062,
+        1069,
+        1073,
+        1074,
+        1077,
+        1081,
+        1083,
+        1086,
+        1089
+      ]
+    },
+    "profane_saiyo": {
+      "code": 61083501,
+      "name": "Profane Saiyo",
+      "name_vn": "La Hán Thô Tục",
+      "kind": "creep",
+      "avatar": "head/touxiang_img_205",
+      "desc": "弱点：持续伤害 · 抗性：无 · 特点：出生20秒后，免疫所有控制效果",
+      "desc_vn": "弱点：持续伤害 · 抗性：无 · 特点：出生20秒后，免疫所有控制效果",
+      "levels": [
+        1024,
+        1033,
+        1036,
+        1040,
+        1044,
+        1054,
+        1057,
+        1064,
+        1071,
+        1074,
+        1079,
+        1081,
+        1086,
+        1087
+      ]
+    },
+    "profane_saiyo_mini": {
+      "code": 61083502,
+      "name": "Profane Saiyo",
+      "name_vn": "La Hán Thô Tục",
+      "kind": "mini_boss",
+      "avatar": "head/touxiang_img_205",
+      "desc": "弱点：持续伤害 · 抗性：无 · 特点：出生30秒后，免疫所有控制效果",
+      "desc_vn": "弱点：持续伤害 · 抗性：无 · 特点：出生30秒后，免疫所有控制效果",
+      "levels": [
+        1024,
+        1033,
+        1036,
+        1040,
+        1044,
+        1054,
+        1057,
+        1064,
+        1071,
+        1074,
+        1079,
+        1081,
+        1086,
+        1087
+      ]
+    },
+    "thunder_rhino": {
+      "code": 61083601,
+      "name": "Thunder Rhino",
+      "name_vn": "Tê Giác Sấm Sét",
+      "kind": "creep",
+      "avatar": "head/head_boss_016",
+      "desc": "弱点：无 · 抗性：麻痹伤害 牵引 击退 · 特点：会蓄力积累雷电攻击，被控制打断后暂时停止蓄力",
+      "desc_vn": "弱点：无 · 抗性：麻痹伤害 牵引 击退 · 特点：会蓄力积累雷电攻击，被控制打断后暂时停止蓄力",
+      "levels": [
+        1020,
+        1023,
+        1047,
+        1065,
+        1077
+      ]
+    },
+    "thunder_rhino_mini": {
+      "code": 61083602,
+      "name": "Thunder Rhino",
+      "name_vn": "Tê Giác Sấm Sét",
+      "kind": "mini_boss",
+      "avatar": "head/head_boss_016",
+      "desc": "弱点：无 · 抗性：麻痹伤害 牵引 击退 · 特点：会蓄力积累雷电攻击，被控制打断后暂时停止蓄力。蓄力时所受伤害降低50%",
+      "desc_vn": "弱点：无 · 抗性：麻痹伤害 牵引 击退 · 特点：会蓄力积累雷电攻击，被控制打断后暂时停止蓄力。蓄力时所受伤害降低50%",
+      "levels": [
+        1020,
+        1023,
+        1047,
+        1065,
+        1077
+      ]
+    },
+    "alien_presence": {
+      "code": 61083701,
+      "name": "Alien Presence",
+      "name_vn": "Tà Linh Ngoại Lai",
+      "kind": "creep",
+      "avatar": "head/head_boss_016",
+      "desc": "弱点：无 · 抗性：持续伤害 霜寒 · 特点：远距离攻击",
+      "desc_vn": "弱点：无 · 抗性：持续伤害 霜寒 · 特点：远距离攻击",
+      "levels": [
+        1023,
+        1031,
+        1036,
+        1039,
+        1050,
+        1056,
+        1064,
+        1067,
+        1070,
+        1071,
+        1072,
+        1082,
+        1090
+      ]
+    },
+    "alien_presence_mini": {
+      "code": 61083702,
+      "name": "Alien Presence",
+      "name_vn": "Tà Linh Ngoại Lai",
+      "kind": "mini_boss",
+      "avatar": "head/head_boss_016",
+      "desc": "弱点：无 · 抗性：持续伤害 霜寒 · 特点：远距离攻击",
+      "desc_vn": "弱点：无 · 抗性：持续伤害 霜寒 · 特点：远距离攻击",
+      "levels": [
+        1023,
+        1031,
+        1036,
+        1039,
+        1050,
+        1056,
+        1064,
+        1067,
+        1070,
+        1071,
+        1072,
+        1082,
+        1090
+      ]
+    },
+    "toxic_beetle": {
+      "code": 61083801,
+      "name": "Toxic Beetle",
+      "name_vn": "Sâu Độc",
+      "kind": "creep",
+      "avatar": "head/head_boss_016",
+      "desc": "弱点：无 · 抗性：法术伤害 眩晕 霜寒 · 特点：死亡后留下一滩毒液，持续造成伤害",
+      "desc_vn": "弱点：无 · 抗性：法术伤害 眩晕 霜寒 · 特点：死亡后留下一滩毒液，持续造成伤害",
+      "levels": [
+        1022,
+        1026,
+        1030,
+        1050,
+        1053,
+        1055,
+        1058,
+        1066,
+        1073,
+        1074,
+        1078,
+        1081,
+        1086
+      ]
+    },
+    "toxic_beetle_mini": {
+      "code": 61083802,
+      "name": "Toxic Beetle",
+      "name_vn": "Sâu Độc",
+      "kind": "mini_boss",
+      "avatar": "head/head_boss_016",
+      "desc": "弱点：无 · 抗性：法术伤害 眩晕 霜寒 · 特点：死亡时留下一滩毒液，持续造成伤害",
+      "desc_vn": "弱点：无 · 抗性：法术伤害 眩晕 霜寒 · 特点：死亡时留下一滩毒液，持续造成伤害",
+      "levels": [
+        1022,
+        1026,
+        1030,
+        1050,
+        1053,
+        1055,
+        1058,
+        1066,
+        1073,
+        1074,
+        1078,
+        1081,
+        1086
+      ]
+    },
+    "forbidden_book": {
+      "code": 61083901,
+      "name": "Forbidden Book",
+      "name_vn": "Cấm Thư Cổ",
+      "kind": "creep",
+      "avatar": "head/head_boss_016",
+      "desc": "弱点：持续伤害 · 抗性：直接伤害 击退 眩晕 · 特点：远距离攻击",
+      "desc_vn": "弱点：持续伤害 · 抗性：直接伤害 击退 眩晕 · 特点：远距离攻击",
+      "levels": [
+        1060,
+        1083
+      ]
+    },
+    "forbidden_book_mini": {
+      "code": 61083902,
+      "name": "Forbidden Book",
+      "name_vn": "Cấm Thư Cổ",
+      "kind": "mini_boss",
+      "avatar": "head/head_boss_016",
+      "desc": "弱点：持续伤害 · 抗性：直接伤害 击退 眩晕 · 特点：远距离攻击",
+      "desc_vn": "弱点：持续伤害 · 抗性：直接伤害 击退 眩晕 · 特点：远距离攻击",
+      "levels": [
+        1060,
+        1083
+      ]
+    },
+    "cursed_nurse": {
+      "code": 61084001,
+      "name": "Cursed Nurse",
+      "name_vn": "Y Tá Bị Nguyền",
+      "kind": "creep",
+      "avatar": "head/head_boss_016",
+      "desc": "弱点：流血伤害 · 抗性：灼烧伤害 麻痹伤害 牵引 霜寒 冰冻 · 特点：每秒提升血量上限，残血时回复血量",
+      "desc_vn": "弱点：流血伤害 · 抗性：灼烧伤害 麻痹伤害 牵引 霜寒 冰冻 · 特点：每秒提升血量上限，残血时回复血量",
+      "levels": [
+        1075,
+        1085,
+        1088
+      ]
+    },
+    "cursed_nurse_mini": {
+      "code": 61084002,
+      "name": "Cursed Nurse",
+      "name_vn": "Y Tá Bị Nguyền",
+      "kind": "mini_boss",
+      "avatar": "head/head_boss_016",
+      "desc": "弱点：流血伤害 · 抗性：灼烧伤害 麻痹伤害 牵引 霜寒 冰冻 · 特点：每秒提升血量上限，残血时回复血量",
+      "desc_vn": "弱点：流血伤害 · 抗性：灼烧伤害 麻痹伤害 牵引 霜寒 冰冻 · 特点：每秒提升血量上限，残血时回复血量",
+      "levels": [
+        1075,
+        1085,
+        1088
+      ]
+    },
+    "young_skinner": {
+      "code": 61084101,
+      "name": "Young Skinner",
+      "name_vn": "Quỷ Đồng Lột Da",
+      "kind": "creep",
+      "avatar": "head/head_boss_016",
+      "desc": "弱点：无 · 抗性：近战伤害 法术伤害 控制效果 · 特点：高血量，攻击无视大门免疫层数",
+      "desc_vn": "弱点：无 · 抗性：近战伤害 法术伤害 控制效果 · 特点：高血量，攻击无视大门免疫层数",
+      "levels": [
+        1088
+      ]
+    },
+    "young_skinner_mini": {
+      "code": 61084102,
+      "name": "Young Skinner",
+      "name_vn": "Quỷ Đồng Lột Da",
+      "kind": "mini_boss",
+      "avatar": "head/head_boss_016",
+      "desc": "弱点：无 · 抗性：近战伤害 法术伤害 控制效果 · 特点：高血量，攻击无视大门免疫层数",
+      "desc_vn": "弱点：无 · 抗性：近战伤害 法术伤害 控制效果 · 特点：高血量，攻击无视大门免疫层数",
+      "levels": [
+        1088
+      ]
+    }
+  }
+}

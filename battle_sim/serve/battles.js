@@ -10,6 +10,7 @@ function battleRoute(urlPath, reqRegion) {
       const extra = JSON.parse(b.quit.extra || "{}");
       return { uuid: b.start.uuid, level: b.start.level, battleType: b.start.battleType, result: extra.result,
         ops: capture.listItems(b.quit.operations).length, file: path.basename(b.file),
+        ...(b.migration ? { label: b.migration.label, playOnly: true } : {}),
         ...(b.team ? { team: teamSummary(b) } : {}) };
     });
   }

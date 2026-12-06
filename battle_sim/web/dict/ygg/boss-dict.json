@@ -1,0 +1,1161 @@
+{
+  "_generated": "Config weixin_150360; YGG2 mechanics/descriptions, VN sea_67321 name labels",
+  "bosses": {
+    "cursed_botchling": {
+      "code": 70070101,
+      "name": "Cursed Botchling",
+      "name_vn": "U Linh Nhi",
+      "avatar": "head/head_boss_001",
+      "desc": "弱点：无 · 抗性：无 · 特点：血量低于一定值时进入狂暴状态，极大提高攻速",
+      "desc_vn": "弱点：无 · 抗性：无 · 特点：血量低于一定值时进入狂暴状态，极大提高攻速",
+      "presets": [
+        {
+          "level": 10101,
+          "creeps": [
+            "flame_zombie",
+            "gorilla_zombie",
+            "deathbringer"
+          ]
+        },
+        {
+          "level": 10701,
+          "creeps": [
+            "common_zombie",
+            "twin_zombie",
+            "gorilla_zombie"
+          ]
+        },
+        {
+          "level": 20101,
+          "creeps": [
+            "xenom_zombie",
+            "coffin_zombie",
+            "hundred_eyed_zombie"
+          ]
+        },
+        {
+          "level": 20701,
+          "creeps": [
+            "common_zombie",
+            "twin_zombie",
+            "coffin_zombie"
+          ]
+        },
+        {
+          "level": 30101,
+          "creeps": [
+            "ghost_bird",
+            "coffin_zombie",
+            "armored_drake"
+          ]
+        },
+        {
+          "level": 30701,
+          "creeps": [
+            "clumsy_zombie",
+            "shield_zombie",
+            "ancient_ghoul"
+          ]
+        },
+        {
+          "level": 40101,
+          "creeps": [
+            "yeti_zombie",
+            "antenna_zombie",
+            "armored_drake"
+          ]
+        },
+        {
+          "level": 40701,
+          "creeps": [
+            "zombie_wolf",
+            "explosive_spider",
+            "coffin_zombie"
+          ]
+        },
+        {
+          "level": 50101,
+          "creeps": [
+            "gorilla_zombie",
+            "coffin_zombie",
+            "hundred_eyed_zombie"
+          ]
+        },
+        {
+          "level": 50701,
+          "creeps": [
+            "explosive_spider",
+            "shield_zombie",
+            "coffin_zombie"
+          ]
+        },
+        {
+          "level": 60701,
+          "creeps": [
+            "thief_zombie",
+            "bell_zombie",
+            "deathbringer"
+          ]
+        },
+        {
+          "level": 70101,
+          "creeps": [
+            "common_zombie",
+            "zombie_wolf",
+            "explosive_spider"
+          ]
+        },
+        {
+          "level": 70701,
+          "creeps": [
+            "ghost_bird",
+            "flame_zombie",
+            "bell_zombie"
+          ]
+        }
+      ]
+    },
+    "masked_spirit": {
+      "code": 70070201,
+      "name": "Masked Spirit",
+      "name_vn": "Mặt Nạ Oán Linh",
+      "avatar": "head/head_boss_003",
+      "desc": "弱点：流血 · 抗性：灼烧 击退 眩晕 · 特点：受到灼烧时有概率回复生命",
+      "desc_vn": "弱点：流血 · 抗性：灼烧 击退 眩晕 · 特点：受到灼烧时有概率回复生命",
+      "presets": [
+        {
+          "level": 10201,
+          "creeps": [
+            "gorilla_zombie",
+            "coffin_zombie",
+            "hundred_eyed_zombie"
+          ]
+        },
+        {
+          "level": 10801,
+          "creeps": [
+            "flame_zombie",
+            "xenom_zombie",
+            "coffin_zombie"
+          ]
+        },
+        {
+          "level": 20201,
+          "creeps": [
+            "ghost_bird",
+            "shield_zombie",
+            "coffin_zombie"
+          ]
+        },
+        {
+          "level": 20801,
+          "creeps": [
+            "zombie_bloom",
+            "shield_zombie",
+            "deathbringer"
+          ]
+        },
+        {
+          "level": 30201,
+          "creeps": [
+            "zombie_wolf",
+            "demon_hag",
+            "shield_zombie"
+          ]
+        },
+        {
+          "level": 30801,
+          "creeps": [
+            "common_zombie",
+            "twin_zombie",
+            "clumsy_zombie"
+          ]
+        },
+        {
+          "level": 40201,
+          "creeps": [
+            "common_zombie",
+            "twin_zombie",
+            "flame_zombie"
+          ]
+        },
+        {
+          "level": 40801,
+          "creeps": [
+            "xenom_zombie",
+            "yeti_zombie",
+            "antenna_zombie"
+          ]
+        },
+        {
+          "level": 50201,
+          "creeps": [
+            "twin_zombie",
+            "demon_hag",
+            "antenna_zombie"
+          ]
+        },
+        {
+          "level": 50801,
+          "creeps": [
+            "common_zombie",
+            "ghost_bird",
+            "flame_zombie"
+          ]
+        },
+        {
+          "level": 60201,
+          "creeps": [
+            "gorilla_zombie",
+            "yeti_zombie",
+            "explosive_spider"
+          ]
+        },
+        {
+          "level": 60801,
+          "creeps": [
+            "common_zombie",
+            "xenom_zombie",
+            "coffin_zombie"
+          ]
+        },
+        {
+          "level": 70201,
+          "creeps": [
+            "common_zombie",
+            "twin_zombie",
+            "gorilla_zombie"
+          ]
+        },
+        {
+          "level": 70801,
+          "creeps": [
+            "thief_zombie",
+            "shield_zombie",
+            "hundred_eyed_zombie"
+          ]
+        }
+      ]
+    },
+    "voodoo_doll": {
+      "code": 70070301,
+      "name": "Voodoo Doll",
+      "name_vn": "Búp Bê Hắc Ám",
+      "avatar": "head/head_boss_004",
+      "desc": "弱点：麻痹 · 抗性：流血 霜寒 冰冻 牵引 击退 · 特点：受到击退时提升自身25%双抗，持续10秒",
+      "desc_vn": "弱点：麻痹 · 抗性：流血 霜寒 冰冻 牵引 击退 · 特点：受到击退时提升自身25%双抗，持续10秒",
+      "presets": [
+        {
+          "level": 10301,
+          "creeps": [
+            "twin_zombie",
+            "demon_hag",
+            "antenna_zombie"
+          ]
+        },
+        {
+          "level": 10901,
+          "creeps": [
+            "zombie_wolf",
+            "antenna_zombie",
+            "bell_zombie"
+          ]
+        },
+        {
+          "level": 20301,
+          "creeps": [
+            "flame_zombie",
+            "gorilla_zombie",
+            "zombie_bloom"
+          ]
+        },
+        {
+          "level": 20901,
+          "creeps": [
+            "ghost_bird",
+            "flame_zombie",
+            "bell_zombie"
+          ]
+        },
+        {
+          "level": 30301,
+          "creeps": [
+            "demon_hag",
+            "deathbringer",
+            "armored_drake"
+          ]
+        },
+        {
+          "level": 30901,
+          "creeps": [
+            "thief_zombie",
+            "bell_zombie",
+            "deathbringer"
+          ]
+        },
+        {
+          "level": 40301,
+          "creeps": [
+            "common_zombie",
+            "twin_zombie",
+            "coffin_zombie"
+          ]
+        },
+        {
+          "level": 40901,
+          "creeps": [
+            "clumsy_zombie",
+            "shield_zombie",
+            "ancient_ghoul"
+          ]
+        },
+        {
+          "level": 50301,
+          "creeps": [
+            "xenom_zombie",
+            "shield_zombie",
+            "armored_drake"
+          ]
+        },
+        {
+          "level": 50901,
+          "creeps": [
+            "thief_zombie",
+            "shield_zombie",
+            "hundred_eyed_zombie"
+          ]
+        },
+        {
+          "level": 60301,
+          "creeps": [
+            "common_zombie",
+            "zombie_wolf",
+            "explosive_spider"
+          ]
+        },
+        {
+          "level": 60901,
+          "creeps": [
+            "twin_zombie",
+            "deathbringer",
+            "armored_drake"
+          ]
+        },
+        {
+          "level": 70301,
+          "creeps": [
+            "ghost_bird",
+            "shield_zombie",
+            "coffin_zombie"
+          ]
+        },
+        {
+          "level": 70901,
+          "creeps": [
+            "yeti_zombie",
+            "explosive_spider",
+            "zombie_bloom"
+          ]
+        }
+      ]
+    },
+    "hell_flytrap": {
+      "code": 70070401,
+      "name": "Hell Flytrap",
+      "name_vn": "Hắc Hoa U Vực",
+      "avatar": "head/head_boss_005",
+      "desc": "弱点：灼烧 · 抗性：麻痹 击退 眩晕 · 特点：大门损失生命越多，自身伤害越高",
+      "desc_vn": "弱点：灼烧 · 抗性：麻痹 击退 眩晕 · 特点：大门损失生命越多，自身伤害越高",
+      "presets": [
+        {
+          "level": 10401,
+          "creeps": [
+            "gorilla_zombie",
+            "yeti_zombie",
+            "explosive_spider"
+          ]
+        },
+        {
+          "level": 11001,
+          "creeps": [
+            "common_zombie",
+            "ghost_bird",
+            "thief_zombie"
+          ]
+        },
+        {
+          "level": 20401,
+          "creeps": [
+            "common_zombie",
+            "twin_zombie",
+            "flame_zombie"
+          ]
+        },
+        {
+          "level": 21001,
+          "creeps": [
+            "thief_zombie",
+            "shield_zombie",
+            "hundred_eyed_zombie"
+          ]
+        },
+        {
+          "level": 30401,
+          "creeps": [
+            "zombie_wolf",
+            "explosive_spider",
+            "coffin_zombie"
+          ]
+        },
+        {
+          "level": 31001,
+          "creeps": [
+            "common_zombie",
+            "xenom_zombie",
+            "coffin_zombie"
+          ]
+        },
+        {
+          "level": 40401,
+          "creeps": [
+            "zombie_bloom",
+            "shield_zombie",
+            "deathbringer"
+          ]
+        },
+        {
+          "level": 41001,
+          "creeps": [
+            "common_zombie",
+            "twin_zombie",
+            "clumsy_zombie"
+          ]
+        },
+        {
+          "level": 50401,
+          "creeps": [
+            "zombie_wolf",
+            "thief_zombie",
+            "flame_zombie"
+          ]
+        },
+        {
+          "level": 51001,
+          "creeps": [
+            "xenom_zombie",
+            "shield_zombie",
+            "hundred_eyed_zombie"
+          ]
+        },
+        {
+          "level": 60401,
+          "creeps": [
+            "common_zombie",
+            "twin_zombie",
+            "gorilla_zombie"
+          ]
+        },
+        {
+          "level": 61001,
+          "creeps": [
+            "thief_zombie",
+            "demon_hag",
+            "zombie_bloom"
+          ]
+        },
+        {
+          "level": 70401,
+          "creeps": [
+            "ghost_bird",
+            "coffin_zombie",
+            "armored_drake"
+          ]
+        }
+      ]
+    },
+    "master_dread": {
+      "code": 70070501,
+      "name": "Master Dread",
+      "name_vn": "Tâm Khiếp Giả",
+      "avatar": "head/head_boss_006",
+      "desc": "弱点：物理伤害 · 抗性：击退 霜寒 眩晕 牵引 · 特点：当受到法术伤害时，自身获得4秒伤害免疫,冷却10秒",
+      "desc_vn": "弱点：物理伤害 · 抗性：击退 霜寒 眩晕 牵引 · 特点：当受到法术伤害时，自身获得4秒伤害免疫,冷却10秒",
+      "presets": [
+        {
+          "level": 10501,
+          "creeps": [
+            "common_zombie",
+            "zombie_wolf",
+            "explosive_spider"
+          ]
+        },
+        {
+          "level": 11101,
+          "creeps": [
+            "xenom_zombie",
+            "shield_zombie",
+            "armored_drake"
+          ]
+        },
+        {
+          "level": 20501,
+          "creeps": [
+            "explosive_spider",
+            "shield_zombie",
+            "coffin_zombie"
+          ]
+        },
+        {
+          "level": 21101,
+          "creeps": [
+            "xenom_zombie",
+            "shield_zombie",
+            "hundred_eyed_zombie"
+          ]
+        },
+        {
+          "level": 30501,
+          "creeps": [
+            "common_zombie",
+            "ghost_bird",
+            "xenom_zombie"
+          ]
+        },
+        {
+          "level": 31101,
+          "creeps": [
+            "twin_zombie",
+            "deathbringer",
+            "armored_drake"
+          ]
+        },
+        {
+          "level": 40501,
+          "creeps": [
+            "zombie_wolf",
+            "demon_hag",
+            "shield_zombie"
+          ]
+        },
+        {
+          "level": 41101,
+          "creeps": [
+            "ghost_bird",
+            "clumsy_zombie",
+            "coffin_zombie"
+          ]
+        },
+        {
+          "level": 50501,
+          "creeps": [
+            "ghost_bird",
+            "shield_zombie",
+            "coffin_zombie"
+          ]
+        },
+        {
+          "level": 51101,
+          "creeps": [
+            "common_zombie",
+            "thief_zombie",
+            "yeti_zombie"
+          ]
+        },
+        {
+          "level": 60501,
+          "creeps": [
+            "zombie_wolf",
+            "antenna_zombie",
+            "bell_zombie"
+          ]
+        },
+        {
+          "level": 61101,
+          "creeps": [
+            "twin_zombie",
+            "thief_zombie",
+            "zombie_bloom"
+          ]
+        },
+        {
+          "level": 70501,
+          "creeps": [
+            "demon_hag",
+            "explosive_spider",
+            "zombie_bloom"
+          ]
+        }
+      ]
+    },
+    "lady_boggart": {
+      "code": 70070601,
+      "name": "Lady Boggart",
+      "name_vn": "Hắc Ám Phu Nhân",
+      "avatar": "head/head_boss_007",
+      "desc": "弱点：法术伤害 · 抗性：物理 冰冻 击退 · 特点：每间隔15秒为自己生成一个抵挡10次伤害的护盾",
+      "desc_vn": "弱点：法术伤害 · 抗性：物理 冰冻 击退 · 特点：每间隔15秒为自己生成一个抵挡10次伤害的护盾",
+      "presets": [
+        {
+          "level": 10601,
+          "creeps": [
+            "ghost_bird",
+            "yeti_zombie",
+            "coffin_zombie"
+          ]
+        },
+        {
+          "level": 11201,
+          "creeps": [
+            "zombie_wolf",
+            "thief_zombie",
+            "flame_zombie"
+          ]
+        },
+        {
+          "level": 20601,
+          "creeps": [
+            "common_zombie",
+            "ghost_bird",
+            "flame_zombie"
+          ]
+        },
+        {
+          "level": 21201,
+          "creeps": [
+            "common_zombie",
+            "thief_zombie",
+            "yeti_zombie"
+          ]
+        },
+        {
+          "level": 30601,
+          "creeps": [
+            "antenna_zombie",
+            "zombie_bloom",
+            "armored_drake"
+          ]
+        },
+        {
+          "level": 31201,
+          "creeps": [
+            "thief_zombie",
+            "demon_hag",
+            "zombie_bloom"
+          ]
+        },
+        {
+          "level": 40601,
+          "creeps": [
+            "demon_hag",
+            "deathbringer",
+            "armored_drake"
+          ]
+        },
+        {
+          "level": 41201,
+          "creeps": [
+            "zombie_wolf",
+            "coffin_zombie",
+            "ancient_ghoul"
+          ]
+        },
+        {
+          "level": 50601,
+          "creeps": [
+            "flame_zombie",
+            "gorilla_zombie",
+            "zombie_bloom"
+          ]
+        },
+        {
+          "level": 60601,
+          "creeps": [
+            "common_zombie",
+            "ghost_bird",
+            "thief_zombie"
+          ]
+        },
+        {
+          "level": 61201,
+          "creeps": [
+            "common_zombie",
+            "clumsy_zombie",
+            "deathbringer"
+          ]
+        },
+        {
+          "level": 70601,
+          "creeps": [
+            "yeti_zombie",
+            "antenna_zombie",
+            "armored_drake"
+          ]
+        }
+      ]
+    },
+    "rotten_butcher": {
+      "code": 70070701,
+      "name": "Rotten Butcher",
+      "name_vn": "Tàn Đao Giả",
+      "avatar": "head/head_boss_011",
+      "desc": "弱点：流血 · 抗性：灼烧 击退 眩晕 · 特点：受到灼烧时每秒回复生命",
+      "desc_vn": "弱点：流血 · 抗性：灼烧 击退 眩晕 · 特点：受到灼烧时每秒回复生命",
+      "presets": [
+        {
+          "level": 11301,
+          "creeps": [
+            "zombie_bloom",
+            "coffin_zombie",
+            "hundred_eyed_zombie"
+          ]
+        },
+        {
+          "level": 31901,
+          "creeps": [
+            "ghost_bird",
+            "coffin_zombie",
+            "stone_lion"
+          ]
+        },
+        {
+          "level": 41801,
+          "creeps": [
+            "ghost_bird",
+            "gorilla_zombie",
+            "clumsy_zombie"
+          ]
+        },
+        {
+          "level": 51701,
+          "creeps": [
+            "clumsy_zombie",
+            "zombie_bloom",
+            "coffin_zombie"
+          ]
+        },
+        {
+          "level": 61601,
+          "creeps": [
+            "gorilla_zombie",
+            "ancient_ghoul",
+            "stone_lion"
+          ]
+        },
+        {
+          "level": 71501,
+          "creeps": [
+            "demon_hag",
+            "ancient_ghoul",
+            "stone_lion"
+          ]
+        }
+      ]
+    },
+    "doom_doll": {
+      "code": 70070801,
+      "name": "Doom Doll",
+      "name_vn": "Búp Bê Diệt Phạt",
+      "avatar": "head/head_boss_012",
+      "desc": "弱点：麻痹 · 抗性：流血 霜寒 冰冻 牵引 击退 · 特点：受到击退时提升自身50%免伤，持续10秒",
+      "desc_vn": "弱点：麻痹 · 抗性：流血 霜寒 冰冻 牵引 击退 · 特点：受到击退时提升自身50%免伤，持续10秒",
+      "presets": [
+        {
+          "level": 11401,
+          "creeps": [
+            "gorilla_zombie",
+            "zombie_bloom",
+            "ancient_ghoul"
+          ]
+        },
+        {
+          "level": 21301,
+          "creeps": [
+            "antenna_zombie",
+            "coffin_zombie",
+            "hundred_eyed_zombie"
+          ]
+        },
+        {
+          "level": 41901,
+          "creeps": [
+            "yeti_zombie",
+            "coffin_zombie",
+            "hundred_eyed_zombie"
+          ]
+        },
+        {
+          "level": 51801,
+          "creeps": [
+            "xenom_zombie",
+            "zombie_bloom",
+            "ancient_ghoul"
+          ]
+        },
+        {
+          "level": 61701,
+          "creeps": [
+            "yeti_zombie",
+            "bell_zombie",
+            "hundred_eyed_zombie"
+          ]
+        },
+        {
+          "level": 71601,
+          "creeps": [
+            "gorilla_zombie",
+            "ancient_ghoul",
+            "stone_lion"
+          ]
+        }
+      ]
+    },
+    "abyss_flytrap": {
+      "code": 70070901,
+      "name": "Abyss Flytrap",
+      "name_vn": "Liên Hoa Hắc Vực",
+      "avatar": "head/head_boss_013",
+      "desc": "弱点：灼烧 · 抗性：麻痹 击退 流血 眩晕 · 特点：大门损失生命越多，自身伤害越高",
+      "desc_vn": "弱点：灼烧 · 抗性：麻痹 击退 流血 眩晕 · 特点：大门损失生命越多，自身伤害越高",
+      "presets": [
+        {
+          "level": 11501,
+          "creeps": [
+            "thief_zombie",
+            "yeti_zombie",
+            "shield_zombie"
+          ]
+        },
+        {
+          "level": 21401,
+          "creeps": [
+            "demon_hag",
+            "ancient_ghoul",
+            "stone_lion"
+          ]
+        },
+        {
+          "level": 31301,
+          "creeps": [
+            "gorilla_zombie",
+            "ancient_ghoul",
+            "stone_lion"
+          ]
+        },
+        {
+          "level": 51901,
+          "creeps": [
+            "antenna_zombie",
+            "coffin_zombie",
+            "stone_lion"
+          ]
+        },
+        {
+          "level": 61801,
+          "creeps": [
+            "shield_zombie",
+            "ancient_ghoul",
+            "hundred_eyed_zombie"
+          ]
+        },
+        {
+          "level": 71701,
+          "creeps": [
+            "yeti_zombie",
+            "coffin_zombie",
+            "armored_drake"
+          ]
+        }
+      ]
+    },
+    "nether_boggart": {
+      "code": 70071101,
+      "name": "Nether Boggart",
+      "name_vn": "U Ảnh Phu Nhân",
+      "avatar": "head/head_boss_015",
+      "desc": "弱点：无 · 抗性：击退 牵引 霜寒 眩晕 · 特点：每间隔一段时间为自己生成一个抵挡15次伤害的护盾",
+      "desc_vn": "弱点：无 · 抗性：击退 牵引 霜寒 眩晕 · 特点：每间隔一段时间为自己生成一个抵挡15次伤害的护盾",
+      "presets": [
+        {
+          "level": 11601,
+          "creeps": [
+            "xenom_zombie",
+            "armored_drake",
+            "ancient_ghoul"
+          ]
+        },
+        {
+          "level": 21501,
+          "creeps": [
+            "antenna_zombie",
+            "zombie_bloom",
+            "hundred_eyed_zombie"
+          ]
+        },
+        {
+          "level": 31401,
+          "creeps": [
+            "yeti_zombie",
+            "bell_zombie",
+            "hundred_eyed_zombie"
+          ]
+        },
+        {
+          "level": 41301,
+          "creeps": [
+            "zombie_bloom",
+            "coffin_zombie",
+            "hundred_eyed_zombie"
+          ]
+        },
+        {
+          "level": 61901,
+          "creeps": [
+            "clumsy_zombie",
+            "bell_zombie",
+            "armored_drake"
+          ]
+        },
+        {
+          "level": 71801,
+          "creeps": [
+            "bell_zombie",
+            "armored_drake",
+            "stone_lion"
+          ]
+        }
+      ]
+    },
+    "xenoqueen": {
+      "code": 70071201,
+      "name": "Xenoqueen",
+      "name_vn": "Nữ Hoàng Alien",
+      "avatar": "head/head_boss_008",
+      "desc": "弱点：麻痹 · 抗性：流血 灼烧 眩晕 牵引 · 特点：阻挡弹道,每间隔一段时间在背后召唤5个小蛇",
+      "desc_vn": "弱点：麻痹 · 抗性：流血 灼烧 眩晕 牵引 · 特点：阻挡弹道,每间隔一段时间在背后召唤5个小蛇",
+      "presets": [
+        {
+          "level": 11701,
+          "creeps": [
+            "deathbringer",
+            "ancient_ghoul",
+            "hundred_eyed_zombie"
+          ]
+        },
+        {
+          "level": 21601,
+          "creeps": [
+            "gorilla_zombie",
+            "xenom_zombie",
+            "ancient_ghoul"
+          ]
+        },
+        {
+          "level": 31501,
+          "creeps": [
+            "yeti_zombie",
+            "coffin_zombie",
+            "armored_drake"
+          ]
+        },
+        {
+          "level": 41401,
+          "creeps": [
+            "thief_zombie",
+            "yeti_zombie",
+            "shield_zombie"
+          ]
+        },
+        {
+          "level": 51301,
+          "creeps": [
+            "antenna_zombie",
+            "ancient_ghoul",
+            "stone_lion"
+          ]
+        },
+        {
+          "level": 71901,
+          "creeps": [
+            "bell_zombie",
+            "deathbringer",
+            "stone_lion"
+          ]
+        }
+      ]
+    },
+    "grudge_cauldron": {
+      "code": 70071301,
+      "name": "Grudge Cauldron",
+      "name_vn": "Oán Khí Chi Oa",
+      "avatar": "head/head_boss_009",
+      "desc": "弱点：流血 · 抗性：灼烧 麻痹 击退 霜寒 · 特点：周围怪物死亡时回复自身生命",
+      "desc_vn": "弱点：流血 · 抗性：灼烧 麻痹 击退 霜寒 · 特点：周围怪物死亡时回复自身生命",
+      "presets": [
+        {
+          "level": 11801,
+          "creeps": [
+            "antenna_zombie",
+            "ancient_ghoul",
+            "stone_lion"
+          ]
+        },
+        {
+          "level": 21701,
+          "creeps": [
+            "ghost_bird",
+            "gorilla_zombie",
+            "clumsy_zombie"
+          ]
+        },
+        {
+          "level": 31601,
+          "creeps": [
+            "shield_zombie",
+            "ancient_ghoul",
+            "hundred_eyed_zombie"
+          ]
+        },
+        {
+          "level": 41501,
+          "creeps": [
+            "deathbringer",
+            "ancient_ghoul",
+            "hundred_eyed_zombie"
+          ]
+        },
+        {
+          "level": 51401,
+          "creeps": [
+            "demon_hag",
+            "ancient_ghoul",
+            "stone_lion"
+          ]
+        },
+        {
+          "level": 61301,
+          "creeps": [
+            "zombie_bloom",
+            "coffin_zombie",
+            "hundred_eyed_zombie"
+          ]
+        }
+      ]
+    },
+    "faceless_chomper": {
+      "code": 70071401,
+      "name": "Faceless Chomper",
+      "name_vn": "Vô Diện Giả",
+      "avatar": "head/head_boss_010",
+      "desc": "弱点：灼烧 · 抗性：麻痹 流血 霜寒 冻结 牵引 击退 · 特点：每隔十秒进行一次蓄力攻击，眩晕全体神将",
+      "desc_vn": "弱点：灼烧 · 抗性：麻痹 流血 霜寒 冻结 牵引 击退 · 特点：每隔十秒进行一次蓄力攻击，眩晕全体神将",
+      "presets": [
+        {
+          "level": 11901,
+          "creeps": [
+            "deathbringer",
+            "armored_drake",
+            "stone_lion"
+          ]
+        },
+        {
+          "level": 21801,
+          "creeps": [
+            "zombie_bloom",
+            "shield_zombie",
+            "hundred_eyed_zombie"
+          ]
+        },
+        {
+          "level": 31701,
+          "creeps": [
+            "bell_zombie",
+            "armored_drake",
+            "stone_lion"
+          ]
+        },
+        {
+          "level": 41601,
+          "creeps": [
+            "antenna_zombie",
+            "coffin_zombie",
+            "hundred_eyed_zombie"
+          ]
+        },
+        {
+          "level": 51501,
+          "creeps": [
+            "gorilla_zombie",
+            "xenom_zombie",
+            "ancient_ghoul"
+          ]
+        },
+        {
+          "level": 61401,
+          "creeps": [
+            "antenna_zombie",
+            "zombie_bloom",
+            "hundred_eyed_zombie"
+          ]
+        },
+        {
+          "level": 71301,
+          "creeps": [
+            "antenna_zombie",
+            "ancient_ghoul",
+            "stone_lion"
+          ]
+        }
+      ]
+    },
+    "headless_knight": {
+      "code": 70071501,
+      "name": "Headless Knight",
+      "name_vn": "Ẩn Diện Kỵ Sĩ",
+      "avatar": "head/head_boss_017",
+      "desc": "弱点：无 · 抗性：霜寒 冻结 牵引 · 特点：免疫法术伤害与持续伤害",
+      "desc_vn": "弱点：无 · 抗性：霜寒 冻结 牵引 · 特点：免疫法术伤害与持续伤害",
+      "presets": [
+        {
+          "level": 21901,
+          "creeps": [
+            "antenna_zombie",
+            "bell_zombie",
+            "ancient_ghoul"
+          ]
+        },
+        {
+          "level": 31801,
+          "creeps": [
+            "armored_drake",
+            "ancient_ghoul",
+            "hundred_eyed_zombie"
+          ]
+        },
+        {
+          "level": 41701,
+          "creeps": [
+            "antenna_zombie",
+            "zombie_bloom",
+            "hundred_eyed_zombie"
+          ]
+        },
+        {
+          "level": 61501,
+          "creeps": [
+            "zombie_bloom",
+            "shield_zombie",
+            "hundred_eyed_zombie"
+          ]
+        },
+        {
+          "level": 71401,
+          "creeps": [
+            "antenna_zombie",
+            "coffin_zombie",
+            "hundred_eyed_zombie"
+          ]
+        }
+      ]
+    }
+  }
+}

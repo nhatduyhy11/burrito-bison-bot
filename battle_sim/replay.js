@@ -24,7 +24,7 @@ async function replayBattle(battle) {
 
   const t0 = Date.now();
   // SEA config = VN cache; any other branch (trunk_) = GAT cache (.tmp/battle_sim_gat/).
-  const assets = await versions[/^sea_/.test(start.configVersion) ? "vn" : "gat"].resolveAssets(start);
+  const assets = await versions[/^weixin_/.test(start.configVersion) ? "ygg" : /^sea_/.test(start.configVersion) ? "vn" : "gat"].resolveAssets(start);
   const sim = new Sim(assets);
   // Versions the sim really runs with must equal the ones the game reported.
   const loaded = versions.loadedVersions(sim);

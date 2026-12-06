@@ -194,7 +194,7 @@ async function showRegion(root, region, saved, switching = false) {
 }
 
 const root = document.getElementById("app");
-savedSetup().then((saved) => showRegion(root, saved?.region === "gat" ? "gat" : "vn", saved)).catch((err) => {
+savedSetup().then((saved) => showRegion(root, ["gat", "ygg"].includes(saved?.region) ? saved.region : "vn", saved)).catch((err) => {
   root.textContent = ""; // same placeholder quirk on the error path
   render(html`<p class="err">${`Lỗi tải trang: ${err.message}`}</p>`, root);
 });

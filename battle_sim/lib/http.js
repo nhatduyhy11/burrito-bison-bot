@@ -3,11 +3,13 @@
 // checks on the bighost CDN).
 const fs = require("fs");
 const https = require("https");
+const http = require("http");
 const path = require("path");
 
 function get(url, redirects = 5) {
   return new Promise((resolve, reject) => {
-    https.get(url, { headers: { "User-Agent": "Mozilla/5.0" } }, (res) => {
+    const transport = new URL(url).protocol === "http:" ? http : https;
+    transport.get(url, { headers: { "User-Agent": "Mozilla/5.0" } }, (res) => {
       if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location && redirects > 0) {
         res.resume();
         resolve(get(new URL(res.headers.location, url).toString(), redirects - 1));

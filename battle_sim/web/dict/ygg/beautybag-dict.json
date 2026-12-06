@@ -1,0 +1,885 @@
+{
+  "_generated": "Config weixin_150360; YGG2 mechanics/descriptions, VN sea_67321 name labels",
+  "types": {
+    "physical": {
+      "type": 1,
+      "name": "Physical",
+      "name_vn": "V.Lý",
+      "suit": {
+        "maxStar": 15,
+        "starSkills": [
+          {
+            "stars": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "code": 60000100100,
+            "name": "High-HP DMG Boost",
+            "name_vn": "Tăng ST HP Cao",
+            "desc_vn": "对生命高于50%的敌方伤害+60%"
+          },
+          {
+            "stars": [
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "code": 60000100200,
+            "name": "High-HP DMG Boost",
+            "name_vn": "Tăng ST HP Cao",
+            "desc_vn": "对生命高于50%的敌方伤害+120%"
+          },
+          {
+            "stars": [
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "code": 60000100300,
+            "name": "High-HP DMG Boost",
+            "name_vn": "Tăng ST HP Cao",
+            "desc_vn": "对生命高于50%的敌方伤害+240%"
+          }
+        ]
+      },
+      "gold": {
+        "maxStar": 10,
+        "starSkills": [
+          {
+            "stars": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "code": 60000110100,
+            "name": "High-HP DMG Boost",
+            "name_vn": "Tăng ST HP Cao",
+            "desc_vn": "对生命高于50%的敌方伤害+30%"
+          },
+          {
+            "stars": [
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "code": 60000110200,
+            "name": "High-HP DMG Boost",
+            "name_vn": "Tăng ST HP Cao",
+            "desc_vn": "对生命高于50%的敌方伤害+60%"
+          },
+          {
+            "stars": [
+              10
+            ],
+            "code": 60000110300,
+            "name": "High-HP DMG Boost",
+            "name_vn": "Tăng ST HP Cao",
+            "desc_vn": "对生命高于50%的敌方伤害+120%"
+          }
+        ]
+      }
+    },
+    "magic": {
+      "type": 2,
+      "name": "Magic",
+      "name_vn": "Phép",
+      "suit": {
+        "maxStar": 15,
+        "starSkills": [
+          {
+            "stars": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "code": 60000200100,
+            "name": "Low-HP DMG Boost",
+            "name_vn": "Tăng ST HP Thấp",
+            "desc_vn": "对生命低于50%的敌方伤害+60%"
+          },
+          {
+            "stars": [
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "code": 60000200200,
+            "name": "Low-HP DMG Boost",
+            "name_vn": "Tăng ST HP Thấp",
+            "desc_vn": "对生命低于50%的敌方伤害+120%"
+          },
+          {
+            "stars": [
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "code": 60000200300,
+            "name": "Low-HP DMG Boost",
+            "name_vn": "Tăng ST HP Thấp",
+            "desc_vn": "对生命低于50%的敌方伤害+240%"
+          }
+        ]
+      },
+      "gold": {
+        "maxStar": 10,
+        "starSkills": [
+          {
+            "stars": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "code": 60000210100,
+            "name": "Low-HP DMG Boost",
+            "name_vn": "Tăng ST HP Thấp",
+            "desc_vn": "对生命低于50%的敌方伤害+30%"
+          },
+          {
+            "stars": [
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "code": 60000210200,
+            "name": "Low-HP DMG Boost",
+            "name_vn": "Tăng ST HP Thấp",
+            "desc_vn": "对生命低于50%的敌方伤害+60%"
+          },
+          {
+            "stars": [
+              10
+            ],
+            "code": 60000210300,
+            "name": "Low-HP DMG Boost",
+            "name_vn": "Tăng ST HP Thấp",
+            "desc_vn": "对生命低于50%的敌方伤害+120%"
+          }
+        ]
+      }
+    },
+    "burn": {
+      "type": 3,
+      "name": "Burn",
+      "name_vn": "Thiêu Đốt",
+      "suit": {
+        "maxStar": 15,
+        "starSkills": [
+          {
+            "stars": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "code": 60000300100,
+            "name": "Burn DMG Boost",
+            "name_vn": "Tăng ST Thiêu Đốt",
+            "desc_vn": "每次对敌方附加灼烧,自身伤害+0.3%,最高30%"
+          },
+          {
+            "stars": [
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "code": 60000300200,
+            "name": "Burn DMG Boost",
+            "name_vn": "Tăng ST Thiêu Đốt",
+            "desc_vn": "每次对敌方附加灼烧,自身伤害+0.6%,最高60%"
+          },
+          {
+            "stars": [
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "code": 60000300300,
+            "name": "Burn DMG Boost",
+            "name_vn": "Tăng ST Thiêu Đốt",
+            "desc_vn": "每次对敌方附加灼烧,自身伤害+1.2%,最高120%"
+          }
+        ]
+      },
+      "gold": {
+        "maxStar": 10,
+        "starSkills": [
+          {
+            "stars": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "code": 60000310100,
+            "name": "Burn DMG Boost",
+            "name_vn": "Tăng ST Thiêu Đốt",
+            "desc_vn": "每次对敌方附加灼烧,自身伤害+0.15%,最高15%"
+          },
+          {
+            "stars": [
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "code": 60000310200,
+            "name": "Burn DMG Boost",
+            "name_vn": "Tăng ST Thiêu Đốt",
+            "desc_vn": "每次对敌方附加灼烧,自身伤害+0.3%,最高30%"
+          },
+          {
+            "stars": [
+              10
+            ],
+            "code": 60000310300,
+            "name": "Burn DMG Boost",
+            "name_vn": "Tăng ST Thiêu Đốt",
+            "desc_vn": "每次对敌方附加灼烧,自身伤害+0.6%,最高60%"
+          }
+        ]
+      }
+    },
+    "bleed": {
+      "type": 4,
+      "name": "Bleed",
+      "name_vn": "Mất HP",
+      "suit": {
+        "maxStar": 15,
+        "starSkills": [
+          {
+            "stars": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "code": 60000400100,
+            "name": "Bleed DMG Boost",
+            "name_vn": "Tăng ST Mất HP",
+            "desc_vn": "每次对敌方附加流血,自身伤害+0.3%,最高30%"
+          },
+          {
+            "stars": [
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "code": 60000400200,
+            "name": "Bleed DMG Boost",
+            "name_vn": "Tăng ST Mất HP",
+            "desc_vn": "每次对敌方附加流血,自身伤害+0.6%,最高60%"
+          },
+          {
+            "stars": [
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "code": 60000400300,
+            "name": "Bleed DMG Boost",
+            "name_vn": "Tăng ST Mất HP",
+            "desc_vn": "每次对敌方附加流血,自身伤害+1.2%,最高120%"
+          }
+        ]
+      },
+      "gold": {
+        "maxStar": 10,
+        "starSkills": [
+          {
+            "stars": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "code": 60000410100,
+            "name": "Bleed DMG Boost",
+            "name_vn": "Tăng ST Mất HP",
+            "desc_vn": "每次对敌方附加流血,自身伤害+0.15%,最高15%"
+          },
+          {
+            "stars": [
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "code": 60000410200,
+            "name": "Bleed DMG Boost",
+            "name_vn": "Tăng ST Mất HP",
+            "desc_vn": "每次对敌方附加流血,自身伤害+0.3%,最高30%"
+          },
+          {
+            "stars": [
+              10
+            ],
+            "code": 60000410300,
+            "name": "Bleed DMG Boost",
+            "name_vn": "Tăng ST Mất HP",
+            "desc_vn": "每次对敌方附加流血,自身伤害+0.6%,最高60%"
+          }
+        ]
+      }
+    },
+    "paralyze": {
+      "type": 5,
+      "name": "Paralyze",
+      "name_vn": "Tê Liệt",
+      "suit": {
+        "maxStar": 15,
+        "starSkills": [
+          {
+            "stars": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "code": 60000500100,
+            "name": "Paralysis DMG Boost",
+            "name_vn": "Tăng ST Tê Liệt",
+            "desc_vn": "每次对敌方附加麻痹,自身伤害+0.3%,最高30%"
+          },
+          {
+            "stars": [
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "code": 60000500200,
+            "name": "Paralysis DMG Boost",
+            "name_vn": "Tăng ST Tê Liệt",
+            "desc_vn": "每次对敌方附加麻痹,自身伤害+0.6%,最高60%"
+          },
+          {
+            "stars": [
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "code": 60000500300,
+            "name": "Paralysis DMG Boost",
+            "name_vn": "Tăng ST Tê Liệt",
+            "desc_vn": "每次对敌方附加麻痹,自身伤害+1.2%,最高120%"
+          }
+        ]
+      },
+      "gold": {
+        "maxStar": 10,
+        "starSkills": [
+          {
+            "stars": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "code": 60000510100,
+            "name": "Paralysis DMG Boost",
+            "name_vn": "Tăng ST Tê Liệt",
+            "desc_vn": "每次对敌方附加麻痹,自身伤害+0.15%,最高15%"
+          },
+          {
+            "stars": [
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "code": 60000510200,
+            "name": "Paralysis DMG Boost",
+            "name_vn": "Tăng ST Tê Liệt",
+            "desc_vn": "每次对敌方附加麻痹,自身伤害+0.3%,最高30%"
+          },
+          {
+            "stars": [
+              10
+            ],
+            "code": 60000510300,
+            "name": "Paralysis DMG Boost",
+            "name_vn": "Tăng ST Tê Liệt",
+            "desc_vn": "每次对敌方附加麻痹,自身伤害+0.6%,最高60%"
+          }
+        ]
+      }
+    },
+    "crit": {
+      "type": 6,
+      "name": "Crit",
+      "name_vn": "Bạo",
+      "suit": {
+        "maxStar": 15,
+        "starSkills": [
+          {
+            "stars": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "code": 60000600100,
+            "name": "Crit DMG Up",
+            "name_vn": "Tăng ST Bạo",
+            "desc_vn": "战斗内,额外获得自身面板暴击率1倍的暴击伤害"
+          },
+          {
+            "stars": [
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "code": 60000600200,
+            "name": "Crit DMG Up",
+            "name_vn": "Tăng ST Bạo",
+            "desc_vn": "战斗内,额外获得自身面板暴击率1.5倍的暴击伤害"
+          },
+          {
+            "stars": [
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "code": 60000600300,
+            "name": "Crit DMG Up",
+            "name_vn": "Tăng ST Bạo",
+            "desc_vn": "战斗内,额外获得自身面板暴击率2倍的暴击伤害"
+          }
+        ]
+      },
+      "gold": {
+        "maxStar": 10,
+        "starSkills": [
+          {
+            "stars": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "code": 60000610100,
+            "name": "Crit DMG Up",
+            "name_vn": "Tăng ST Bạo",
+            "desc_vn": "战斗内,额外获得自身面板暴击率0.3倍的暴击伤害"
+          },
+          {
+            "stars": [
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "code": 60000610200,
+            "name": "Crit DMG Up",
+            "name_vn": "Tăng ST Bạo",
+            "desc_vn": "战斗内,额外获得自身面板暴击率0.6倍的暴击伤害"
+          },
+          {
+            "stars": [
+              10
+            ],
+            "code": 60000610300,
+            "name": "Crit DMG Up",
+            "name_vn": "Tăng ST Bạo",
+            "desc_vn": "战斗内,额外获得自身面板暴击率1倍的暴击伤害"
+          }
+        ]
+      }
+    },
+    "stun": {
+      "type": 7,
+      "name": "Stun",
+      "name_vn": "Choáng",
+      "suit": {
+        "maxStar": 15,
+        "starSkills": [
+          {
+            "stars": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "code": 60000700100,
+            "name": "Stun Vulnerability",
+            "name_vn": "Choáng Tổn Thương",
+            "desc_vn": "造成眩晕效果后,敌方在8秒内受伤+30%"
+          },
+          {
+            "stars": [
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "code": 60000700200,
+            "name": "Stun Vulnerability",
+            "name_vn": "Choáng Tổn Thương",
+            "desc_vn": "造成眩晕效果后,敌方在8秒内受伤+60%"
+          },
+          {
+            "stars": [
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "code": 60000700300,
+            "name": "Stun Vulnerability",
+            "name_vn": "Choáng Tổn Thương",
+            "desc_vn": "造成眩晕效果后,敌方在8秒内受伤+120%"
+          }
+        ]
+      },
+      "gold": {
+        "maxStar": 10,
+        "starSkills": [
+          {
+            "stars": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "code": 60000710100,
+            "name": "Stun Vulnerability",
+            "name_vn": "Choáng Tổn Thương",
+            "desc_vn": "造成眩晕效果后,敌方在8秒内受伤+15%"
+          },
+          {
+            "stars": [
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "code": 60000710200,
+            "name": "Stun Vulnerability",
+            "name_vn": "Choáng Tổn Thương",
+            "desc_vn": "造成眩晕效果后,敌方在8秒内受伤+30%"
+          },
+          {
+            "stars": [
+              10
+            ],
+            "code": 60000710300,
+            "name": "Stun Vulnerability",
+            "name_vn": "Choáng Tổn Thương",
+            "desc_vn": "造成眩晕效果后,敌方在8秒内受伤+60%"
+          }
+        ]
+      }
+    },
+    "knock": {
+      "type": 8,
+      "name": "Knock",
+      "name_vn": "Đẩy Lùi",
+      "suit": {
+        "maxStar": 15,
+        "starSkills": [
+          {
+            "stars": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "code": 60000800100,
+            "name": "Knockback True DMG",
+            "name_vn": "Đẩy Lùi ST Thật",
+            "desc_vn": "造成击退效果时,对敌方造成75%攻击力的真实伤害"
+          },
+          {
+            "stars": [
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "code": 60000800200,
+            "name": "Knockback True DMG",
+            "name_vn": "Đẩy Lùi ST Thật",
+            "desc_vn": "造成击退效果时,对敌方造成150%攻击力的真实伤害"
+          },
+          {
+            "stars": [
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "code": 60000800300,
+            "name": "Knockback True DMG",
+            "name_vn": "Đẩy Lùi ST Thật",
+            "desc_vn": "造成击退效果时,对敌方造成300%攻击力的真实伤害"
+          }
+        ]
+      },
+      "gold": {
+        "maxStar": 10,
+        "starSkills": [
+          {
+            "stars": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "code": 60000810100,
+            "name": "Knockback True DMG",
+            "name_vn": "Đẩy Lùi ST Thật",
+            "desc_vn": "造成击退效果时,对敌方造成37.5%攻击力的真实伤害"
+          },
+          {
+            "stars": [
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "code": 60000810200,
+            "name": "Knockback True DMG",
+            "name_vn": "Đẩy Lùi ST Thật",
+            "desc_vn": "造成击退效果时,对敌方造成75%攻击力的真实伤害"
+          },
+          {
+            "stars": [
+              10
+            ],
+            "code": 60000810300,
+            "name": "Knockback True DMG",
+            "name_vn": "Đẩy Lùi ST Thật",
+            "desc_vn": "造成击退效果时,对敌方造成150%攻击力的真实伤害"
+          }
+        ]
+      }
+    },
+    "frost": {
+      "type": 9,
+      "name": "Frost",
+      "name_vn": "Băng Sương",
+      "suit": {
+        "maxStar": 15,
+        "starSkills": [
+          {
+            "stars": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "code": 60000900100,
+            "name": "Frost Bonus DMG",
+            "name_vn": "ST Băng Sương Phụ",
+            "desc_vn": "造成霜寒效果时,对敌方每秒造成2%当前生命百分比伤害,最高不超过自身攻击力的75%"
+          },
+          {
+            "stars": [
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "code": 60000900200,
+            "name": "Frost Bonus DMG",
+            "name_vn": "ST Băng Sương Phụ",
+            "desc_vn": "造成霜寒效果时,对敌方每秒造成3%当前生命百分比伤害,最高不超过自身攻击力的150%"
+          },
+          {
+            "stars": [
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "code": 60000900300,
+            "name": "Frost Bonus DMG",
+            "name_vn": "ST Băng Sương Phụ",
+            "desc_vn": "造成霜寒效果时,对敌方每秒造成4%当前生命百分比伤害,最高不超过自身攻击力的300%"
+          }
+        ]
+      },
+      "gold": {
+        "maxStar": 10,
+        "starSkills": [
+          {
+            "stars": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "code": 60000910100,
+            "name": "Frost Bonus DMG",
+            "name_vn": "ST Băng Sương Phụ",
+            "desc_vn": "造成霜寒效果时,对敌方每秒造成1%当前生命百分比伤害,最高不超过自身攻击力的37.5%"
+          },
+          {
+            "stars": [
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "code": 60000910200,
+            "name": "Frost Bonus DMG",
+            "name_vn": "ST Băng Sương Phụ",
+            "desc_vn": "造成霜寒效果时,对敌方每秒造成1.5%当前生命百分比伤害,最高不超过自身攻击力的75%"
+          },
+          {
+            "stars": [
+              10
+            ],
+            "code": 60000910300,
+            "name": "Frost Bonus DMG",
+            "name_vn": "ST Băng Sương Phụ",
+            "desc_vn": "造成霜寒效果时,对敌方每秒造成2%当前生命百分比伤害,最高不超过自身攻击力的150%"
+          }
+        ]
+      }
+    },
+    "aspd": {
+      "type": 10,
+      "name": "ASPD",
+      "name_vn": "Tốc Công",
+      "suit": {
+        "maxStar": 15,
+        "starSkills": [
+          {
+            "stars": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "code": 60001000100,
+            "name": "Wild Rhapsody",
+            "name_vn": "Khúc Ca Lễ Hội",
+            "desc_vn": "普攻时,使我方神将增伤与最终增伤均永久提高0.2%，最高20%,该效果队伍唯一"
+          },
+          {
+            "stars": [
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "code": 60001000200,
+            "name": "Wild Rhapsody",
+            "name_vn": "Khúc Ca Lễ Hội",
+            "desc_vn": "普攻时,使我方神将增伤与最终增伤均永久提高0.25%，最高25%,该效果队伍唯二"
+          },
+          {
+            "stars": [
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "code": 60001000300,
+            "name": "Wild Rhapsody",
+            "name_vn": "Khúc Ca Lễ Hội",
+            "desc_vn": "普攻时,使我方神将增伤与最终增伤均永久提高0.3%，最高30%,该效果队伍唯三"
+          }
+        ]
+      },
+      "gold": {
+        "maxStar": 10,
+        "starSkills": [
+          {
+            "stars": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "code": 60001010100,
+            "name": "Wild Rhapsody",
+            "name_vn": "Khúc Ca Lễ Hội",
+            "desc_vn": "普攻时,使我方神将增伤与最终增伤均永久提高0.08%，最高8%,该效果队伍唯一"
+          },
+          {
+            "stars": [
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "code": 60001010200,
+            "name": "Wild Rhapsody",
+            "name_vn": "Khúc Ca Lễ Hội",
+            "desc_vn": "普攻时,使我方神将增伤与最终增伤均永久提高0.12%，最高12%,该效果队伍唯二"
+          },
+          {
+            "stars": [
+              10
+            ],
+            "code": 60001010300,
+            "name": "Wild Rhapsody",
+            "name_vn": "Khúc Ca Lễ Hội",
+            "desc_vn": "普攻时,使我方神将增伤与最终增伤均永久提高0.15%，最高15%,该效果队伍唯三"
+          }
+        ]
+      }
+    }
+  }
+}

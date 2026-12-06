@@ -11,8 +11,8 @@ function keyed(entries) { // [[name, value]] -> {slug: value}, codes appended on
   const out = {};
   for (const [name, value] of entries) {
     // No English name in lang_en (e.g. unreleased skins keep the Chinese name): key by code.
-    let key = slug(name) || `id_${value.skinId ?? value.code}`;
-    if (Object.hasOwn(out, key)) key += "_" + (value.code ?? value.skinId);
+    let key = slug(name) || `id_${value.skinId ?? value.code ?? value.type ?? value.id}`;
+    if (Object.hasOwn(out, key)) key += "_" + (value.code ?? value.skinId ?? value.type ?? value.id);
     out[key] = value;
   }
   return out;

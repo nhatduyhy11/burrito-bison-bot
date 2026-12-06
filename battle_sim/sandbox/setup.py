@@ -32,7 +32,7 @@ class SetupPage:
 
     async def _sim_play(self, choice):
         region = choice.get("region", "vn")
-        if region not in ("vn", "gat"):
+        if region not in ("vn", "gat", "ygg"):
             raise ValueError(f"invalid region: {region!r}")
         battle, seed, profile = choice.get("battle"), choice.get("seed") or None, choice.get("profile")
         if not isinstance(battle, str) or not UUID_RE.match(battle):
@@ -43,7 +43,7 @@ class SetupPage:
             raise SetupChoiceError("profile must be an object")
         profile_size(profile, "640x720")  # validate before saving the profile
         await self.ensure_region(region)
-        profiles = self.profiles_dir if region == "vn" else self.gat_profiles_dir
+        profiles = self.root / ".tmp" / "battle_sim_ygg" / "profiles" if region == "ygg" else self.profiles_dir if region == "vn" else self.gat_profiles_dir
         profiles.mkdir(parents=True, exist_ok=True)
         setup = {"region": region, "battle": battle, "seed": seed, "profile": profile}
         profile_path = profiles / "last.json"
