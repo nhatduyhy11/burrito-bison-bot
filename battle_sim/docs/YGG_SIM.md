@@ -115,3 +115,12 @@ hiệu ứng ở mọi thời điểm của mọi trận đều đã được k�
 Kết quả local: `.tmp/battle_sim_ygg/offline-check.json`.
 
 Đối chiếu sức mạnh với capture VN: [Đêm Đỏ 71](YGG_VN_BLOOD71.md).
+
+## Tướng ngoài roster
+
+Theo lựa chọn của người dùng, attribute của tướng chưa có dữ liệu (như Hậu Nghệ) lấy
+**max từng chỉ số của các tướng đã biết trong đội hình đang chọn**, sau khi trừ `selfAttr`
+của skin nguồn. Đây là cách tạo tướng mạnh để chơi thử, không phải công thức server.
+Đêm Đỏ tách riêng Master/Guest; không lấy sức mạnh của acc kia. Nếu cả đội đều là tướng
+chưa biết thì dùng đội hình capture của phía đó, rồi roster cùng acc. Level, đột phá,
+cấp skill và `fightCap` vẫn theo cách lấy mẫu cũ. Skin/trang bị được áp sau bước mượn chỉ số.

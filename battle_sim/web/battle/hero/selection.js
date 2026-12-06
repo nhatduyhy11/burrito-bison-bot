@@ -19,12 +19,12 @@ const LINEUP = 5;
 // records whether Loli's skin slots hold the Joker-summon skin.
 export function heroBuilder({ relicLines, beautyBagTypes, rb, M, step }) {
   const state = { jokerSkillSlotted: false };
-  const build = ({ option, selection }, { owned, donors }, existing) => {
+  const build = ({ option, selection }, { owned, donors, attributeDonors = donors }, existing) => {
     const { code, baseSkills, skins, avatarNodes } = option;
     const config = M("HeroLO").get(code);
     if (!config) throw new Error(`Unknown hero code: ${code}`);
     let hero = existing || owned.find((entry) => entry.code === code)
-      || buildProfileHero(code, config, baseSkills, donors, rb, M, step);
+      || buildProfileHero(code, config, baseSkills, donors, rb, M, step, attributeDonors);
     if (selection.avatar !== undefined) hero = applyAvatar(hero, avatarNodes, selection.avatar, rb, step);
     if (["skin", "star", "ownedSkins", "slots"].some((key) => selection[key] !== undefined)) {
       hero = applySkin(hero, selection, skins, rb, M, (resolved) => {
@@ -41,6 +41,14 @@ export function heroBuilder({ relicLines, beautyBagTypes, rb, M, step }) {
     return hero;
   };
   return { build, state };
+}
+
+// Unknown heroes borrow from known heroes actually picked on this side. With an
+// entirely new team, fall back to its captured lineup, then its own roster.
+export function teamAttributeDonors(owned, selected, captured = owned) {
+  const codes = new Set(selected.map(({ option }) => option.code));
+  const picked = owned.filter((hero) => codes.has(hero.code));
+  return picked.length ? picked : captured.length ? captured : owned;
 }
 
 // profile.summonedJoker (or plain Joker) as a { option, selection } pick.
@@ -64,7 +72,7 @@ export async function applyHeroSelection({ profile, player, catalog, relicLines,
   const extra = rb.listItems(roster?.heros).map((hero) => rosterHero(hero, rb))
     .filter((hero) => !captured.some((entry) => entry.code === hero.code));
   const owned = [...captured, ...extra];
-  const source = { owned, donors: owned };
+  const source = { owned, donors: owned, attributeDonors: teamAttributeDonors(owned, selected, captured) };
   if (extra.length) step("profile roster", { source: roster.source, complete: !!roster.complete, heroes: extra.length });
   const heroes = selected.map((entry) => build(entry, source));
   if (hasSummonedJoker(selected.map(({ selection }) => selection), state.jokerSkillSlotted)) {

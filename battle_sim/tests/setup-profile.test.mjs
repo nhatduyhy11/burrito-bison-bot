@@ -522,3 +522,51 @@ test('Thần Khí: roster prefill preserves clipped-entry warnings instead of ma
   const artifact = await capturedArtifact('ygg', 'artifact-clipped-regression', 50000026);
   assert.deepEqual(artifact, { quality: 7, stage: 1, slots: [null, null], incompleteSlots: [0, 1] });
 });
+
+test('unknown hero uses selected team attribute maxima, excluding unselected roster and skin selfAttr', async () => {
+  const { buildProfileHero } = await import('../web/battle/hero/build.js');
+  const { teamAttributeDonors } = await import('../web/battle/hero/selection.js');
+  const rb = { listItems: (xs) => Array.isArray(xs) ? xs : Array.from({ length: xs?._length || 0 }, (_, i) => xs[i]) };
+  const hero = (code, atk, hp, color) => ({ code, color, level: 90, breakThrough: 11, fightCap: code,
+    attr: { _keyList: [1, 2], _valueList: [atk, hp] }, skills: [{ code: 10260102000 }] });
+  const a = hero(50000001, 500, 1000, 4), b = hero(50000026, 300, 2000, 6), unused = hero(50000013, 9999, 99999, 6);
+  a.skills.push({ code: 80040101000 });
+  const owned = [a, b, unused], snapshot = JSON.stringify(owned);
+  const selected = [50000038, a.code, b.code].map((code) => ({ option: { code } }));
+  const donors = teamAttributeDonors(owned, selected, [a, b]);
+  const ranks = { 500010101: { heroCode: a.code, skill: '[80040101000]', selfAttr: '[[1,100]]' } };
+  const config = { color: 6, baseAttr: '[[1,1],[2,1]]' };
+  const M = (name) => name === 'DermaStarLO' ? { store: ranks, get: (id) => ranks[id] }
+    : { get: (code) => name === 'HeroLO' ? owned.find((h) => h.code === code) || config : {} };
+  const out = buildProfileHero(50000038, config, [10380101000], owned, rb, M, () => {}, donors);
+  assert.deepEqual(out.attr, { _keyList: [1, 2], _valueList: [400, 2000] });
+  assert.equal(out.level, 90);
+  assert.equal(out.breakThrough, 11);
+  assert.equal(out.skills[0].code, 10380102000);
+  assert.equal(out.artifact, undefined);
+  assert.equal(JSON.stringify(owned), snapshot);
+  // All-new selections fall back to the captured team, not the strongest unselected roster hero.
+  assert.deepEqual(teamAttributeDonors(owned, [{ option: { code: 50000038 } }], [a, b]), [a, b]);
+});
+
+test('Blood Night unknown hero takes maxima only from selected teammates of its owner', async () => {
+  const { applyBloodTeam } = await import('../web/battle/hero/blood-team.js');
+  const asList = (xs) => ({ ...xs, _length: xs.length });
+  const rb = { listItems: (xs) => Array.isArray(xs) ? xs : Array.from({ length: xs?._length || 0 }, (_, i) => xs[i]) };
+  const make = (code, atk) => ({ code, uuid: String(code), level: 90, breakThrough: 11,
+    attr: { _keyList: asList([1, 6]), _valueList: asList([atk, 100]) }, skills: asList([]) });
+  const master = [make(50000001, 9000), make(50000003, 100), make(50000004, 200)];
+  const guest = [make(50000013, 8000), make(50000026, 7000), make(50000030, 6000)];
+  const team = [{ playerId: 1, heros: asList(master) }, { playerId: 2, heros: asList(guest) }];
+  const snapshot = JSON.stringify(team);
+  const names = { houyi: 50000038, frosthealer: 50000003, archmage: 50000004, lu_bu: 50000013, archangel: 50000026, bride_wraith: 50000030 };
+  const catalog = { heroes: Object.fromEntries(Object.entries(names).map(([name, code]) => [name, { code, baseSkills: [10380101000] }])) };
+  const profile = { heroes: ['houyi', 'frosthealer', 'archmage'], guestHeroes: ['lu_bu', 'archangel', 'bride_wraith'] };
+  const player = { heros: asList([master[0], guest[0], master[1], guest[1], master[2], guest[2]]) };
+  const M = (name) => name === 'DermaStarLO' ? { store: {}, get: () => undefined }
+    : { get: () => name === 'HeroLO' ? { color: 6, baseAttr: '[[1,1]]' } : {} };
+  applyBloodTeam({ profile, player, catalog, asList, rb, M, step() {}, start: { leaderId: 1 }, team });
+  const houyi = rb.listItems(player.heros).find((h) => h.code === 50000038);
+  assert.equal(houyi.attr._valueList[0], 200); // neither unused master 9000 nor guest 8000
+  assert.equal(JSON.stringify(team), snapshot);
+});

@@ -4,7 +4,7 @@
 // (lobby refreshMemberInfosR, capture.team), else stats borrowed from that roster.
 // See docs/planning/blood_night_setup.md.
 import { hasSummonedJoker, JOKER_SUMMON } from "../../rules/hero-lineup.js";
-import { heroBuilder, jokerPick } from "./selection.js";
+import { heroBuilder, jokerPick, teamAttributeDonors } from "./selection.js";
 import { rosterHero } from "./roster.js";
 
 const PER_SIDE = 3;
@@ -39,12 +39,15 @@ export function applyBloodTeam({ profile, player, catalog, relicLines, beautyBag
     const inLineup = lineup.filter((h) => uuids.has(h.uuid));
     inLineup.forEach((h) => ownerOf.set(h.uuid, side));
     const fixed = roster.map((h) => rosterHero(h, rb));
-    source[side] = { owned: [...inLineup, ...fixed.filter((h) => !inLineup.some((x) => x.code === h.code))], donors: fixed };
+    source[side] = { owned: [...inLineup, ...fixed.filter((h) => !inLineup.some((x) => x.code === h.code))], donors: fixed, captured: inLineup };
   }
 
   const selected = { master: picks(profile, "heroes", catalog), guest: picks(profile, "guestHeroes", catalog) };
   const all = [...selected.master, ...selected.guest];
   if (new Set(all.map(({ option }) => option.code)).size !== all.length) throw new Error("Đêm Đỏ: the 6 heroes must differ");
+  for (const side of SIDES) {
+    source[side].attributeDonors = teamAttributeDonors(source[side].owned, selected[side], source[side].captured);
+  }
   const { build, state } = heroBuilder({ relicLines, beautyBagTypes, rb, M, step });
   const built = Object.fromEntries(SIDES.map((side) => [side, selected[side].map((pick) => build(pick, source[side]))]));
 

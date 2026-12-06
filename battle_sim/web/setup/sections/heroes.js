@@ -27,8 +27,8 @@ function HeroesBody({ ctx }) {
     ${cards}
     ${showJoker && html`<${HeroCard} ctx=${ctx} hero=${state.summonedJoker} index=${5} summoned=${true} />`}
     <div class="note">
-      Ưu tiên dữ liệu hero trong trận, rồi roster của acc nếu capture có lưu. Hero ngoài cả hai nguồn mượn chỉ số trung bình, level và level skill của các
-      hero cùng độ hiếm trong capture (gần đúng, ±10%). Tắt "Tùy chỉnh" giữ toàn bộ dữ liệu hero từ capture. Bật mới sửa skin, Dị Năng, Thánh Khí, Dị Vật và Thần Khí; Dị Năng bắt đầu từ 0. Roster lobby thường có thể thiếu trang bị; roster Đêm Đỏ đầy đủ hơn.
+      Ưu tiên dữ liệu hero trong trận, rồi roster của acc nếu capture có lưu. Hero ngoài cả hai nguồn lấy mức cao nhất của từng chỉ số trong đội hình đang chọn (Đêm Đỏ lấy riêng từng acc). Nếu toàn tướng mới thì lấy đội hình capture, rồi roster cùng acc.
+      Level/đột phá vẫn lấy tướng trung vị, cấp skill theo đa số trong nhóm cùng phẩm. Tắt "Tùy chỉnh" giữ toàn bộ dữ liệu hero từ capture. Bật mới sửa skin, Dị Năng, Thánh Khí, Dị Vật và Thần Khí; Dị Năng bắt đầu từ 0. Roster lobby thường có thể thiếu trang bị; roster Đêm Đỏ đầy đủ hơn.
     </div>
   `;
 }

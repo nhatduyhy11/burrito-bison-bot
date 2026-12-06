@@ -1,29 +1,30 @@
 // Local playtest profile, one hero (?play&profile): the hero object for a hero the capture does
 // not have, with stats borrowed from the captured heroes. Used by selection.js.
 
-export function buildProfileHero(code, config, baseSkills, captured, rb, M, step) {
-  return borrowStats(makeBaseHero(code, config, baseSkills, M), config, captured, rb, M, step);
+export function buildProfileHero(code, config, baseSkills, captured, rb, M, step, attributeDonors = captured) {
+  return borrowStats(makeBaseHero(code, config, baseSkills, M), config, captured, rb, M, step, attributeDonors);
 }
 
 // A hero outside the capture would otherwise fight at level 1 with HeroLO.baseAttr, far below the
 // account: attr is computed by the server, mostly from account-wide sources (antiques, training,
 // ...). Captured heroes at the same level end up with nearly equal attr whatever their baseAttr
 // (pmain lv 90: attack 425k-442k), so the hero's own base hardly matters.
-// Approximation from the captured heroes of the same rarity (all of them if none): attr = their
-// mean without skin selfAttr; level / breakThrough = the median hero's; own-skill slots
+// Entertainment fallback: attributes use the selected team's per-key maximum without skin selfAttr.
+// Level / breakThrough use the median same-rarity donor (all donors if none); own-skill slots
 // (10<NN>0<slot><LL>000) kept when most of them have the slot, at their most common level.
 // Relic / artifact skills are per-hero equipment and are not copied.
-function borrowStats(hero, config, captured, rb, M, step) {
+function borrowStats(hero, config, captured, rb, M, step, attributeDonors) {
   const heroes = M("HeroLO");
   const sameRarity = captured.filter((h) => heroes.get(h.code)?.color === config.color);
   const donors = sameRarity.length ? sameRarity : captured;
   if (!donors.length) return hero;
 
-  const sums = new Map();
-  for (const donor of donors) {
-    for (const [k, v] of withoutSkinAttrs(donor, rb, M)) sums.set(k, (sums.get(k) || 0) + v);
+  const attrs = new Map();
+  for (const donor of attributeDonors) {
+    for (const [key, value] of withoutSkinAttrs(donor, rb, M)) {
+      attrs.set(key, Math.max(attrs.get(key) ?? -Infinity, value));
+    }
   }
-  const attrs = new Map([...sums].map(([k, v]) => [k, Math.round(v / donors.length)]));
 
   const byLevel = donors.slice().sort((a, b) => (a.level || 0) - (b.level || 0) || (a.breakThrough || 0) - (b.breakThrough || 0));
   const median = byLevel[Math.floor((byLevel.length - 1) / 2)];
@@ -51,7 +52,8 @@ function borrowStats(hero, config, captured, rb, M, step) {
   const skills = [...slots.keys()].sort((a, b) => a - b)
     .map((slot, i) => ({ code: slots.get(slot), index: i + 1, isShow: i > 0 }));
   step("profile borrowed stats", {
-    heroCode: hero.code, from: donors.map((h) => h.code), level: median.level, breakThrough: median.breakThrough,
+    heroCode: hero.code, from: donors.map((h) => h.code), attrStrategy: "team-max",
+    attributeFrom: attributeDonors.map((h) => h.code), level: median.level, breakThrough: median.breakThrough,
     skills: skills.map((s) => s.code),
   });
   return {
