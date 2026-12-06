@@ -1,5 +1,5 @@
 {
-  "_generated": "Config weixin_150360; YGG2 mechanics/descriptions, VN sea_67321 name labels",
+  "_generated": "Config weixin_150360; YGG2 mechanics, Vietnamese display: ygg-vi.json",
   "campaign": {
     "minStage": 1,
     "maxStage": 440,

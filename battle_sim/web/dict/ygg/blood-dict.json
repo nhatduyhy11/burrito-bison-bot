@@ -1,5 +1,5 @@
 {
-  "_generated": "Config weixin_150360; YGG2 mechanics/descriptions, VN sea_67321 name labels",
+  "_generated": "Config weixin_150360; YGG2 mechanics, Vietnamese display: ygg-vi.json",
   "battleType": 47,
   "levels": {
     "1001": {
@@ -2440,8 +2440,8 @@
       "name_vn": "U Linh Nhi",
       "kind": "boss",
       "avatar": "head/head_boss_001",
-      "desc": "弱点：无 · 抗性：无 · 特点：血量低于一定值时进入狂暴状态，极大提高攻速",
-      "desc_vn": "弱点：无 · 抗性：无 · 特点：血量低于一定值时进入狂暴状态，极大提高攻速",
+      "desc": "Điểm yếu: Trống · Kháng: Trống · Đặc điểm: Khi HP dưới mức nhất định sẽ vào trạng thái Cuồng Bạo, tăng mạnh Tốc Công",
+      "desc_vn": "Điểm yếu: Trống · Kháng: Trống · Đặc điểm: Khi HP dưới mức nhất định sẽ vào trạng thái Cuồng Bạo, tăng mạnh Tốc Công",
       "levels": [
         1001,
         1051
@@ -2453,8 +2453,8 @@
       "name_vn": "Tàn Đao Giả",
       "kind": "boss",
       "avatar": "head/head_boss_011",
-      "desc": "弱点：流血 · 抗性：灼烧 击退 眩晕 · 特点：受到灼烧时每秒回复生命",
-      "desc_vn": "弱点：流血 · 抗性：灼烧 击退 眩晕 · 特点：受到灼烧时每秒回复生命",
+      "desc": "Điểm yếu: Mất HP · Kháng: Thiêu Đốt Đẩy Lùi Choáng · Đặc điểm: Khi chịu Thiêu Đốt mỗi giây hồi HP",
+      "desc_vn": "Điểm yếu: Mất HP · Kháng: Thiêu Đốt Đẩy Lùi Choáng · Đặc điểm: Khi chịu Thiêu Đốt mỗi giây hồi HP",
       "levels": [
         1002,
         1013,
@@ -2470,8 +2470,8 @@
       "name_vn": "Búp Bê Diệt Phạt",
       "kind": "boss",
       "avatar": "head/head_boss_012",
-      "desc": "弱点：麻痹 · 抗性：流血 霜寒 冰冻 牵引 击退 · 特点：受到击退时提升自身50%免伤，持续10秒",
-      "desc_vn": "弱点：麻痹 · 抗性：流血 霜寒 冰冻 牵引 击退 · 特点：受到击退时提升自身50%免伤，持续10秒",
+      "desc": "Điểm yếu: Tê Liệt · Kháng: Mất HP Băng Sương Đóng Băng Dẫn Dắt Đẩy Lùi · Đặc điểm: Khi bị Đẩy Lùi khiến bản thân tăng 50% Giảm ST, duy trì 10s",
+      "desc_vn": "Điểm yếu: Tê Liệt · Kháng: Mất HP Băng Sương Đóng Băng Dẫn Dắt Đẩy Lùi · Đặc điểm: Khi bị Đẩy Lùi khiến bản thân tăng 50% Giảm ST, duy trì 10s",
       "levels": [
         1011
       ]
@@ -2482,8 +2482,8 @@
       "name_vn": "Liên Hoa Hắc Vực",
       "kind": "boss",
       "avatar": "head/head_boss_013",
-      "desc": "弱点：灼烧 · 抗性：麻痹 击退 流血 眩晕 · 特点：大门损失生命越多，自身伤害越高",
-      "desc_vn": "弱点：灼烧 · 抗性：麻痹 击退 流血 眩晕 · 特点：大门损失生命越多，自身伤害越高",
+      "desc": "Điểm yếu: Thiêu Đốt · Kháng: Tê Liệt Đẩy Lùi Mất HP Choáng · Đặc điểm: Cửa càng mất nhiều HP, ST cá nhân càng cao",
+      "desc_vn": "Điểm yếu: Thiêu Đốt · Kháng: Tê Liệt Đẩy Lùi Mất HP Choáng · Đặc điểm: Cửa càng mất nhiều HP, ST cá nhân càng cao",
       "levels": [
         1003,
         1012,
@@ -2501,8 +2501,8 @@
       "name_vn": "Cổ Thi",
       "kind": "boss",
       "avatar": "head/head_boss_014",
-      "desc": "弱点：物理伤害 · 抗性：灼烧 牵引 霜寒 · 特点：当受到法术伤害时，自身获得6秒伤害免疫",
-      "desc_vn": "弱点：物理伤害 · 抗性：灼烧 牵引 霜寒 · 特点：当受到法术伤害时，自身获得6秒伤害免疫",
+      "desc": "Điểm yếu: ST V.Lý · Kháng: Thiêu Đốt Dẫn Dắt Băng Sương · Đặc điểm: Khi chịu ST Phép, bản thân nhận 6s Miễn ST",
+      "desc_vn": "Điểm yếu: ST V.Lý · Kháng: Thiêu Đốt Dẫn Dắt Băng Sương · Đặc điểm: Khi chịu ST Phép, bản thân nhận 6s Miễn ST",
       "levels": [
         1005,
         1037
@@ -2514,8 +2514,8 @@
       "name_vn": "U Ảnh Phu Nhân",
       "kind": "boss",
       "avatar": "head/head_boss_015",
-      "desc": "弱点：无 · 抗性：击退 牵引 霜寒 眩晕 · 特点：每间隔一段时间为自己生成一个抵挡15次伤害的护盾",
-      "desc_vn": "弱点：无 · 抗性：击退 牵引 霜寒 眩晕 · 特点：每间隔一段时间为自己生成一个抵挡15次伤害的护盾",
+      "desc": "Điểm yếu: không · Kháng: Đẩy Lùi, Hút Kéo, Băng Sương, Choáng · Đặc điểm: định kỳ tạo khiên cho bản thân, chặn 15 lần ST.",
+      "desc_vn": "Điểm yếu: không · Kháng: Đẩy Lùi, Hút Kéo, Băng Sương, Choáng · Đặc điểm: định kỳ tạo khiên cho bản thân, chặn 15 lần ST.",
       "levels": [
         1004,
         1006,
@@ -2528,8 +2528,8 @@
       "name_vn": "Nữ Hoàng Alien",
       "kind": "boss",
       "avatar": "head/head_boss_008",
-      "desc": "弱点：麻痹 · 抗性：流血 灼烧 眩晕 牵引 · 特点：阻挡弹道,每间隔一段时间在背后召唤5个小蛇",
-      "desc_vn": "弱点：麻痹 · 抗性：流血 灼烧 眩晕 牵引 · 特点：阻挡弹道,每间隔一段时间在背后召唤5个小蛇",
+      "desc": "Điểm yếu: Tê Liệt · Kháng: Mất HP Thiêu Đốt Choáng Dẫn Dắt · Đặc điểm: Chặn đường đạn bắn, cứ cách một khoảng thời gian triệu hồi 5 rắn nhỏ phía sau",
+      "desc_vn": "Điểm yếu: Tê Liệt · Kháng: Mất HP Thiêu Đốt Choáng Dẫn Dắt · Đặc điểm: Chặn đường đạn bắn, cứ cách một khoảng thời gian triệu hồi 5 rắn nhỏ phía sau",
       "levels": [
         1007,
         1018,
@@ -2546,8 +2546,8 @@
       "name_vn": "Oán Khí Chi Oa",
       "kind": "boss",
       "avatar": "head/head_boss_009",
-      "desc": "弱点：流血 · 抗性：灼烧 麻痹 击退 霜寒 · 特点：周围怪物死亡时回复自身生命",
-      "desc_vn": "弱点：流血 · 抗性：灼烧 麻痹 击退 霜寒 · 特点：周围怪物死亡时回复自身生命",
+      "desc": "Điểm yếu: Mất HP · Kháng: Thiêu Đốt Tê Liệt Đẩy Lùi Băng Sương · Đặc điểm: Dị Thú xung quanh tử trận sẽ hồi HP bản thân",
+      "desc_vn": "Điểm yếu: Mất HP · Kháng: Thiêu Đốt Tê Liệt Đẩy Lùi Băng Sương · Đặc điểm: Dị Thú xung quanh tử trận sẽ hồi HP bản thân",
       "levels": [
         1008
       ]
@@ -2558,8 +2558,8 @@
       "name_vn": "Vô Diện Giả",
       "kind": "boss",
       "avatar": "head/head_boss_010",
-      "desc": "弱点：灼烧 · 抗性：麻痹 流血 霜寒 冻结 牵引 击退 · 特点：每隔十秒进行一次蓄力攻击，眩晕全体神将",
-      "desc_vn": "弱点：灼烧 · 抗性：麻痹 流血 霜寒 冻结 牵引 击退 · 特点：每隔十秒进行一次蓄力攻击，眩晕全体神将",
+      "desc": "Điểm yếu: Thiêu Đốt · Kháng: Tê Liệt, Mất HP, Băng Sương, Đóng Băng, Hút Kéo, Đẩy Lùi · Đặc điểm: mỗi mười giây tụ lực tấn công một lần, gây Choáng toàn bộ tướng.",
+      "desc_vn": "Điểm yếu: Thiêu Đốt · Kháng: Tê Liệt, Mất HP, Băng Sương, Đóng Băng, Hút Kéo, Đẩy Lùi · Đặc điểm: mỗi mười giây tụ lực tấn công một lần, gây Choáng toàn bộ tướng.",
       "levels": [
         1009,
         1021
@@ -2571,8 +2571,8 @@
       "name_vn": "Ẩn Diện Kỵ Sĩ",
       "kind": "boss",
       "avatar": "head/head_boss_017",
-      "desc": "弱点：无 · 抗性：霜寒 冻结 牵引 · 特点：免疫法术伤害与持续伤害",
-      "desc_vn": "弱点：无 · 抗性：霜寒 冻结 牵引 · 特点：免疫法术伤害与持续伤害",
+      "desc": "Điểm yếu: Trống · Kháng: Băng Sương Đóng Băng Dẫn Dắt · Đặc điểm: Miễn ST Phép và ST Duy Trì",
+      "desc_vn": "Điểm yếu: Trống · Kháng: Băng Sương Đóng Băng Dẫn Dắt · Đặc điểm: Miễn ST Phép và ST Duy Trì",
       "levels": [
         1017,
         1056
@@ -2584,8 +2584,8 @@
       "name_vn": "Hắc Linh Cưa Giả",
       "kind": "boss",
       "avatar": "head/head_boss_019",
-      "desc": "弱点：无 · 抗性：击退 眩晕 · 特点：免疫物理伤害与持续伤害",
-      "desc_vn": "弱点：无 · 抗性：击退 眩晕 · 特点：免疫物理伤害与持续伤害",
+      "desc": "Điểm yếu: Trống · Kháng: Đẩy Lùi Choáng · Đặc điểm: Miễn ST V.Lý và ST Duy Trì",
+      "desc_vn": "Điểm yếu: Trống · Kháng: Đẩy Lùi Choáng · Đặc điểm: Miễn ST V.Lý và ST Duy Trì",
       "levels": [
         1014,
         1022,
@@ -2603,8 +2603,8 @@
       "name_vn": "Hắc Nhãn Vương",
       "kind": "boss",
       "avatar": "head/head_boss_020",
-      "desc": "弱点：无 · 抗性：击退 眩晕 霜寒 冰冻 牵引 · 特点：移动与攻速缓慢，但每次造成伤害高，同时血量提升",
-      "desc_vn": "弱点：无 · 抗性：击退 眩晕 霜寒 冰冻 牵引 · 特点：移动与攻速缓慢，但每次造成伤害高，同时血量提升",
+      "desc": "Điểm yếu: Trống · Kháng: Đẩy Lùi Choáng Băng Sương Đóng Băng Dẫn Dắt · Đặc điểm: Di chuyển và tấn công chậm hơn nhưng mỗi lần gây ST cao và tăng HP",
+      "desc_vn": "Điểm yếu: Trống · Kháng: Đẩy Lùi Choáng Băng Sương Đóng Băng Dẫn Dắt · Đặc điểm: Di chuyển và tấn công chậm hơn nhưng mỗi lần gây ST cao và tăng HP",
       "levels": [
         1036,
         1077
@@ -2616,8 +2616,8 @@
       "name_vn": "Cổ Thần",
       "kind": "boss",
       "avatar": "head/head_boss_021",
-      "desc": "弱点：持续伤害 · 抗性：直接伤害 冻结 击退 · 特点：每次攻击发射9枚子弹，但自身命中降低35%",
-      "desc_vn": "弱点：持续伤害 · 抗性：直接伤害 冻结 击退 · 特点：每次攻击发射9枚子弹，但自身命中降低35%",
+      "desc": "Điểm yếu: ST Duy Trì · Kháng: ST Trực Tiếp Đóng Băng Đẩy Lùi · Đặc điểm: Mỗi lần tấn công bắn 9 viên đạn nhưng Chính Xác bản thân giảm 35%",
+      "desc_vn": "Điểm yếu: ST Duy Trì · Kháng: ST Trực Tiếp Đóng Băng Đẩy Lùi · Đặc điểm: Mỗi lần tấn công bắn 9 viên đạn nhưng Chính Xác bản thân giảm 35%",
       "levels": [
         1030,
         1055,
@@ -2632,8 +2632,8 @@
       "name_vn": "Hắc Hạm",
       "kind": "boss",
       "avatar": "head/head_boss_023",
-      "desc": "弱点：无 · 抗性：眩晕 牵引 · 特点：自身处于持续伤害中时，每秒回复5%最大生命",
-      "desc_vn": "弱点：无 · 抗性：眩晕 牵引 · 特点：自身处于持续伤害中时，每秒回复5%最大生命",
+      "desc": "Điểm yếu: Trống · Kháng: Choáng Dẫn Dắt · Đặc điểm: Khi bản thân chịu ST Duy Trì, mỗi giây hồi 5% HP tối đa",
+      "desc_vn": "Điểm yếu: Trống · Kháng: Choáng Dẫn Dắt · Đặc điểm: Khi bản thân chịu ST Duy Trì, mỗi giây hồi 5% HP tối đa",
       "levels": [
         1015,
         1024,
@@ -2649,8 +2649,8 @@
       "name_vn": "Hắc Nữ Tăng Ca",
       "kind": "boss",
       "avatar": "head/head_boss_024",
-      "desc": "弱点：无 · 抗性：霜寒 冰冻 击退 · 特点：受到物理伤害时无敌5秒，无敌期间攻击提升70%，冷却10秒",
-      "desc_vn": "弱点：无 · 抗性：霜寒 冰冻 击退 · 特点：受到物理伤害时无敌5秒，无敌期间攻击提升70%，冷却10秒",
+      "desc": "Điểm yếu: Trống · Kháng: Băng Sương Đóng Băng Đẩy Lùi · Đặc điểm: Khi chịu ST V.Lý vô địch 5s, Công tăng 70% khi Vô Địch, CD 10s",
+      "desc_vn": "Điểm yếu: Trống · Kháng: Băng Sương Đóng Băng Đẩy Lùi · Đặc điểm: Khi chịu ST V.Lý vô địch 5s, Công tăng 70% khi Vô Địch, CD 10s",
       "levels": [
         1010,
         1019,
@@ -2663,8 +2663,8 @@
       "name_vn": "Hắc Trảo",
       "kind": "boss",
       "avatar": "head/head_boss_025",
-      "desc": "弱点：无 · 抗性：麻痹伤害 灼烧伤害 眩晕 牵引 · 特点：每10秒吞噬召唤物或小怪,回复生命,受麻痹或灼烧伤害时召唤怪物",
-      "desc_vn": "弱点：无 · 抗性：麻痹伤害 灼烧伤害 眩晕 牵引 · 特点：每10秒吞噬召唤物或小怪,回复生命,受麻痹或灼烧伤害时召唤怪物",
+      "desc": "Điểm yếu: Trống · Kháng: ST Tê Liệt ST Thiêu Đốt Choáng Dẫn Dắt · Đặc điểm: Mỗi 10s nuốt chửng Vật Triệu Hồi hoặc Quái Nhỏ, hồi HP, khi chịu ST Tê Liệt hoặc Thiêu Đốt sẽ triệu hồi Dị Thú",
+      "desc_vn": "Điểm yếu: Trống · Kháng: ST Tê Liệt ST Thiêu Đốt Choáng Dẫn Dắt · Đặc điểm: Mỗi 10s nuốt chửng Vật Triệu Hồi hoặc Quái Nhỏ, hồi HP, khi chịu ST Tê Liệt hoặc Thiêu Đốt sẽ triệu hồi Dị Thú",
       "levels": [
         1023,
         1028,
@@ -2679,8 +2679,8 @@
       "name_vn": "Khỉ Điên Đánh Trống",
       "kind": "boss",
       "avatar": "head/head_boss_029",
-      "desc": "弱点：无 · 抗性：近战伤害 牵引 击退 · 特点：腐败全场的大门，对大门每8秒造成一次伤害",
-      "desc_vn": "弱点：无 · 抗性：近战伤害 牵引 击退 · 特点：腐败全场的大门，对大门每8秒造成一次伤害",
+      "desc": "Điểm yếu: không · Kháng: ST Cận Chiến, Hút Kéo, Đẩy Lùi · Đặc điểm: ăn mòn mọi cửa trên sân, mỗi 8s gây ST lên cửa một lần.",
+      "desc_vn": "Điểm yếu: không · Kháng: ST Cận Chiến, Hút Kéo, Đẩy Lùi · Đặc điểm: ăn mòn mọi cửa trên sân, mỗi 8s gây ST lên cửa một lần.",
       "levels": [
         1020,
         1031,
@@ -2697,8 +2697,8 @@
       "name_vn": "Bạch Y Nữ",
       "kind": "boss",
       "avatar": "head/head_boss_016",
-      "desc": "弱点：无 · 抗性：所有控制特点：BOSS来袭后，封印场上所有的大门，被封印的大门无法升级",
-      "desc_vn": "弱点：无 · 抗性：所有控制特点：BOSS来袭后，封印场上所有的大门，被封印的大门无法升级",
+      "desc": "Điểm yếu: Trống · Kháng: Tất cả Khống ChếĐặc điểm: Khi BOSS tập kích sẽ phong ấn tất cả Cửa trong trận, không thể tăng cấp Cửa bị phong ấn",
+      "desc_vn": "Điểm yếu: Trống · Kháng: Tất cả Khống ChếĐặc điểm: Khi BOSS tập kích sẽ phong ấn tất cả Cửa trong trận, không thể tăng cấp Cửa bị phong ấn",
       "levels": [
         1025,
         1033,
@@ -2714,8 +2714,8 @@
       "name_vn": "Vô Diện Tử Thần",
       "kind": "boss",
       "avatar": "head/head_boss_026",
-      "desc": "弱点：无 · 抗性：灼烧 · 特点：攻击距离极长，每5秒会召唤1只三更锣鬼",
-      "desc_vn": "弱点：无 · 抗性：灼烧 · 特点：攻击距离极长，每5秒会召唤1只三更锣鬼",
+      "desc": "Điểm yếu: không · Kháng: Thiêu Đốt · Đặc điểm: tầm đánh rất xa, mỗi 5s triệu hồi 1 Quỷ Chiêng Canh Ba.",
+      "desc_vn": "Điểm yếu: không · Kháng: Thiêu Đốt · Đặc điểm: tầm đánh rất xa, mỗi 5s triệu hồi 1 Quỷ Chiêng Canh Ba.",
       "levels": [
         1040,
         1071
@@ -2727,8 +2727,8 @@
       "name_vn": "Bọ Cạp Hoàng Tuyền",
       "kind": "boss",
       "avatar": "head/head_boss_034",
-      "desc": "弱点：召唤物伤害 · 抗性：非召唤物伤害 霜寒 冰冻 牵引 击退 · 特点：血量低于80%和40%时，将召唤5只小蝎子并钻入地底，小蝎子全部死亡后重新出现",
-      "desc_vn": "弱点：召唤物伤害 · 抗性：非召唤物伤害 霜寒 冰冻 牵引 击退 · 特点：血量低于80%和40%时，将召唤5只小蝎子并钻入地底，小蝎子全部死亡后重新出现",
+      "desc": "Điểm yếu: ST Vật Triệu Hồi · Kháng: ST ngoài Vật Triệu Hồi Băng Sương Đóng Băng Dẫn Dắt Đẩy Lùi · Đặc điểm: Khi HP dưới 80% và 40%, sẽ triệu hồi 5 con bọ cạp nhỏ và chui xuống lòng đất, tất cả bọ cạp nhỏ sẽ xuất hiện lại sau khi tử trận",
+      "desc_vn": "Điểm yếu: ST Vật Triệu Hồi · Kháng: ST ngoài Vật Triệu Hồi Băng Sương Đóng Băng Dẫn Dắt Đẩy Lùi · Đặc điểm: Khi HP dưới 80% và 40%, sẽ triệu hồi 5 con bọ cạp nhỏ và chui xuống lòng đất, tất cả bọ cạp nhỏ sẽ xuất hiện lại sau khi tử trận",
       "levels": [
         1050,
         1072,
@@ -2741,8 +2741,8 @@
       "name_vn": "Khế Ước Quỷ Vương",
       "kind": "boss",
       "avatar": "head/head_boss_031",
-      "desc": "弱点：流血伤害 麻痹伤害 · 抗性：暴击 击退 冰冻 · 特点：受到暴击时伤害变为0,玩家对大门回复血量时,鬼王自身回复血量",
-      "desc_vn": "弱点：流血伤害 麻痹伤害 · 抗性：暴击 击退 冰冻 · 特点：受到暴击时伤害变为0,玩家对大门回复血量时,鬼王自身回复血量",
+      "desc": "Điểm yếu: ST Mất HP ST Tê Liệt · Kháng: Bạo Đẩy Lùi Đóng Băng · Đặc điểm: Khi chịu Bạo, ST trở thành 0. Khi người hồi HP cho cửa, Yêu Vương tự hồi HP",
+      "desc_vn": "Điểm yếu: ST Mất HP ST Tê Liệt · Kháng: Bạo Đẩy Lùi Đóng Băng · Đặc điểm: Khi chịu Bạo, ST trở thành 0. Khi người hồi HP cho cửa, Yêu Vương tự hồi HP",
       "levels": [
         1060,
         1080,
@@ -2755,8 +2755,8 @@
       "name_vn": "Song Sinh",
       "kind": "boss",
       "avatar": "head/head_boss_018",
-      "desc": "弱点：无 · 抗性：近战伤害 法术伤害 控制效果 · 特点：每隔一段时间召唤剥皮鬼童",
-      "desc_vn": "弱点：无 · 抗性：近战伤害 法术伤害 控制效果 · 特点：每隔一段时间召唤剥皮鬼童",
+      "desc": "Điểm yếu: không · Kháng: ST Cận Chiến, ST Pháp Thuật, hiệu ứng khống chế · Đặc điểm: định kỳ triệu hồi Quỷ Đồng Lột Da.",
+      "desc_vn": "Điểm yếu: không · Kháng: ST Cận Chiến, ST Pháp Thuật, hiệu ứng khống chế · Đặc điểm: định kỳ triệu hồi Quỷ Đồng Lột Da.",
       "levels": [
         1075,
         1088
@@ -2764,48 +2764,48 @@
     },
     "id_61073101": {
       "code": 61073101,
-      "name": "斩魂阎将",
-      "name_vn": "斩魂阎将",
+      "name": "Tướng Quân Phần Cốt",
+      "name_vn": "Tướng Quân Phần Cốt",
       "kind": "boss",
       "avatar": "head/head_boss_033",
-      "desc": "弱点：灼烧伤害 麻痹伤害 · 抗性：物理 击退 霜寒 眩晕 · 特点：攻击时将无视并破坏大门免疫效果，每对大门造成30次伤害，将立即斩杀一名输出最低的武将，并提高20%伤害",
-      "desc_vn": "弱点：灼烧伤害 麻痹伤害 · 抗性：物理 击退 霜寒 眩晕 · 特点：攻击时将无视并破坏大门免疫效果，每对大门造成30次伤害，将立即斩杀一名输出最低的武将，并提高20%伤害",
+      "desc": "Điểm yếu: ST Thiêu Đốt, ST Tê Liệt · Kháng: Vật Lý, Đẩy Lùi, Băng Sương, Choáng · Đặc điểm: tấn công bỏ qua và phá hiệu ứng miễn ST của cửa. Cứ gây ST lên cửa 30 lần, lập tức xử trảm tướng gây ST thấp nhất và tăng 20% ST.",
+      "desc_vn": "Điểm yếu: ST Thiêu Đốt, ST Tê Liệt · Kháng: Vật Lý, Đẩy Lùi, Băng Sương, Choáng · Đặc điểm: tấn công bỏ qua và phá hiệu ứng miễn ST của cửa. Cứ gây ST lên cửa 30 lần, lập tức xử trảm tướng gây ST thấp nhất và tăng 20% ST.",
       "levels": [
         1089
       ]
     },
     "id_61073201": {
       "code": 61073201,
-      "name": "千手诡佛",
-      "name_vn": "千手诡佛",
+      "name": "Thiên Thủ Quỷ Phật",
+      "name_vn": "Thiên Thủ Quỷ Phật",
       "kind": "boss",
       "avatar": "head/head_boss_022",
-      "desc": "弱点：近战伤害 直接伤害 · 抗性：持续伤害 击退 打断 传送 · 特点：每秒持续回复自身生命，场上召唤物大于10个时立即暴怒，并使生命回复翻倍,攻速攻击大幅度提高",
-      "desc_vn": "弱点：近战伤害 直接伤害 · 抗性：持续伤害 击退 打断 传送 · 特点：每秒持续回复自身生命，场上召唤物大于10个时立即暴怒，并使生命回复翻倍,攻速攻击大幅度提高",
+      "desc": "Điểm yếu: ST Cận Chiến ST Trực Tiếp · Kháng: ST Duy Trì Đẩy Lùi Ngăn Chặn Dịch Chuyển · Đặc điểm: Mỗi giây tự hồi phục HP, khi số lượng vật triệu hồi trên sân lớn hơn 10 sẽ lập tức nổi giận, gấp đôi lượng HP hồi phục, Công và Tốc Công tăng mạnh",
+      "desc_vn": "Điểm yếu: ST Cận Chiến ST Trực Tiếp · Kháng: ST Duy Trì Đẩy Lùi Ngăn Chặn Dịch Chuyển · Đặc điểm: Mỗi giây tự hồi phục HP, khi số lượng vật triệu hồi trên sân lớn hơn 10 sẽ lập tức nổi giận, gấp đôi lượng HP hồi phục, Công và Tốc Công tăng mạnh",
       "levels": [
         1081
       ]
     },
     "id_61073301": {
       "code": 61073301,
-      "name": "四鬼抬轿",
-      "name_vn": "四鬼抬轿",
+      "name": "Tứ Quỷ Khiêng Kiệu",
+      "name_vn": "Tứ Quỷ Khiêng Kiệu",
       "kind": "boss",
       "avatar": "head/head_boss_036",
-      "desc": "弱点：灼烧伤害 · 抗性：近战伤害 冰冻 传送 · 特点：每20秒，将蓄力8秒并获得15秒流血伤害,麻痹伤害伤害免疫，若期间受5次眩晕或牵引，则进入8秒无首状态",
-      "desc_vn": "弱点：灼烧伤害 · 抗性：近战伤害 冰冻 传送 · 特点：每20秒，将蓄力8秒并获得15秒流血伤害,麻痹伤害伤害免疫，若期间受5次眩晕或牵引，则进入8秒无首状态",
+      "desc": "Điểm yếu: ST Thiêu Đốt · Kháng: ST Cận Chiến, Đóng Băng, Dịch Chuyển · Đặc điểm: mỗi 20s tụ lực 8s và nhận miễn ST Mất HP, ST Tê Liệt trong 15s; nếu trong thời gian đó trúng Choáng hoặc Hút Kéo 5 lần, sẽ vào trạng thái Không Đầu 8s.",
+      "desc_vn": "Điểm yếu: ST Thiêu Đốt · Kháng: ST Cận Chiến, Đóng Băng, Dịch Chuyển · Đặc điểm: mỗi 20s tụ lực 8s và nhận miễn ST Mất HP, ST Tê Liệt trong 15s; nếu trong thời gian đó trúng Choáng hoặc Hút Kéo 5 lần, sẽ vào trạng thái Không Đầu 8s.",
       "levels": [
         1082
       ]
     },
     "id_61073401": {
       "code": 61073401,
-      "name": "诡道十三幺",
-      "name_vn": "诡道十三幺",
+      "name": "Quỷ Đạo Thập Tam Yêu",
+      "name_vn": "Quỷ Đạo Thập Tam Yêu",
       "kind": "boss",
       "avatar": "head/head_boss_037",
-      "desc": "弱点：流血伤害 · 抗性：直接伤害 法术伤害 眩晕 击退 · 特点：在场时全场受到的法术伤害降低70%",
-      "desc_vn": "弱点：流血伤害 · 抗性：直接伤害 法术伤害 眩晕 击退 · 特点：在场时全场受到的法术伤害降低70%",
+      "desc": "Điểm yếu: ST Mất HP · Kháng: ST Trực Tiếp, ST Pháp Thuật, Choáng, Đẩy Lùi · Đặc điểm: khi có mặt, giảm 70% ST Pháp Thuật nhận vào trên toàn sân.",
+      "desc_vn": "Điểm yếu: ST Mất HP · Kháng: ST Trực Tiếp, ST Pháp Thuật, Choáng, Đẩy Lùi · Đặc điểm: khi có mặt, giảm 70% ST Pháp Thuật nhận vào trên toàn sân.",
       "levels": [
         1085
       ]
@@ -2816,8 +2816,8 @@
       "name_vn": "Chim Mặt Quỷ",
       "kind": "creep",
       "avatar": "head/touxiang_img_206",
-      "desc": "弱点：法术伤害 · 抗性：物理伤害 · 特点：远程 飞行单位",
-      "desc_vn": "弱点：法术伤害 · 抗性：物理伤害 · 特点：远程 飞行单位",
+      "desc": "Điểm yếu: ST Phép · Kháng: ST V.Lý · Đặc điểm: Tầm Xa Đơn vị Bay",
+      "desc_vn": "Điểm yếu: ST Phép · Kháng: ST V.Lý · Đặc điểm: Tầm Xa Đơn vị Bay",
       "levels": [
         1006,
         1009,
@@ -2834,8 +2834,8 @@
       "name_vn": "Chim Mặt Quỷ",
       "kind": "mini_boss",
       "avatar": "head/touxiang_img_206",
-      "desc": "弱点：法术伤害 · 抗性：物理伤害 · 特点：远程 飞行单位",
-      "desc_vn": "弱点：法术伤害 · 抗性：物理伤害 · 特点：远程 飞行单位",
+      "desc": "Điểm yếu: ST Phép · Kháng: ST V.Lý · Đặc điểm: Tầm Xa Đơn vị Bay",
+      "desc_vn": "Điểm yếu: ST Phép · Kháng: ST V.Lý · Đặc điểm: Tầm Xa Đơn vị Bay",
       "levels": [
         1006,
         1009,
@@ -2852,8 +2852,8 @@
       "name_vn": "Zombie Trộm",
       "kind": "creep",
       "avatar": "head/touxiang_img_207",
-      "desc": "弱点：物理伤害 · 抗性：无 · 特点：攻击时会偷取金钱",
-      "desc_vn": "弱点：物理伤害 · 抗性：无 · 特点：攻击时会偷取金钱",
+      "desc": "Điểm yếu: ST V.Lý · Kháng: Trống · Đặc điểm: Khi tấn công sẽ hút tiền",
+      "desc_vn": "Điểm yếu: ST V.Lý · Kháng: Trống · Đặc điểm: Khi tấn công sẽ hút tiền",
       "levels": [
         1002
       ]
@@ -2864,8 +2864,8 @@
       "name_vn": "Zombie Trộm",
       "kind": "mini_boss",
       "avatar": "head/touxiang_img_207",
-      "desc": "弱点：物理伤害 · 抗性：无 · 特点：攻击时会偷取金钱",
-      "desc_vn": "弱点：物理伤害 · 抗性：无 · 特点：攻击时会偷取金钱",
+      "desc": "Điểm yếu: ST V.Lý · Kháng: Trống · Đặc điểm: Khi tấn công sẽ hút tiền",
+      "desc_vn": "Điểm yếu: ST V.Lý · Kháng: Trống · Đặc điểm: Khi tấn công sẽ hút tiền",
       "levels": [
         1002
       ]
@@ -2876,8 +2876,8 @@
       "name_vn": "Zombie Lửa",
       "kind": "creep",
       "avatar": "head/touxiang_img_206",
-      "desc": "弱点：麻痹 寒霜 · 抗性：灼烧 眩晕 牵引 · 特点：无",
-      "desc_vn": "弱点：麻痹 寒霜 · 抗性：灼烧 眩晕 牵引 · 特点：无",
+      "desc": "Điểm yếu: Tê Liệt Sương Giá · Kháng: Thiêu Đốt Choáng Dẫn Dắt · Đặc điểm: Trống",
+      "desc_vn": "Điểm yếu: Tê Liệt Sương Giá · Kháng: Thiêu Đốt Choáng Dẫn Dắt · Đặc điểm: Trống",
       "levels": [
         1007,
         1026,
@@ -2891,8 +2891,8 @@
       "name_vn": "Zombie Lửa",
       "kind": "mini_boss",
       "avatar": "head/touxiang_img_206",
-      "desc": "弱点：麻痹 寒霜 · 抗性：灼烧 眩晕 牵引 · 特点：无",
-      "desc_vn": "弱点：麻痹 寒霜 · 抗性：灼烧 眩晕 牵引 · 特点：无",
+      "desc": "Điểm yếu: Tê Liệt Sương Giá · Kháng: Thiêu Đốt Choáng Dẫn Dắt · Đặc điểm: Trống",
+      "desc_vn": "Điểm yếu: Tê Liệt Sương Giá · Kháng: Thiêu Đốt Choáng Dẫn Dắt · Đặc điểm: Trống",
       "levels": [
         1007,
         1026,
@@ -2906,8 +2906,8 @@
       "name_vn": "Zombie Khỉ Đột",
       "kind": "creep",
       "avatar": "head/touxiang_img_207",
-      "desc": "弱点：麻痹 · 抗性：物理伤害 击退 眩晕 · 特点：无",
-      "desc_vn": "弱点：麻痹 · 抗性：物理伤害 击退 眩晕 · 特点：无",
+      "desc": "Điểm yếu: Tê Liệt · Kháng: ST V.Lý Đẩy Lùi Choáng · Đặc điểm: Trống",
+      "desc_vn": "Điểm yếu: Tê Liệt · Kháng: ST V.Lý Đẩy Lùi Choáng · Đặc điểm: Trống",
       "levels": [
         1002,
         1009,
@@ -2920,8 +2920,8 @@
       "name_vn": "Zombie Khỉ Đột",
       "kind": "mini_boss",
       "avatar": "head/touxiang_img_207",
-      "desc": "弱点：麻痹 · 抗性：物理伤害 击退 眩晕 · 特点：无",
-      "desc_vn": "弱点：麻痹 · 抗性：物理伤害 击退 眩晕 · 特点：无",
+      "desc": "Điểm yếu: Tê Liệt · Kháng: ST V.Lý Đẩy Lùi Choáng · Đặc điểm: Trống",
+      "desc_vn": "Điểm yếu: Tê Liệt · Kháng: ST V.Lý Đẩy Lùi Choáng · Đặc điểm: Trống",
       "levels": [
         1002,
         1009,
@@ -2934,8 +2934,8 @@
       "name_vn": "Zombie Biến Dị",
       "kind": "creep",
       "avatar": "head/touxiang_img_205",
-      "desc": "弱点：流血 · 抗性：法术伤害 麻痹 牵引 · 特点：远程",
-      "desc_vn": "弱点：流血 · 抗性：法术伤害 麻痹 牵引 · 特点：远程",
+      "desc": "Điểm yếu: Mất HP · Kháng: ST Phép Tê Liệt Dẫn Dắt · Đặc điểm: Tầm Xa",
+      "desc_vn": "Điểm yếu: Mất HP · Kháng: ST Phép Tê Liệt Dẫn Dắt · Đặc điểm: Tầm Xa",
       "levels": [
         1007,
         1027,
@@ -2951,8 +2951,8 @@
       "name_vn": "Zombie Biến Dị",
       "kind": "mini_boss",
       "avatar": "head/touxiang_img_205",
-      "desc": "弱点：流血 · 抗性：法术伤害 麻痹 牵引 · 特点：远程",
-      "desc_vn": "弱点：流血 · 抗性：法术伤害 麻痹 牵引 · 特点：远程",
+      "desc": "Điểm yếu: Mất HP · Kháng: ST Phép Tê Liệt Dẫn Dắt · Đặc điểm: Tầm Xa",
+      "desc_vn": "Điểm yếu: Mất HP · Kháng: ST Phép Tê Liệt Dẫn Dắt · Đặc điểm: Tầm Xa",
       "levels": [
         1007,
         1027,
@@ -2968,8 +2968,8 @@
       "name_vn": "Zombie Người Tuyết",
       "kind": "creep",
       "avatar": "head/touxiang_img_206",
-      "desc": "弱点：灼烧 · 抗性：霜寒 流血 麻痹 · 特点：无",
-      "desc_vn": "弱点：灼烧 · 抗性：霜寒 流血 麻痹 · 特点：无",
+      "desc": "Điểm yếu: Thiêu Đốt · Kháng: Băng Sương Mất HP Tê Liệt · Đặc điểm: Trống",
+      "desc_vn": "Điểm yếu: Thiêu Đốt · Kháng: Băng Sương Mất HP Tê Liệt · Đặc điểm: Trống",
       "levels": [
         1014,
         1019,
@@ -2985,8 +2985,8 @@
       "name_vn": "Zombie Người Tuyết",
       "kind": "mini_boss",
       "avatar": "head/touxiang_img_206",
-      "desc": "弱点：灼烧 · 抗性：霜寒 流血 麻痹 · 特点：无",
-      "desc_vn": "弱点：灼烧 · 抗性：霜寒 流血 麻痹 · 特点：无",
+      "desc": "Điểm yếu: Thiêu Đốt · Kháng: Băng Sương Mất HP Tê Liệt · Đặc điểm: Trống",
+      "desc_vn": "Điểm yếu: Thiêu Đốt · Kháng: Băng Sương Mất HP Tê Liệt · Đặc điểm: Trống",
       "levels": [
         1014,
         1019,
@@ -3002,8 +3002,8 @@
       "name_vn": "Zombie Ăng-ten",
       "kind": "creep",
       "avatar": "head/touxiang_img_207",
-      "desc": "弱点：灼烧 · 抗性：麻痹 打断 眩晕 · 特点：远程 攻击时会偷取电力",
-      "desc_vn": "弱点：灼烧 · 抗性：麻痹 打断 眩晕 · 特点：远程 攻击时会偷取电力",
+      "desc": "Điểm yếu: Thiêu Đốt · Kháng: Tê Liệt · Đặc điểm: Tầm Xa Khi tấn công sẽ hút điện",
+      "desc_vn": "Điểm yếu: Thiêu Đốt · Kháng: Tê Liệt · Đặc điểm: Tầm Xa Khi tấn công sẽ hút điện",
       "levels": [
         1001,
         1008,
@@ -3019,8 +3019,8 @@
       "name_vn": "Zombie Ăng-ten",
       "kind": "mini_boss",
       "avatar": "head/touxiang_img_207",
-      "desc": "弱点：灼烧 · 抗性：麻痹 打断 眩晕 · 特点：远程 攻击时会偷取电力",
-      "desc_vn": "弱点：灼烧 · 抗性：麻痹 打断 眩晕 · 特点：远程 攻击时会偷取电力",
+      "desc": "Điểm yếu: Thiêu Đốt · Kháng: Tê Liệt · Đặc điểm: Tầm Xa Khi tấn công sẽ hút điện",
+      "desc_vn": "Điểm yếu: Thiêu Đốt · Kháng: Tê Liệt · Đặc điểm: Tầm Xa Khi tấn công sẽ hút điện",
       "levels": [
         1001,
         1008,
@@ -3036,8 +3036,8 @@
       "name_vn": "Nhện Nổ",
       "kind": "creep",
       "avatar": "head/touxiang_img_207",
-      "desc": "弱点：物理 · 抗性：灼烧 流血 · 特点：残血将提高移动速度会自爆",
-      "desc_vn": "弱点：物理 · 抗性：灼烧 流血 · 特点：残血将提高移动速度会自爆",
+      "desc": "Điểm yếu: V.Lý · Kháng: Thiêu Đốt Mất HP · Đặc điểm: Khi HP thấp sẽ tăng Vận Tốc và tự phát nổ",
+      "desc_vn": "Điểm yếu: V.Lý · Kháng: Thiêu Đốt Mất HP · Đặc điểm: Khi HP thấp sẽ tăng Vận Tốc và tự phát nổ",
       "levels": [
         1010,
         1018,
@@ -3057,8 +3057,8 @@
       "name_vn": "Nhện Nổ",
       "kind": "mini_boss",
       "avatar": "head/touxiang_img_207",
-      "desc": "弱点：物理 · 抗性：灼烧 流血 · 特点：残血将提高移动速度会自爆",
-      "desc_vn": "弱点：物理 · 抗性：灼烧 流血 · 特点：残血将提高移动速度会自爆",
+      "desc": "Điểm yếu: V.Lý · Kháng: Thiêu Đốt Mất HP · Đặc điểm: Khi HP thấp sẽ tăng Vận Tốc và tự phát nổ",
+      "desc_vn": "Điểm yếu: V.Lý · Kháng: Thiêu Đốt Mất HP · Đặc điểm: Khi HP thấp sẽ tăng Vận Tốc và tự phát nổ",
       "levels": [
         1010,
         1018,
@@ -3078,8 +3078,8 @@
       "name_vn": "Zombie Nặng Nề",
       "kind": "creep",
       "avatar": "head/touxiang_img_205",
-      "desc": "弱点：无 · 抗性：流血 击退 霜寒 · 特点：远程",
-      "desc_vn": "弱点：无 · 抗性：流血 击退 霜寒 · 特点：远程",
+      "desc": "Điểm yếu: Mất HP · Kháng: Đẩy Lùi Băng Sương · Đặc điểm: Tầm Xa",
+      "desc_vn": "Điểm yếu: Mất HP · Kháng: Đẩy Lùi Băng Sương · Đặc điểm: Tầm Xa",
       "levels": [
         1003,
         1008,
@@ -3092,8 +3092,8 @@
       "name_vn": "Zombie Nặng Nề",
       "kind": "mini_boss",
       "avatar": "head/touxiang_img_205",
-      "desc": "弱点：无 · 抗性：流血 击退 霜寒 · 特点：远程",
-      "desc_vn": "弱点：无 · 抗性：流血 击退 霜寒 · 特点：远程",
+      "desc": "Điểm yếu: Mất HP · Kháng: Đẩy Lùi Băng Sương · Đặc điểm: Tầm Xa",
+      "desc_vn": "Điểm yếu: Mất HP · Kháng: Đẩy Lùi Băng Sương · Đặc điểm: Tầm Xa",
       "levels": [
         1003,
         1008,
@@ -3106,8 +3106,8 @@
       "name_vn": "Minh Hoa Hoán Thi",
       "kind": "creep",
       "avatar": "head/touxiang_img_206",
-      "desc": "弱点：法术伤害 · 抗性：流血 麻痹 眩晕 · 特点：远程 每隔一段时间会孵化小僵尸",
-      "desc_vn": "弱点：法术伤害 · 抗性：流血 麻痹 眩晕 · 特点：远程 每隔一段时间会孵化小僵尸",
+      "desc": "Điểm yếu: ST Phép · Kháng: Mất HP Tê Liệt Choáng · Đặc điểm: Tầm Xa Cứ cách một khoảng thời gian sẽ ấp nở Zombie nhỏ",
+      "desc_vn": "Điểm yếu: ST Phép · Kháng: Mất HP Tê Liệt Choáng · Đặc điểm: Tầm Xa Cứ cách một khoảng thời gian sẽ ấp nở Zombie nhỏ",
       "levels": [
         1001,
         1002,
@@ -3120,8 +3120,8 @@
       "name_vn": "Minh Hoa Hoán Thi",
       "kind": "mini_boss",
       "avatar": "head/touxiang_img_206",
-      "desc": "弱点：法术伤害 · 抗性：流血 麻痹 眩晕 · 特点：远程 每隔一段时间会孵化小僵尸",
-      "desc_vn": "弱点：法术伤害 · 抗性：流血 麻痹 眩晕 · 特点：远程 每隔一段时间会孵化小僵尸",
+      "desc": "Điểm yếu: ST Phép · Kháng: Mất HP Tê Liệt Choáng · Đặc điểm: Tầm Xa Cứ cách một khoảng thời gian sẽ ấp nở Zombie nhỏ",
+      "desc_vn": "Điểm yếu: ST Phép · Kháng: Mất HP Tê Liệt Choáng · Đặc điểm: Tầm Xa Cứ cách một khoảng thời gian sẽ ấp nở Zombie nhỏ",
       "levels": [
         1001,
         1002,
@@ -3134,8 +3134,8 @@
       "name_vn": "Zombie Khiên",
       "kind": "creep",
       "avatar": "head/touxiang_img_207",
-      "desc": "弱点：灼烧 · 抗性：打断 击退 · 特点：会用盾牌阻挡弹道",
-      "desc_vn": "弱点：灼烧 · 抗性：打断 击退 · 特点：会用盾牌阻挡弹道",
+      "desc": "Điểm yếu: Thiêu Đốt · Kháng: Ngăn Chặn Đẩy Lùi · Đặc điểm: Sẽ dùng Khiên chặn đường đạn bắn",
+      "desc_vn": "Điểm yếu: Thiêu Đốt · Kháng: Ngăn Chặn Đẩy Lùi · Đặc điểm: Sẽ dùng Khiên chặn đường đạn bắn",
       "levels": [
         1022,
         1046,
@@ -3150,8 +3150,8 @@
       "name_vn": "Zombie Khiên",
       "kind": "mini_boss",
       "avatar": "head/touxiang_img_207",
-      "desc": "弱点：灼烧 · 抗性：打断 击退 · 特点：会用盾牌阻挡弹道",
-      "desc_vn": "弱点：灼烧 · 抗性：打断 击退 · 特点：会用盾牌阻挡弹道",
+      "desc": "Điểm yếu: Thiêu Đốt · Kháng: Ngăn Chặn Đẩy Lùi · Đặc điểm: Sẽ dùng Khiên chặn đường đạn bắn",
+      "desc_vn": "Điểm yếu: Thiêu Đốt · Kháng: Ngăn Chặn Đẩy Lùi · Đặc điểm: Sẽ dùng Khiên chặn đường đạn bắn",
       "levels": [
         1022,
         1046,
@@ -3166,8 +3166,8 @@
       "name_vn": "Zombie Quan Tài",
       "kind": "creep",
       "avatar": "head/touxiang_img_205",
-      "desc": "弱点：法术伤害 · 抗性：物理伤害 · 特点：会免疫10次伤害以及负面效果",
-      "desc_vn": "弱点：法术伤害 · 抗性：物理伤害 · 特点：会免疫10次伤害以及负面效果",
+      "desc": "Điểm yếu: ST Phép · Kháng: ST V.Lý · Đặc điểm: Sẽ miễn 10 lần ST và hiệu quả DEBUFF",
+      "desc_vn": "Điểm yếu: ST Phép · Kháng: ST V.Lý · Đặc điểm: Sẽ miễn 10 lần ST và hiệu quả DEBUFF",
       "levels": [
         1004,
         1005,
@@ -3187,8 +3187,8 @@
       "name_vn": "Zombie Quan Tài",
       "kind": "mini_boss",
       "avatar": "head/touxiang_img_205",
-      "desc": "弱点：法术伤害 · 抗性：物理伤害 · 特点：会免疫10次伤害以及负面效果",
-      "desc_vn": "弱点：法术伤害 · 抗性：物理伤害 · 特点：会免疫10次伤害以及负面效果",
+      "desc": "Điểm yếu: ST Phép · Kháng: ST V.Lý · Đặc điểm: Sẽ miễn 10 lần ST và hiệu quả DEBUFF",
+      "desc_vn": "Điểm yếu: ST Phép · Kháng: ST V.Lý · Đặc điểm: Sẽ miễn 10 lần ST và hiệu quả DEBUFF",
       "levels": [
         1004,
         1005,
@@ -3208,8 +3208,8 @@
       "name_vn": "Zombie Chuông Lớn",
       "kind": "creep",
       "avatar": "head/touxiang_img_206",
-      "desc": "弱点：麻痹 · 抗性：流血 击退 霜寒 · 特点：会阻挡穿透子弹",
-      "desc_vn": "弱点：麻痹 · 抗性：流血 击退 霜寒 · 特点：会阻挡穿透子弹",
+      "desc": "Điểm yếu: Tê Liệt · Kháng: Mất HP Đẩy Lùi Băng Sương · Đặc điểm: Sẽ chặn đạn xuyên thấu",
+      "desc_vn": "Điểm yếu: Tê Liệt · Kháng: Mất HP Đẩy Lùi Băng Sương · Đặc điểm: Sẽ chặn đạn xuyên thấu",
       "levels": [
         1045,
         1051,
@@ -3222,8 +3222,8 @@
       "name_vn": "Zombie Chuông Lớn",
       "kind": "mini_boss",
       "avatar": "head/touxiang_img_206",
-      "desc": "弱点：麻痹 · 抗性：流血 击退 霜寒 · 特点：会阻挡穿透子弹,受到穿透伤害会提高自身70%免伤",
-      "desc_vn": "弱点：麻痹 · 抗性：流血 击退 霜寒 · 特点：会阻挡穿透子弹,受到穿透伤害会提高自身70%免伤",
+      "desc": "Điểm yếu: Tê Liệt · Kháng: Mất HP Đẩy Lùi Băng Sương · Đặc điểm: Sẽ chặn đạn xuyên thấu, khi chịu ST Xuyên sẽ tăng 70% Giảm ST bản thân",
+      "desc_vn": "Điểm yếu: Tê Liệt · Kháng: Mất HP Đẩy Lùi Băng Sương · Đặc điểm: Sẽ chặn đạn xuyên thấu, khi chịu ST Xuyên sẽ tăng 70% Giảm ST bản thân",
       "levels": [
         1045,
         1051,
@@ -3236,8 +3236,8 @@
       "name_vn": "Quỷ Sai",
       "kind": "creep",
       "avatar": "head/touxiang_img_207",
-      "desc": "弱点：流血 物理 · 抗性：牵引 · 特点：在场数量超过8个时会降低生产效率",
-      "desc_vn": "弱点：流血 物理 · 抗性：牵引 · 特点：在场数量超过8个时会降低生产效率",
+      "desc": "Điểm yếu: Mất HP V.Lý · Kháng: Dẫn Dắt · Đặc điểm: Số lượng trong trận trên 8 giờ sẽ giảm hiệu suất sản xuất",
+      "desc_vn": "Điểm yếu: Mất HP V.Lý · Kháng: Dẫn Dắt · Đặc điểm: Số lượng trong trận trên 8 giờ sẽ giảm hiệu suất sản xuất",
       "levels": [
         1005,
         1007,
@@ -3257,8 +3257,8 @@
       "name_vn": "Quỷ Sai",
       "kind": "mini_boss",
       "avatar": "head/touxiang_img_207",
-      "desc": "弱点：流血 物理 · 抗性：牵引 · 特点：在场数量超过8个时会降低生产效率",
-      "desc_vn": "弱点：流血 物理 · 抗性：牵引 · 特点：在场数量超过8个时会降低生产效率",
+      "desc": "Điểm yếu: Mất HP V.Lý · Kháng: Dẫn Dắt · Đặc điểm: Số lượng trong trận trên 8 giờ sẽ giảm hiệu suất sản xuất",
+      "desc_vn": "Điểm yếu: Mất HP V.Lý · Kháng: Dẫn Dắt · Đặc điểm: Số lượng trong trận trên 8 giờ sẽ giảm hiệu suất sản xuất",
       "levels": [
         1005,
         1007,
@@ -3278,8 +3278,8 @@
       "name_vn": "Thể Rồng Giáp",
       "kind": "creep",
       "avatar": "head/touxiang_img_205",
-      "desc": "弱点：流血 · 抗性：法术伤害 灼烧 牵引 冰冻 · 特点：有几率闪避法术伤害",
-      "desc_vn": "弱点：流血 · 抗性：法术伤害 灼烧 牵引 冰冻 · 特点：有几率闪避法术伤害",
+      "desc": "Điểm yếu: Mất HP · Kháng: ST Phép Thiêu Đốt Dẫn Dắt Đóng Băng · Đặc điểm: Có tỷ lệ né ST Phép",
+      "desc_vn": "Điểm yếu: Mất HP · Kháng: ST Phép Thiêu Đốt Dẫn Dắt Đóng Băng · Đặc điểm: Có tỷ lệ né ST Phép",
       "levels": [
         1001,
         1016,
@@ -3296,8 +3296,8 @@
       "name_vn": "Thể Rồng Giáp",
       "kind": "mini_boss",
       "avatar": "head/touxiang_img_205",
-      "desc": "弱点：流血 · 抗性：法术伤害 灼烧 牵引 冰冻 · 特点：有几率闪避法术伤害",
-      "desc_vn": "弱点：流血 · 抗性：法术伤害 灼烧 牵引 冰冻 · 特点：有几率闪避法术伤害",
+      "desc": "Điểm yếu: Mất HP · Kháng: ST Phép Thiêu Đốt Dẫn Dắt Đóng Băng · Đặc điểm: Có tỷ lệ né ST Phép",
+      "desc_vn": "Điểm yếu: Mất HP · Kháng: ST Phép Thiêu Đốt Dẫn Dắt Đóng Băng · Đặc điểm: Có tỷ lệ né ST Phép",
       "levels": [
         1001,
         1016,
@@ -3314,8 +3314,8 @@
       "name_vn": "Dị Quỷ Ngàn Năm",
       "kind": "creep",
       "avatar": "head/touxiang_img_206",
-      "desc": "弱点：灼烧 · 抗性：麻痹 流血 · 特点：会增加100%自身抗暴",
-      "desc_vn": "弱点：灼烧 · 抗性：麻痹 流血 · 特点：会增加100%自身抗暴",
+      "desc": "Điểm yếu: Thiêu Đốt · Kháng: Tê Liệt Mất HP · Đặc điểm: Sẽ tăng 100% Kháng Bạo bản thân",
+      "desc_vn": "Điểm yếu: Thiêu Đốt · Kháng: Tê Liệt Mất HP · Đặc điểm: Sẽ tăng 100% Kháng Bạo bản thân",
       "levels": [
         1004,
         1010,
@@ -3344,8 +3344,8 @@
       "name_vn": "Dị Quỷ Ngàn Năm",
       "kind": "mini_boss",
       "avatar": "head/touxiang_img_206",
-      "desc": "弱点：灼烧 · 抗性：麻痹 流血 · 特点：无法被暴击",
-      "desc_vn": "弱点：灼烧 · 抗性：麻痹 流血 · 特点：无法被暴击",
+      "desc": "Điểm yếu: Thiêu Đốt · Kháng: Tê Liệt Mất HP · Đặc điểm: Không thể bị Bạo",
+      "desc_vn": "Điểm yếu: Thiêu Đốt · Kháng: Tê Liệt Mất HP · Đặc điểm: Không thể bị Bạo",
       "levels": [
         1004,
         1010,
@@ -3374,8 +3374,8 @@
       "name_vn": "Quỷ Sư Tử Đá",
       "kind": "creep",
       "avatar": "head/touxiang_img_207",
-      "desc": "弱点：直接伤害 · 抗性：灼烧 麻痹 流血 打断 击退 眩晕 霜寒 · 特点：无",
-      "desc_vn": "弱点：直接伤害 · 抗性：灼烧 麻痹 流血 打断 击退 眩晕 霜寒 · 特点：无",
+      "desc": "Điểm yếu: ST Trực Tiếp · Kháng: Thiêu Đốt Tê Liệt Mất HP Ngăn Chặn Đẩy Lùi Choáng Băng Sương · Đặc điểm: Trống",
+      "desc_vn": "Điểm yếu: ST Trực Tiếp · Kháng: Thiêu Đốt Tê Liệt Mất HP Ngăn Chặn Đẩy Lùi Choáng Băng Sương · Đặc điểm: Trống",
       "levels": [
         1015,
         1032,
@@ -3394,8 +3394,8 @@
       "name_vn": "Quỷ Sư Tử Đá",
       "kind": "mini_boss",
       "avatar": "head/touxiang_img_207",
-      "desc": "弱点：直接伤害 · 抗性：灼烧 麻痹 流血 打断 击退 眩晕 霜寒 · 特点：无",
-      "desc_vn": "弱点：直接伤害 · 抗性：灼烧 麻痹 流血 打断 击退 眩晕 霜寒 · 特点：无",
+      "desc": "Điểm yếu: ST Trực Tiếp · Kháng: Thiêu Đốt Tê Liệt Mất HP Ngăn Chặn Đẩy Lùi Choáng Băng Sương · Đặc điểm: Trống",
+      "desc_vn": "Điểm yếu: ST Trực Tiếp · Kháng: Thiêu Đốt Tê Liệt Mất HP Ngăn Chặn Đẩy Lùi Choáng Băng Sương · Đặc điểm: Trống",
       "levels": [
         1015,
         1032,
@@ -3414,8 +3414,8 @@
       "name_vn": "Cuồng Thi Trăm Mắt",
       "kind": "creep",
       "avatar": "head/touxiang_img_205",
-      "desc": "弱点：无 · 抗性：流血 打断 眩晕 · 特点：当自身血量低时增加攻速和移速",
-      "desc_vn": "弱点：无 · 抗性：流血 打断 眩晕 · 特点：当自身血量低时增加攻速和移速",
+      "desc": "Điểm yếu: Trống · Kháng: Mất HP Ngăn Chặn Choáng · Đặc điểm: Tăng Tốc Công và Tốc Độ khi HP bản thân thấp",
+      "desc_vn": "Điểm yếu: Trống · Kháng: Mất HP Ngăn Chặn Choáng · Đặc điểm: Tăng Tốc Công và Tốc Độ khi HP bản thân thấp",
       "levels": [
         1024,
         1028,
@@ -3436,8 +3436,8 @@
       "name_vn": "Cuồng Thi Trăm Mắt",
       "kind": "mini_boss",
       "avatar": "head/touxiang_img_205",
-      "desc": "弱点：无 · 抗性：流血 打断 眩晕 · 特点：当自身血量低时增加攻速和移速",
-      "desc_vn": "弱点：无 · 抗性：流血 打断 眩晕 · 特点：当自身血量低时增加攻速和移速",
+      "desc": "Điểm yếu: Trống · Kháng: Mất HP Ngăn Chặn Choáng · Đặc điểm: Tăng Tốc Công và Tốc Độ khi HP bản thân thấp",
+      "desc_vn": "Điểm yếu: Trống · Kháng: Mất HP Ngăn Chặn Choáng · Đặc điểm: Tăng Tốc Công và Tốc Độ khi HP bản thân thấp",
       "levels": [
         1024,
         1028,
@@ -3458,8 +3458,8 @@
       "name_vn": "Oan Hồn Nữ Sinh",
       "kind": "creep",
       "avatar": "head/touxiang_img_205",
-      "desc": "弱点：无 · 抗性：流血 眩晕 · 特点：受到流血伤害时狂暴",
-      "desc_vn": "弱点：无 · 抗性：流血 眩晕 · 特点：受到流血伤害时狂暴",
+      "desc": "Điểm yếu: Trống · Kháng: Mất HP Choáng · Đặc điểm: Khi chịu ST Mất HP sẽ Cuồng Bạo",
+      "desc_vn": "Điểm yếu: Trống · Kháng: Mất HP Choáng · Đặc điểm: Khi chịu ST Mất HP sẽ Cuồng Bạo",
       "levels": [
         1003,
         1004,
@@ -3479,8 +3479,8 @@
       "name_vn": "Oan Hồn Nữ Sinh",
       "kind": "mini_boss",
       "avatar": "head/touxiang_img_205",
-      "desc": "弱点：无 · 抗性：流血 眩晕 · 特点：受到流血伤害时狂暴",
-      "desc_vn": "弱点：无 · 抗性：流血 眩晕 · 特点：受到流血伤害时狂暴",
+      "desc": "Điểm yếu: Trống · Kháng: Mất HP Choáng · Đặc điểm: Khi chịu ST Mất HP sẽ Cuồng Bạo",
+      "desc_vn": "Điểm yếu: Trống · Kháng: Mất HP Choáng · Đặc điểm: Khi chịu ST Mất HP sẽ Cuồng Bạo",
       "levels": [
         1003,
         1004,
@@ -3500,8 +3500,8 @@
       "name_vn": "Nữ Tu Ác Quỷ",
       "kind": "creep",
       "avatar": "head/touxiang_img_205",
-      "desc": "弱点：无 · 抗性：麻痹 击退 · 特点：麻痹状态下死亡概率眩晕神将",
-      "desc_vn": "弱点：无 · 抗性：麻痹 击退 · 特点：麻痹状态下死亡概率眩晕神将",
+      "desc": "Điểm yếu: không · Kháng: Tê Liệt, Đẩy Lùi · Đặc điểm: chết khi đang Tê Liệt có xác suất gây Choáng tướng.",
+      "desc_vn": "Điểm yếu: không · Kháng: Tê Liệt, Đẩy Lùi · Đặc điểm: chết khi đang Tê Liệt có xác suất gây Choáng tướng.",
       "levels": [
         1009,
         1013,
@@ -3519,8 +3519,8 @@
       "name_vn": "Nữ Tu Ác Quỷ",
       "kind": "mini_boss",
       "avatar": "head/touxiang_img_205",
-      "desc": "弱点：无 · 抗性：麻痹 击退 · 特点：麻痹状态下死亡必定眩晕神将",
-      "desc_vn": "弱点：无 · 抗性：麻痹 击退 · 特点：麻痹状态下死亡必定眩晕神将",
+      "desc": "Điểm yếu: không · Kháng: Tê Liệt, Đẩy Lùi · Đặc điểm: chết khi đang Tê Liệt chắc chắn gây Choáng tướng.",
+      "desc_vn": "Điểm yếu: không · Kháng: Tê Liệt, Đẩy Lùi · Đặc điểm: chết khi đang Tê Liệt chắc chắn gây Choáng tướng.",
       "levels": [
         1009,
         1013,
@@ -3538,8 +3538,8 @@
       "name_vn": "Gã Hề Hút Hồn",
       "kind": "creep",
       "avatar": "head/touxiang_img_205",
-      "desc": "弱点：无 · 抗性：灼烧 牵引 · 特点：受到灼烧伤害后，每秒回复血量",
-      "desc_vn": "弱点：无 · 抗性：灼烧 牵引 · 特点：受到灼烧伤害后，每秒回复血量",
+      "desc": "Điểm yếu: Trống · Kháng: Thiêu Đốt Dẫn Dắt · Đặc điểm: Khi chịu ST Thiêu Đốt, mỗi giây hồi HP",
+      "desc_vn": "Điểm yếu: Trống · Kháng: Thiêu Đốt Dẫn Dắt · Đặc điểm: Khi chịu ST Thiêu Đốt, mỗi giây hồi HP",
       "levels": [
         1006,
         1011,
@@ -3561,8 +3561,8 @@
       "name_vn": "Gã Hề Hút Hồn",
       "kind": "mini_boss",
       "avatar": "head/touxiang_img_205",
-      "desc": "弱点：无 · 抗性：灼烧 牵引 · 特点：受到灼烧伤害后，每秒回复血量",
-      "desc_vn": "弱点：无 · 抗性：灼烧 牵引 · 特点：受到灼烧伤害后，每秒回复血量",
+      "desc": "Điểm yếu: Trống · Kháng: Thiêu Đốt Dẫn Dắt · Đặc điểm: Khi chịu ST Thiêu Đốt, mỗi giây hồi HP",
+      "desc_vn": "Điểm yếu: Trống · Kháng: Thiêu Đốt Dẫn Dắt · Đặc điểm: Khi chịu ST Thiêu Đốt, mỗi giây hồi HP",
       "levels": [
         1006,
         1011,
@@ -3584,8 +3584,8 @@
       "name_vn": "Ma Thể Đồng",
       "kind": "creep",
       "avatar": "head/touxiang_img_205",
-      "desc": "弱点：近战神将伤害 · 抗性：远程神将伤害 霜寒 牵引 · 特点：死亡时尸体存留4秒，并能阻挡弹道",
-      "desc_vn": "弱点：近战神将伤害 · 抗性：远程神将伤害 霜寒 牵引 · 特点：死亡时尸体存留4秒，并能阻挡弹道",
+      "desc": "Điểm yếu: ST của tướng cận chiến · Kháng: ST của tướng tầm xa, Băng Sương, Hút Kéo · Đặc điểm: khi chết, xác tồn tại 4s và có thể chặn đạn.",
+      "desc_vn": "Điểm yếu: ST của tướng cận chiến · Kháng: ST của tướng tầm xa, Băng Sương, Hút Kéo · Đặc điểm: khi chết, xác tồn tại 4s và có thể chặn đạn.",
       "levels": [
         1005,
         1006,
@@ -3604,8 +3604,8 @@
       "name_vn": "Ma Thể Đồng",
       "kind": "mini_boss",
       "avatar": "head/touxiang_img_205",
-      "desc": "弱点：近战神将伤害 · 抗性：远程神将伤害 霜寒 牵引 · 特点：死亡时尸体存留20秒，并能阻挡弹道",
-      "desc_vn": "弱点：近战神将伤害 · 抗性：远程神将伤害 霜寒 牵引 · 特点：死亡时尸体存留20秒，并能阻挡弹道",
+      "desc": "Điểm yếu: ST của tướng cận chiến · Kháng: ST của tướng tầm xa, Băng Sương, Hút Kéo · Đặc điểm: khi chết, xác tồn tại 20s và có thể chặn đạn.",
+      "desc_vn": "Điểm yếu: ST của tướng cận chiến · Kháng: ST của tướng tầm xa, Băng Sương, Hút Kéo · Đặc điểm: khi chết, xác tồn tại 20s và có thể chặn đạn.",
       "levels": [
         1005,
         1006,
@@ -3624,8 +3624,8 @@
       "name_vn": "Đồ Tể Mặt Cười",
       "kind": "creep",
       "avatar": "head/touxiang_img_206",
-      "desc": "弱点：持续伤害 · 抗性：直接伤害 击退 · 特点：首次攻击后，大幅提升自身攻速",
-      "desc_vn": "弱点：持续伤害 · 抗性：直接伤害 击退 · 特点：首次攻击后，大幅提升自身攻速",
+      "desc": "Điểm yếu: ST Duy Trì · Kháng: ST Trực Tiếp Đẩy Lùi · Đặc điểm: Sau lần đầu tấn công, tăng mạnh Tốc Công bản thân",
+      "desc_vn": "Điểm yếu: ST Duy Trì · Kháng: ST Trực Tiếp Đẩy Lùi · Đặc điểm: Sau lần đầu tấn công, tăng mạnh Tốc Công bản thân",
       "levels": [
         1020,
         1038,
@@ -3645,8 +3645,8 @@
       "name_vn": "Đồ Tể Mặt Cười",
       "kind": "mini_boss",
       "avatar": "head/touxiang_img_206",
-      "desc": "弱点：持续伤害 · 抗性：直接伤害 击退 · 特点：首次攻击后，大幅提升自身攻速与免伤",
-      "desc_vn": "弱点：持续伤害 · 抗性：直接伤害 击退 · 特点：首次攻击后，大幅提升自身攻速与免伤",
+      "desc": "Điểm yếu: ST Duy Trì · Kháng: ST Trực Tiếp Đẩy Lùi · Đặc điểm: Sau lần đầu tấn công, tăng mạnh Tốc Công và Giảm ST bản thân",
+      "desc_vn": "Điểm yếu: ST Duy Trì · Kháng: ST Trực Tiếp Đẩy Lùi · Đặc điểm: Sau lần đầu tấn công, tăng mạnh Tốc Công và Giảm ST bản thân",
       "levels": [
         1020,
         1038,
@@ -3666,8 +3666,8 @@
       "name_vn": "Dị Thể Suy Tàn",
       "kind": "creep",
       "avatar": "head/touxiang_img_207",
-      "desc": "弱点：无 · 抗性：持续伤害 眩晕 冰冻 · 特点：移速提升",
-      "desc_vn": "弱点：无 · 抗性：持续伤害 眩晕 冰冻 · 特点：移速提升",
+      "desc": "Điểm yếu: Trống · Kháng: ST Duy Trì Choáng Đóng Băng · Đặc điểm: Tăng Tốc Độ",
+      "desc_vn": "Điểm yếu: Trống · Kháng: ST Duy Trì Choáng Đóng Băng · Đặc điểm: Tăng Tốc Độ",
       "levels": [
         1015,
         1019,
@@ -3688,8 +3688,8 @@
       "name_vn": "Dị Thể Suy Tàn",
       "kind": "mini_boss",
       "avatar": "head/touxiang_img_207",
-      "desc": "弱点：无 · 抗性：持续伤害 眩晕 冰冻 · 特点：提升自身及周围小范围怪物移速",
-      "desc_vn": "弱点：无 · 抗性：持续伤害 眩晕 冰冻 · 特点：提升自身及周围小范围怪物移速",
+      "desc": "Điểm yếu: Trống · Kháng: ST Duy Trì Choáng Đóng Băng · Đặc điểm: Tăng Tốc Độ bản thân và Dị Thú phạm vi nhỏ xung quanh",
+      "desc_vn": "Điểm yếu: Trống · Kháng: ST Duy Trì Choáng Đóng Băng · Đặc điểm: Tăng Tốc Độ bản thân và Dị Thú phạm vi nhỏ xung quanh",
       "levels": [
         1015,
         1019,
@@ -3710,8 +3710,8 @@
       "name_vn": "Thi Ma Pháo",
       "kind": "creep",
       "avatar": "head/touxiang_img_205",
-      "desc": "弱点：无 · 抗性：法术伤害 · 特点：受到牵引或冰冻效果后，永久免疫所有控制效果，并提升攻击",
-      "desc_vn": "弱点：无 · 抗性：法术伤害 · 特点：受到牵引或冰冻效果后，永久免疫所有控制效果，并提升攻击",
+      "desc": "Điểm yếu: Trống · Kháng: ST Phép · Đặc điểm: Khi chịu Dẫn Dắt hoặc Đóng Băng, miễn vĩnh viễn tất cả hiệu quả Khống Chế và tăng Công",
+      "desc_vn": "Điểm yếu: Trống · Kháng: ST Phép · Đặc điểm: Khi chịu Dẫn Dắt hoặc Đóng Băng, miễn vĩnh viễn tất cả hiệu quả Khống Chế và tăng Công",
       "levels": [
         1075,
         1076,
@@ -3725,8 +3725,8 @@
       "name_vn": "Thi Ma Pháo",
       "kind": "mini_boss",
       "avatar": "head/touxiang_img_205",
-      "desc": "弱点：无 · 抗性：法术伤害 · 特点：受到牵引或冰冻效果后，永久免疫所有控制效果，并提升攻击",
-      "desc_vn": "弱点：无 · 抗性：法术伤害 · 特点：受到牵引或冰冻效果后，永久免疫所有控制效果，并提升攻击",
+      "desc": "Điểm yếu: Trống · Kháng: ST Phép · Đặc điểm: Khi chịu Dẫn Dắt hoặc Đóng Băng, miễn vĩnh viễn tất cả hiệu quả Khống Chế và tăng Công",
+      "desc_vn": "Điểm yếu: Trống · Kháng: ST Phép · Đặc điểm: Khi chịu Dẫn Dắt hoặc Đóng Băng, miễn vĩnh viễn tất cả hiệu quả Khống Chế và tăng Công",
       "levels": [
         1075,
         1076,
@@ -3740,8 +3740,8 @@
       "name_vn": "Quái Đền Một Mắt",
       "kind": "creep",
       "avatar": "head/touxiang_img_205",
-      "desc": "弱点：法术伤害 · 抗性：物理伤害 牵引 击退 · 特点：死亡后给周围怪物增加6层护甲",
-      "desc_vn": "弱点：法术伤害 · 抗性：物理伤害 牵引 击退 · 特点：死亡后给周围怪物增加6层护甲",
+      "desc": "Điểm yếu: ST Phép · Kháng: ST V.Lý Dẫn Dắt Đẩy Lùi · Đặc điểm: Sau khi tử trận thêm 6 tầng Giáp cho Dị Thú xung quanh",
+      "desc_vn": "Điểm yếu: ST Phép · Kháng: ST V.Lý Dẫn Dắt Đẩy Lùi · Đặc điểm: Sau khi tử trận thêm 6 tầng Giáp cho Dị Thú xung quanh",
       "levels": [
         1025,
         1040,
@@ -3757,8 +3757,8 @@
       "name_vn": "Quái Đền Một Mắt",
       "kind": "mini_boss",
       "avatar": "head/touxiang_img_205",
-      "desc": "弱点：法术伤害 · 抗性：物理伤害 牵引 击退 · 特点：每隔10秒为周围怪物增加6层护甲，死亡后给周围怪物增加18层护甲",
-      "desc_vn": "弱点：法术伤害 · 抗性：物理伤害 牵引 击退 · 特点：每隔10秒为周围怪物增加6层护甲，死亡后给周围怪物增加18层护甲",
+      "desc": "Điểm yếu: ST Phép · Kháng: ST V.Lý Dẫn Dắt Đẩy Lùi · Đặc điểm: Cứ cách 10s sẽ thêm 6 tầng Giáp cho Dị Thú xung quanh. Sau khi tử trận sẽ thêm 18 tầng Giáp cho Dị Thú xung quanh",
+      "desc_vn": "Điểm yếu: ST Phép · Kháng: ST V.Lý Dẫn Dắt Đẩy Lùi · Đặc điểm: Cứ cách 10s sẽ thêm 6 tầng Giáp cho Dị Thú xung quanh. Sau khi tử trận sẽ thêm 18 tầng Giáp cho Dị Thú xung quanh",
       "levels": [
         1025,
         1040,
@@ -3774,8 +3774,8 @@
       "name_vn": "Quỷ Lưỡi Dài",
       "kind": "creep",
       "avatar": "head/touxiang_img_205",
-      "desc": "弱点：无 · 抗性：麻痹伤害 霜寒 冰冻 · 特点：特殊移动方式，攻击会偷取钞票，受到眩晕时立刻闪现至大门前",
-      "desc_vn": "弱点：无 · 抗性：麻痹伤害 霜寒 冰冻 · 特点：特殊移动方式，攻击会偷取钞票，受到眩晕时立刻闪现至大门前",
+      "desc": "Điểm yếu: Trống · Kháng: ST Tê Liệt Băng Sương Đóng Băng · Đặc điểm: Cách di chuyển đặc biệt, tấn công sẽ trộm Ngân Phiếu, bị làm Choáng sẽ tốc biến đến trước cửa",
+      "desc_vn": "Điểm yếu: Trống · Kháng: ST Tê Liệt Băng Sương Đóng Băng · Đặc điểm: Cách di chuyển đặc biệt, tấn công sẽ trộm Ngân Phiếu, bị làm Choáng sẽ tốc biến đến trước cửa",
       "levels": [
         1024,
         1039,
@@ -3791,8 +3791,8 @@
       "name_vn": "Quỷ Lưỡi Dài",
       "kind": "mini_boss",
       "avatar": "head/touxiang_img_205",
-      "desc": "弱点：无 · 抗性：麻痹伤害 霜寒 冰冻 · 特点：特殊移动方式，攻击会偷取钞票，受到眩晕时立刻闪现至大门前",
-      "desc_vn": "弱点：无 · 抗性：麻痹伤害 霜寒 冰冻 · 特点：特殊移动方式，攻击会偷取钞票，受到眩晕时立刻闪现至大门前",
+      "desc": "Điểm yếu: Trống · Kháng: ST Tê Liệt Băng Sương Đóng Băng · Đặc điểm: Cách di chuyển đặc biệt, tấn công sẽ trộm Ngân Phiếu, bị làm Choáng sẽ tốc biến đến trước cửa",
+      "desc_vn": "Điểm yếu: Trống · Kháng: ST Tê Liệt Băng Sương Đóng Băng · Đặc điểm: Cách di chuyển đặc biệt, tấn công sẽ trộm Ngân Phiếu, bị làm Choáng sẽ tốc biến đến trước cửa",
       "levels": [
         1024,
         1039,
@@ -3808,8 +3808,8 @@
       "name_vn": "Quỷ Kịch",
       "kind": "creep",
       "avatar": "head/touxiang_img_205",
-      "desc": "弱点：暴击伤害 · 抗性：击退 冰冻 · 特点：免疫所有非暴击伤害，场上超过12个之后，所有武将回怒效果降低25%",
-      "desc_vn": "弱点：暴击伤害 · 抗性：击退 冰冻 · 特点：免疫所有非暴击伤害，场上超过12个之后，所有武将回怒效果降低25%",
+      "desc": "Điểm yếu: ST Bạo · Kháng: Đẩy Lùi Đóng Băng · Đặc điểm: Miễn tất cả ST không Bạo, khi trong trận có trên 12 cái, hiệu quả Hồi Nộ của tất cả Anh Hùng giảm 25%",
+      "desc_vn": "Điểm yếu: ST Bạo · Kháng: Đẩy Lùi Đóng Băng · Đặc điểm: Miễn tất cả ST không Bạo, khi trong trận có trên 12 cái, hiệu quả Hồi Nộ của tất cả Anh Hùng giảm 25%",
       "levels": [
         1011,
         1021,
@@ -3825,8 +3825,8 @@
       "name_vn": "Quỷ Kịch",
       "kind": "mini_boss",
       "avatar": "head/touxiang_img_205",
-      "desc": "弱点：暴击伤害 · 抗性：击退 冰冻 · 特点：免疫所有非暴击伤害，场上超过12个之后，所有武将回怒效果降低25%",
-      "desc_vn": "弱点：暴击伤害 · 抗性：击退 冰冻 · 特点：免疫所有非暴击伤害，场上超过12个之后，所有武将回怒效果降低25%",
+      "desc": "Điểm yếu: ST Bạo · Kháng: Đẩy Lùi Đóng Băng · Đặc điểm: Miễn tất cả ST không Bạo, khi trong trận có trên 12 cái, hiệu quả Hồi Nộ của tất cả Anh Hùng giảm 25%",
+      "desc_vn": "Điểm yếu: ST Bạo · Kháng: Đẩy Lùi Đóng Băng · Đặc điểm: Miễn tất cả ST không Bạo, khi trong trận có trên 12 cái, hiệu quả Hồi Nộ của tất cả Anh Hùng giảm 25%",
       "levels": [
         1011,
         1021,
@@ -3842,8 +3842,8 @@
       "name_vn": "Quỷ Canh Ba",
       "kind": "creep",
       "avatar": "head/touxiang_img_205",
-      "desc": "弱点：无 · 抗性：灼烧伤害 眩晕 霜寒 · 特点：死亡后为周围怪物回复生命",
-      "desc_vn": "弱点：无 · 抗性：灼烧伤害 眩晕 霜寒 · 特点：死亡后为周围怪物回复生命",
+      "desc": "Điểm yếu: Trống · Kháng: ST Thiêu Đốt Choáng Băng Sương · Đặc điểm: Sau khi tử trận sẽ hồi HP cho Dị Thú xung quanh",
+      "desc_vn": "Điểm yếu: Trống · Kháng: ST Thiêu Đốt Choáng Băng Sương · Đặc điểm: Sau khi tử trận sẽ hồi HP cho Dị Thú xung quanh",
       "levels": [
         1016,
         1018,
@@ -3867,8 +3867,8 @@
       "name_vn": "Quỷ Canh Ba",
       "kind": "mini_boss",
       "avatar": "head/touxiang_img_205",
-      "desc": "弱点：无 · 抗性：灼烧伤害 眩晕 霜寒 · 特点：死亡后为周围怪物回复生命",
-      "desc_vn": "弱点：无 · 抗性：灼烧伤害 眩晕 霜寒 · 特点：死亡后为周围怪物回复生命",
+      "desc": "Điểm yếu: Trống · Kháng: ST Thiêu Đốt Choáng Băng Sương · Đặc điểm: Sau khi tử trận sẽ hồi HP cho Dị Thú xung quanh",
+      "desc_vn": "Điểm yếu: Trống · Kháng: ST Thiêu Đốt Choáng Băng Sương · Đặc điểm: Sau khi tử trận sẽ hồi HP cho Dị Thú xung quanh",
       "levels": [
         1016,
         1018,
@@ -3892,8 +3892,8 @@
       "name_vn": "La Hán Thô Tục",
       "kind": "creep",
       "avatar": "head/touxiang_img_205",
-      "desc": "弱点：持续伤害 · 抗性：无 · 特点：出生20秒后，免疫所有控制效果",
-      "desc_vn": "弱点：持续伤害 · 抗性：无 · 特点：出生20秒后，免疫所有控制效果",
+      "desc": "Điểm yếu: ST Duy Trì · Kháng: Trống · Đặc điểm: Sau 20s xuất hiện, miễn tất cả hiệu quả Khống Chế",
+      "desc_vn": "Điểm yếu: ST Duy Trì · Kháng: Trống · Đặc điểm: Sau 20s xuất hiện, miễn tất cả hiệu quả Khống Chế",
       "levels": [
         1024,
         1033,
@@ -3917,8 +3917,8 @@
       "name_vn": "La Hán Thô Tục",
       "kind": "mini_boss",
       "avatar": "head/touxiang_img_205",
-      "desc": "弱点：持续伤害 · 抗性：无 · 特点：出生30秒后，免疫所有控制效果",
-      "desc_vn": "弱点：持续伤害 · 抗性：无 · 特点：出生30秒后，免疫所有控制效果",
+      "desc": "Điểm yếu: ST Duy Trì · Kháng: Trống · Đặc điểm: Sau 30s xuất hiện, miễn tất cả hiệu quả Khống Chế",
+      "desc_vn": "Điểm yếu: ST Duy Trì · Kháng: Trống · Đặc điểm: Sau 30s xuất hiện, miễn tất cả hiệu quả Khống Chế",
       "levels": [
         1024,
         1033,
@@ -3942,8 +3942,8 @@
       "name_vn": "Tê Giác Sấm Sét",
       "kind": "creep",
       "avatar": "head/head_boss_016",
-      "desc": "弱点：无 · 抗性：麻痹伤害 牵引 击退 · 特点：会蓄力积累雷电攻击，被控制打断后暂时停止蓄力",
-      "desc_vn": "弱点：无 · 抗性：麻痹伤害 牵引 击退 · 特点：会蓄力积累雷电攻击，被控制打断后暂时停止蓄力",
+      "desc": "Điểm yếu: Trống · Kháng: ST Tê Liệt Dẫn Dắt Đẩy Lùi · Đặc điểm: Sẽ tích lực để tích lũy Sấm Sét tấn công, bị khống chế làm gián đoạn sẽ dừng tích lực",
+      "desc_vn": "Điểm yếu: Trống · Kháng: ST Tê Liệt Dẫn Dắt Đẩy Lùi · Đặc điểm: Sẽ tích lực để tích lũy Sấm Sét tấn công, bị khống chế làm gián đoạn sẽ dừng tích lực",
       "levels": [
         1020,
         1023,
@@ -3958,8 +3958,8 @@
       "name_vn": "Tê Giác Sấm Sét",
       "kind": "mini_boss",
       "avatar": "head/head_boss_016",
-      "desc": "弱点：无 · 抗性：麻痹伤害 牵引 击退 · 特点：会蓄力积累雷电攻击，被控制打断后暂时停止蓄力。蓄力时所受伤害降低50%",
-      "desc_vn": "弱点：无 · 抗性：麻痹伤害 牵引 击退 · 特点：会蓄力积累雷电攻击，被控制打断后暂时停止蓄力。蓄力时所受伤害降低50%",
+      "desc": "Điểm yếu: Trống · Kháng: ST Tê Liệt Dẫn Dắt Đẩy Lùi · Đặc điểm: Sẽ tích lực để tích lũy Sấm Sét tấn công, bị khống chế làm gián đoạn sẽ dừng tích lực. Khi tích lực, ST phải chịu giảm 50%",
+      "desc_vn": "Điểm yếu: Trống · Kháng: ST Tê Liệt Dẫn Dắt Đẩy Lùi · Đặc điểm: Sẽ tích lực để tích lũy Sấm Sét tấn công, bị khống chế làm gián đoạn sẽ dừng tích lực. Khi tích lực, ST phải chịu giảm 50%",
       "levels": [
         1020,
         1023,
@@ -3974,8 +3974,8 @@
       "name_vn": "Tà Linh Ngoại Lai",
       "kind": "creep",
       "avatar": "head/head_boss_016",
-      "desc": "弱点：无 · 抗性：持续伤害 霜寒 · 特点：远距离攻击",
-      "desc_vn": "弱点：无 · 抗性：持续伤害 霜寒 · 特点：远距离攻击",
+      "desc": "Điểm yếu: Trống · Kháng: ST Duy Trì Băng Sương · Đặc điểm: Tấn công tầm xa",
+      "desc_vn": "Điểm yếu: Trống · Kháng: ST Duy Trì Băng Sương · Đặc điểm: Tấn công tầm xa",
       "levels": [
         1023,
         1031,
@@ -3998,8 +3998,8 @@
       "name_vn": "Tà Linh Ngoại Lai",
       "kind": "mini_boss",
       "avatar": "head/head_boss_016",
-      "desc": "弱点：无 · 抗性：持续伤害 霜寒 · 特点：远距离攻击",
-      "desc_vn": "弱点：无 · 抗性：持续伤害 霜寒 · 特点：远距离攻击",
+      "desc": "Điểm yếu: Trống · Kháng: ST Duy Trì Băng Sương · Đặc điểm: Tấn công tầm xa",
+      "desc_vn": "Điểm yếu: Trống · Kháng: ST Duy Trì Băng Sương · Đặc điểm: Tấn công tầm xa",
       "levels": [
         1023,
         1031,
@@ -4022,8 +4022,8 @@
       "name_vn": "Sâu Độc",
       "kind": "creep",
       "avatar": "head/head_boss_016",
-      "desc": "弱点：无 · 抗性：法术伤害 眩晕 霜寒 · 特点：死亡后留下一滩毒液，持续造成伤害",
-      "desc_vn": "弱点：无 · 抗性：法术伤害 眩晕 霜寒 · 特点：死亡后留下一滩毒液，持续造成伤害",
+      "desc": "Điểm yếu: Trống · Kháng: ST Phép Choáng Băng Sương · Đặc điểm: Để lại một vũng độc khi tử trận, duy trì gây ST",
+      "desc_vn": "Điểm yếu: Trống · Kháng: ST Phép Choáng Băng Sương · Đặc điểm: Để lại một vũng độc khi tử trận, duy trì gây ST",
       "levels": [
         1022,
         1026,
@@ -4046,8 +4046,8 @@
       "name_vn": "Sâu Độc",
       "kind": "mini_boss",
       "avatar": "head/head_boss_016",
-      "desc": "弱点：无 · 抗性：法术伤害 眩晕 霜寒 · 特点：死亡时留下一滩毒液，持续造成伤害",
-      "desc_vn": "弱点：无 · 抗性：法术伤害 眩晕 霜寒 · 特点：死亡时留下一滩毒液，持续造成伤害",
+      "desc": "Điểm yếu: Trống · Kháng: ST Phép Choáng Băng Sương · Đặc điểm: Để lại một vũng độc khi tử trận, duy trì gây ST",
+      "desc_vn": "Điểm yếu: Trống · Kháng: ST Phép Choáng Băng Sương · Đặc điểm: Để lại một vũng độc khi tử trận, duy trì gây ST",
       "levels": [
         1022,
         1026,
@@ -4070,8 +4070,8 @@
       "name_vn": "Cấm Thư Cổ",
       "kind": "creep",
       "avatar": "head/head_boss_016",
-      "desc": "弱点：持续伤害 · 抗性：直接伤害 击退 眩晕 · 特点：远距离攻击",
-      "desc_vn": "弱点：持续伤害 · 抗性：直接伤害 击退 眩晕 · 特点：远距离攻击",
+      "desc": "Điểm yếu: ST Duy Trì · Kháng: ST Trực Tiếp Đẩy Lùi Choáng · Đặc điểm: Tấn công tầm xa",
+      "desc_vn": "Điểm yếu: ST Duy Trì · Kháng: ST Trực Tiếp Đẩy Lùi Choáng · Đặc điểm: Tấn công tầm xa",
       "levels": [
         1060,
         1083
@@ -4083,8 +4083,8 @@
       "name_vn": "Cấm Thư Cổ",
       "kind": "mini_boss",
       "avatar": "head/head_boss_016",
-      "desc": "弱点：持续伤害 · 抗性：直接伤害 击退 眩晕 · 特点：远距离攻击",
-      "desc_vn": "弱点：持续伤害 · 抗性：直接伤害 击退 眩晕 · 特点：远距离攻击",
+      "desc": "Điểm yếu: ST Duy Trì · Kháng: ST Trực Tiếp Đẩy Lùi Choáng · Đặc điểm: Tấn công tầm xa",
+      "desc_vn": "Điểm yếu: ST Duy Trì · Kháng: ST Trực Tiếp Đẩy Lùi Choáng · Đặc điểm: Tấn công tầm xa",
       "levels": [
         1060,
         1083
@@ -4096,8 +4096,8 @@
       "name_vn": "Y Tá Bị Nguyền",
       "kind": "creep",
       "avatar": "head/head_boss_016",
-      "desc": "弱点：流血伤害 · 抗性：灼烧伤害 麻痹伤害 牵引 霜寒 冰冻 · 特点：每秒提升血量上限，残血时回复血量",
-      "desc_vn": "弱点：流血伤害 · 抗性：灼烧伤害 麻痹伤害 牵引 霜寒 冰冻 · 特点：每秒提升血量上限，残血时回复血量",
+      "desc": "Điểm yếu: ST Mất HP · Kháng: ST Thiêu Đốt ST Tê Liệt Dẫn Dắt Băng Sương Đóng Băng · Đặc điểm: Mỗi giây tăng giới hạn HP, hồi HP khi HP thấp",
+      "desc_vn": "Điểm yếu: ST Mất HP · Kháng: ST Thiêu Đốt ST Tê Liệt Dẫn Dắt Băng Sương Đóng Băng · Đặc điểm: Mỗi giây tăng giới hạn HP, hồi HP khi HP thấp",
       "levels": [
         1075,
         1085,
@@ -4110,8 +4110,8 @@
       "name_vn": "Y Tá Bị Nguyền",
       "kind": "mini_boss",
       "avatar": "head/head_boss_016",
-      "desc": "弱点：流血伤害 · 抗性：灼烧伤害 麻痹伤害 牵引 霜寒 冰冻 · 特点：每秒提升血量上限，残血时回复血量",
-      "desc_vn": "弱点：流血伤害 · 抗性：灼烧伤害 麻痹伤害 牵引 霜寒 冰冻 · 特点：每秒提升血量上限，残血时回复血量",
+      "desc": "Điểm yếu: ST Mất HP · Kháng: ST Thiêu Đốt ST Tê Liệt Dẫn Dắt Băng Sương Đóng Băng · Đặc điểm: Mỗi giây tăng giới hạn HP, hồi HP khi HP thấp",
+      "desc_vn": "Điểm yếu: ST Mất HP · Kháng: ST Thiêu Đốt ST Tê Liệt Dẫn Dắt Băng Sương Đóng Băng · Đặc điểm: Mỗi giây tăng giới hạn HP, hồi HP khi HP thấp",
       "levels": [
         1075,
         1085,
@@ -4124,8 +4124,8 @@
       "name_vn": "Quỷ Đồng Lột Da",
       "kind": "creep",
       "avatar": "head/head_boss_016",
-      "desc": "弱点：无 · 抗性：近战伤害 法术伤害 控制效果 · 特点：高血量，攻击无视大门免疫层数",
-      "desc_vn": "弱点：无 · 抗性：近战伤害 法术伤害 控制效果 · 特点：高血量，攻击无视大门免疫层数",
+      "desc": "Điểm yếu: Trống · Kháng: ST Cận Chiến ST Phép hiệu quả Khống Chế · Đặc điểm: HP cao, tấn công xuyên cửa miễn số tầng",
+      "desc_vn": "Điểm yếu: Trống · Kháng: ST Cận Chiến ST Phép hiệu quả Khống Chế · Đặc điểm: HP cao, tấn công xuyên cửa miễn số tầng",
       "levels": [
         1088
       ]
@@ -4136,8 +4136,8 @@
       "name_vn": "Quỷ Đồng Lột Da",
       "kind": "mini_boss",
       "avatar": "head/head_boss_016",
-      "desc": "弱点：无 · 抗性：近战伤害 法术伤害 控制效果 · 特点：高血量，攻击无视大门免疫层数",
-      "desc_vn": "弱点：无 · 抗性：近战伤害 法术伤害 控制效果 · 特点：高血量，攻击无视大门免疫层数",
+      "desc": "Điểm yếu: Trống · Kháng: ST Cận Chiến ST Phép hiệu quả Khống Chế · Đặc điểm: HP cao, tấn công xuyên cửa miễn số tầng",
+      "desc_vn": "Điểm yếu: Trống · Kháng: ST Cận Chiến ST Phép hiệu quả Khống Chế · Đặc điểm: HP cao, tấn công xuyên cửa miễn số tầng",
       "levels": [
         1088
       ]

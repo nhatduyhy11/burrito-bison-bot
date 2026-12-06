@@ -64,8 +64,9 @@ async function main() {
   const beautyBags = beautyBagCatalog(ctx);
   const artifacts = await artifactCatalog(ctx);
 
-  const write = makeWriter(`Config ${CONFIG_VERSION}; ${isYgg ? "YGG2 mechanics/descriptions, VN sea_67321 name labels" : "names: lang_en, vi: lang_vi"}`,
-    isYgg ? require("path").join(__dirname, "../web/dict/ygg") : undefined);
+  const write = makeWriter(`Config ${CONFIG_VERSION}; ${isYgg ? "YGG2 mechanics, Vietnamese display: ygg-vi.json" : "names: lang_en, vi: lang_vi"}`,
+    isYgg ? require("path").join(__dirname, "../web/dict/ygg") : undefined,
+    isYgg ? require("./ygg-vi.json") : null);
   if (isYgg) write("naval-boss-dict.json", navalCatalogs(M, V));
   const out = {
     hero: write("hero-dict.json", { heroes }),

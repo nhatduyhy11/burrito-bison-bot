@@ -8,12 +8,14 @@ const path = require("path");
 const DICT_DIR = path.join(__dirname, "..", "..", "web", "dict");
 const CJK = /[一-鿿]/;
 
-function makeWriter(stamp, outputDir = DICT_DIR) {
+function makeWriter(stamp, outputDir = DICT_DIR, translations = null) {
   fs.mkdirSync(outputDir, { recursive: true });
   const { _note, ...vnFixes } = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "vn-fixes.json"), "utf8"));
   const fixVn = (o, file, at) => {
     if (typeof o === "string") {
-      const fixed = vnFixes[o] ?? o;
+      const base = vnFixes[o] ?? o;
+      const fixed = translations?.[base] ?? translations?.[o] ?? base;
+      if (translations && CJK.test(fixed)) throw new Error(`Missing Vietnamese translation in ${path.basename(file)} ${at}: ${fixed}`);
       if (CJK.test(fixed)) console.warn(`untranslated Chinese in ${path.basename(file)} ${at}: ${fixed}`);
       return fixed;
     }

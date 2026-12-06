@@ -1,13 +1,13 @@
 {
-  "_generated": "Config weixin_150360; YGG2 mechanics/descriptions, VN sea_67321 name labels",
+  "_generated": "Config weixin_150360; YGG2 mechanics, Vietnamese display: ygg-vi.json",
   "bosses": {
     "cursed_botchling": {
       "code": 70070101,
       "name": "Cursed Botchling",
       "name_vn": "U Linh Nhi",
       "avatar": "head/head_boss_001",
-      "desc": "弱点：无 · 抗性：无 · 特点：血量低于一定值时进入狂暴状态，极大提高攻速",
-      "desc_vn": "弱点：无 · 抗性：无 · 特点：血量低于一定值时进入狂暴状态，极大提高攻速",
+      "desc": "Điểm yếu: Trống · Kháng: Trống · Đặc điểm: Khi HP dưới mức nhất định sẽ vào trạng thái Cuồng Bạo, tăng mạnh Tốc Công",
+      "desc_vn": "Điểm yếu: Trống · Kháng: Trống · Đặc điểm: Khi HP dưới mức nhất định sẽ vào trạng thái Cuồng Bạo, tăng mạnh Tốc Công",
       "presets": [
         {
           "level": 10101,
@@ -120,8 +120,8 @@
       "name": "Masked Spirit",
       "name_vn": "Mặt Nạ Oán Linh",
       "avatar": "head/head_boss_003",
-      "desc": "弱点：流血 · 抗性：灼烧 击退 眩晕 · 特点：受到灼烧时有概率回复生命",
-      "desc_vn": "弱点：流血 · 抗性：灼烧 击退 眩晕 · 特点：受到灼烧时有概率回复生命",
+      "desc": "Điểm yếu: Mất HP · Kháng: Thiêu Đốt Đẩy Lùi Choáng · Đặc điểm: Khi chịu Thiêu Đốt có tỷ lệ hồi HP",
+      "desc_vn": "Điểm yếu: Mất HP · Kháng: Thiêu Đốt Đẩy Lùi Choáng · Đặc điểm: Khi chịu Thiêu Đốt có tỷ lệ hồi HP",
       "presets": [
         {
           "level": 10201,
@@ -242,8 +242,8 @@
       "name": "Voodoo Doll",
       "name_vn": "Búp Bê Hắc Ám",
       "avatar": "head/head_boss_004",
-      "desc": "弱点：麻痹 · 抗性：流血 霜寒 冰冻 牵引 击退 · 特点：受到击退时提升自身25%双抗，持续10秒",
-      "desc_vn": "弱点：麻痹 · 抗性：流血 霜寒 冰冻 牵引 击退 · 特点：受到击退时提升自身25%双抗，持续10秒",
+      "desc": "Điểm yếu: Tê Liệt · Kháng: Mất HP Băng Sương Đóng Băng Dẫn Dắt Đẩy Lùi · Đặc điểm: Khi bị Đẩy Lùi, bản thân tăng 25% Kháng Kép, duy trì 10s",
+      "desc_vn": "Điểm yếu: Tê Liệt · Kháng: Mất HP Băng Sương Đóng Băng Dẫn Dắt Đẩy Lùi · Đặc điểm: Khi bị Đẩy Lùi, bản thân tăng 25% Kháng Kép, duy trì 10s",
       "presets": [
         {
           "level": 10301,
@@ -364,8 +364,8 @@
       "name": "Hell Flytrap",
       "name_vn": "Hắc Hoa U Vực",
       "avatar": "head/head_boss_005",
-      "desc": "弱点：灼烧 · 抗性：麻痹 击退 眩晕 · 特点：大门损失生命越多，自身伤害越高",
-      "desc_vn": "弱点：灼烧 · 抗性：麻痹 击退 眩晕 · 特点：大门损失生命越多，自身伤害越高",
+      "desc": "Điểm yếu: Thiêu Đốt · Kháng: Tê Liệt Đẩy Lùi Choáng · Đặc điểm: Cửa càng mất nhiều HP, ST cá nhân càng cao",
+      "desc_vn": "Điểm yếu: Thiêu Đốt · Kháng: Tê Liệt Đẩy Lùi Choáng · Đặc điểm: Cửa càng mất nhiều HP, ST cá nhân càng cao",
       "presets": [
         {
           "level": 10401,
@@ -478,8 +478,8 @@
       "name": "Master Dread",
       "name_vn": "Tâm Khiếp Giả",
       "avatar": "head/head_boss_006",
-      "desc": "弱点：物理伤害 · 抗性：击退 霜寒 眩晕 牵引 · 特点：当受到法术伤害时，自身获得4秒伤害免疫,冷却10秒",
-      "desc_vn": "弱点：物理伤害 · 抗性：击退 霜寒 眩晕 牵引 · 特点：当受到法术伤害时，自身获得4秒伤害免疫,冷却10秒",
+      "desc": "Điểm yếu: ST V.Lý · Kháng: Đẩy Lùi Băng Sương Choáng Dẫn Dắt · Đặc điểm: Khi chịu ST Phép, bản thân nhận 4s Miễn ST, CD 10s",
+      "desc_vn": "Điểm yếu: ST V.Lý · Kháng: Đẩy Lùi Băng Sương Choáng Dẫn Dắt · Đặc điểm: Khi chịu ST Phép, bản thân nhận 4s Miễn ST, CD 10s",
       "presets": [
         {
           "level": 10501,
@@ -592,8 +592,8 @@
       "name": "Lady Boggart",
       "name_vn": "Hắc Ám Phu Nhân",
       "avatar": "head/head_boss_007",
-      "desc": "弱点：法术伤害 · 抗性：物理 冰冻 击退 · 特点：每间隔15秒为自己生成一个抵挡10次伤害的护盾",
-      "desc_vn": "弱点：法术伤害 · 抗性：物理 冰冻 击退 · 特点：每间隔15秒为自己生成一个抵挡10次伤害的护盾",
+      "desc": "Điểm yếu: ST Pháp Thuật · Kháng: Vật Lý, Đóng Băng, Đẩy Lùi · Đặc điểm: mỗi 15s tạo khiên cho bản thân, chặn 10 lần ST.",
+      "desc_vn": "Điểm yếu: ST Pháp Thuật · Kháng: Vật Lý, Đóng Băng, Đẩy Lùi · Đặc điểm: mỗi 15s tạo khiên cho bản thân, chặn 10 lần ST.",
       "presets": [
         {
           "level": 10601,
@@ -698,8 +698,8 @@
       "name": "Rotten Butcher",
       "name_vn": "Tàn Đao Giả",
       "avatar": "head/head_boss_011",
-      "desc": "弱点：流血 · 抗性：灼烧 击退 眩晕 · 特点：受到灼烧时每秒回复生命",
-      "desc_vn": "弱点：流血 · 抗性：灼烧 击退 眩晕 · 特点：受到灼烧时每秒回复生命",
+      "desc": "Điểm yếu: Mất HP · Kháng: Thiêu Đốt Đẩy Lùi Choáng · Đặc điểm: Khi chịu Thiêu Đốt mỗi giây hồi HP",
+      "desc_vn": "Điểm yếu: Mất HP · Kháng: Thiêu Đốt Đẩy Lùi Choáng · Đặc điểm: Khi chịu Thiêu Đốt mỗi giây hồi HP",
       "presets": [
         {
           "level": 11301,
@@ -756,8 +756,8 @@
       "name": "Doom Doll",
       "name_vn": "Búp Bê Diệt Phạt",
       "avatar": "head/head_boss_012",
-      "desc": "弱点：麻痹 · 抗性：流血 霜寒 冰冻 牵引 击退 · 特点：受到击退时提升自身50%免伤，持续10秒",
-      "desc_vn": "弱点：麻痹 · 抗性：流血 霜寒 冰冻 牵引 击退 · 特点：受到击退时提升自身50%免伤，持续10秒",
+      "desc": "Điểm yếu: Tê Liệt · Kháng: Mất HP Băng Sương Đóng Băng Dẫn Dắt Đẩy Lùi · Đặc điểm: Khi bị Đẩy Lùi khiến bản thân tăng 50% Giảm ST, duy trì 10s",
+      "desc_vn": "Điểm yếu: Tê Liệt · Kháng: Mất HP Băng Sương Đóng Băng Dẫn Dắt Đẩy Lùi · Đặc điểm: Khi bị Đẩy Lùi khiến bản thân tăng 50% Giảm ST, duy trì 10s",
       "presets": [
         {
           "level": 11401,
@@ -814,8 +814,8 @@
       "name": "Abyss Flytrap",
       "name_vn": "Liên Hoa Hắc Vực",
       "avatar": "head/head_boss_013",
-      "desc": "弱点：灼烧 · 抗性：麻痹 击退 流血 眩晕 · 特点：大门损失生命越多，自身伤害越高",
-      "desc_vn": "弱点：灼烧 · 抗性：麻痹 击退 流血 眩晕 · 特点：大门损失生命越多，自身伤害越高",
+      "desc": "Điểm yếu: Thiêu Đốt · Kháng: Tê Liệt Đẩy Lùi Mất HP Choáng · Đặc điểm: Cửa càng mất nhiều HP, ST cá nhân càng cao",
+      "desc_vn": "Điểm yếu: Thiêu Đốt · Kháng: Tê Liệt Đẩy Lùi Mất HP Choáng · Đặc điểm: Cửa càng mất nhiều HP, ST cá nhân càng cao",
       "presets": [
         {
           "level": 11501,
@@ -872,8 +872,8 @@
       "name": "Nether Boggart",
       "name_vn": "U Ảnh Phu Nhân",
       "avatar": "head/head_boss_015",
-      "desc": "弱点：无 · 抗性：击退 牵引 霜寒 眩晕 · 特点：每间隔一段时间为自己生成一个抵挡15次伤害的护盾",
-      "desc_vn": "弱点：无 · 抗性：击退 牵引 霜寒 眩晕 · 特点：每间隔一段时间为自己生成一个抵挡15次伤害的护盾",
+      "desc": "Điểm yếu: không · Kháng: Đẩy Lùi, Hút Kéo, Băng Sương, Choáng · Đặc điểm: định kỳ tạo khiên cho bản thân, chặn 15 lần ST.",
+      "desc_vn": "Điểm yếu: không · Kháng: Đẩy Lùi, Hút Kéo, Băng Sương, Choáng · Đặc điểm: định kỳ tạo khiên cho bản thân, chặn 15 lần ST.",
       "presets": [
         {
           "level": 11601,
@@ -930,8 +930,8 @@
       "name": "Xenoqueen",
       "name_vn": "Nữ Hoàng Alien",
       "avatar": "head/head_boss_008",
-      "desc": "弱点：麻痹 · 抗性：流血 灼烧 眩晕 牵引 · 特点：阻挡弹道,每间隔一段时间在背后召唤5个小蛇",
-      "desc_vn": "弱点：麻痹 · 抗性：流血 灼烧 眩晕 牵引 · 特点：阻挡弹道,每间隔一段时间在背后召唤5个小蛇",
+      "desc": "Điểm yếu: Tê Liệt · Kháng: Mất HP Thiêu Đốt Choáng Dẫn Dắt · Đặc điểm: Chặn đường đạn bắn, cứ cách một khoảng thời gian triệu hồi 5 rắn nhỏ phía sau",
+      "desc_vn": "Điểm yếu: Tê Liệt · Kháng: Mất HP Thiêu Đốt Choáng Dẫn Dắt · Đặc điểm: Chặn đường đạn bắn, cứ cách một khoảng thời gian triệu hồi 5 rắn nhỏ phía sau",
       "presets": [
         {
           "level": 11701,
@@ -988,8 +988,8 @@
       "name": "Grudge Cauldron",
       "name_vn": "Oán Khí Chi Oa",
       "avatar": "head/head_boss_009",
-      "desc": "弱点：流血 · 抗性：灼烧 麻痹 击退 霜寒 · 特点：周围怪物死亡时回复自身生命",
-      "desc_vn": "弱点：流血 · 抗性：灼烧 麻痹 击退 霜寒 · 特点：周围怪物死亡时回复自身生命",
+      "desc": "Điểm yếu: Mất HP · Kháng: Thiêu Đốt Tê Liệt Đẩy Lùi Băng Sương · Đặc điểm: Dị Thú xung quanh tử trận sẽ hồi HP bản thân",
+      "desc_vn": "Điểm yếu: Mất HP · Kháng: Thiêu Đốt Tê Liệt Đẩy Lùi Băng Sương · Đặc điểm: Dị Thú xung quanh tử trận sẽ hồi HP bản thân",
       "presets": [
         {
           "level": 11801,
@@ -1046,8 +1046,8 @@
       "name": "Faceless Chomper",
       "name_vn": "Vô Diện Giả",
       "avatar": "head/head_boss_010",
-      "desc": "弱点：灼烧 · 抗性：麻痹 流血 霜寒 冻结 牵引 击退 · 特点：每隔十秒进行一次蓄力攻击，眩晕全体神将",
-      "desc_vn": "弱点：灼烧 · 抗性：麻痹 流血 霜寒 冻结 牵引 击退 · 特点：每隔十秒进行一次蓄力攻击，眩晕全体神将",
+      "desc": "Điểm yếu: Thiêu Đốt · Kháng: Tê Liệt, Mất HP, Băng Sương, Đóng Băng, Hút Kéo, Đẩy Lùi · Đặc điểm: mỗi mười giây tụ lực tấn công một lần, gây Choáng toàn bộ tướng.",
+      "desc_vn": "Điểm yếu: Thiêu Đốt · Kháng: Tê Liệt, Mất HP, Băng Sương, Đóng Băng, Hút Kéo, Đẩy Lùi · Đặc điểm: mỗi mười giây tụ lực tấn công một lần, gây Choáng toàn bộ tướng.",
       "presets": [
         {
           "level": 11901,
@@ -1112,8 +1112,8 @@
       "name": "Headless Knight",
       "name_vn": "Ẩn Diện Kỵ Sĩ",
       "avatar": "head/head_boss_017",
-      "desc": "弱点：无 · 抗性：霜寒 冻结 牵引 · 特点：免疫法术伤害与持续伤害",
-      "desc_vn": "弱点：无 · 抗性：霜寒 冻结 牵引 · 特点：免疫法术伤害与持续伤害",
+      "desc": "Điểm yếu: Trống · Kháng: Băng Sương Đóng Băng Dẫn Dắt · Đặc điểm: Miễn ST Phép và ST Duy Trì",
+      "desc_vn": "Điểm yếu: Trống · Kháng: Băng Sương Đóng Băng Dẫn Dắt · Đặc điểm: Miễn ST Phép và ST Duy Trì",
       "presets": [
         {
           "level": 21901,

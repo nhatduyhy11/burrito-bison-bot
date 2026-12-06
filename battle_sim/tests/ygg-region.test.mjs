@@ -39,3 +39,22 @@ test('asset loader supports HTTP hosts and relative redirects used by YGG', asyn
   t.after(() => new Promise((resolve) => server.close(resolve)));
   assert.deepEqual(await get(`http://127.0.0.1:${server.address().port}/redirect`), Buffer.from([0, 1, 254, 255]));
 });
+
+test('YGG Vietnamese catalogs cover new content and preserve every visible numeric token', () => {
+  const { _note, ...translations } = require('../scripts/ygg-vi.json');
+  const chinese = /[\u4e00-\u9fff]/u;
+  const numbers = (text) => text.replace(/<[^>]*>/g, '').match(/\d+(?:\.\d+)?/g) || [];
+  for (const [source, vietnamese] of Object.entries(translations)) {
+    assert.equal(chinese.test(vietnamese), false, source);
+    assert.deepEqual(numbers(vietnamese), numbers(source), source);
+  }
+  for (const name of ['hero', 'support', 'map', 'boss', 'naval-boss', 'creeps', 'campaign', 'blood', 'antique', 'relic', 'artifact', 'beautybag']) {
+    assert.equal(chinese.test(JSON.stringify(readCatalog(name, 'ygg'))), false, `${name} still contains Chinese`);
+  }
+  const houyi = readCatalog('hero', 'ygg').heroes.id_50000038;
+  assert.equal(houyi.name_vn, 'Hậu Nghệ');
+  assert.equal(houyi.skins.id_5003804.name_vn, 'Thiên Diễn Thần Cung');
+  assert.match(houyi.skins.id_5003804.starSkills[4].desc_vn, /2400%/);
+  const guanyin = readCatalog('hero', 'ygg').heroes.archangel.skins.id_5002604;
+  assert.match(guanyin.starSkills[4].desc_vn, /Pháp Khí/);
+});

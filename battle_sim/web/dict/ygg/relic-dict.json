@@ -1,5 +1,5 @@
 {
-  "_generated": "Config weixin_150360; YGG2 mechanics/descriptions, VN sea_67321 name labels",
+  "_generated": "Config weixin_150360; YGG2 mechanics, Vietnamese display: ygg-vi.json",
   "purification": {
     "maxTimes": 2,
     "steps": [
@@ -17,7 +17,7 @@
       "code": 30000065,
       "name": "Divine Dew",
       "name_vn": "Nước Thần",
-      "desc_vn": "以金为骨，以玉为魄，汇天地乾坤于一葫。可自选一把已有红色法器将其开光提升至金色法器。"
+      "desc_vn": "Lấy vàng làm cốt, ngọc làm hồn, gom trời đất vào một hồ lô. Cho phép chọn một Pháp Khí đỏ đã sở hữu để khai quang, nâng lên Pháp Khí vàng."
     }
   },
   "lines": {
@@ -34,7 +34,7 @@
           "code": 52060101100,
           "name": "Armor Breaker",
           "name_vn": "Đòn Phá Giáp",
-          "desc_vn": "自身物理破甲+80,攻击+5%"
+          "desc_vn": "Bản thân nhận Xuyên Giáp V.Lý+80, Công+5%"
         },
         {
           "stars": [
@@ -44,7 +44,7 @@
           "code": 52060101200,
           "name": "Armor Breaker",
           "name_vn": "Đòn Phá Giáp",
-          "desc_vn": "自身物理破甲+150,攻击+10%"
+          "desc_vn": "Bản thân nhận Xuyên Giáp V.Lý+150, Công+10%"
         },
         {
           "stars": [
@@ -54,7 +54,7 @@
           "code": 52060101300,
           "name": "Armor Breaker",
           "name_vn": "Đòn Phá Giáp",
-          "desc_vn": "自身物理破甲+300,攻击+15%"
+          "desc_vn": "Bản thân nhận Xuyên Giáp V.Lý+300, Công+15%"
         },
         {
           "stars": [
@@ -64,7 +64,7 @@
           "code": 52060101400,
           "name": "Armor Breaker",
           "name_vn": "Đòn Phá Giáp",
-          "desc_vn": "自身物理破甲+500,攻击+20%"
+          "desc_vn": "Bản thân nhận Xuyên Giáp V.Lý+500, Công+20%"
         },
         {
           "stars": [
@@ -74,7 +74,7 @@
           "code": 52060101500,
           "name": "Armor Breaker",
           "name_vn": "Đòn Phá Giáp",
-          "desc_vn": "自身物理破甲+800,攻击+25%"
+          "desc_vn": "Bản thân nhận Xuyên Giáp V.Lý+800, Công+25%"
         },
         {
           "stars": [
@@ -84,7 +84,7 @@
           "code": 52060101600,
           "name": "Armor Breaker",
           "name_vn": "Đòn Phá Giáp",
-          "desc_vn": "自身物理破甲+1200,攻击+30%"
+          "desc_vn": "Bản thân nhận Xuyên Giáp V.Lý+1200, Công+30%"
         },
         {
           "stars": [
@@ -92,18 +92,18 @@
             13
           ],
           "code": 52060101700,
-          "name": "物理破甲",
-          "name_vn": "物理破甲",
-          "desc_vn": "自身物理破甲+2500,攻击+35%"
+          "name": "Đòn Phá Giáp",
+          "name_vn": "Đòn Phá Giáp",
+          "desc_vn": "Bản thân tăng 2500 Phá Giáp Vật Lý và 35% Công."
         },
         {
           "stars": [
             14
           ],
           "code": 52060101800,
-          "name": "物理破甲",
-          "name_vn": "物理破甲",
-          "desc_vn": "自身物理破甲+5000,攻击+40%"
+          "name": "Đòn Phá Giáp",
+          "name_vn": "Đòn Phá Giáp",
+          "desc_vn": "Bản thân tăng 5000 Phá Giáp Vật Lý và 40% Công."
         }
       ],
       "purifications": [
@@ -127,7 +127,7 @@
             "code": 52070101000,
             "name": "Worldburn Flame",
             "name_vn": "Lửa Thanh Tẩy",
-            "desc_vn": "神龙断山岳！使自身伤害无视90%物防"
+            "desc_vn": "Thiêu rụi mọi Thủ vật chất! Khiến ST của bản thân bỏ qua 90% Thủ V.Lý"
           },
           "maxStar": 14
         },
@@ -142,7 +142,7 @@
             "code": 52080101000,
             "name": "Total Erasure",
             "name_vn": "Xóa Sổ Tồn Tại",
-            "desc_vn": "使自身伤害无视95%物防，物理伤害提升30%"
+            "desc_vn": "Khiến ST của bản thân bỏ qua 95% Thủ V.Lý, ST V.Lý+30%"
           },
           "maxStar": 14
         }
@@ -161,7 +161,7 @@
           "code": 52060201100,
           "name": "Holy Pierce",
           "name_vn": "Xuyên Thấu Thánh Quang",
-          "desc_vn": "自身法术穿透+80,攻击+5%"
+          "desc_vn": "Bản thân nhận Xuyên Phép+80, Công+5%"
         },
         {
           "stars": [
@@ -171,7 +171,7 @@
           "code": 52060201200,
           "name": "Holy Pierce",
           "name_vn": "Xuyên Thấu Thánh Quang",
-          "desc_vn": "自身法术穿透+150,攻击+10%"
+          "desc_vn": "Bản thân nhận Xuyên Phép+150, Công+10%"
         },
         {
           "stars": [
@@ -181,7 +181,7 @@
           "code": 52060201300,
           "name": "Holy Pierce",
           "name_vn": "Xuyên Thấu Thánh Quang",
-          "desc_vn": "自身法术穿透+300,攻击+15%"
+          "desc_vn": "Bản thân nhận Xuyên Phép+300, Công+15%"
         },
         {
           "stars": [
@@ -191,7 +191,7 @@
           "code": 52060201400,
           "name": "Holy Pierce",
           "name_vn": "Xuyên Thấu Thánh Quang",
-          "desc_vn": "自身法术穿透+500,攻击+20%"
+          "desc_vn": "Bản thân nhận Xuyên Phép+500, Công+20%"
         },
         {
           "stars": [
@@ -201,7 +201,7 @@
           "code": 52060201500,
           "name": "Holy Pierce",
           "name_vn": "Xuyên Thấu Thánh Quang",
-          "desc_vn": "自身法术穿透+800,攻击+25%"
+          "desc_vn": "Bản thân nhận Xuyên Phép+800, Công+25%"
         },
         {
           "stars": [
@@ -211,7 +211,7 @@
           "code": 52060201600,
           "name": "Holy Pierce",
           "name_vn": "Xuyên Thấu Thánh Quang",
-          "desc_vn": "自身法术穿透+1200,攻击+30%"
+          "desc_vn": "Bản thân nhận Xuyên Phép+1200, Công+30%"
         },
         {
           "stars": [
@@ -219,18 +219,18 @@
             13
           ],
           "code": 52060201700,
-          "name": "法术穿透",
-          "name_vn": "法术穿透",
-          "desc_vn": "自身法术穿透+2500,攻击+35%"
+          "name": "Xuyên Phép",
+          "name_vn": "Xuyên Phép",
+          "desc_vn": "Bản thân tăng 2500 Xuyên Phép và 35% Công."
         },
         {
           "stars": [
             14
           ],
           "code": 52060201800,
-          "name": "法术穿透",
-          "name_vn": "法术穿透",
-          "desc_vn": "自身法术穿透+5000,攻击+40%"
+          "name": "Xuyên Phép",
+          "name_vn": "Xuyên Phép",
+          "desc_vn": "Bản thân tăng 5000 Xuyên Phép và 40% Công."
         }
       ],
       "purifications": [
@@ -254,7 +254,7 @@
             "code": 52070201000,
             "name": "Sacred Sigil",
             "name_vn": "Dấu Ấn Thần Thánh",
-            "desc_vn": "太虚引天道！使自身伤害无视90%法防"
+            "desc_vn": "Thái Hư dẫn Thiên Đạo: ST bản thân bỏ qua 90% Thủ Phép."
           },
           "maxStar": 14
         },
@@ -269,7 +269,7 @@
             "code": 52080201000,
             "name": "Epoch Restart",
             "name_vn": "Khởi Đầu Kỷ Nguyên",
-            "desc_vn": "使自身伤害无视95%法防，法术伤害提升30%"
+            "desc_vn": "Khiến ST của bản thân bỏ qua 95% Thủ Phép, ST Phép+30%"
           },
           "maxStar": 14
         }
@@ -288,7 +288,7 @@
           "code": 52060301100,
           "name": "Twin Angels",
           "name_vn": "Thiên Thần Song Sinh",
-          "desc_vn": "必杀有10%概率额外释放一次,且必杀伤害增加15%"
+          "desc_vn": "Tuyệt Kỹ có 10% thi triển thêm một lần, đồng thời ST Tuyệt Kỹ tăng 15%"
         },
         {
           "stars": [
@@ -298,7 +298,7 @@
           "code": 52060301200,
           "name": "Twin Angels",
           "name_vn": "Thiên Thần Song Sinh",
-          "desc_vn": "必杀有20%概率额外释放一次,且必杀伤害增加30%"
+          "desc_vn": "Tuyệt Kỹ có 20% thi triển thêm một lần, đồng thời ST Tuyệt Kỹ tăng 30%"
         },
         {
           "stars": [
@@ -308,7 +308,7 @@
           "code": 52060301300,
           "name": "Twin Angels",
           "name_vn": "Thiên Thần Song Sinh",
-          "desc_vn": "必杀有30%概率额外释放一次,且必杀伤害增加45%"
+          "desc_vn": "Tuyệt Kỹ có 30% thi triển thêm một lần, đồng thời ST Tuyệt Kỹ tăng 45%"
         },
         {
           "stars": [
@@ -318,7 +318,7 @@
           "code": 52060301400,
           "name": "Twin Angels",
           "name_vn": "Thiên Thần Song Sinh",
-          "desc_vn": "必杀有40%概率额外释放一次,且必杀伤害增加60%"
+          "desc_vn": "Tuyệt Kỹ có 40% thi triển thêm một lần, đồng thời ST Tuyệt Kỹ tăng 60%"
         },
         {
           "stars": [
@@ -328,7 +328,7 @@
           "code": 52060301500,
           "name": "Twin Angels",
           "name_vn": "Thiên Thần Song Sinh",
-          "desc_vn": "必杀有50%概率额外释放一次,且必杀伤害增加80%"
+          "desc_vn": "Tuyệt Kỹ có 50% thi triển thêm một lần, đồng thời ST Tuyệt Kỹ tăng 80%"
         },
         {
           "stars": [
@@ -338,7 +338,7 @@
           "code": 52060301600,
           "name": "Twin Angels",
           "name_vn": "Thiên Thần Song Sinh",
-          "desc_vn": "必杀有60%概率额外释放一次,且必杀伤害增加100%"
+          "desc_vn": "Tuyệt Kỹ có 60% thi triển thêm một lần, đồng thời ST Tuyệt Kỹ tăng 100%"
         },
         {
           "stars": [
@@ -346,18 +346,18 @@
             13
           ],
           "code": 52060301700,
-          "name": "必杀连击",
-          "name_vn": "必杀连击",
-          "desc_vn": "必杀有70%概率额外释放一次,且必杀伤害增加120%"
+          "name": "Liên Kích Tuyệt Kỹ",
+          "name_vn": "Liên Kích Tuyệt Kỹ",
+          "desc_vn": "Tuyệt Kỹ có 70% xác suất dùng thêm một lần, đồng thời tăng 120% ST Tuyệt Kỹ."
         },
         {
           "stars": [
             14
           ],
           "code": 52060301800,
-          "name": "必杀连击",
-          "name_vn": "必杀连击",
-          "desc_vn": "必杀有80%概率额外释放一次,且必杀伤害增加140%"
+          "name": "Liên Kích Tuyệt Kỹ",
+          "name_vn": "Liên Kích Tuyệt Kỹ",
+          "desc_vn": "Tuyệt Kỹ có 80% xác suất dùng thêm một lần, đồng thời tăng 140% ST Tuyệt Kỹ."
         }
       ],
       "purifications": [
@@ -381,7 +381,7 @@
             "code": 52070301000,
             "name": "Eternal Edict",
             "name_vn": "Chân Ngôn Vĩnh Hằng",
-            "desc_vn": "神威镇四方！每次释放必杀时提升自身4%伤害，最多100%"
+            "desc_vn": "Mỗi khi thi triển Tuyệt Kỹ, tăng 4% ST bản thân, tối đa 100%"
           },
           "maxStar": 14
         },
@@ -396,7 +396,7 @@
             "code": 52080301000,
             "name": "Banishing Bane",
             "name_vn": "Nghiệp Quật Quấn Thân",
-            "desc_vn": "每次释放必杀时提升自身6%伤害，最多150%"
+            "desc_vn": "Mỗi khi thi triển Tuyệt Kỹ, tăng 6% ST bản thân, tối đa 150%"
           },
           "maxStar": 14
         }
@@ -415,7 +415,7 @@
           "code": 52060401100,
           "name": "Chain Assault",
           "name_vn": "Liên Hoàn Đả Kích",
-          "desc_vn": "普攻有10%概率目标数翻倍,且普攻伤害增加15%"
+          "desc_vn": "Công Thường có 10% nhân đôi số mục tiêu, đồng thời ST Công Thường tăng 15%"
         },
         {
           "stars": [
@@ -425,7 +425,7 @@
           "code": 52060401200,
           "name": "Chain Assault",
           "name_vn": "Liên Hoàn Đả Kích",
-          "desc_vn": "普攻有20%概率目标数翻倍,且普攻伤害增加30%"
+          "desc_vn": "Công Thường có 20% nhân đôi số mục tiêu, đồng thời ST Công Thường tăng 30%"
         },
         {
           "stars": [
@@ -435,7 +435,7 @@
           "code": 52060401300,
           "name": "Chain Assault",
           "name_vn": "Liên Hoàn Đả Kích",
-          "desc_vn": "普攻有30%概率目标数翻倍,且普攻伤害增加45%"
+          "desc_vn": "Công Thường có 30% nhân đôi số mục tiêu, đồng thời ST Công Thường tăng 45%"
         },
         {
           "stars": [
@@ -445,7 +445,7 @@
           "code": 52060401400,
           "name": "Chain Assault",
           "name_vn": "Liên Hoàn Đả Kích",
-          "desc_vn": "普攻有40%概率目标数翻倍,且普攻伤害增加60%"
+          "desc_vn": "Công Thường có 40% nhân đôi số mục tiêu, đồng thời ST Công Thường tăng 60%"
         },
         {
           "stars": [
@@ -455,7 +455,7 @@
           "code": 52060401500,
           "name": "Chain Assault",
           "name_vn": "Liên Hoàn Đả Kích",
-          "desc_vn": "普攻有50%概率目标数翻倍,且普攻伤害增加80%"
+          "desc_vn": "Công Thường có 50% nhân đôi số mục tiêu, đồng thời ST Công Thường tăng 80%"
         },
         {
           "stars": [
@@ -465,7 +465,7 @@
           "code": 52060401600,
           "name": "Chain Assault",
           "name_vn": "Liên Hoàn Đả Kích",
-          "desc_vn": "普攻有60%概率目标数翻倍,且普攻伤害增加100%"
+          "desc_vn": "Công Thường có 60% nhân đôi số mục tiêu, đồng thời ST Công Thường tăng 100%"
         },
         {
           "stars": [
@@ -473,18 +473,18 @@
             13
           ],
           "code": 52060401700,
-          "name": "普攻连击",
-          "name_vn": "普攻连击",
-          "desc_vn": "普攻有70%概率目标数翻倍,且普攻伤害增加120%"
+          "name": "Liên Kích Đánh Thường",
+          "name_vn": "Liên Kích Đánh Thường",
+          "desc_vn": "Đánh thường có 70% xác suất gấp đôi số mục tiêu, đồng thời tăng 120% ST đánh thường."
         },
         {
           "stars": [
             14
           ],
           "code": 52060401800,
-          "name": "普攻连击",
-          "name_vn": "普攻连击",
-          "desc_vn": "普攻有80%概率目标数翻倍,且普攻伤害增加140%"
+          "name": "Liên Kích Đánh Thường",
+          "name_vn": "Liên Kích Đánh Thường",
+          "desc_vn": "Đánh thường có 80% xác suất gấp đôi số mục tiêu, đồng thời tăng 140% ST đánh thường."
         }
       ],
       "purifications": [
@@ -508,7 +508,7 @@
             "code": 52070401000,
             "name": "Battle Anthem",
             "name_vn": "Chiến Ca Hào Hùng",
-            "desc_vn": "每次释放普攻时提升全队0.5%伤害，最多30%，无法叠加"
+            "desc_vn": "Mỗi khi thi triển Công Thường, tăng 0.5% ST cho toàn đội, tối đa 30%, không thể cộng dồn"
           },
           "maxStar": 14
         },
@@ -523,7 +523,7 @@
             "code": 52080401000,
             "name": "Battle Frenzy",
             "name_vn": "Quyết Tâm Sục Sôi",
-            "desc_vn": "每次释放普攻时提升全队1%伤害，最多50%，无法叠加"
+            "desc_vn": "Mỗi khi thi triển Công Thường, tăng 1% ST cho toàn đội, tối đa 50%, không thể cộng dồn"
           },
           "maxStar": 14
         }
@@ -542,7 +542,7 @@
           "code": 52060501000,
           "name": "Demon Cleaver",
           "name_vn": "Chém Quỷ Như Bùn",
-          "desc_vn": "穿透伤害有15%几率造成额外一次10%攻击力的小范围伤害"
+          "desc_vn": "ST xuyên thấu có 15% xác suất gây thêm một lần ST bằng 10% Công trong phạm vi nhỏ."
         },
         {
           "stars": [
@@ -552,7 +552,7 @@
           "code": 52060502000,
           "name": "Demon Cleaver",
           "name_vn": "Chém Quỷ Như Bùn",
-          "desc_vn": "穿透伤害有15%几率造成额外一次20%攻击力的小范围伤害"
+          "desc_vn": "ST xuyên thấu có 15% xác suất gây thêm một lần ST bằng 20% Công trong phạm vi nhỏ."
         },
         {
           "stars": [
@@ -562,7 +562,7 @@
           "code": 52060503000,
           "name": "Demon Cleaver",
           "name_vn": "Chém Quỷ Như Bùn",
-          "desc_vn": "穿透伤害有15%几率造成额外一次30%攻击力的小范围伤害"
+          "desc_vn": "ST xuyên thấu có 15% xác suất gây thêm một lần ST bằng 30% Công trong phạm vi nhỏ."
         },
         {
           "stars": [
@@ -572,7 +572,7 @@
           "code": 52060504000,
           "name": "Demon Cleaver",
           "name_vn": "Chém Quỷ Như Bùn",
-          "desc_vn": "穿透伤害有15%几率造成额外一次40%攻击力的小范围伤害"
+          "desc_vn": "ST xuyên thấu có 15% xác suất gây thêm một lần ST bằng 40% Công trong phạm vi nhỏ."
         },
         {
           "stars": [
@@ -582,7 +582,7 @@
           "code": 52060505000,
           "name": "Demon Cleaver",
           "name_vn": "Chém Quỷ Như Bùn",
-          "desc_vn": "穿透伤害有15%几率造成额外一次50%攻击力的小范围伤害"
+          "desc_vn": "ST xuyên thấu có 15% xác suất gây thêm một lần ST bằng 50% Công trong phạm vi nhỏ."
         },
         {
           "stars": [
@@ -592,7 +592,7 @@
           "code": 52060506000,
           "name": "Demon Cleaver",
           "name_vn": "Chém Quỷ Như Bùn",
-          "desc_vn": "穿透伤害有15%几率造成额外一次60%攻击力的小范围伤害"
+          "desc_vn": "ST xuyên thấu có 15% xác suất gây thêm một lần ST bằng 60% Công trong phạm vi nhỏ."
         },
         {
           "stars": [
@@ -600,18 +600,18 @@
             13
           ],
           "code": 52060507000,
-          "name": "裂魂冥爆",
-          "name_vn": "裂魂冥爆",
-          "desc_vn": "穿透伤害有15%几率造成额外一次70%攻击力的小范围伤害"
+          "name": "Chém Quỷ Như Bùn",
+          "name_vn": "Chém Quỷ Như Bùn",
+          "desc_vn": "ST xuyên thấu có 15% xác suất gây thêm một lần ST bằng 70% Công trong phạm vi nhỏ."
         },
         {
           "stars": [
             14
           ],
           "code": 52060508000,
-          "name": "裂魂冥爆",
-          "name_vn": "裂魂冥爆",
-          "desc_vn": "穿透伤害有15%几率造成额外一次80%攻击力的小范围伤害"
+          "name": "Chém Quỷ Như Bùn",
+          "name_vn": "Chém Quỷ Như Bùn",
+          "desc_vn": "ST xuyên thấu có 15% xác suất gây thêm một lần ST bằng 80% Công trong phạm vi nhỏ."
         }
       ],
       "purifications": [
@@ -635,7 +635,7 @@
             "code": 52070501000,
             "name": "Fate Piercer",
             "name_vn": "Xuyên Thấu Định Mệnh",
-            "desc_vn": "使自身伤害+40%，穿透类型的攻击会反方向折返一次（不含无限穿透）"
+            "desc_vn": "Khiến ST của bản thân+40%, tấn công loại Xuyên Thấu sẽ bật ngược lại một lần theo hướng ngược lại (không bao gồm Xuyên Thấu Vô Hạn)"
           },
           "maxStar": 14
         },
@@ -650,7 +650,7 @@
             "code": 52080501000,
             "name": "Impaling Fate",
             "name_vn": "Đòn Đánh Định Mệnh",
-            "desc_vn": "使自身伤害+60%，穿透类型的攻击会反方向折返二次（不含无限穿透）"
+            "desc_vn": "Tăng 60% ST bản thân; đòn xuyên thấu quay ngược hướng thêm hai lần (không gồm xuyên thấu vô hạn)."
           },
           "maxStar": 14
         }
@@ -669,7 +669,7 @@
           "code": 52060601000,
           "name": "Mind-Soothing Incense",
           "name_vn": "Hương Thơm Tỉnh Thần",
-          "desc_vn": "治疗有10%几率双倍暴击"
+          "desc_vn": "Chữa Trị có 10% gấp đôi"
         },
         {
           "stars": [
@@ -679,7 +679,7 @@
           "code": 52060602000,
           "name": "Mind-Soothing Incense",
           "name_vn": "Hương Thơm Tỉnh Thần",
-          "desc_vn": "治疗有20%几率双倍暴击"
+          "desc_vn": "Chữa Trị có 20% gấp đôi"
         },
         {
           "stars": [
@@ -689,7 +689,7 @@
           "code": 52060603000,
           "name": "Mind-Soothing Incense",
           "name_vn": "Hương Thơm Tỉnh Thần",
-          "desc_vn": "治疗有30%几率双倍暴击"
+          "desc_vn": "Chữa Trị có 30% gấp đôi"
         },
         {
           "stars": [
@@ -699,7 +699,7 @@
           "code": 52060604000,
           "name": "Mind-Soothing Incense",
           "name_vn": "Hương Thơm Tỉnh Thần",
-          "desc_vn": "治疗有40%几率双倍暴击"
+          "desc_vn": "Chữa Trị có 40% gấp đôi"
         },
         {
           "stars": [
@@ -709,7 +709,7 @@
           "code": 52060605000,
           "name": "Mind-Soothing Incense",
           "name_vn": "Hương Thơm Tỉnh Thần",
-          "desc_vn": "治疗有50%几率双倍暴击"
+          "desc_vn": "Chữa Trị có 50% gấp đôi"
         },
         {
           "stars": [
@@ -719,7 +719,7 @@
           "code": 52060606000,
           "name": "Mind-Soothing Incense",
           "name_vn": "Hương Thơm Tỉnh Thần",
-          "desc_vn": "治疗有60%几率双倍暴击"
+          "desc_vn": "Chữa Trị có 60% gấp đôi"
         },
         {
           "stars": [
@@ -727,18 +727,18 @@
             13
           ],
           "code": 52060607000,
-          "name": "人间至味",
-          "name_vn": "人间至味",
-          "desc_vn": "治疗有70%几率双倍暴击"
+          "name": "Hương Thơm Tỉnh Thần",
+          "name_vn": "Hương Thơm Tỉnh Thần",
+          "desc_vn": "Trị liệu có 70% xác suất Bạo Kích gấp đôi."
         },
         {
           "stars": [
             14
           ],
           "code": 52060608000,
-          "name": "人间至味",
-          "name_vn": "人间至味",
-          "desc_vn": "治疗有80%几率双倍暴击"
+          "name": "Hương Thơm Tỉnh Thần",
+          "name_vn": "Hương Thơm Tỉnh Thần",
+          "desc_vn": "Trị liệu có 80% xác suất Bạo Kích gấp đôi."
         }
       ],
       "purifications": [
@@ -762,7 +762,7 @@
             "code": 52070601000,
             "name": "Holy Blaze",
             "name_vn": "Thánh Hỏa Tẩy Luyện",
-            "desc_vn": "圣手救天华！目标生命值越低，对其的治疗量越高，最高100%"
+            "desc_vn": "Trong tro tàn, ắt có sự tái sinh! HP mục tiêu càng thấp, lượng Chữa Trị dành cho mục tiêu đó càng cao, tối đa 100%"
           },
           "maxStar": 14
         },
@@ -777,7 +777,7 @@
             "code": 52080601000,
             "name": "Restless Pray",
             "name_vn": "Cầu Nguyện Vĩnh Hằng",
-            "desc_vn": "目标生命值越低，对其的治疗量越高，最高100%，造成治疗时有5%概率为目标附加一层<color=#f57c00 click=\"onClicked\" param=\"15\"><u>【免疫】</u></color>"
+            "desc_vn": "HP mục tiêu càng thấp, lượng trị liệu càng cao, tối đa 100%; khi trị liệu có 5% xác suất thêm một lớp [Miễn ST] cho mục tiêu."
           },
           "maxStar": 14
         }
@@ -796,7 +796,7 @@
           "code": 52060701000,
           "name": "Ancient Whisper",
           "name_vn": "Lời Thì Thầm Của Cổ Thần",
-          "desc_vn": "自身的召唤物伤害提高20%,持续时间延长20%"
+          "desc_vn": "ST của Vật Triệu Hồi của bản thân tăng 20%, thời gian duy trì kéo dài 20%"
         },
         {
           "stars": [
@@ -806,7 +806,7 @@
           "code": 52060702000,
           "name": "Ancient Whisper",
           "name_vn": "Lời Thì Thầm Của Cổ Thần",
-          "desc_vn": "自身的召唤物伤害提高35%,持续时间延长35%"
+          "desc_vn": "ST của Vật Triệu Hồi của bản thân tăng 35%, thời gian duy trì kéo dài 35%"
         },
         {
           "stars": [
@@ -816,7 +816,7 @@
           "code": 52060703000,
           "name": "Ancient Whisper",
           "name_vn": "Lời Thì Thầm Của Cổ Thần",
-          "desc_vn": "自身的召唤物伤害提高50%,持续时间延长50%"
+          "desc_vn": "ST của Vật Triệu Hồi của bản thân tăng 50%, thời gian duy trì kéo dài 50%"
         },
         {
           "stars": [
@@ -826,7 +826,7 @@
           "code": 52060704000,
           "name": "Ancient Whisper",
           "name_vn": "Lời Thì Thầm Của Cổ Thần",
-          "desc_vn": "自身的召唤物伤害提高65%,持续时间延长65%"
+          "desc_vn": "ST của Vật Triệu Hồi của bản thân tăng 65%, thời gian duy trì kéo dài 65%"
         },
         {
           "stars": [
@@ -836,7 +836,7 @@
           "code": 52060705000,
           "name": "Ancient Whisper",
           "name_vn": "Lời Thì Thầm Của Cổ Thần",
-          "desc_vn": "自身的召唤物伤害提高80%,持续时间延长80%"
+          "desc_vn": "ST của Vật Triệu Hồi của bản thân tăng 80%, thời gian duy trì kéo dài 80%"
         },
         {
           "stars": [
@@ -846,7 +846,7 @@
           "code": 52060706000,
           "name": "Ancient Whisper",
           "name_vn": "Lời Thì Thầm Của Cổ Thần",
-          "desc_vn": "自身的召唤物伤害提高100%,持续时间延长100%"
+          "desc_vn": "ST của Vật Triệu Hồi của bản thân tăng 100%, thời gian duy trì kéo dài 100%"
         },
         {
           "stars": [
@@ -854,18 +854,18 @@
             13
           ],
           "code": 52060707000,
-          "name": "七彩聚灵",
-          "name_vn": "七彩聚灵",
-          "desc_vn": "自身的召唤物伤害提高125%,持续时间延长100%"
+          "name": "Lời Thì Thầm Của Cổ Thần",
+          "name_vn": "Lời Thì Thầm Của Cổ Thần",
+          "desc_vn": "Vật triệu hồi của bản thân tăng 125% ST và kéo dài 100% thời gian tồn tại."
         },
         {
           "stars": [
             14
           ],
           "code": 52060708000,
-          "name": "七彩聚灵",
-          "name_vn": "七彩聚灵",
-          "desc_vn": "自身的召唤物伤害提高150%,持续时间延长100%"
+          "name": "Lời Thì Thầm Của Cổ Thần",
+          "name_vn": "Lời Thì Thầm Của Cổ Thần",
+          "desc_vn": "Vật triệu hồi của bản thân tăng 150% ST và kéo dài 100% thời gian tồn tại."
         }
       ],
       "purifications": [
@@ -889,7 +889,7 @@
             "code": 52070701000,
             "name": "Abyss Reveal",
             "name_vn": "Vực Sâu Hiện Hình",
-            "desc_vn": "天神下凡！自身伤害提高30%。召唤物数量翻倍"
+            "desc_vn": "Vực Sâu sẽ đáp lại gấp đôi! ST của bản thân tăng 30%. Số lượng Vật Triệu Hồi nhân đôi"
           },
           "maxStar": 14
         },
@@ -904,7 +904,7 @@
             "code": 52080701000,
             "name": "Shadow Warden",
             "name_vn": "Gọi Bóng Bảo Vệ",
-            "desc_vn": "自身伤害提高60%。召唤物数量翻倍"
+            "desc_vn": "ST của bản thân tăng 60%. Số lượng Vật Triệu Hồi nhân đôi"
           },
           "maxStar": 14
         }

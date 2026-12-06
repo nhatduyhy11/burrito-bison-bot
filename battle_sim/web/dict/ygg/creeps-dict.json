@@ -1,5 +1,5 @@
 {
-  "_generated": "Config weixin_150360; YGG2 mechanics/descriptions, VN sea_67321 name labels",
+  "_generated": "Config weixin_150360; YGG2 mechanics, Vietnamese display: ygg-vi.json",
   "creeps": {
     "common_zombie": {
       "code": 70080201,
@@ -118,1040 +118,1040 @@
       "name": "Cursed Botchling",
       "name_vn": "U Linh Nhi",
       "star": 3,
-      "desc": "弱点：无 · 抗性：无 · 特点：血量低于一定值时进入狂暴状态，极大提高攻速",
-      "desc_vn": "弱点：无 · 抗性：无 · 特点：血量低于一定值时进入狂暴状态，极大提高攻速"
+      "desc": "Điểm yếu: Trống · Kháng: Trống · Đặc điểm: Khi HP dưới mức nhất định sẽ vào trạng thái Cuồng Bạo, tăng mạnh Tốc Công",
+      "desc_vn": "Điểm yếu: Trống · Kháng: Trống · Đặc điểm: Khi HP dưới mức nhất định sẽ vào trạng thái Cuồng Bạo, tăng mạnh Tốc Công"
     },
     "10070103": {
       "code": 10070103,
       "name": "Cursed Botchling",
       "name_vn": "U Linh Nhi",
       "star": 3,
-      "desc": "弱点：无 · 抗性：无 · 特点：血量低于一定值时进入狂暴状态，极大提高攻速",
-      "desc_vn": "弱点：无 · 抗性：无 · 特点：血量低于一定值时进入狂暴状态，极大提高攻速"
+      "desc": "Điểm yếu: Trống · Kháng: Trống · Đặc điểm: Khi HP dưới mức nhất định sẽ vào trạng thái Cuồng Bạo, tăng mạnh Tốc Công",
+      "desc_vn": "Điểm yếu: Trống · Kháng: Trống · Đặc điểm: Khi HP dưới mức nhất định sẽ vào trạng thái Cuồng Bạo, tăng mạnh Tốc Công"
     },
     "10070104": {
       "code": 10070104,
       "name": "Cursed Botchling",
       "name_vn": "U Linh Nhi",
       "star": 3,
-      "desc": "弱点：无 · 抗性：无 · 特点：血量低于一定值时进入狂暴状态，极大提高攻速",
-      "desc_vn": "弱点：无 · 抗性：无 · 特点：血量低于一定值时进入狂暴状态，极大提高攻速"
+      "desc": "Điểm yếu: Trống · Kháng: Trống · Đặc điểm: Khi HP dưới mức nhất định sẽ vào trạng thái Cuồng Bạo, tăng mạnh Tốc Công",
+      "desc_vn": "Điểm yếu: Trống · Kháng: Trống · Đặc điểm: Khi HP dưới mức nhất định sẽ vào trạng thái Cuồng Bạo, tăng mạnh Tốc Công"
     },
     "10070106": {
       "code": 10070106,
       "name": "Cursed Botchling",
       "name_vn": "U Linh Nhi",
       "star": 3,
-      "desc": "弱点：无 · 抗性：无 · 特点：血量低于一定值时进入狂暴状态，极大提高攻速",
-      "desc_vn": "弱点：无 · 抗性：无 · 特点：血量低于一定值时进入狂暴状态，极大提高攻速"
+      "desc": "Điểm yếu: Trống · Kháng: Trống · Đặc điểm: Khi HP dưới mức nhất định sẽ vào trạng thái Cuồng Bạo, tăng mạnh Tốc Công",
+      "desc_vn": "Điểm yếu: Trống · Kháng: Trống · Đặc điểm: Khi HP dưới mức nhất định sẽ vào trạng thái Cuồng Bạo, tăng mạnh Tốc Công"
     },
     "10070203": {
       "code": 10070203,
       "name": "Masked Spirit",
       "name_vn": "Mặt Nạ Oán Linh",
       "star": 3,
-      "desc": "弱点：流血 · 抗性：灼烧 击退 眩晕 · 特点：受到灼烧时有概率回复生命",
-      "desc_vn": "弱点：流血 · 抗性：灼烧 击退 眩晕 · 特点：受到灼烧时有概率回复生命"
+      "desc": "Điểm yếu: Mất HP · Kháng: Thiêu Đốt Đẩy Lùi Choáng · Đặc điểm: Khi chịu Thiêu Đốt có tỷ lệ hồi HP",
+      "desc_vn": "Điểm yếu: Mất HP · Kháng: Thiêu Đốt Đẩy Lùi Choáng · Đặc điểm: Khi chịu Thiêu Đốt có tỷ lệ hồi HP"
     },
     "10070204": {
       "code": 10070204,
       "name": "Masked Spirit",
       "name_vn": "Mặt Nạ Oán Linh",
       "star": 3,
-      "desc": "弱点：流血 · 抗性：灼烧 击退 眩晕 · 特点：受到灼烧时有概率回复生命",
-      "desc_vn": "弱点：流血 · 抗性：灼烧 击退 眩晕 · 特点：受到灼烧时有概率回复生命"
+      "desc": "Điểm yếu: Mất HP · Kháng: Thiêu Đốt Đẩy Lùi Choáng · Đặc điểm: Khi chịu Thiêu Đốt có tỷ lệ hồi HP",
+      "desc_vn": "Điểm yếu: Mất HP · Kháng: Thiêu Đốt Đẩy Lùi Choáng · Đặc điểm: Khi chịu Thiêu Đốt có tỷ lệ hồi HP"
     },
     "10070205": {
       "code": 10070205,
       "name": "Masked Spirit",
       "name_vn": "Mặt Nạ Oán Linh",
       "star": 3,
-      "desc": "弱点：流血 · 抗性：灼烧 击退 眩晕 · 特点：受到灼烧时有概率回复生命",
-      "desc_vn": "弱点：流血 · 抗性：灼烧 击退 眩晕 · 特点：受到灼烧时有概率回复生命"
+      "desc": "Điểm yếu: Mất HP · Kháng: Thiêu Đốt Đẩy Lùi Choáng · Đặc điểm: Khi chịu Thiêu Đốt có tỷ lệ hồi HP",
+      "desc_vn": "Điểm yếu: Mất HP · Kháng: Thiêu Đốt Đẩy Lùi Choáng · Đặc điểm: Khi chịu Thiêu Đốt có tỷ lệ hồi HP"
     },
     "10070206": {
       "code": 10070206,
       "name": "Masked Spirit",
       "name_vn": "Mặt Nạ Oán Linh",
       "star": 3,
-      "desc": "弱点：流血 · 抗性：灼烧 击退 眩晕 · 特点：受到灼烧时有概率回复生命",
-      "desc_vn": "弱点：流血 · 抗性：灼烧 击退 眩晕 · 特点：受到灼烧时有概率回复生命"
+      "desc": "Điểm yếu: Mất HP · Kháng: Thiêu Đốt Đẩy Lùi Choáng · Đặc điểm: Khi chịu Thiêu Đốt có tỷ lệ hồi HP",
+      "desc_vn": "Điểm yếu: Mất HP · Kháng: Thiêu Đốt Đẩy Lùi Choáng · Đặc điểm: Khi chịu Thiêu Đốt có tỷ lệ hồi HP"
     },
     "10070304": {
       "code": 10070304,
       "name": "Voodoo Doll",
       "name_vn": "Búp Bê Hắc Ám",
       "star": 3,
-      "desc": "弱点：麻痹 · 抗性：流血 霜寒 冰冻 牵引 击退 · 特点：受到击退时提升自身25%双抗，持续10秒",
-      "desc_vn": "弱点：麻痹 · 抗性：流血 霜寒 冰冻 牵引 击退 · 特点：受到击退时提升自身25%双抗，持续10秒"
+      "desc": "Điểm yếu: Tê Liệt · Kháng: Mất HP Băng Sương Đóng Băng Dẫn Dắt Đẩy Lùi · Đặc điểm: Khi bị Đẩy Lùi, bản thân tăng 25% Kháng Kép, duy trì 10s",
+      "desc_vn": "Điểm yếu: Tê Liệt · Kháng: Mất HP Băng Sương Đóng Băng Dẫn Dắt Đẩy Lùi · Đặc điểm: Khi bị Đẩy Lùi, bản thân tăng 25% Kháng Kép, duy trì 10s"
     },
     "10070305": {
       "code": 10070305,
       "name": "Voodoo Doll",
       "name_vn": "Búp Bê Hắc Ám",
       "star": 3,
-      "desc": "弱点：麻痹 · 抗性：流血 霜寒 冰冻 牵引 击退 · 特点：受到击退时提升自身25%双抗，持续10秒",
-      "desc_vn": "弱点：麻痹 · 抗性：流血 霜寒 冰冻 牵引 击退 · 特点：受到击退时提升自身25%双抗，持续10秒"
+      "desc": "Điểm yếu: Tê Liệt · Kháng: Mất HP Băng Sương Đóng Băng Dẫn Dắt Đẩy Lùi · Đặc điểm: Khi bị Đẩy Lùi, bản thân tăng 25% Kháng Kép, duy trì 10s",
+      "desc_vn": "Điểm yếu: Tê Liệt · Kháng: Mất HP Băng Sương Đóng Băng Dẫn Dắt Đẩy Lùi · Đặc điểm: Khi bị Đẩy Lùi, bản thân tăng 25% Kháng Kép, duy trì 10s"
     },
     "10070306": {
       "code": 10070306,
       "name": "Voodoo Doll",
       "name_vn": "Búp Bê Hắc Ám",
       "star": 3,
-      "desc": "弱点：麻痹 · 抗性：流血 霜寒 冰冻 牵引 击退 · 特点：受到击退时提升自身25%双抗，持续10秒",
-      "desc_vn": "弱点：麻痹 · 抗性：流血 霜寒 冰冻 牵引 击退 · 特点：受到击退时提升自身25%双抗，持续10秒"
+      "desc": "Điểm yếu: Tê Liệt · Kháng: Mất HP Băng Sương Đóng Băng Dẫn Dắt Đẩy Lùi · Đặc điểm: Khi bị Đẩy Lùi, bản thân tăng 25% Kháng Kép, duy trì 10s",
+      "desc_vn": "Điểm yếu: Tê Liệt · Kháng: Mất HP Băng Sương Đóng Băng Dẫn Dắt Đẩy Lùi · Đặc điểm: Khi bị Đẩy Lùi, bản thân tăng 25% Kháng Kép, duy trì 10s"
     },
     "10070404": {
       "code": 10070404,
       "name": "Hell Flytrap",
       "name_vn": "Hắc Hoa U Vực",
       "star": 3,
-      "desc": "弱点：灼烧 · 抗性：麻痹 击退 眩晕 · 特点：大门损失生命越多，自身伤害越高",
-      "desc_vn": "弱点：灼烧 · 抗性：麻痹 击退 眩晕 · 特点：大门损失生命越多，自身伤害越高"
+      "desc": "Điểm yếu: Thiêu Đốt · Kháng: Tê Liệt Đẩy Lùi Choáng · Đặc điểm: Cửa càng mất nhiều HP, ST cá nhân càng cao",
+      "desc_vn": "Điểm yếu: Thiêu Đốt · Kháng: Tê Liệt Đẩy Lùi Choáng · Đặc điểm: Cửa càng mất nhiều HP, ST cá nhân càng cao"
     },
     "10070405": {
       "code": 10070405,
       "name": "Hell Flytrap",
       "name_vn": "Hắc Hoa U Vực",
       "star": 3,
-      "desc": "弱点：灼烧 · 抗性：麻痹 击退 眩晕 · 特点：大门损失生命越多，自身伤害越高",
-      "desc_vn": "弱点：灼烧 · 抗性：麻痹 击退 眩晕 · 特点：大门损失生命越多，自身伤害越高"
+      "desc": "Điểm yếu: Thiêu Đốt · Kháng: Tê Liệt Đẩy Lùi Choáng · Đặc điểm: Cửa càng mất nhiều HP, ST cá nhân càng cao",
+      "desc_vn": "Điểm yếu: Thiêu Đốt · Kháng: Tê Liệt Đẩy Lùi Choáng · Đặc điểm: Cửa càng mất nhiều HP, ST cá nhân càng cao"
     },
     "10070406": {
       "code": 10070406,
       "name": "Hell Flytrap",
       "name_vn": "Hắc Hoa U Vực",
       "star": 3,
-      "desc": "弱点：灼烧 · 抗性：麻痹 击退 眩晕 · 特点：大门损失生命越多，自身伤害越高",
-      "desc_vn": "弱点：灼烧 · 抗性：麻痹 击退 眩晕 · 特点：大门损失生命越多，自身伤害越高"
+      "desc": "Điểm yếu: Thiêu Đốt · Kháng: Tê Liệt Đẩy Lùi Choáng · Đặc điểm: Cửa càng mất nhiều HP, ST cá nhân càng cao",
+      "desc_vn": "Điểm yếu: Thiêu Đốt · Kháng: Tê Liệt Đẩy Lùi Choáng · Đặc điểm: Cửa càng mất nhiều HP, ST cá nhân càng cao"
     },
     "10070504": {
       "code": 10070504,
       "name": "Master Dread",
       "name_vn": "Tâm Khiếp Giả",
       "star": 3,
-      "desc": "弱点：物理伤害 · 抗性：击退 霜寒 眩晕 牵引 · 特点：当受到法术伤害时，自身获得4秒伤害免疫,冷却10秒",
-      "desc_vn": "弱点：物理伤害 · 抗性：击退 霜寒 眩晕 牵引 · 特点：当受到法术伤害时，自身获得4秒伤害免疫,冷却10秒"
+      "desc": "Điểm yếu: ST V.Lý · Kháng: Đẩy Lùi Băng Sương Choáng Dẫn Dắt · Đặc điểm: Khi chịu ST Phép, bản thân nhận 4s Miễn ST, CD 10s",
+      "desc_vn": "Điểm yếu: ST V.Lý · Kháng: Đẩy Lùi Băng Sương Choáng Dẫn Dắt · Đặc điểm: Khi chịu ST Phép, bản thân nhận 4s Miễn ST, CD 10s"
     },
     "10070505": {
       "code": 10070505,
       "name": "Master Dread",
       "name_vn": "Tâm Khiếp Giả",
       "star": 3,
-      "desc": "弱点：物理伤害 · 抗性：击退 霜寒 眩晕 牵引 · 特点：当受到法术伤害时，自身获得4秒伤害免疫,冷却10秒",
-      "desc_vn": "弱点：物理伤害 · 抗性：击退 霜寒 眩晕 牵引 · 特点：当受到法术伤害时，自身获得4秒伤害免疫,冷却10秒"
+      "desc": "Điểm yếu: ST V.Lý · Kháng: Đẩy Lùi Băng Sương Choáng Dẫn Dắt · Đặc điểm: Khi chịu ST Phép, bản thân nhận 4s Miễn ST, CD 10s",
+      "desc_vn": "Điểm yếu: ST V.Lý · Kháng: Đẩy Lùi Băng Sương Choáng Dẫn Dắt · Đặc điểm: Khi chịu ST Phép, bản thân nhận 4s Miễn ST, CD 10s"
     },
     "10070506": {
       "code": 10070506,
       "name": "Master Dread",
       "name_vn": "Tâm Khiếp Giả",
       "star": 3,
-      "desc": "弱点：物理伤害 · 抗性：击退 霜寒 眩晕 牵引 · 特点：当受到法术伤害时，自身获得4秒伤害免疫,冷却10秒",
-      "desc_vn": "弱点：物理伤害 · 抗性：击退 霜寒 眩晕 牵引 · 特点：当受到法术伤害时，自身获得4秒伤害免疫,冷却10秒"
+      "desc": "Điểm yếu: ST V.Lý · Kháng: Đẩy Lùi Băng Sương Choáng Dẫn Dắt · Đặc điểm: Khi chịu ST Phép, bản thân nhận 4s Miễn ST, CD 10s",
+      "desc_vn": "Điểm yếu: ST V.Lý · Kháng: Đẩy Lùi Băng Sương Choáng Dẫn Dắt · Đặc điểm: Khi chịu ST Phép, bản thân nhận 4s Miễn ST, CD 10s"
     },
     "10070605": {
       "code": 10070605,
       "name": "Lady Boggart",
       "name_vn": "Hắc Ám Phu Nhân",
       "star": 3,
-      "desc": "弱点：法术伤害 · 抗性：物理 冰冻 击退 · 特点：每间隔15秒为自己生成一个抵挡10次伤害的护盾",
-      "desc_vn": "弱点：法术伤害 · 抗性：物理 冰冻 击退 · 特点：每间隔15秒为自己生成一个抵挡10次伤害的护盾"
+      "desc": "Điểm yếu: ST Pháp Thuật · Kháng: Vật Lý, Đóng Băng, Đẩy Lùi · Đặc điểm: mỗi 15s tạo khiên cho bản thân, chặn 10 lần ST.",
+      "desc_vn": "Điểm yếu: ST Pháp Thuật · Kháng: Vật Lý, Đóng Băng, Đẩy Lùi · Đặc điểm: mỗi 15s tạo khiên cho bản thân, chặn 10 lần ST."
     },
     "10070606": {
       "code": 10070606,
       "name": "Lady Boggart",
       "name_vn": "Hắc Ám Phu Nhân",
       "star": 3,
-      "desc": "弱点：法术伤害 · 抗性：物理 冰冻 击退 · 特点：每间隔15秒为自己生成一个抵挡10次伤害的护盾",
-      "desc_vn": "弱点：法术伤害 · 抗性：物理 冰冻 击退 · 特点：每间隔15秒为自己生成一个抵挡10次伤害的护盾"
+      "desc": "Điểm yếu: ST Pháp Thuật · Kháng: Vật Lý, Đóng Băng, Đẩy Lùi · Đặc điểm: mỗi 15s tạo khiên cho bản thân, chặn 10 lần ST.",
+      "desc_vn": "Điểm yếu: ST Pháp Thuật · Kháng: Vật Lý, Đóng Băng, Đẩy Lùi · Đặc điểm: mỗi 15s tạo khiên cho bản thân, chặn 10 lần ST."
     },
     "10070701": {
       "code": 10070701,
       "name": "Rotten Butcher",
       "name_vn": "Tàn Đao Giả",
       "star": 3,
-      "desc": "弱点：流血 · 抗性：灼烧 击退 眩晕 · 特点：受到灼烧时每秒回复生命",
-      "desc_vn": "弱点：流血 · 抗性：灼烧 击退 眩晕 · 特点：受到灼烧时每秒回复生命"
+      "desc": "Điểm yếu: Mất HP · Kháng: Thiêu Đốt Đẩy Lùi Choáng · Đặc điểm: Khi chịu Thiêu Đốt mỗi giây hồi HP",
+      "desc_vn": "Điểm yếu: Mất HP · Kháng: Thiêu Đốt Đẩy Lùi Choáng · Đặc điểm: Khi chịu Thiêu Đốt mỗi giây hồi HP"
     },
     "10070801": {
       "code": 10070801,
       "name": "Doom Doll",
       "name_vn": "Búp Bê Diệt Phạt",
       "star": 3,
-      "desc": "弱点：麻痹 · 抗性：流血 霜寒 冰冻 牵引 击退 · 特点：受到击退时提升自身50%免伤，持续10秒",
-      "desc_vn": "弱点：麻痹 · 抗性：流血 霜寒 冰冻 牵引 击退 · 特点：受到击退时提升自身50%免伤，持续10秒"
+      "desc": "Điểm yếu: Tê Liệt · Kháng: Mất HP Băng Sương Đóng Băng Dẫn Dắt Đẩy Lùi · Đặc điểm: Khi bị Đẩy Lùi khiến bản thân tăng 50% Giảm ST, duy trì 10s",
+      "desc_vn": "Điểm yếu: Tê Liệt · Kháng: Mất HP Băng Sương Đóng Băng Dẫn Dắt Đẩy Lùi · Đặc điểm: Khi bị Đẩy Lùi khiến bản thân tăng 50% Giảm ST, duy trì 10s"
     },
     "10070901": {
       "code": 10070901,
       "name": "Abyss Flytrap",
       "name_vn": "Liên Hoa Hắc Vực",
       "star": 3,
-      "desc": "弱点：灼烧 · 抗性：麻痹 击退 流血 眩晕 · 特点：大门损失生命越多，自身伤害越高",
-      "desc_vn": "弱点：灼烧 · 抗性：麻痹 击退 流血 眩晕 · 特点：大门损失生命越多，自身伤害越高"
+      "desc": "Điểm yếu: Thiêu Đốt · Kháng: Tê Liệt Đẩy Lùi Mất HP Choáng · Đặc điểm: Cửa càng mất nhiều HP, ST cá nhân càng cao",
+      "desc_vn": "Điểm yếu: Thiêu Đốt · Kháng: Tê Liệt Đẩy Lùi Mất HP Choáng · Đặc điểm: Cửa càng mất nhiều HP, ST cá nhân càng cao"
     },
     "10071001": {
       "code": 10071001,
       "name": "Mummy Pharaoh",
       "name_vn": "Cổ Thi",
       "star": 3,
-      "desc": "弱点：物理伤害 · 抗性：灼烧 牵引 霜寒 · 特点：当受到法术伤害时，自身获得6秒伤害免疫",
-      "desc_vn": "弱点：物理伤害 · 抗性：灼烧 牵引 霜寒 · 特点：当受到法术伤害时，自身获得6秒伤害免疫"
+      "desc": "Điểm yếu: ST V.Lý · Kháng: Thiêu Đốt Dẫn Dắt Băng Sương · Đặc điểm: Khi chịu ST Phép, bản thân nhận 6s Miễn ST",
+      "desc_vn": "Điểm yếu: ST V.Lý · Kháng: Thiêu Đốt Dẫn Dắt Băng Sương · Đặc điểm: Khi chịu ST Phép, bản thân nhận 6s Miễn ST"
     },
     "10071101": {
       "code": 10071101,
       "name": "Nether Boggart",
       "name_vn": "U Ảnh Phu Nhân",
       "star": 3,
-      "desc": "弱点：无 · 抗性：击退 牵引 霜寒 眩晕 · 特点：每间隔一段时间为自己生成一个抵挡15次伤害的护盾",
-      "desc_vn": "弱点：无 · 抗性：击退 牵引 霜寒 眩晕 · 特点：每间隔一段时间为自己生成一个抵挡15次伤害的护盾"
+      "desc": "Điểm yếu: không · Kháng: Đẩy Lùi, Hút Kéo, Băng Sương, Choáng · Đặc điểm: định kỳ tạo khiên cho bản thân, chặn 15 lần ST.",
+      "desc_vn": "Điểm yếu: không · Kháng: Đẩy Lùi, Hút Kéo, Băng Sương, Choáng · Đặc điểm: định kỳ tạo khiên cho bản thân, chặn 15 lần ST."
     },
     "10071201": {
       "code": 10071201,
       "name": "Xenoqueen",
       "name_vn": "Nữ Hoàng Alien",
       "star": 3,
-      "desc": "弱点：麻痹 · 抗性：流血 灼烧 眩晕 牵引 · 特点：阻挡弹道,每间隔一段时间在背后召唤5个小蛇",
-      "desc_vn": "弱点：麻痹 · 抗性：流血 灼烧 眩晕 牵引 · 特点：阻挡弹道,每间隔一段时间在背后召唤5个小蛇"
+      "desc": "Điểm yếu: Tê Liệt · Kháng: Mất HP Thiêu Đốt Choáng Dẫn Dắt · Đặc điểm: Chặn đường đạn bắn, cứ cách một khoảng thời gian triệu hồi 5 rắn nhỏ phía sau",
+      "desc_vn": "Điểm yếu: Tê Liệt · Kháng: Mất HP Thiêu Đốt Choáng Dẫn Dắt · Đặc điểm: Chặn đường đạn bắn, cứ cách một khoảng thời gian triệu hồi 5 rắn nhỏ phía sau"
     },
     "10071301": {
       "code": 10071301,
       "name": "Grudge Cauldron",
       "name_vn": "Oán Khí Chi Oa",
       "star": 3,
-      "desc": "弱点：流血 · 抗性：灼烧 麻痹 击退 霜寒 · 特点：周围怪物死亡时回复自身生命",
-      "desc_vn": "弱点：流血 · 抗性：灼烧 麻痹 击退 霜寒 · 特点：周围怪物死亡时回复自身生命"
+      "desc": "Điểm yếu: Mất HP · Kháng: Thiêu Đốt Tê Liệt Đẩy Lùi Băng Sương · Đặc điểm: Dị Thú xung quanh tử trận sẽ hồi HP bản thân",
+      "desc_vn": "Điểm yếu: Mất HP · Kháng: Thiêu Đốt Tê Liệt Đẩy Lùi Băng Sương · Đặc điểm: Dị Thú xung quanh tử trận sẽ hồi HP bản thân"
     },
     "10071401": {
       "code": 10071401,
       "name": "Faceless Chomper",
       "name_vn": "Vô Diện Giả",
       "star": 3,
-      "desc": "弱点：灼烧 · 抗性：麻痹 流血 霜寒 冻结 牵引 击退 · 特点：每隔十秒进行一次蓄力攻击，眩晕全体神将",
-      "desc_vn": "弱点：灼烧 · 抗性：麻痹 流血 霜寒 冻结 牵引 击退 · 特点：每隔十秒进行一次蓄力攻击，眩晕全体神将"
+      "desc": "Điểm yếu: Thiêu Đốt · Kháng: Tê Liệt, Mất HP, Băng Sương, Đóng Băng, Hút Kéo, Đẩy Lùi · Đặc điểm: mỗi mười giây tụ lực tấn công một lần, gây Choáng toàn bộ tướng.",
+      "desc_vn": "Điểm yếu: Thiêu Đốt · Kháng: Tê Liệt, Mất HP, Băng Sương, Đóng Băng, Hút Kéo, Đẩy Lùi · Đặc điểm: mỗi mười giây tụ lực tấn công một lần, gây Choáng toàn bộ tướng."
     },
     "10071501": {
       "code": 10071501,
       "name": "Headless Knight",
       "name_vn": "Ẩn Diện Kỵ Sĩ",
       "star": 3,
-      "desc": "弱点：无 · 抗性：霜寒 冻结 牵引 · 特点：免疫法术伤害与持续伤害",
-      "desc_vn": "弱点：无 · 抗性：霜寒 冻结 牵引 · 特点：免疫法术伤害与持续伤害"
+      "desc": "Điểm yếu: Trống · Kháng: Băng Sương Đóng Băng Dẫn Dắt · Đặc điểm: Miễn ST Phép và ST Duy Trì",
+      "desc_vn": "Điểm yếu: Trống · Kháng: Băng Sương Đóng Băng Dẫn Dắt · Đặc điểm: Miễn ST Phép và ST Duy Trì"
     },
     "10071504": {
       "code": 10071504,
       "name": "Headless Knight",
       "name_vn": "Ẩn Diện Kỵ Sĩ",
       "star": 3,
-      "desc": "弱点：无 · 抗性：霜寒 冻结 牵引 · 特点：免疫法术伤害与持续伤害",
-      "desc_vn": "弱点：无 · 抗性：霜寒 冻结 牵引 · 特点：免疫法术伤害与持续伤害"
+      "desc": "Điểm yếu: Trống · Kháng: Băng Sương Đóng Băng Dẫn Dắt · Đặc điểm: Miễn ST Phép và ST Duy Trì",
+      "desc_vn": "Điểm yếu: Trống · Kháng: Băng Sương Đóng Băng Dẫn Dắt · Đặc điểm: Miễn ST Phép và ST Duy Trì"
     },
     "10071506": {
       "code": 10071506,
       "name": "Headless Knight",
       "name_vn": "Ẩn Diện Kỵ Sĩ",
       "star": 3,
-      "desc": "弱点：无 · 抗性：霜寒 冻结 牵引 · 特点：免疫法术伤害与持续伤害",
-      "desc_vn": "弱点：无 · 抗性：霜寒 冻结 牵引 · 特点：免疫法术伤害与持续伤害"
+      "desc": "Điểm yếu: Trống · Kháng: Băng Sương Đóng Băng Dẫn Dắt · Đặc điểm: Miễn ST Phép và ST Duy Trì",
+      "desc_vn": "Điểm yếu: Trống · Kháng: Băng Sương Đóng Băng Dẫn Dắt · Đặc điểm: Miễn ST Phép và ST Duy Trì"
     },
     "10071602": {
       "code": 10071602,
       "name": "Chainsaw Lynx",
       "name_vn": "Hắc Linh Cưa Giả",
       "star": 3,
-      "desc": "弱点：无 · 抗性：击退 眩晕 · 特点：免疫物理伤害与持续伤害",
-      "desc_vn": "弱点：无 · 抗性：击退 眩晕 · 特点：免疫物理伤害与持续伤害"
+      "desc": "Điểm yếu: Trống · Kháng: Đẩy Lùi Choáng · Đặc điểm: Miễn ST V.Lý và ST Duy Trì",
+      "desc_vn": "Điểm yếu: Trống · Kháng: Đẩy Lùi Choáng · Đặc điểm: Miễn ST V.Lý và ST Duy Trì"
     },
     "10071603": {
       "code": 10071603,
       "name": "Chainsaw Lynx",
       "name_vn": "Hắc Linh Cưa Giả",
       "star": 3,
-      "desc": "弱点：无 · 抗性：击退 眩晕 · 特点：免疫物理伤害与持续伤害",
-      "desc_vn": "弱点：无 · 抗性：击退 眩晕 · 特点：免疫物理伤害与持续伤害"
+      "desc": "Điểm yếu: Trống · Kháng: Đẩy Lùi Choáng · Đặc điểm: Miễn ST V.Lý và ST Duy Trì",
+      "desc_vn": "Điểm yếu: Trống · Kháng: Đẩy Lùi Choáng · Đặc điểm: Miễn ST V.Lý và ST Duy Trì"
     },
     "10071605": {
       "code": 10071605,
       "name": "Chainsaw Lynx",
       "name_vn": "Hắc Linh Cưa Giả",
       "star": 3,
-      "desc": "弱点：无 · 抗性：击退 眩晕 · 特点：免疫物理伤害与持续伤害",
-      "desc_vn": "弱点：无 · 抗性：击退 眩晕 · 特点：免疫物理伤害与持续伤害"
+      "desc": "Điểm yếu: Trống · Kháng: Đẩy Lùi Choáng · Đặc điểm: Miễn ST V.Lý và ST Duy Trì",
+      "desc_vn": "Điểm yếu: Trống · Kháng: Đẩy Lùi Choáng · Đặc điểm: Miễn ST V.Lý và ST Duy Trì"
     },
     "10071606": {
       "code": 10071606,
       "name": "Chainsaw Lynx",
       "name_vn": "Hắc Linh Cưa Giả",
       "star": 3,
-      "desc": "弱点：无 · 抗性：击退 眩晕 · 特点：免疫物理伤害与持续伤害",
-      "desc_vn": "弱点：无 · 抗性：击退 眩晕 · 特点：免疫物理伤害与持续伤害"
+      "desc": "Điểm yếu: Trống · Kháng: Đẩy Lùi Choáng · Đặc điểm: Miễn ST V.Lý và ST Duy Trì",
+      "desc_vn": "Điểm yếu: Trống · Kháng: Đẩy Lùi Choáng · Đặc điểm: Miễn ST V.Lý và ST Duy Trì"
     },
     "10071701": {
       "code": 10071701,
       "name": "Skeleton Eye",
       "name_vn": "Hắc Nhãn Vương",
       "star": 3,
-      "desc": "弱点：无 · 抗性：击退 眩晕 霜寒 冰冻 牵引 · 特点：移动与攻速缓慢，但每次造成伤害高，同时血量提升",
-      "desc_vn": "弱点：无 · 抗性：击退 眩晕 霜寒 冰冻 牵引 · 特点：移动与攻速缓慢，但每次造成伤害高，同时血量提升"
+      "desc": "Điểm yếu: Trống · Kháng: Đẩy Lùi Choáng Băng Sương Đóng Băng Dẫn Dắt · Đặc điểm: Di chuyển và tấn công chậm hơn nhưng mỗi lần gây ST cao và tăng HP",
+      "desc_vn": "Điểm yếu: Trống · Kháng: Đẩy Lùi Choáng Băng Sương Đóng Băng Dẫn Dắt · Đặc điểm: Di chuyển và tấn công chậm hơn nhưng mỗi lần gây ST cao và tăng HP"
     },
     "10071801": {
       "code": 10071801,
       "name": "Olden Lord",
       "name_vn": "Cổ Thần",
       "star": 3,
-      "desc": "弱点：持续伤害 · 抗性：直接伤害 冻结 击退 · 特点：每次攻击发射9枚子弹，但自身命中降低35%",
-      "desc_vn": "弱点：持续伤害 · 抗性：直接伤害 冻结 击退 · 特点：每次攻击发射9枚子弹，但自身命中降低35%"
+      "desc": "Điểm yếu: ST Duy Trì · Kháng: ST Trực Tiếp Đóng Băng Đẩy Lùi · Đặc điểm: Mỗi lần tấn công bắn 9 viên đạn nhưng Chính Xác bản thân giảm 35%",
+      "desc_vn": "Điểm yếu: ST Duy Trì · Kháng: ST Trực Tiếp Đóng Băng Đẩy Lùi · Đặc điểm: Mỗi lần tấn công bắn 9 viên đạn nhưng Chính Xác bản thân giảm 35%"
     },
     "10071901": {
       "code": 10071901,
       "name": "Ghost Train",
       "name_vn": "Hắc Hạm",
       "star": 3,
-      "desc": "弱点：无 · 抗性：眩晕 牵引 · 特点：自身处于持续伤害中时，每秒回复5%最大生命",
-      "desc_vn": "弱点：无 · 抗性：眩晕 牵引 · 特点：自身处于持续伤害中时，每秒回复5%最大生命"
+      "desc": "Điểm yếu: Trống · Kháng: Choáng Dẫn Dắt · Đặc điểm: Khi bản thân chịu ST Duy Trì, mỗi giây hồi 5% HP tối đa",
+      "desc_vn": "Điểm yếu: Trống · Kháng: Choáng Dẫn Dắt · Đặc điểm: Khi bản thân chịu ST Duy Trì, mỗi giây hồi 5% HP tối đa"
     },
     "10072001": {
       "code": 10072001,
       "name": "Overtime Hex",
       "name_vn": "Hắc Nữ Tăng Ca",
       "star": 3,
-      "desc": "弱点：无 · 抗性：霜寒 冰冻 击退 · 特点：受到物理伤害时无敌5秒，无敌期间攻击提升70%，冷却10秒",
-      "desc_vn": "弱点：无 · 抗性：霜寒 冰冻 击退 · 特点：受到物理伤害时无敌5秒，无敌期间攻击提升70%，冷却10秒"
+      "desc": "Điểm yếu: Trống · Kháng: Băng Sương Đóng Băng Đẩy Lùi · Đặc điểm: Khi chịu ST V.Lý vô địch 5s, Công tăng 70% khi Vô Địch, CD 10s",
+      "desc_vn": "Điểm yếu: Trống · Kháng: Băng Sương Đóng Băng Đẩy Lùi · Đặc điểm: Khi chịu ST V.Lý vô địch 5s, Công tăng 70% khi Vô Địch, CD 10s"
     },
     "10072101": {
       "code": 10072101,
       "name": "Clawman",
       "name_vn": "Hắc Trảo",
       "star": 3,
-      "desc": "弱点：无 · 抗性：麻痹伤害 灼烧伤害 眩晕 牵引 · 特点：每10秒吞噬召唤物或小怪,回复生命,受麻痹或灼烧伤害时召唤怪物",
-      "desc_vn": "弱点：无 · 抗性：麻痹伤害 灼烧伤害 眩晕 牵引 · 特点：每10秒吞噬召唤物或小怪,回复生命,受麻痹或灼烧伤害时召唤怪物"
+      "desc": "Điểm yếu: Trống · Kháng: ST Tê Liệt ST Thiêu Đốt Choáng Dẫn Dắt · Đặc điểm: Mỗi 10s nuốt chửng Vật Triệu Hồi hoặc Quái Nhỏ, hồi HP, khi chịu ST Tê Liệt hoặc Thiêu Đốt sẽ triệu hồi Dị Thú",
+      "desc_vn": "Điểm yếu: Trống · Kháng: ST Tê Liệt ST Thiêu Đốt Choáng Dẫn Dắt · Đặc điểm: Mỗi 10s nuốt chửng Vật Triệu Hồi hoặc Quái Nhỏ, hồi HP, khi chịu ST Tê Liệt hoặc Thiêu Đốt sẽ triệu hồi Dị Thú"
     },
     "10072201": {
       "code": 10072201,
       "name": "Drum Monkey",
       "name_vn": "Khỉ Điên Đánh Trống",
       "star": 3,
-      "desc": "弱点：无 · 抗性：近战伤害 牵引 击退 · 特点：腐败全场的大门，对大门每8秒造成一次伤害",
-      "desc_vn": "弱点：无 · 抗性：近战伤害 牵引 击退 · 特点：腐败全场的大门，对大门每8秒造成一次伤害"
+      "desc": "Điểm yếu: không · Kháng: ST Cận Chiến, Hút Kéo, Đẩy Lùi · Đặc điểm: ăn mòn mọi cửa trên sân, mỗi 8s gây ST lên cửa một lần.",
+      "desc_vn": "Điểm yếu: không · Kháng: ST Cận Chiến, Hút Kéo, Đẩy Lùi · Đặc điểm: ăn mòn mọi cửa trên sân, mỗi 8s gây ST lên cửa một lần."
     },
     "10072301": {
       "code": 10072301,
       "name": "Botchling",
       "name_vn": "Hắc Quỷ Hài",
       "star": 3,
-      "desc": "弱点：无 · 抗性：所有控制特点：BOSS来袭后，封印场上所有的大门，被封印的大门无法升级",
-      "desc_vn": "弱点：无 · 抗性：所有控制特点：BOSS来袭后，封印场上所有的大门，被封印的大门无法升级"
+      "desc": "Điểm yếu: Trống · Kháng: Tất cả Khống ChếĐặc điểm: Khi BOSS tập kích sẽ phong ấn tất cả Cửa trong trận, không thể tăng cấp Cửa bị phong ấn",
+      "desc_vn": "Điểm yếu: Trống · Kháng: Tất cả Khống ChếĐặc điểm: Khi BOSS tập kích sẽ phong ấn tất cả Cửa trong trận, không thể tăng cấp Cửa bị phong ấn"
     },
     "10072401": {
       "code": 10072401,
       "name": "Headless Reaper",
       "name_vn": "Vô Diện Tử Thần",
       "star": 3,
-      "desc": "弱点：无 · 抗性：灼烧 · 特点：攻击距离极长，每5秒会召唤1只三更锣鬼",
-      "desc_vn": "弱点：无 · 抗性：灼烧 · 特点：攻击距离极长，每5秒会召唤1只三更锣鬼"
+      "desc": "Điểm yếu: không · Kháng: Thiêu Đốt · Đặc điểm: tầm đánh rất xa, mỗi 5s triệu hồi 1 Quỷ Chiêng Canh Ba.",
+      "desc_vn": "Điểm yếu: không · Kháng: Thiêu Đốt · Đặc điểm: tầm đánh rất xa, mỗi 5s triệu hồi 1 Quỷ Chiêng Canh Ba."
     },
     "10072801": {
       "code": 10072801,
       "name": "Scorpion Queen",
       "name_vn": "Bọ Cạp Hoàng Tuyền",
       "star": 3,
-      "desc": "弱点：召唤物伤害 · 抗性：非召唤物伤害 霜寒 冰冻 牵引 击退 · 特点：血量低于80%和40%时，将召唤5只小蝎子并钻入地底，小蝎子全部死亡后重新出现",
-      "desc_vn": "弱点：召唤物伤害 · 抗性：非召唤物伤害 霜寒 冰冻 牵引 击退 · 特点：血量低于80%和40%时，将召唤5只小蝎子并钻入地底，小蝎子全部死亡后重新出现"
+      "desc": "Điểm yếu: ST Vật Triệu Hồi · Kháng: ST ngoài Vật Triệu Hồi Băng Sương Đóng Băng Dẫn Dắt Đẩy Lùi · Đặc điểm: Khi HP dưới 80% và 40%, sẽ triệu hồi 5 con bọ cạp nhỏ và chui xuống lòng đất, tất cả bọ cạp nhỏ sẽ xuất hiện lại sau khi tử trận",
+      "desc_vn": "Điểm yếu: ST Vật Triệu Hồi · Kháng: ST ngoài Vật Triệu Hồi Băng Sương Đóng Băng Dẫn Dắt Đẩy Lùi · Đặc điểm: Khi HP dưới 80% và 40%, sẽ triệu hồi 5 con bọ cạp nhỏ và chui xuống lòng đất, tất cả bọ cạp nhỏ sẽ xuất hiện lại sau khi tử trận"
     },
     "10072901": {
       "code": 10072901,
       "name": "Banded Curselord",
       "name_vn": "Khế Ước Quỷ Vương",
       "star": 3,
-      "desc": "弱点：流血伤害 麻痹伤害 · 抗性：暴击 击退 冰冻 · 特点：受到暴击时伤害变为0,玩家对大门回复血量时,鬼王自身回复血量",
-      "desc_vn": "弱点：流血伤害 麻痹伤害 · 抗性：暴击 击退 冰冻 · 特点：受到暴击时伤害变为0,玩家对大门回复血量时,鬼王自身回复血量"
+      "desc": "Điểm yếu: ST Mất HP ST Tê Liệt · Kháng: Bạo Đẩy Lùi Đóng Băng · Đặc điểm: Khi chịu Bạo, ST trở thành 0. Khi người hồi HP cho cửa, Yêu Vương tự hồi HP",
+      "desc_vn": "Điểm yếu: ST Mất HP ST Tê Liệt · Kháng: Bạo Đẩy Lùi Đóng Băng · Đặc điểm: Khi chịu Bạo, ST trở thành 0. Khi người hồi HP cho cửa, Yêu Vương tự hồi HP"
     },
     "10073001": {
       "code": 10073001,
       "name": "Shining Twins",
       "name_vn": "Song Sinh",
       "star": 3,
-      "desc": "弱点：无 · 抗性：近战伤害 法术伤害 控制效果 · 特点：每隔一段时间召唤剥皮鬼童",
-      "desc_vn": "弱点：无 · 抗性：近战伤害 法术伤害 控制效果 · 特点：每隔一段时间召唤剥皮鬼童"
+      "desc": "Điểm yếu: không · Kháng: ST Cận Chiến, ST Pháp Thuật, hiệu ứng khống chế · Đặc điểm: định kỳ triệu hồi Quỷ Đồng Lột Da.",
+      "desc_vn": "Điểm yếu: không · Kháng: ST Cận Chiến, ST Pháp Thuật, hiệu ứng khống chế · Đặc điểm: định kỳ triệu hồi Quỷ Đồng Lột Da."
     },
     "10073101": {
       "code": 10073101,
       "name": "Bonescorcher",
       "name_vn": "Tướng Quân Phần Cốt",
       "star": 3,
-      "desc": "弱点：灼烧伤害 麻痹伤害 · 抗性：物理 击退 霜寒 眩晕 · 特点：攻击时将无视并破坏大门免疫效果，每对大门造成30次伤害，将立即斩杀一名输出最低的武将，并提高20%伤害",
-      "desc_vn": "弱点：灼烧伤害 麻痹伤害 · 抗性：物理 击退 霜寒 眩晕 · 特点：攻击时将无视并破坏大门免疫效果，每对大门造成30次伤害，将立即斩杀一名输出最低的武将，并提高20%伤害"
+      "desc": "Điểm yếu: ST Thiêu Đốt, ST Tê Liệt · Kháng: Vật Lý, Đẩy Lùi, Băng Sương, Choáng · Đặc điểm: tấn công bỏ qua và phá hiệu ứng miễn ST của cửa. Cứ gây ST lên cửa 30 lần, lập tức xử trảm tướng gây ST thấp nhất và tăng 20% ST.",
+      "desc_vn": "Điểm yếu: ST Thiêu Đốt, ST Tê Liệt · Kháng: Vật Lý, Đẩy Lùi, Băng Sương, Choáng · Đặc điểm: tấn công bỏ qua và phá hiệu ứng miễn ST của cửa. Cứ gây ST lên cửa 30 lần, lập tức xử trảm tướng gây ST thấp nhất và tăng 20% ST."
     },
     "10073201": {
       "code": 10073201,
       "name": "Skinnerette",
       "name_vn": "Búp Bê Da",
       "star": 3,
-      "desc": "弱点：近战伤害 直接伤害 · 抗性：持续伤害 击退 打断 传送 · 特点：每秒持续回复自身生命，场上召唤物大于10个时立即暴怒，并使生命回复翻倍,攻速攻击大幅度提高",
-      "desc_vn": "弱点：近战伤害 直接伤害 · 抗性：持续伤害 击退 打断 传送 · 特点：每秒持续回复自身生命，场上召唤物大于10个时立即暴怒，并使生命回复翻倍,攻速攻击大幅度提高"
+      "desc": "Điểm yếu: ST Cận Chiến ST Trực Tiếp · Kháng: ST Duy Trì Đẩy Lùi Ngăn Chặn Dịch Chuyển · Đặc điểm: Mỗi giây tự hồi phục HP, khi số lượng vật triệu hồi trên sân lớn hơn 10 sẽ lập tức nổi giận, gấp đôi lượng HP hồi phục, Công và Tốc Công tăng mạnh",
+      "desc_vn": "Điểm yếu: ST Cận Chiến ST Trực Tiếp · Kháng: ST Duy Trì Đẩy Lùi Ngăn Chặn Dịch Chuyển · Đặc điểm: Mỗi giây tự hồi phục HP, khi số lượng vật triệu hồi trên sân lớn hơn 10 sẽ lập tức nổi giận, gấp đôi lượng HP hồi phục, Công và Tốc Công tăng mạnh"
     },
     "10073301": {
       "code": 10073301,
-      "name": "四鬼抬轿",
-      "name_vn": "四鬼抬轿",
+      "name": "Tứ Quỷ Khiêng Kiệu",
+      "name_vn": "Tứ Quỷ Khiêng Kiệu",
       "star": 3,
-      "desc": "弱点：灼烧伤害 · 抗性：近战伤害 冰冻 传送 · 特点：每20秒，将蓄力8秒并获得15秒流血伤害,麻痹伤害伤害免疫，若期间受5次眩晕或牵引，则进入8秒无首状态",
-      "desc_vn": "弱点：灼烧伤害 · 抗性：近战伤害 冰冻 传送 · 特点：每20秒，将蓄力8秒并获得15秒流血伤害,麻痹伤害伤害免疫，若期间受5次眩晕或牵引，则进入8秒无首状态"
+      "desc": "Điểm yếu: ST Thiêu Đốt · Kháng: ST Cận Chiến, Đóng Băng, Dịch Chuyển · Đặc điểm: mỗi 20s tụ lực 8s và nhận miễn ST Mất HP, ST Tê Liệt trong 15s; nếu trong thời gian đó trúng Choáng hoặc Hút Kéo 5 lần, sẽ vào trạng thái Không Đầu 8s.",
+      "desc_vn": "Điểm yếu: ST Thiêu Đốt · Kháng: ST Cận Chiến, Đóng Băng, Dịch Chuyển · Đặc điểm: mỗi 20s tụ lực 8s và nhận miễn ST Mất HP, ST Tê Liệt trong 15s; nếu trong thời gian đó trúng Choáng hoặc Hút Kéo 5 lần, sẽ vào trạng thái Không Đầu 8s."
     },
     "10073401": {
       "code": 10073401,
-      "name": "诡道十三幺",
-      "name_vn": "诡道十三幺",
+      "name": "Quỷ Đạo Thập Tam Yêu",
+      "name_vn": "Quỷ Đạo Thập Tam Yêu",
       "star": 3,
-      "desc": "弱点：流血伤害 · 抗性：直接伤害 法术伤害 眩晕 击退 · 特点：在场时全场受到的法术伤害降低70%",
-      "desc_vn": "弱点：流血伤害 · 抗性：直接伤害 法术伤害 眩晕 击退 · 特点：在场时全场受到的法术伤害降低70%"
+      "desc": "Điểm yếu: ST Mất HP · Kháng: ST Trực Tiếp, ST Pháp Thuật, Choáng, Đẩy Lùi · Đặc điểm: khi có mặt, giảm 70% ST Pháp Thuật nhận vào trên toàn sân.",
+      "desc_vn": "Điểm yếu: ST Mất HP · Kháng: ST Trực Tiếp, ST Pháp Thuật, Choáng, Đẩy Lùi · Đặc điểm: khi có mặt, giảm 70% ST Pháp Thuật nhận vào trên toàn sân."
     },
     "10073501": {
       "code": 10073501,
-      "name": "三骸死日鸟",
-      "name_vn": "三骸死日鸟",
+      "name": "Tam Hài Tử Nhật Điểu",
+      "name_vn": "Tam Hài Tử Nhật Điểu",
       "star": 3,
-      "desc": "弱点：无 · 抗性：持续伤害 牵引 眩晕 · 特点：攻击距离长。初始有10层尸骨盾，每3秒增加10层，最多100层。受物理伤害增加5层尸骨盾，受法术伤害削减1层尸骨盾，受追袭伤害额外削减2层尸骨盾。",
-      "desc_vn": "弱点：无 · 抗性：持续伤害 牵引 眩晕 · 特点：攻击距离长。初始有10层尸骨盾，每3秒增加10层，最多100层。受物理伤害增加5层尸骨盾，受法术伤害削减1层尸骨盾，受追袭伤害额外削减2层尸骨盾。"
+      "desc": "Điểm yếu: không · Kháng: ST Duy Trì, Hút Kéo, Choáng · Đặc điểm: tầm đánh xa. Ban đầu có 10 lớp Khiên Thi Cốt, mỗi 3s tăng 10 lớp, tối đa 100 lớp. Khi nhận ST Vật Lý tăng 5 lớp; nhận ST Pháp Thuật giảm 1 lớp; nhận ST Truy Kích giảm thêm 2 lớp.",
+      "desc_vn": "Điểm yếu: không · Kháng: ST Duy Trì, Hút Kéo, Choáng · Đặc điểm: tầm đánh xa. Ban đầu có 10 lớp Khiên Thi Cốt, mỗi 3s tăng 10 lớp, tối đa 100 lớp. Khi nhận ST Vật Lý tăng 5 lớp; nhận ST Pháp Thuật giảm 1 lớp; nhận ST Truy Kích giảm thêm 2 lớp."
     },
     "10080201": {
       "code": 10080201,
       "name": "Common Zombie",
       "name_vn": "Zombie Thường",
       "star": 1,
-      "desc": "弱点：无 · 抗性：无 · 特点：无",
-      "desc_vn": "弱点：无 · 抗性：无 · 特点：无"
+      "desc": "Điểm yếu: Trống · Kháng: Trống · Đặc điểm: Trống",
+      "desc_vn": "Điểm yếu: Trống · Kháng: Trống · Đặc điểm: Trống"
     },
     "10080202": {
       "code": 10080202,
       "name": "Common Zombie",
       "name_vn": "Zombie Thường",
       "star": 2,
-      "desc": "弱点：无 · 抗性：无 · 特点：无",
-      "desc_vn": "弱点：无 · 抗性：无 · 特点：无"
+      "desc": "Điểm yếu: Trống · Kháng: Trống · Đặc điểm: Trống",
+      "desc_vn": "Điểm yếu: Trống · Kháng: Trống · Đặc điểm: Trống"
     },
     "10080301": {
       "code": 10080301,
       "name": "Twin Zombie",
       "name_vn": "Zombie Song Sinh",
       "star": 1,
-      "desc": "弱点：灼烧 流血 · 抗性：无 · 特点：死亡后将分裂成两个僵尸",
-      "desc_vn": "弱点：灼烧 流血 · 抗性：无 · 特点：死亡后将分裂成两个僵尸"
+      "desc": "Điểm yếu: Thiêu Đốt, Mất HP · Kháng: không · Đặc điểm: khi chết tách thành hai cương thi.",
+      "desc_vn": "Điểm yếu: Thiêu Đốt, Mất HP · Kháng: không · Đặc điểm: khi chết tách thành hai cương thi."
     },
     "10080302": {
       "code": 10080302,
       "name": "Twin Zombie",
       "name_vn": "Zombie Song Sinh",
       "star": 2,
-      "desc": "弱点：灼烧 流血 · 抗性：无 · 特点：死亡后将分裂成两个僵尸",
-      "desc_vn": "弱点：灼烧 流血 · 抗性：无 · 特点：死亡后将分裂成两个僵尸"
+      "desc": "Điểm yếu: Thiêu Đốt, Mất HP · Kháng: không · Đặc điểm: khi chết tách thành hai cương thi.",
+      "desc_vn": "Điểm yếu: Thiêu Đốt, Mất HP · Kháng: không · Đặc điểm: khi chết tách thành hai cương thi."
     },
     "10080401": {
       "code": 10080401,
       "name": "Zombie Wolf",
       "name_vn": "Sói Zombie",
       "star": 1,
-      "desc": "弱点：麻痹 · 抗性：无 · 特点：开始会快速冲刺",
-      "desc_vn": "弱点：麻痹 · 抗性：无 · 特点：开始会快速冲刺"
+      "desc": "Điểm yếu: Tê Liệt · Kháng: Trống · Đặc điểm: Bắt đầu sẽ lao nhanh",
+      "desc_vn": "Điểm yếu: Tê Liệt · Kháng: Trống · Đặc điểm: Bắt đầu sẽ lao nhanh"
     },
     "10080402": {
       "code": 10080402,
       "name": "Zombie Wolf",
       "name_vn": "Sói Zombie",
       "star": 2,
-      "desc": "弱点：麻痹 · 抗性：无 · 特点：开始会快速冲刺",
-      "desc_vn": "弱点：麻痹 · 抗性：无 · 特点：开始会快速冲刺"
+      "desc": "Điểm yếu: Tê Liệt · Kháng: Trống · Đặc điểm: Bắt đầu sẽ lao nhanh",
+      "desc_vn": "Điểm yếu: Tê Liệt · Kháng: Trống · Đặc điểm: Bắt đầu sẽ lao nhanh"
     },
     "10080501": {
       "code": 10080501,
       "name": "Ghost Bird",
       "name_vn": "Chim Mặt Quỷ",
       "star": 1,
-      "desc": "弱点：法术伤害 · 抗性：物理伤害 · 特点：远程 飞行单位",
-      "desc_vn": "弱点：法术伤害 · 抗性：物理伤害 · 特点：远程 飞行单位"
+      "desc": "Điểm yếu: ST Phép · Kháng: ST V.Lý · Đặc điểm: Tầm Xa Đơn vị Bay",
+      "desc_vn": "Điểm yếu: ST Phép · Kháng: ST V.Lý · Đặc điểm: Tầm Xa Đơn vị Bay"
     },
     "10080502": {
       "code": 10080502,
       "name": "Ghost Bird",
       "name_vn": "Chim Mặt Quỷ",
       "star": 2,
-      "desc": "弱点：法术伤害 · 抗性：物理伤害 · 特点：远程 飞行单位",
-      "desc_vn": "弱点：法术伤害 · 抗性：物理伤害 · 特点：远程 飞行单位"
+      "desc": "Điểm yếu: ST Phép · Kháng: ST V.Lý · Đặc điểm: Tầm Xa Đơn vị Bay",
+      "desc_vn": "Điểm yếu: ST Phép · Kháng: ST V.Lý · Đặc điểm: Tầm Xa Đơn vị Bay"
     },
     "10080601": {
       "code": 10080601,
       "name": "Thief Zombie",
       "name_vn": "Zombie Trộm",
       "star": 1,
-      "desc": "弱点：物理伤害 · 抗性：无 · 特点：攻击时会偷取金钱",
-      "desc_vn": "弱点：物理伤害 · 抗性：无 · 特点：攻击时会偷取金钱"
+      "desc": "Điểm yếu: ST V.Lý · Kháng: Trống · Đặc điểm: Khi tấn công sẽ hút tiền",
+      "desc_vn": "Điểm yếu: ST V.Lý · Kháng: Trống · Đặc điểm: Khi tấn công sẽ hút tiền"
     },
     "10080602": {
       "code": 10080602,
       "name": "Thief Zombie",
       "name_vn": "Zombie Trộm",
       "star": 2,
-      "desc": "弱点：物理伤害 · 抗性：无 · 特点：攻击时会偷取金钱",
-      "desc_vn": "弱点：物理伤害 · 抗性：无 · 特点：攻击时会偷取金钱"
+      "desc": "Điểm yếu: ST V.Lý · Kháng: Trống · Đặc điểm: Khi tấn công sẽ hút tiền",
+      "desc_vn": "Điểm yếu: ST V.Lý · Kháng: Trống · Đặc điểm: Khi tấn công sẽ hút tiền"
     },
     "10080701": {
       "code": 10080701,
       "name": "Demon Hag",
       "name_vn": "Quỷ Bà Bà",
       "star": 1,
-      "desc": "弱点：灼烧 · 抗性：无 · 特点：远程 残血时会持续回复自身生命",
-      "desc_vn": "弱点：灼烧 · 抗性：无 · 特点：远程 残血时会持续回复自身生命"
+      "desc": "Điểm yếu: Thiêu Đốt · Kháng: Trống · Đặc điểm: Tầm Xa Khi HP thấp sẽ duy trì hồi HP bản thân",
+      "desc_vn": "Điểm yếu: Thiêu Đốt · Kháng: Trống · Đặc điểm: Tầm Xa Khi HP thấp sẽ duy trì hồi HP bản thân"
     },
     "10080702": {
       "code": 10080702,
       "name": "Demon Hag",
       "name_vn": "Quỷ Bà Bà",
       "star": 2,
-      "desc": "弱点：灼烧 · 抗性：无 · 特点：远程 残血时会持续回复自身生命",
-      "desc_vn": "弱点：灼烧 · 抗性：无 · 特点：远程 残血时会持续回复自身生命"
+      "desc": "Điểm yếu: Thiêu Đốt · Kháng: Trống · Đặc điểm: Tầm Xa Khi HP thấp sẽ duy trì hồi HP bản thân",
+      "desc_vn": "Điểm yếu: Thiêu Đốt · Kháng: Trống · Đặc điểm: Tầm Xa Khi HP thấp sẽ duy trì hồi HP bản thân"
     },
     "10080801": {
       "code": 10080801,
       "name": "Flame Zombie",
       "name_vn": "Zombie Lửa",
       "star": 1,
-      "desc": "弱点：麻痹 寒霜 · 抗性：灼烧 眩晕 牵引 · 特点：无",
-      "desc_vn": "弱点：麻痹 寒霜 · 抗性：灼烧 眩晕 牵引 · 特点：无"
+      "desc": "Điểm yếu: Tê Liệt Sương Giá · Kháng: Thiêu Đốt Choáng Dẫn Dắt · Đặc điểm: Trống",
+      "desc_vn": "Điểm yếu: Tê Liệt Sương Giá · Kháng: Thiêu Đốt Choáng Dẫn Dắt · Đặc điểm: Trống"
     },
     "10080802": {
       "code": 10080802,
       "name": "Flame Zombie",
       "name_vn": "Zombie Lửa",
       "star": 2,
-      "desc": "弱点：麻痹 寒霜 · 抗性：灼烧 眩晕 牵引 · 特点：无",
-      "desc_vn": "弱点：麻痹 寒霜 · 抗性：灼烧 眩晕 牵引 · 特点：无"
+      "desc": "Điểm yếu: Tê Liệt Sương Giá · Kháng: Thiêu Đốt Choáng Dẫn Dắt · Đặc điểm: Trống",
+      "desc_vn": "Điểm yếu: Tê Liệt Sương Giá · Kháng: Thiêu Đốt Choáng Dẫn Dắt · Đặc điểm: Trống"
     },
     "10080901": {
       "code": 10080901,
       "name": "Gorilla Zombie",
       "name_vn": "Zombie Khỉ Đột",
       "star": 1,
-      "desc": "弱点：麻痹 · 抗性：物理伤害 击退 眩晕 · 特点：无",
-      "desc_vn": "弱点：麻痹 · 抗性：物理伤害 击退 眩晕 · 特点：无"
+      "desc": "Điểm yếu: Tê Liệt · Kháng: ST V.Lý Đẩy Lùi Choáng · Đặc điểm: Trống",
+      "desc_vn": "Điểm yếu: Tê Liệt · Kháng: ST V.Lý Đẩy Lùi Choáng · Đặc điểm: Trống"
     },
     "10080902": {
       "code": 10080902,
       "name": "Gorilla Zombie",
       "name_vn": "Zombie Khỉ Đột",
       "star": 2,
-      "desc": "弱点：麻痹 · 抗性：物理伤害 击退 眩晕 · 特点：无",
-      "desc_vn": "弱点：麻痹 · 抗性：物理伤害 击退 眩晕 · 特点：无"
+      "desc": "Điểm yếu: Tê Liệt · Kháng: ST V.Lý Đẩy Lùi Choáng · Đặc điểm: Trống",
+      "desc_vn": "Điểm yếu: Tê Liệt · Kháng: ST V.Lý Đẩy Lùi Choáng · Đặc điểm: Trống"
     },
     "10081001": {
       "code": 10081001,
       "name": "Xenom Zombie",
       "name_vn": "Zombie Biến Dị",
       "star": 1,
-      "desc": "弱点：流血 · 抗性：法术伤害 麻痹 牵引 · 特点：远程",
-      "desc_vn": "弱点：流血 · 抗性：法术伤害 麻痹 牵引 · 特点：远程"
+      "desc": "Điểm yếu: Mất HP · Kháng: ST Phép Tê Liệt Dẫn Dắt · Đặc điểm: Tầm Xa",
+      "desc_vn": "Điểm yếu: Mất HP · Kháng: ST Phép Tê Liệt Dẫn Dắt · Đặc điểm: Tầm Xa"
     },
     "10081002": {
       "code": 10081002,
       "name": "Xenom Zombie",
       "name_vn": "Zombie Biến Dị",
       "star": 2,
-      "desc": "弱点：流血 · 抗性：法术伤害 麻痹 牵引 · 特点：远程",
-      "desc_vn": "弱点：流血 · 抗性：法术伤害 麻痹 牵引 · 特点：远程"
+      "desc": "Điểm yếu: Mất HP · Kháng: ST Phép Tê Liệt Dẫn Dắt · Đặc điểm: Tầm Xa",
+      "desc_vn": "Điểm yếu: Mất HP · Kháng: ST Phép Tê Liệt Dẫn Dắt · Đặc điểm: Tầm Xa"
     },
     "10081101": {
       "code": 10081101,
       "name": "Yeti Zombie",
       "name_vn": "Zombie Người Tuyết",
       "star": 1,
-      "desc": "弱点：灼烧 · 抗性：霜寒 流血 麻痹 · 特点：无",
-      "desc_vn": "弱点：灼烧 · 抗性：霜寒 流血 麻痹 · 特点：无"
+      "desc": "Điểm yếu: Thiêu Đốt · Kháng: Băng Sương Mất HP Tê Liệt · Đặc điểm: Trống",
+      "desc_vn": "Điểm yếu: Thiêu Đốt · Kháng: Băng Sương Mất HP Tê Liệt · Đặc điểm: Trống"
     },
     "10081102": {
       "code": 10081102,
       "name": "Yeti Zombie",
       "name_vn": "Zombie Người Tuyết",
       "star": 2,
-      "desc": "弱点：灼烧 · 抗性：霜寒 流血 麻痹 · 特点：无",
-      "desc_vn": "弱点：灼烧 · 抗性：霜寒 流血 麻痹 · 特点：无"
+      "desc": "Điểm yếu: Thiêu Đốt · Kháng: Băng Sương Mất HP Tê Liệt · Đặc điểm: Trống",
+      "desc_vn": "Điểm yếu: Thiêu Đốt · Kháng: Băng Sương Mất HP Tê Liệt · Đặc điểm: Trống"
     },
     "10081201": {
       "code": 10081201,
       "name": "Antenna Zombie",
       "name_vn": "Zombie Ăng-ten",
       "star": 1,
-      "desc": "弱点：灼烧 · 抗性：麻痹 打断 眩晕 · 特点：远程 攻击时会偷取电力",
-      "desc_vn": "弱点：灼烧 · 抗性：麻痹 打断 眩晕 · 特点：远程 攻击时会偷取电力"
+      "desc": "Điểm yếu: Thiêu Đốt · Kháng: Tê Liệt · Đặc điểm: Tầm Xa Khi tấn công sẽ hút điện",
+      "desc_vn": "Điểm yếu: Thiêu Đốt · Kháng: Tê Liệt · Đặc điểm: Tầm Xa Khi tấn công sẽ hút điện"
     },
     "10081202": {
       "code": 10081202,
       "name": "Antenna Zombie",
       "name_vn": "Zombie Ăng-ten",
       "star": 2,
-      "desc": "弱点：灼烧 · 抗性：麻痹 打断 眩晕 · 特点：远程 攻击时会偷取电力",
-      "desc_vn": "弱点：灼烧 · 抗性：麻痹 打断 眩晕 · 特点：远程 攻击时会偷取电力"
+      "desc": "Điểm yếu: Thiêu Đốt · Kháng: Tê Liệt · Đặc điểm: Tầm Xa Khi tấn công sẽ hút điện",
+      "desc_vn": "Điểm yếu: Thiêu Đốt · Kháng: Tê Liệt · Đặc điểm: Tầm Xa Khi tấn công sẽ hút điện"
     },
     "10081301": {
       "code": 10081301,
       "name": "Explosive Spider",
       "name_vn": "Nhện Nổ",
       "star": 1,
-      "desc": "弱点：物理 · 抗性：灼烧 流血 · 特点：残血将提高移动速度会自爆",
-      "desc_vn": "弱点：物理 · 抗性：灼烧 流血 · 特点：残血将提高移动速度会自爆"
+      "desc": "Điểm yếu: V.Lý · Kháng: Thiêu Đốt Mất HP · Đặc điểm: Khi HP thấp sẽ tăng Vận Tốc và tự phát nổ",
+      "desc_vn": "Điểm yếu: V.Lý · Kháng: Thiêu Đốt Mất HP · Đặc điểm: Khi HP thấp sẽ tăng Vận Tốc và tự phát nổ"
     },
     "10081302": {
       "code": 10081302,
       "name": "Explosive Spider",
       "name_vn": "Nhện Nổ",
       "star": 2,
-      "desc": "弱点：物理 · 抗性：灼烧 流血 · 特点：残血将提高移动速度会自爆",
-      "desc_vn": "弱点：物理 · 抗性：灼烧 流血 · 特点：残血将提高移动速度会自爆"
+      "desc": "Điểm yếu: V.Lý · Kháng: Thiêu Đốt Mất HP · Đặc điểm: Khi HP thấp sẽ tăng Vận Tốc và tự phát nổ",
+      "desc_vn": "Điểm yếu: V.Lý · Kháng: Thiêu Đốt Mất HP · Đặc điểm: Khi HP thấp sẽ tăng Vận Tốc và tự phát nổ"
     },
     "10081401": {
       "code": 10081401,
       "name": "Clumsy Zombie",
       "name_vn": "Zombie Nặng Nề",
       "star": 1,
-      "desc": "弱点：无 · 抗性：流血 击退 霜寒 · 特点：远程",
-      "desc_vn": "弱点：无 · 抗性：流血 击退 霜寒 · 特点：远程"
+      "desc": "Điểm yếu: Mất HP · Kháng: Đẩy Lùi Băng Sương · Đặc điểm: Tầm Xa",
+      "desc_vn": "Điểm yếu: Mất HP · Kháng: Đẩy Lùi Băng Sương · Đặc điểm: Tầm Xa"
     },
     "10081402": {
       "code": 10081402,
       "name": "Clumsy Zombie",
       "name_vn": "Zombie Nặng Nề",
       "star": 2,
-      "desc": "弱点：无 · 抗性：流血 击退 霜寒 · 特点：远程",
-      "desc_vn": "弱点：无 · 抗性：流血 击退 霜寒 · 特点：远程"
+      "desc": "Điểm yếu: Mất HP · Kháng: Đẩy Lùi Băng Sương · Đặc điểm: Tầm Xa",
+      "desc_vn": "Điểm yếu: Mất HP · Kháng: Đẩy Lùi Băng Sương · Đặc điểm: Tầm Xa"
     },
     "10081501": {
       "code": 10081501,
       "name": "Zombie Bloom",
       "name_vn": "Minh Hoa Hoán Thi",
       "star": 1,
-      "desc": "弱点：法术伤害 · 抗性：流血 麻痹 眩晕 · 特点：远程 每隔一段时间会孵化小僵尸",
-      "desc_vn": "弱点：法术伤害 · 抗性：流血 麻痹 眩晕 · 特点：远程 每隔一段时间会孵化小僵尸"
+      "desc": "Điểm yếu: ST Phép · Kháng: Mất HP Tê Liệt Choáng · Đặc điểm: Tầm Xa Cứ cách một khoảng thời gian sẽ ấp nở Zombie nhỏ",
+      "desc_vn": "Điểm yếu: ST Phép · Kháng: Mất HP Tê Liệt Choáng · Đặc điểm: Tầm Xa Cứ cách một khoảng thời gian sẽ ấp nở Zombie nhỏ"
     },
     "10081502": {
       "code": 10081502,
       "name": "Zombie Bloom",
       "name_vn": "Minh Hoa Hoán Thi",
       "star": 2,
-      "desc": "弱点：法术伤害 · 抗性：流血 麻痹 眩晕 · 特点：远程 每隔一段时间会孵化小僵尸",
-      "desc_vn": "弱点：法术伤害 · 抗性：流血 麻痹 眩晕 · 特点：远程 每隔一段时间会孵化小僵尸"
+      "desc": "Điểm yếu: ST Phép · Kháng: Mất HP Tê Liệt Choáng · Đặc điểm: Tầm Xa Cứ cách một khoảng thời gian sẽ ấp nở Zombie nhỏ",
+      "desc_vn": "Điểm yếu: ST Phép · Kháng: Mất HP Tê Liệt Choáng · Đặc điểm: Tầm Xa Cứ cách một khoảng thời gian sẽ ấp nở Zombie nhỏ"
     },
     "10081601": {
       "code": 10081601,
       "name": "Shield Zombie",
       "name_vn": "Zombie Khiên",
       "star": 1,
-      "desc": "弱点：灼烧 · 抗性：打断 击退 · 特点：会用盾牌阻挡弹道",
-      "desc_vn": "弱点：灼烧 · 抗性：打断 击退 · 特点：会用盾牌阻挡弹道"
+      "desc": "Điểm yếu: Thiêu Đốt · Kháng: Ngăn Chặn Đẩy Lùi · Đặc điểm: Sẽ dùng Khiên chặn đường đạn bắn",
+      "desc_vn": "Điểm yếu: Thiêu Đốt · Kháng: Ngăn Chặn Đẩy Lùi · Đặc điểm: Sẽ dùng Khiên chặn đường đạn bắn"
     },
     "10081602": {
       "code": 10081602,
       "name": "Shield Zombie",
       "name_vn": "Zombie Khiên",
       "star": 2,
-      "desc": "弱点：灼烧 · 抗性：打断 击退 · 特点：会用盾牌阻挡弹道",
-      "desc_vn": "弱点：灼烧 · 抗性：打断 击退 · 特点：会用盾牌阻挡弹道"
+      "desc": "Điểm yếu: Thiêu Đốt · Kháng: Ngăn Chặn Đẩy Lùi · Đặc điểm: Sẽ dùng Khiên chặn đường đạn bắn",
+      "desc_vn": "Điểm yếu: Thiêu Đốt · Kháng: Ngăn Chặn Đẩy Lùi · Đặc điểm: Sẽ dùng Khiên chặn đường đạn bắn"
     },
     "10081701": {
       "code": 10081701,
       "name": "Mummy",
       "name_vn": "Xác Ướp",
       "star": 1,
-      "desc": "弱点：法术伤害 · 抗性：物理伤害 · 特点：会免疫10次伤害以及负面效果",
-      "desc_vn": "弱点：法术伤害 · 抗性：物理伤害 · 特点：会免疫10次伤害以及负面效果"
+      "desc": "Điểm yếu: ST Phép · Kháng: ST V.Lý · Đặc điểm: Sẽ miễn 10 lần ST và hiệu quả DEBUFF",
+      "desc_vn": "Điểm yếu: ST Phép · Kháng: ST V.Lý · Đặc điểm: Sẽ miễn 10 lần ST và hiệu quả DEBUFF"
     },
     "10081702": {
       "code": 10081702,
       "name": "Mummy",
       "name_vn": "Xác Ướp",
       "star": 2,
-      "desc": "弱点：法术伤害 · 抗性：物理伤害 · 特点：会免疫10次伤害以及负面效果",
-      "desc_vn": "弱点：法术伤害 · 抗性：物理伤害 · 特点：会免疫10次伤害以及负面效果"
+      "desc": "Điểm yếu: ST Phép · Kháng: ST V.Lý · Đặc điểm: Sẽ miễn 10 lần ST và hiệu quả DEBUFF",
+      "desc_vn": "Điểm yếu: ST Phép · Kháng: ST V.Lý · Đặc điểm: Sẽ miễn 10 lần ST và hiệu quả DEBUFF"
     },
     "10081801": {
       "code": 10081801,
       "name": "Bell Zombie",
       "name_vn": "Zombie Chuông Lớn",
       "star": 1,
-      "desc": "弱点：麻痹 · 抗性：流血 击退 霜寒 · 特点：会阻挡穿透子弹",
-      "desc_vn": "弱点：麻痹 · 抗性：流血 击退 霜寒 · 特点：会阻挡穿透子弹"
+      "desc": "Điểm yếu: Tê Liệt · Kháng: Mất HP Đẩy Lùi Băng Sương · Đặc điểm: Sẽ chặn đạn xuyên thấu",
+      "desc_vn": "Điểm yếu: Tê Liệt · Kháng: Mất HP Đẩy Lùi Băng Sương · Đặc điểm: Sẽ chặn đạn xuyên thấu"
     },
     "10081802": {
       "code": 10081802,
       "name": "Bell Zombie",
       "name_vn": "Zombie Chuông Lớn",
       "star": 2,
-      "desc": "弱点：麻痹 · 抗性：流血 击退 霜寒 · 特点：会阻挡穿透子弹,受到穿透伤害会提高自身70%免伤",
-      "desc_vn": "弱点：麻痹 · 抗性：流血 击退 霜寒 · 特点：会阻挡穿透子弹,受到穿透伤害会提高自身70%免伤"
+      "desc": "Điểm yếu: Tê Liệt · Kháng: Mất HP Đẩy Lùi Băng Sương · Đặc điểm: Sẽ chặn đạn xuyên thấu, khi chịu ST Xuyên sẽ tăng 70% Giảm ST bản thân",
+      "desc_vn": "Điểm yếu: Tê Liệt · Kháng: Mất HP Đẩy Lùi Băng Sương · Đặc điểm: Sẽ chặn đạn xuyên thấu, khi chịu ST Xuyên sẽ tăng 70% Giảm ST bản thân"
     },
     "10081901": {
       "code": 10081901,
       "name": "Tongue Ghost",
       "name_vn": "Quỷ Lưỡi Dài",
       "star": 1,
-      "desc": "弱点：流血 物理 · 抗性：牵引 · 特点：在场数量超过8个时会降低生产效率",
-      "desc_vn": "弱点：流血 物理 · 抗性：牵引 · 特点：在场数量超过8个时会降低生产效率"
+      "desc": "Điểm yếu: Mất HP V.Lý · Kháng: Dẫn Dắt · Đặc điểm: Số lượng trong trận trên 8 giờ sẽ giảm hiệu suất sản xuất",
+      "desc_vn": "Điểm yếu: Mất HP V.Lý · Kháng: Dẫn Dắt · Đặc điểm: Số lượng trong trận trên 8 giờ sẽ giảm hiệu suất sản xuất"
     },
     "10081902": {
       "code": 10081902,
       "name": "Tongue Ghost",
       "name_vn": "Quỷ Lưỡi Dài",
       "star": 2,
-      "desc": "弱点：流血 物理 · 抗性：牵引 · 特点：在场数量超过8个时会降低生产效率",
-      "desc_vn": "弱点：流血 物理 · 抗性：牵引 · 特点：在场数量超过8个时会降低生产效率"
+      "desc": "Điểm yếu: Mất HP V.Lý · Kháng: Dẫn Dắt · Đặc điểm: Số lượng trong trận trên 8 giờ sẽ giảm hiệu suất sản xuất",
+      "desc_vn": "Điểm yếu: Mất HP V.Lý · Kháng: Dẫn Dắt · Đặc điểm: Số lượng trong trận trên 8 giờ sẽ giảm hiệu suất sản xuất"
     },
     "10082001": {
       "code": 10082001,
       "name": "Armored Drake",
       "name_vn": "Thể Rồng Giáp",
       "star": 1,
-      "desc": "弱点：流血 · 抗性：法术伤害 灼烧 牵引 冰冻 · 特点：有几率闪避法术伤害",
-      "desc_vn": "弱点：流血 · 抗性：法术伤害 灼烧 牵引 冰冻 · 特点：有几率闪避法术伤害"
+      "desc": "Điểm yếu: Mất HP · Kháng: ST Phép Thiêu Đốt Dẫn Dắt Đóng Băng · Đặc điểm: Có tỷ lệ né ST Phép",
+      "desc_vn": "Điểm yếu: Mất HP · Kháng: ST Phép Thiêu Đốt Dẫn Dắt Đóng Băng · Đặc điểm: Có tỷ lệ né ST Phép"
     },
     "10082002": {
       "code": 10082002,
       "name": "Armored Drake",
       "name_vn": "Thể Rồng Giáp",
       "star": 2,
-      "desc": "弱点：流血 · 抗性：法术伤害 灼烧 牵引 冰冻 · 特点：有几率闪避法术伤害",
-      "desc_vn": "弱点：流血 · 抗性：法术伤害 灼烧 牵引 冰冻 · 特点：有几率闪避法术伤害"
+      "desc": "Điểm yếu: Mất HP · Kháng: ST Phép Thiêu Đốt Dẫn Dắt Đóng Băng · Đặc điểm: Có tỷ lệ né ST Phép",
+      "desc_vn": "Điểm yếu: Mất HP · Kháng: ST Phép Thiêu Đốt Dẫn Dắt Đóng Băng · Đặc điểm: Có tỷ lệ né ST Phép"
     },
     "10082101": {
       "code": 10082101,
       "name": "Ancient Ghoul",
       "name_vn": "Dị Quỷ Ngàn Năm",
       "star": 1,
-      "desc": "弱点：灼烧 · 抗性：麻痹 流血 · 特点：会增加100%自身抗暴",
-      "desc_vn": "弱点：灼烧 · 抗性：麻痹 流血 · 特点：会增加100%自身抗暴"
+      "desc": "Điểm yếu: Thiêu Đốt · Kháng: Tê Liệt Mất HP · Đặc điểm: Sẽ tăng 100% Kháng Bạo bản thân",
+      "desc_vn": "Điểm yếu: Thiêu Đốt · Kháng: Tê Liệt Mất HP · Đặc điểm: Sẽ tăng 100% Kháng Bạo bản thân"
     },
     "10082102": {
       "code": 10082102,
       "name": "Ancient Ghoul",
       "name_vn": "Dị Quỷ Ngàn Năm",
       "star": 2,
-      "desc": "弱点：灼烧 · 抗性：麻痹 流血 · 特点：无法被暴击",
-      "desc_vn": "弱点：灼烧 · 抗性：麻痹 流血 · 特点：无法被暴击"
+      "desc": "Điểm yếu: Thiêu Đốt · Kháng: Tê Liệt Mất HP · Đặc điểm: Không thể bị Bạo",
+      "desc_vn": "Điểm yếu: Thiêu Đốt · Kháng: Tê Liệt Mất HP · Đặc điểm: Không thể bị Bạo"
     },
     "10082201": {
       "code": 10082201,
       "name": "Stone Lion",
       "name_vn": "Quỷ Sư Tử Đá",
       "star": 1,
-      "desc": "弱点：直接伤害 · 抗性：灼烧 麻痹 流血 打断 击退 眩晕 霜寒 · 特点：无",
-      "desc_vn": "弱点：直接伤害 · 抗性：灼烧 麻痹 流血 打断 击退 眩晕 霜寒 · 特点：无"
+      "desc": "Điểm yếu: ST Trực Tiếp · Kháng: Thiêu Đốt Tê Liệt Mất HP Ngăn Chặn Đẩy Lùi Choáng Băng Sương · Đặc điểm: Trống",
+      "desc_vn": "Điểm yếu: ST Trực Tiếp · Kháng: Thiêu Đốt Tê Liệt Mất HP Ngăn Chặn Đẩy Lùi Choáng Băng Sương · Đặc điểm: Trống"
     },
     "10082202": {
       "code": 10082202,
       "name": "Stone Lion",
       "name_vn": "Quỷ Sư Tử Đá",
       "star": 2,
-      "desc": "弱点：直接伤害 · 抗性：灼烧 麻痹 流血 打断 击退 眩晕 霜寒 · 特点：无",
-      "desc_vn": "弱点：直接伤害 · 抗性：灼烧 麻痹 流血 打断 击退 眩晕 霜寒 · 特点：无"
+      "desc": "Điểm yếu: ST Trực Tiếp · Kháng: Thiêu Đốt Tê Liệt Mất HP Ngăn Chặn Đẩy Lùi Choáng Băng Sương · Đặc điểm: Trống",
+      "desc_vn": "Điểm yếu: ST Trực Tiếp · Kháng: Thiêu Đốt Tê Liệt Mất HP Ngăn Chặn Đẩy Lùi Choáng Băng Sương · Đặc điểm: Trống"
     },
     "10082301": {
       "code": 10082301,
       "name": "Hundred-Eyed Zombie",
       "name_vn": "Cuồng Thi Trăm Mắt",
       "star": 1,
-      "desc": "弱点：无 · 抗性：流血 打断 眩晕 · 特点：当自身血量低时增加攻速和移速",
-      "desc_vn": "弱点：无 · 抗性：流血 打断 眩晕 · 特点：当自身血量低时增加攻速和移速"
+      "desc": "Điểm yếu: Trống · Kháng: Mất HP Ngăn Chặn Choáng · Đặc điểm: Tăng Tốc Công và Tốc Độ khi HP bản thân thấp",
+      "desc_vn": "Điểm yếu: Trống · Kháng: Mất HP Ngăn Chặn Choáng · Đặc điểm: Tăng Tốc Công và Tốc Độ khi HP bản thân thấp"
     },
     "10082302": {
       "code": 10082302,
       "name": "Hundred-Eyed Zombie",
       "name_vn": "Cuồng Thi Trăm Mắt",
       "star": 2,
-      "desc": "弱点：无 · 抗性：流血 打断 眩晕 · 特点：当自身血量低时增加攻速和移速",
-      "desc_vn": "弱点：无 · 抗性：流血 打断 眩晕 · 特点：当自身血量低时增加攻速和移速"
+      "desc": "Điểm yếu: Trống · Kháng: Mất HP Ngăn Chặn Choáng · Đặc điểm: Tăng Tốc Công và Tốc Độ khi HP bản thân thấp",
+      "desc_vn": "Điểm yếu: Trống · Kháng: Mất HP Ngăn Chặn Choáng · Đặc điểm: Tăng Tốc Công và Tốc Độ khi HP bản thân thấp"
     },
     "10082401": {
       "code": 10082401,
       "name": "Resentful Teen",
       "name_vn": "Oan Hồn Nữ Sinh",
       "star": 1,
-      "desc": "弱点：无 · 抗性：流血 眩晕 · 特点：受到流血伤害时狂暴",
-      "desc_vn": "弱点：无 · 抗性：流血 眩晕 · 特点：受到流血伤害时狂暴"
+      "desc": "Điểm yếu: Trống · Kháng: Mất HP Choáng · Đặc điểm: Khi chịu ST Mất HP sẽ Cuồng Bạo",
+      "desc_vn": "Điểm yếu: Trống · Kháng: Mất HP Choáng · Đặc điểm: Khi chịu ST Mất HP sẽ Cuồng Bạo"
     },
     "10082402": {
       "code": 10082402,
       "name": "Resentful Teen",
       "name_vn": "Oan Hồn Nữ Sinh",
       "star": 2,
-      "desc": "弱点：无 · 抗性：流血 眩晕 · 特点：受到流血伤害时狂暴",
-      "desc_vn": "弱点：无 · 抗性：流血 眩晕 · 特点：受到流血伤害时狂暴"
+      "desc": "Điểm yếu: Trống · Kháng: Mất HP Choáng · Đặc điểm: Khi chịu ST Mất HP sẽ Cuồng Bạo",
+      "desc_vn": "Điểm yếu: Trống · Kháng: Mất HP Choáng · Đặc điểm: Khi chịu ST Mất HP sẽ Cuồng Bạo"
     },
     "10082501": {
       "code": 10082501,
       "name": "Demon Nun",
       "name_vn": "Nữ Tu Ác Quỷ",
       "star": 1,
-      "desc": "弱点：无 · 抗性：麻痹 击退 · 特点：麻痹状态下死亡概率眩晕神将",
-      "desc_vn": "弱点：无 · 抗性：麻痹 击退 · 特点：麻痹状态下死亡概率眩晕神将"
+      "desc": "Điểm yếu: không · Kháng: Tê Liệt, Đẩy Lùi · Đặc điểm: chết khi đang Tê Liệt có xác suất gây Choáng tướng.",
+      "desc_vn": "Điểm yếu: không · Kháng: Tê Liệt, Đẩy Lùi · Đặc điểm: chết khi đang Tê Liệt có xác suất gây Choáng tướng."
     },
     "10082502": {
       "code": 10082502,
       "name": "Demon Nun",
       "name_vn": "Nữ Tu Ác Quỷ",
       "star": 2,
-      "desc": "弱点：无 · 抗性：麻痹 击退 · 特点：麻痹状态下死亡必定眩晕神将",
-      "desc_vn": "弱点：无 · 抗性：麻痹 击退 · 特点：麻痹状态下死亡必定眩晕神将"
+      "desc": "Điểm yếu: không · Kháng: Tê Liệt, Đẩy Lùi · Đặc điểm: chết khi đang Tê Liệt chắc chắn gây Choáng tướng.",
+      "desc_vn": "Điểm yếu: không · Kháng: Tê Liệt, Đẩy Lùi · Đặc điểm: chết khi đang Tê Liệt chắc chắn gây Choáng tướng."
     },
     "10082601": {
       "code": 10082601,
       "name": "Soul Clown",
       "name_vn": "Gã Hề Hút Hồn",
       "star": 1,
-      "desc": "弱点：无 · 抗性：灼烧 牵引 · 特点：受到灼烧伤害后，每秒回复血量",
-      "desc_vn": "弱点：无 · 抗性：灼烧 牵引 · 特点：受到灼烧伤害后，每秒回复血量"
+      "desc": "Điểm yếu: Trống · Kháng: Thiêu Đốt Dẫn Dắt · Đặc điểm: Khi chịu ST Thiêu Đốt, mỗi giây hồi HP",
+      "desc_vn": "Điểm yếu: Trống · Kháng: Thiêu Đốt Dẫn Dắt · Đặc điểm: Khi chịu ST Thiêu Đốt, mỗi giây hồi HP"
     },
     "10082602": {
       "code": 10082602,
       "name": "Soul Clown",
       "name_vn": "Gã Hề Hút Hồn",
       "star": 2,
-      "desc": "弱点：无 · 抗性：灼烧 牵引 · 特点：受到灼烧伤害后，每秒回复血量",
-      "desc_vn": "弱点：无 · 抗性：灼烧 牵引 · 特点：受到灼烧伤害后，每秒回复血量"
+      "desc": "Điểm yếu: Trống · Kháng: Thiêu Đốt Dẫn Dắt · Đặc điểm: Khi chịu ST Thiêu Đốt, mỗi giây hồi HP",
+      "desc_vn": "Điểm yếu: Trống · Kháng: Thiêu Đốt Dẫn Dắt · Đặc điểm: Khi chịu ST Thiêu Đốt, mỗi giây hồi HP"
     },
     "10082701": {
       "code": 10082701,
       "name": "Bronze Colossus",
       "name_vn": "Ma Thể Đồng",
       "star": 1,
-      "desc": "弱点：近战神将伤害 · 抗性：远程神将伤害 霜寒 牵引 · 特点：死亡时尸体存留4秒，并能阻挡弹道",
-      "desc_vn": "弱点：近战神将伤害 · 抗性：远程神将伤害 霜寒 牵引 · 特点：死亡时尸体存留4秒，并能阻挡弹道"
+      "desc": "Điểm yếu: ST của tướng cận chiến · Kháng: ST của tướng tầm xa, Băng Sương, Hút Kéo · Đặc điểm: khi chết, xác tồn tại 4s và có thể chặn đạn.",
+      "desc_vn": "Điểm yếu: ST của tướng cận chiến · Kháng: ST của tướng tầm xa, Băng Sương, Hút Kéo · Đặc điểm: khi chết, xác tồn tại 4s và có thể chặn đạn."
     },
     "10082702": {
       "code": 10082702,
       "name": "Bronze Colossus",
       "name_vn": "Ma Thể Đồng",
       "star": 2,
-      "desc": "弱点：近战神将伤害 · 抗性：远程神将伤害 霜寒 牵引 · 特点：死亡时尸体存留20秒，并能阻挡弹道",
-      "desc_vn": "弱点：近战神将伤害 · 抗性：远程神将伤害 霜寒 牵引 · 特点：死亡时尸体存留20秒，并能阻挡弹道"
+      "desc": "Điểm yếu: ST của tướng cận chiến · Kháng: ST của tướng tầm xa, Băng Sương, Hút Kéo · Đặc điểm: khi chết, xác tồn tại 20s và có thể chặn đạn.",
+      "desc_vn": "Điểm yếu: ST của tướng cận chiến · Kháng: ST của tướng tầm xa, Băng Sương, Hút Kéo · Đặc điểm: khi chết, xác tồn tại 20s và có thể chặn đạn."
     },
     "10082801": {
       "code": 10082801,
       "name": "Smile Butcher",
       "name_vn": "Đồ Tể Mặt Cười",
       "star": 1,
-      "desc": "弱点：持续伤害 · 抗性：直接伤害 击退 · 特点：首次攻击后，大幅提升自身攻速",
-      "desc_vn": "弱点：持续伤害 · 抗性：直接伤害 击退 · 特点：首次攻击后，大幅提升自身攻速"
+      "desc": "Điểm yếu: ST Duy Trì · Kháng: ST Trực Tiếp Đẩy Lùi · Đặc điểm: Sau lần đầu tấn công, tăng mạnh Tốc Công bản thân",
+      "desc_vn": "Điểm yếu: ST Duy Trì · Kháng: ST Trực Tiếp Đẩy Lùi · Đặc điểm: Sau lần đầu tấn công, tăng mạnh Tốc Công bản thân"
     },
     "10082802": {
       "code": 10082802,
       "name": "Smile Butcher",
       "name_vn": "Đồ Tể Mặt Cười",
       "star": 2,
-      "desc": "弱点：持续伤害 · 抗性：直接伤害 击退 · 特点：首次攻击后，大幅提升自身攻速与免伤",
-      "desc_vn": "弱点：持续伤害 · 抗性：直接伤害 击退 · 特点：首次攻击后，大幅提升自身攻速与免伤"
+      "desc": "Điểm yếu: ST Duy Trì · Kháng: ST Trực Tiếp Đẩy Lùi · Đặc điểm: Sau lần đầu tấn công, tăng mạnh Tốc Công và Giảm ST bản thân",
+      "desc_vn": "Điểm yếu: ST Duy Trì · Kháng: ST Trực Tiếp Đẩy Lùi · Đặc điểm: Sau lần đầu tấn công, tăng mạnh Tốc Công và Giảm ST bản thân"
     },
     "10082901": {
       "code": 10082901,
       "name": "Glow Specter",
       "name_vn": "Lửa Ma",
       "star": 1,
-      "desc": "弱点：无 · 抗性：持续伤害 眩晕 冰冻 · 特点：移速提升",
-      "desc_vn": "弱点：无 · 抗性：持续伤害 眩晕 冰冻 · 特点：移速提升"
+      "desc": "Điểm yếu: Trống · Kháng: ST Duy Trì Choáng Đóng Băng · Đặc điểm: Tăng Tốc Độ",
+      "desc_vn": "Điểm yếu: Trống · Kháng: ST Duy Trì Choáng Đóng Băng · Đặc điểm: Tăng Tốc Độ"
     },
     "10082902": {
       "code": 10082902,
       "name": "Glow Specter",
       "name_vn": "Lửa Ma",
       "star": 2,
-      "desc": "弱点：无 · 抗性：持续伤害 眩晕 冰冻 · 特点：提升自身及周围小范围怪物移速",
-      "desc_vn": "弱点：无 · 抗性：持续伤害 眩晕 冰冻 · 特点：提升自身及周围小范围怪物移速"
+      "desc": "Điểm yếu: Trống · Kháng: ST Duy Trì Choáng Đóng Băng · Đặc điểm: Tăng Tốc Độ bản thân và Dị Thú phạm vi nhỏ xung quanh",
+      "desc_vn": "Điểm yếu: Trống · Kháng: ST Duy Trì Choáng Đóng Băng · Đặc điểm: Tăng Tốc Độ bản thân và Dị Thú phạm vi nhỏ xung quanh"
     },
     "10083001": {
       "code": 10083001,
       "name": "Bomb Ghoul",
       "name_vn": "Thi Ma Pháo",
       "star": 1,
-      "desc": "弱点：无 · 抗性：法术伤害 · 特点：受到牵引或冰冻效果后，永久免疫所有控制效果，并提升攻击",
-      "desc_vn": "弱点：无 · 抗性：法术伤害 · 特点：受到牵引或冰冻效果后，永久免疫所有控制效果，并提升攻击"
+      "desc": "Điểm yếu: Trống · Kháng: ST Phép · Đặc điểm: Khi chịu Dẫn Dắt hoặc Đóng Băng, miễn vĩnh viễn tất cả hiệu quả Khống Chế và tăng Công",
+      "desc_vn": "Điểm yếu: Trống · Kháng: ST Phép · Đặc điểm: Khi chịu Dẫn Dắt hoặc Đóng Băng, miễn vĩnh viễn tất cả hiệu quả Khống Chế và tăng Công"
     },
     "10083002": {
       "code": 10083002,
       "name": "Bomb Ghoul",
       "name_vn": "Thi Ma Pháo",
       "star": 2,
-      "desc": "弱点：无 · 抗性：法术伤害 · 特点：受到牵引或冰冻效果后，永久免疫所有控制效果，并提升攻击",
-      "desc_vn": "弱点：无 · 抗性：法术伤害 · 特点：受到牵引或冰冻效果后，永久免疫所有控制效果，并提升攻击"
+      "desc": "Điểm yếu: Trống · Kháng: ST Phép · Đặc điểm: Khi chịu Dẫn Dắt hoặc Đóng Băng, miễn vĩnh viễn tất cả hiệu quả Khống Chế và tăng Công",
+      "desc_vn": "Điểm yếu: Trống · Kháng: ST Phép · Đặc điểm: Khi chịu Dẫn Dắt hoặc Đóng Băng, miễn vĩnh viễn tất cả hiệu quả Khống Chế và tăng Công"
     },
     "10083101": {
       "code": 10083101,
       "name": "Hungry Grimoire",
       "name_vn": "Sách Ma Khát Thịt",
       "star": 1,
-      "desc": "弱点：法术伤害 · 抗性：物理伤害 牵引 击退 · 特点：死亡后给周围怪物增加6层护甲",
-      "desc_vn": "弱点：法术伤害 · 抗性：物理伤害 牵引 击退 · 特点：死亡后给周围怪物增加6层护甲"
+      "desc": "Điểm yếu: ST Phép · Kháng: ST V.Lý Dẫn Dắt Đẩy Lùi · Đặc điểm: Sau khi tử trận thêm 6 tầng Giáp cho Dị Thú xung quanh",
+      "desc_vn": "Điểm yếu: ST Phép · Kháng: ST V.Lý Dẫn Dắt Đẩy Lùi · Đặc điểm: Sau khi tử trận thêm 6 tầng Giáp cho Dị Thú xung quanh"
     },
     "10083102": {
       "code": 10083102,
       "name": "Hungry Grimoire",
       "name_vn": "Sách Ma Khát Thịt",
       "star": 2,
-      "desc": "弱点：法术伤害 · 抗性：物理伤害 牵引 击退 · 特点：每隔10秒为周围怪物增加6层护甲，死亡后给周围怪物增加18层护甲",
-      "desc_vn": "弱点：法术伤害 · 抗性：物理伤害 牵引 击退 · 特点：每隔10秒为周围怪物增加6层护甲，死亡后给周围怪物增加18层护甲"
+      "desc": "Điểm yếu: ST Phép · Kháng: ST V.Lý Dẫn Dắt Đẩy Lùi · Đặc điểm: Cứ cách 10s sẽ thêm 6 tầng Giáp cho Dị Thú xung quanh. Sau khi tử trận sẽ thêm 18 tầng Giáp cho Dị Thú xung quanh",
+      "desc_vn": "Điểm yếu: ST Phép · Kháng: ST V.Lý Dẫn Dắt Đẩy Lùi · Đặc điểm: Cứ cách 10s sẽ thêm 6 tầng Giáp cho Dị Thú xung quanh. Sau khi tử trận sẽ thêm 18 tầng Giáp cho Dị Thú xung quanh"
     },
     "10083201": {
       "code": 10083201,
       "name": "Mask Spider",
       "name_vn": "Nhện Mặt Quỷ",
       "star": 1,
-      "desc": "弱点：无 · 抗性：麻痹伤害 霜寒 冰冻 · 特点：特殊移动方式，攻击会偷取钞票，受到眩晕时立刻闪现至大门前",
-      "desc_vn": "弱点：无 · 抗性：麻痹伤害 霜寒 冰冻 · 特点：特殊移动方式，攻击会偷取钞票，受到眩晕时立刻闪现至大门前"
+      "desc": "Điểm yếu: Trống · Kháng: ST Tê Liệt Băng Sương Đóng Băng · Đặc điểm: Cách di chuyển đặc biệt, tấn công sẽ trộm Ngân Phiếu, bị làm Choáng sẽ tốc biến đến trước cửa",
+      "desc_vn": "Điểm yếu: Trống · Kháng: ST Tê Liệt Băng Sương Đóng Băng · Đặc điểm: Cách di chuyển đặc biệt, tấn công sẽ trộm Ngân Phiếu, bị làm Choáng sẽ tốc biến đến trước cửa"
     },
     "10083202": {
       "code": 10083202,
       "name": "Mask Spider",
       "name_vn": "Nhện Mặt Quỷ",
       "star": 2,
-      "desc": "弱点：无 · 抗性：麻痹伤害 霜寒 冰冻 · 特点：特殊移动方式，攻击会偷取钞票，受到眩晕时立刻闪现至大门前",
-      "desc_vn": "弱点：无 · 抗性：麻痹伤害 霜寒 冰冻 · 特点：特殊移动方式，攻击会偷取钞票，受到眩晕时立刻闪现至大门前"
+      "desc": "Điểm yếu: Trống · Kháng: ST Tê Liệt Băng Sương Đóng Băng · Đặc điểm: Cách di chuyển đặc biệt, tấn công sẽ trộm Ngân Phiếu, bị làm Choáng sẽ tốc biến đến trước cửa",
+      "desc_vn": "Điểm yếu: Trống · Kháng: ST Tê Liệt Băng Sương Đóng Băng · Đặc điểm: Cách di chuyển đặc biệt, tấn công sẽ trộm Ngân Phiếu, bị làm Choáng sẽ tốc biến đến trước cửa"
     },
     "10083301": {
       "code": 10083301,
       "name": "Voodoo Nurse",
       "name_vn": "Y Tá Vu Độc",
       "star": 1,
-      "desc": "弱点：暴击伤害 · 抗性：击退 冰冻 · 特点：免疫所有非暴击伤害，场上超过12个之后，所有武将回怒效果降低25%",
-      "desc_vn": "弱点：暴击伤害 · 抗性：击退 冰冻 · 特点：免疫所有非暴击伤害，场上超过12个之后，所有武将回怒效果降低25%"
+      "desc": "Điểm yếu: ST Bạo · Kháng: Đẩy Lùi Đóng Băng · Đặc điểm: Miễn tất cả ST không Bạo, khi trong trận có trên 12 cái, hiệu quả Hồi Nộ của tất cả Anh Hùng giảm 25%",
+      "desc_vn": "Điểm yếu: ST Bạo · Kháng: Đẩy Lùi Đóng Băng · Đặc điểm: Miễn tất cả ST không Bạo, khi trong trận có trên 12 cái, hiệu quả Hồi Nộ của tất cả Anh Hùng giảm 25%"
     },
     "10083302": {
       "code": 10083302,
       "name": "Voodoo Nurse",
       "name_vn": "Y Tá Vu Độc",
       "star": 2,
-      "desc": "弱点：暴击伤害 · 抗性：击退 冰冻 · 特点：免疫所有非暴击伤害，场上超过12个之后，所有武将回怒效果降低25%",
-      "desc_vn": "弱点：暴击伤害 · 抗性：击退 冰冻 · 特点：免疫所有非暴击伤害，场上超过12个之后，所有武将回怒效果降低25%"
+      "desc": "Điểm yếu: ST Bạo · Kháng: Đẩy Lùi Đóng Băng · Đặc điểm: Miễn tất cả ST không Bạo, khi trong trận có trên 12 cái, hiệu quả Hồi Nộ của tất cả Anh Hùng giảm 25%",
+      "desc_vn": "Điểm yếu: ST Bạo · Kháng: Đẩy Lùi Đóng Băng · Đặc điểm: Miễn tất cả ST không Bạo, khi trong trận có trên 12 cái, hiệu quả Hồi Nộ của tất cả Anh Hùng giảm 25%"
     },
     "10083401": {
       "code": 10083401,
       "name": "RnR Ghoul",
       "name_vn": "Dạ Quỷ Mê Rock",
       "star": 1,
-      "desc": "弱点：无 · 抗性：灼烧伤害 眩晕 霜寒 · 特点：死亡后为周围怪物回复生命",
-      "desc_vn": "弱点：无 · 抗性：灼烧伤害 眩晕 霜寒 · 特点：死亡后为周围怪物回复生命"
+      "desc": "Điểm yếu: Trống · Kháng: ST Thiêu Đốt Choáng Băng Sương · Đặc điểm: Sau khi tử trận sẽ hồi HP cho Dị Thú xung quanh",
+      "desc_vn": "Điểm yếu: Trống · Kháng: ST Thiêu Đốt Choáng Băng Sương · Đặc điểm: Sau khi tử trận sẽ hồi HP cho Dị Thú xung quanh"
     },
     "10083402": {
       "code": 10083402,
       "name": "RnR Ghoul",
       "name_vn": "Dạ Quỷ Mê Rock",
       "star": 2,
-      "desc": "弱点：无 · 抗性：灼烧伤害 眩晕 霜寒 · 特点：死亡后为周围怪物回复生命",
-      "desc_vn": "弱点：无 · 抗性：灼烧伤害 眩晕 霜寒 · 特点：死亡后为周围怪物回复生命"
+      "desc": "Điểm yếu: Trống · Kháng: ST Thiêu Đốt Choáng Băng Sương · Đặc điểm: Sau khi tử trận sẽ hồi HP cho Dị Thú xung quanh",
+      "desc_vn": "Điểm yếu: Trống · Kháng: ST Thiêu Đốt Choáng Băng Sương · Đặc điểm: Sau khi tử trận sẽ hồi HP cho Dị Thú xung quanh"
     },
     "10083501": {
       "code": 10083501,
       "name": "Jerk Trio",
       "name_vn": "Bộ Ba Quỷ Lầy",
       "star": 1,
-      "desc": "弱点：持续伤害 · 抗性：无 · 特点：出生20秒后，免疫所有控制效果",
-      "desc_vn": "弱点：持续伤害 · 抗性：无 · 特点：出生20秒后，免疫所有控制效果"
+      "desc": "Điểm yếu: ST Duy Trì · Kháng: Trống · Đặc điểm: Sau 20s xuất hiện, miễn tất cả hiệu quả Khống Chế",
+      "desc_vn": "Điểm yếu: ST Duy Trì · Kháng: Trống · Đặc điểm: Sau 20s xuất hiện, miễn tất cả hiệu quả Khống Chế"
     },
     "10083502": {
       "code": 10083502,
       "name": "Jerk Trio",
       "name_vn": "Bộ Ba Quỷ Lầy",
       "star": 2,
-      "desc": "弱点：持续伤害 · 抗性：无 · 特点：出生30秒后，免疫所有控制效果",
-      "desc_vn": "弱点：持续伤害 · 抗性：无 · 特点：出生30秒后，免疫所有控制效果"
+      "desc": "Điểm yếu: ST Duy Trì · Kháng: Trống · Đặc điểm: Sau 30s xuất hiện, miễn tất cả hiệu quả Khống Chế",
+      "desc_vn": "Điểm yếu: ST Duy Trì · Kháng: Trống · Đặc điểm: Sau 30s xuất hiện, miễn tất cả hiệu quả Khống Chế"
     },
     "10083601": {
       "code": 10083601,
       "name": "Thunder Rhino",
       "name_vn": "Tê Giác Sấm Sét",
       "star": 1,
-      "desc": "弱点：无 · 抗性：麻痹伤害 牵引 击退 · 特点：会蓄力积累雷电攻击，被控制打断后暂时停止蓄力",
-      "desc_vn": "弱点：无 · 抗性：麻痹伤害 牵引 击退 · 特点：会蓄力积累雷电攻击，被控制打断后暂时停止蓄力"
+      "desc": "Điểm yếu: Trống · Kháng: ST Tê Liệt Dẫn Dắt Đẩy Lùi · Đặc điểm: Sẽ tích lực để tích lũy Sấm Sét tấn công, bị khống chế làm gián đoạn sẽ dừng tích lực",
+      "desc_vn": "Điểm yếu: Trống · Kháng: ST Tê Liệt Dẫn Dắt Đẩy Lùi · Đặc điểm: Sẽ tích lực để tích lũy Sấm Sét tấn công, bị khống chế làm gián đoạn sẽ dừng tích lực"
     },
     "10083602": {
       "code": 10083602,
       "name": "Thunder Rhino",
       "name_vn": "Tê Giác Sấm Sét",
       "star": 2,
-      "desc": "弱点：无 · 抗性：麻痹伤害 牵引 击退 · 特点：会蓄力积累雷电攻击，被控制打断后暂时停止蓄力。蓄力时所受伤害降低50%",
-      "desc_vn": "弱点：无 · 抗性：麻痹伤害 牵引 击退 · 特点：会蓄力积累雷电攻击，被控制打断后暂时停止蓄力。蓄力时所受伤害降低50%"
+      "desc": "Điểm yếu: Trống · Kháng: ST Tê Liệt Dẫn Dắt Đẩy Lùi · Đặc điểm: Sẽ tích lực để tích lũy Sấm Sét tấn công, bị khống chế làm gián đoạn sẽ dừng tích lực. Khi tích lực, ST phải chịu giảm 50%",
+      "desc_vn": "Điểm yếu: Trống · Kháng: ST Tê Liệt Dẫn Dắt Đẩy Lùi · Đặc điểm: Sẽ tích lực để tích lũy Sấm Sét tấn công, bị khống chế làm gián đoạn sẽ dừng tích lực. Khi tích lực, ST phải chịu giảm 50%"
     },
     "10083701": {
       "code": 10083701,
       "name": "Alien Presence",
       "name_vn": "Tà Linh Ngoại Lai",
       "star": 1,
-      "desc": "弱点：无 · 抗性：持续伤害 霜寒 · 特点：远距离攻击",
-      "desc_vn": "弱点：无 · 抗性：持续伤害 霜寒 · 特点：远距离攻击"
+      "desc": "Điểm yếu: Trống · Kháng: ST Duy Trì Băng Sương · Đặc điểm: Tấn công tầm xa",
+      "desc_vn": "Điểm yếu: Trống · Kháng: ST Duy Trì Băng Sương · Đặc điểm: Tấn công tầm xa"
     },
     "10083702": {
       "code": 10083702,
       "name": "Alien Presence",
       "name_vn": "Tà Linh Ngoại Lai",
       "star": 2,
-      "desc": "弱点：无 · 抗性：持续伤害 霜寒 · 特点：远距离攻击",
-      "desc_vn": "弱点：无 · 抗性：持续伤害 霜寒 · 特点：远距离攻击"
+      "desc": "Điểm yếu: Trống · Kháng: ST Duy Trì Băng Sương · Đặc điểm: Tấn công tầm xa",
+      "desc_vn": "Điểm yếu: Trống · Kháng: ST Duy Trì Băng Sương · Đặc điểm: Tấn công tầm xa"
     },
     "10083801": {
       "code": 10083801,
       "name": "Toxic Beetle",
       "name_vn": "Sâu Độc",
       "star": 1,
-      "desc": "弱点：无 · 抗性：法术伤害 眩晕 霜寒 · 特点：死亡后留下一滩毒液，持续造成伤害",
-      "desc_vn": "弱点：无 · 抗性：法术伤害 眩晕 霜寒 · 特点：死亡后留下一滩毒液，持续造成伤害"
+      "desc": "Điểm yếu: Trống · Kháng: ST Phép Choáng Băng Sương · Đặc điểm: Để lại một vũng độc khi tử trận, duy trì gây ST",
+      "desc_vn": "Điểm yếu: Trống · Kháng: ST Phép Choáng Băng Sương · Đặc điểm: Để lại một vũng độc khi tử trận, duy trì gây ST"
     },
     "10083802": {
       "code": 10083802,
       "name": "Toxic Beetle",
       "name_vn": "Sâu Độc",
       "star": 2,
-      "desc": "弱点：无 · 抗性：法术伤害 眩晕 霜寒 · 特点：死亡时留下一滩毒液，持续造成伤害",
-      "desc_vn": "弱点：无 · 抗性：法术伤害 眩晕 霜寒 · 特点：死亡时留下一滩毒液，持续造成伤害"
+      "desc": "Điểm yếu: Trống · Kháng: ST Phép Choáng Băng Sương · Đặc điểm: Để lại một vũng độc khi tử trận, duy trì gây ST",
+      "desc_vn": "Điểm yếu: Trống · Kháng: ST Phép Choáng Băng Sương · Đặc điểm: Để lại một vũng độc khi tử trận, duy trì gây ST"
     },
     "10083901": {
       "code": 10083901,
       "name": "Shadow Killer",
       "name_vn": "Sát Thủ Bóng Đêm",
       "star": 1,
-      "desc": "弱点：持续伤害 · 抗性：直接伤害 击退 眩晕 · 特点：远距离攻击",
-      "desc_vn": "弱点：持续伤害 · 抗性：直接伤害 击退 眩晕 · 特点：远距离攻击"
+      "desc": "Điểm yếu: ST Duy Trì · Kháng: ST Trực Tiếp Đẩy Lùi Choáng · Đặc điểm: Tấn công tầm xa",
+      "desc_vn": "Điểm yếu: ST Duy Trì · Kháng: ST Trực Tiếp Đẩy Lùi Choáng · Đặc điểm: Tấn công tầm xa"
     },
     "10083902": {
       "code": 10083902,
       "name": "Shadow Killer",
       "name_vn": "Sát Thủ Bóng Đêm",
       "star": 2,
-      "desc": "弱点：持续伤害 · 抗性：直接伤害 击退 眩晕 · 特点：远距离攻击",
-      "desc_vn": "弱点：持续伤害 · 抗性：直接伤害 击退 眩晕 · 特点：远距离攻击"
+      "desc": "Điểm yếu: ST Duy Trì · Kháng: ST Trực Tiếp Đẩy Lùi Choáng · Đặc điểm: Tấn công tầm xa",
+      "desc_vn": "Điểm yếu: ST Duy Trì · Kháng: ST Trực Tiếp Đẩy Lùi Choáng · Đặc điểm: Tấn công tầm xa"
     },
     "10084001": {
       "code": 10084001,
       "name": "Rotten Heart",
       "name_vn": "Trái Tim Thối Rữa",
       "star": 1,
-      "desc": "弱点：流血伤害 · 抗性：灼烧伤害 麻痹伤害 牵引 霜寒 冰冻 · 特点：每秒提升血量上限，残血时回复血量",
-      "desc_vn": "弱点：流血伤害 · 抗性：灼烧伤害 麻痹伤害 牵引 霜寒 冰冻 · 特点：每秒提升血量上限，残血时回复血量"
+      "desc": "Điểm yếu: ST Mất HP · Kháng: ST Thiêu Đốt ST Tê Liệt Dẫn Dắt Băng Sương Đóng Băng · Đặc điểm: Mỗi giây tăng giới hạn HP, hồi HP khi HP thấp",
+      "desc_vn": "Điểm yếu: ST Mất HP · Kháng: ST Thiêu Đốt ST Tê Liệt Dẫn Dắt Băng Sương Đóng Băng · Đặc điểm: Mỗi giây tăng giới hạn HP, hồi HP khi HP thấp"
     },
     "10084002": {
       "code": 10084002,
       "name": "Rotten Heart",
       "name_vn": "Trái Tim Thối Rữa",
       "star": 2,
-      "desc": "弱点：流血伤害 · 抗性：灼烧伤害 麻痹伤害 牵引 霜寒 冰冻 · 特点：每秒提升血量上限，残血时回复血量",
-      "desc_vn": "弱点：流血伤害 · 抗性：灼烧伤害 麻痹伤害 牵引 霜寒 冰冻 · 特点：每秒提升血量上限，残血时回复血量"
+      "desc": "Điểm yếu: ST Mất HP · Kháng: ST Thiêu Đốt ST Tê Liệt Dẫn Dắt Băng Sương Đóng Băng · Đặc điểm: Mỗi giây tăng giới hạn HP, hồi HP khi HP thấp",
+      "desc_vn": "Điểm yếu: ST Mất HP · Kháng: ST Thiêu Đốt ST Tê Liệt Dẫn Dắt Băng Sương Đóng Băng · Đặc điểm: Mỗi giây tăng giới hạn HP, hồi HP khi HP thấp"
     },
     "10084101": {
       "code": 10084101,
       "name": "Patchwork Rabbit",
       "name_vn": "Thỏ Hung Dữ",
       "star": 1,
-      "desc": "弱点：无 · 抗性：近战伤害 法术伤害 控制效果 · 特点：高血量，攻击无视大门免疫层数",
-      "desc_vn": "弱点：无 · 抗性：近战伤害 法术伤害 控制效果 · 特点：高血量，攻击无视大门免疫层数"
+      "desc": "Điểm yếu: Trống · Kháng: ST Cận Chiến ST Phép hiệu quả Khống Chế · Đặc điểm: HP cao, tấn công xuyên cửa miễn số tầng",
+      "desc_vn": "Điểm yếu: Trống · Kháng: ST Cận Chiến ST Phép hiệu quả Khống Chế · Đặc điểm: HP cao, tấn công xuyên cửa miễn số tầng"
     },
     "10084102": {
       "code": 10084102,
       "name": "Patchwork Rabbit",
       "name_vn": "Thỏ Hung Dữ",
       "star": 2,
-      "desc": "弱点：无 · 抗性：近战伤害 法术伤害 控制效果 · 特点：高血量，攻击无视大门免疫层数",
-      "desc_vn": "弱点：无 · 抗性：近战伤害 法术伤害 控制效果 · 特点：高血量，攻击无视大门免疫层数"
+      "desc": "Điểm yếu: Trống · Kháng: ST Cận Chiến ST Phép hiệu quả Khống Chế · Đặc điểm: HP cao, tấn công xuyên cửa miễn số tầng",
+      "desc_vn": "Điểm yếu: Trống · Kháng: ST Cận Chiến ST Phép hiệu quả Khống Chế · Đặc điểm: HP cao, tấn công xuyên cửa miễn số tầng"
     }
   }
 }

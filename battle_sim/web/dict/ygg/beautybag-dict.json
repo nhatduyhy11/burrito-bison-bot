@@ -1,5 +1,5 @@
 {
-  "_generated": "Config weixin_150360; YGG2 mechanics/descriptions, VN sea_67321 name labels",
+  "_generated": "Config weixin_150360; YGG2 mechanics, Vietnamese display: ygg-vi.json",
   "types": {
     "physical": {
       "type": 1,
@@ -18,7 +18,7 @@
             "code": 60000100100,
             "name": "High-HP DMG Boost",
             "name_vn": "Tăng ST HP Cao",
-            "desc_vn": "对生命高于50%的敌方伤害+60%"
+            "desc_vn": "ST lên kẻ địch có HP cao hơn 50%+60%"
           },
           {
             "stars": [
@@ -31,7 +31,7 @@
             "code": 60000100200,
             "name": "High-HP DMG Boost",
             "name_vn": "Tăng ST HP Cao",
-            "desc_vn": "对生命高于50%的敌方伤害+120%"
+            "desc_vn": "ST lên kẻ địch có HP cao hơn 50%+120%"
           },
           {
             "stars": [
@@ -45,7 +45,7 @@
             "code": 60000100300,
             "name": "High-HP DMG Boost",
             "name_vn": "Tăng ST HP Cao",
-            "desc_vn": "对生命高于50%的敌方伤害+240%"
+            "desc_vn": "ST lên kẻ địch có HP cao hơn 50%+240%"
           }
         ]
       },
@@ -62,7 +62,7 @@
             "code": 60000110100,
             "name": "High-HP DMG Boost",
             "name_vn": "Tăng ST HP Cao",
-            "desc_vn": "对生命高于50%的敌方伤害+30%"
+            "desc_vn": "ST lên kẻ địch có HP cao hơn 50%+30%"
           },
           {
             "stars": [
@@ -75,7 +75,7 @@
             "code": 60000110200,
             "name": "High-HP DMG Boost",
             "name_vn": "Tăng ST HP Cao",
-            "desc_vn": "对生命高于50%的敌方伤害+60%"
+            "desc_vn": "ST lên kẻ địch có HP cao hơn 50%+60%"
           },
           {
             "stars": [
@@ -84,7 +84,7 @@
             "code": 60000110300,
             "name": "High-HP DMG Boost",
             "name_vn": "Tăng ST HP Cao",
-            "desc_vn": "对生命高于50%的敌方伤害+120%"
+            "desc_vn": "ST lên kẻ địch có HP cao hơn 50%+120%"
           }
         ]
       }
@@ -106,7 +106,7 @@
             "code": 60000200100,
             "name": "Low-HP DMG Boost",
             "name_vn": "Tăng ST HP Thấp",
-            "desc_vn": "对生命低于50%的敌方伤害+60%"
+            "desc_vn": "ST lên kẻ địch có HP thấp hơn 50%+60%"
           },
           {
             "stars": [
@@ -119,7 +119,7 @@
             "code": 60000200200,
             "name": "Low-HP DMG Boost",
             "name_vn": "Tăng ST HP Thấp",
-            "desc_vn": "对生命低于50%的敌方伤害+120%"
+            "desc_vn": "ST lên kẻ địch có HP thấp hơn 50%+120%"
           },
           {
             "stars": [
@@ -133,7 +133,7 @@
             "code": 60000200300,
             "name": "Low-HP DMG Boost",
             "name_vn": "Tăng ST HP Thấp",
-            "desc_vn": "对生命低于50%的敌方伤害+240%"
+            "desc_vn": "ST lên kẻ địch có HP thấp hơn 50%+240%"
           }
         ]
       },
@@ -150,7 +150,7 @@
             "code": 60000210100,
             "name": "Low-HP DMG Boost",
             "name_vn": "Tăng ST HP Thấp",
-            "desc_vn": "对生命低于50%的敌方伤害+30%"
+            "desc_vn": "ST lên kẻ địch có HP thấp hơn 50%+30%"
           },
           {
             "stars": [
@@ -163,7 +163,7 @@
             "code": 60000210200,
             "name": "Low-HP DMG Boost",
             "name_vn": "Tăng ST HP Thấp",
-            "desc_vn": "对生命低于50%的敌方伤害+60%"
+            "desc_vn": "ST lên kẻ địch có HP thấp hơn 50%+60%"
           },
           {
             "stars": [
@@ -172,7 +172,7 @@
             "code": 60000210300,
             "name": "Low-HP DMG Boost",
             "name_vn": "Tăng ST HP Thấp",
-            "desc_vn": "对生命低于50%的敌方伤害+120%"
+            "desc_vn": "ST lên kẻ địch có HP thấp hơn 50%+120%"
           }
         ]
       }
@@ -194,7 +194,7 @@
             "code": 60000300100,
             "name": "Burn DMG Boost",
             "name_vn": "Tăng ST Thiêu Đốt",
-            "desc_vn": "每次对敌方附加灼烧,自身伤害+0.3%,最高30%"
+            "desc_vn": "Mỗi lần gây Thiêu Đốt lên phe địch, ST cá nhân+0.3%, tối đa 30%"
           },
           {
             "stars": [
@@ -207,7 +207,7 @@
             "code": 60000300200,
             "name": "Burn DMG Boost",
             "name_vn": "Tăng ST Thiêu Đốt",
-            "desc_vn": "每次对敌方附加灼烧,自身伤害+0.6%,最高60%"
+            "desc_vn": "Mỗi lần gây Thiêu Đốt lên phe địch, ST cá nhân+0.6%, tối đa 60%"
           },
           {
             "stars": [
@@ -221,7 +221,7 @@
             "code": 60000300300,
             "name": "Burn DMG Boost",
             "name_vn": "Tăng ST Thiêu Đốt",
-            "desc_vn": "每次对敌方附加灼烧,自身伤害+1.2%,最高120%"
+            "desc_vn": "Mỗi lần gây Thiêu Đốt lên phe địch, ST cá nhân+1.2%, tối đa 120%"
           }
         ]
       },
@@ -238,7 +238,7 @@
             "code": 60000310100,
             "name": "Burn DMG Boost",
             "name_vn": "Tăng ST Thiêu Đốt",
-            "desc_vn": "每次对敌方附加灼烧,自身伤害+0.15%,最高15%"
+            "desc_vn": "Mỗi lần gây Thiêu Đốt lên phe địch, ST cá nhân+0.15%, tối đa 15%"
           },
           {
             "stars": [
@@ -251,7 +251,7 @@
             "code": 60000310200,
             "name": "Burn DMG Boost",
             "name_vn": "Tăng ST Thiêu Đốt",
-            "desc_vn": "每次对敌方附加灼烧,自身伤害+0.3%,最高30%"
+            "desc_vn": "Mỗi lần gây Thiêu Đốt lên phe địch, ST cá nhân+0.3%, tối đa 30%"
           },
           {
             "stars": [
@@ -260,7 +260,7 @@
             "code": 60000310300,
             "name": "Burn DMG Boost",
             "name_vn": "Tăng ST Thiêu Đốt",
-            "desc_vn": "每次对敌方附加灼烧,自身伤害+0.6%,最高60%"
+            "desc_vn": "Mỗi lần gây Thiêu Đốt lên phe địch, ST cá nhân+0.6%, tối đa 60%"
           }
         ]
       }
@@ -282,7 +282,7 @@
             "code": 60000400100,
             "name": "Bleed DMG Boost",
             "name_vn": "Tăng ST Mất HP",
-            "desc_vn": "每次对敌方附加流血,自身伤害+0.3%,最高30%"
+            "desc_vn": "Mỗi lần gây Mất HP lên phe địch, ST cá nhân+0.3%, tối đa 30%"
           },
           {
             "stars": [
@@ -295,7 +295,7 @@
             "code": 60000400200,
             "name": "Bleed DMG Boost",
             "name_vn": "Tăng ST Mất HP",
-            "desc_vn": "每次对敌方附加流血,自身伤害+0.6%,最高60%"
+            "desc_vn": "Mỗi lần gây Mất HP lên phe địch, ST cá nhân+0.6%, tối đa 60%"
           },
           {
             "stars": [
@@ -309,7 +309,7 @@
             "code": 60000400300,
             "name": "Bleed DMG Boost",
             "name_vn": "Tăng ST Mất HP",
-            "desc_vn": "每次对敌方附加流血,自身伤害+1.2%,最高120%"
+            "desc_vn": "Mỗi lần gây Mất HP lên phe địch, ST cá nhân+1.2%, tối đa 120%"
           }
         ]
       },
@@ -326,7 +326,7 @@
             "code": 60000410100,
             "name": "Bleed DMG Boost",
             "name_vn": "Tăng ST Mất HP",
-            "desc_vn": "每次对敌方附加流血,自身伤害+0.15%,最高15%"
+            "desc_vn": "Mỗi lần gây Mất HP lên phe địch, ST cá nhân+0.15%, tối đa 15%"
           },
           {
             "stars": [
@@ -339,7 +339,7 @@
             "code": 60000410200,
             "name": "Bleed DMG Boost",
             "name_vn": "Tăng ST Mất HP",
-            "desc_vn": "每次对敌方附加流血,自身伤害+0.3%,最高30%"
+            "desc_vn": "Mỗi lần gây Mất HP lên phe địch, ST cá nhân+0.3%, tối đa 30%"
           },
           {
             "stars": [
@@ -348,7 +348,7 @@
             "code": 60000410300,
             "name": "Bleed DMG Boost",
             "name_vn": "Tăng ST Mất HP",
-            "desc_vn": "每次对敌方附加流血,自身伤害+0.6%,最高60%"
+            "desc_vn": "Mỗi lần gây Mất HP lên phe địch, ST cá nhân+0.6%, tối đa 60%"
           }
         ]
       }
@@ -370,7 +370,7 @@
             "code": 60000500100,
             "name": "Paralysis DMG Boost",
             "name_vn": "Tăng ST Tê Liệt",
-            "desc_vn": "每次对敌方附加麻痹,自身伤害+0.3%,最高30%"
+            "desc_vn": "Mỗi lần gây Tê Liệt lên phe địch, ST cá nhân+0.3%, tối đa 30%"
           },
           {
             "stars": [
@@ -383,7 +383,7 @@
             "code": 60000500200,
             "name": "Paralysis DMG Boost",
             "name_vn": "Tăng ST Tê Liệt",
-            "desc_vn": "每次对敌方附加麻痹,自身伤害+0.6%,最高60%"
+            "desc_vn": "Mỗi lần gây Tê Liệt lên phe địch, ST cá nhân+0.6%, tối đa 60%"
           },
           {
             "stars": [
@@ -397,7 +397,7 @@
             "code": 60000500300,
             "name": "Paralysis DMG Boost",
             "name_vn": "Tăng ST Tê Liệt",
-            "desc_vn": "每次对敌方附加麻痹,自身伤害+1.2%,最高120%"
+            "desc_vn": "Mỗi lần gây Tê Liệt lên phe địch, ST cá nhân+1.2%, tối đa 120%"
           }
         ]
       },
@@ -414,7 +414,7 @@
             "code": 60000510100,
             "name": "Paralysis DMG Boost",
             "name_vn": "Tăng ST Tê Liệt",
-            "desc_vn": "每次对敌方附加麻痹,自身伤害+0.15%,最高15%"
+            "desc_vn": "Mỗi lần gây Tê Liệt lên phe địch, ST cá nhân+0.15%, tối đa 15%"
           },
           {
             "stars": [
@@ -427,7 +427,7 @@
             "code": 60000510200,
             "name": "Paralysis DMG Boost",
             "name_vn": "Tăng ST Tê Liệt",
-            "desc_vn": "每次对敌方附加麻痹,自身伤害+0.3%,最高30%"
+            "desc_vn": "Mỗi lần gây Tê Liệt lên phe địch, ST cá nhân+0.3%, tối đa 30%"
           },
           {
             "stars": [
@@ -436,7 +436,7 @@
             "code": 60000510300,
             "name": "Paralysis DMG Boost",
             "name_vn": "Tăng ST Tê Liệt",
-            "desc_vn": "每次对敌方附加麻痹,自身伤害+0.6%,最高60%"
+            "desc_vn": "Mỗi lần gây Tê Liệt lên phe địch, ST cá nhân+0.6%, tối đa 60%"
           }
         ]
       }
@@ -458,7 +458,7 @@
             "code": 60000600100,
             "name": "Crit DMG Up",
             "name_vn": "Tăng ST Bạo",
-            "desc_vn": "战斗内,额外获得自身面板暴击率1倍的暴击伤害"
+            "desc_vn": "Trong chiến đấu, nhận thêm ST Bạo bằng 1 lần Tỷ Lệ Bảo cá nhân"
           },
           {
             "stars": [
@@ -471,7 +471,7 @@
             "code": 60000600200,
             "name": "Crit DMG Up",
             "name_vn": "Tăng ST Bạo",
-            "desc_vn": "战斗内,额外获得自身面板暴击率1.5倍的暴击伤害"
+            "desc_vn": "Trong chiến đấu, nhận thêm ST Bạo bằng 1.5 lần Tỷ Lệ Bạo cá nhân"
           },
           {
             "stars": [
@@ -485,7 +485,7 @@
             "code": 60000600300,
             "name": "Crit DMG Up",
             "name_vn": "Tăng ST Bạo",
-            "desc_vn": "战斗内,额外获得自身面板暴击率2倍的暴击伤害"
+            "desc_vn": "Trong chiến đấu, nhận thêm ST Bạo bằng 2 lần Tỷ Lệ Bảo cá nhân"
           }
         ]
       },
@@ -502,7 +502,7 @@
             "code": 60000610100,
             "name": "Crit DMG Up",
             "name_vn": "Tăng ST Bạo",
-            "desc_vn": "战斗内,额外获得自身面板暴击率0.3倍的暴击伤害"
+            "desc_vn": "Trong chiến đấu, nhận thêm ST Bạo bằng 0.3 lần Tỷ Lệ Bạo cá nhân"
           },
           {
             "stars": [
@@ -515,7 +515,7 @@
             "code": 60000610200,
             "name": "Crit DMG Up",
             "name_vn": "Tăng ST Bạo",
-            "desc_vn": "战斗内,额外获得自身面板暴击率0.6倍的暴击伤害"
+            "desc_vn": "Trong chiến đấu, nhận thêm ST Bạo bằng 0.6 lần Tỷ Lệ Bạo cá nhân"
           },
           {
             "stars": [
@@ -524,7 +524,7 @@
             "code": 60000610300,
             "name": "Crit DMG Up",
             "name_vn": "Tăng ST Bạo",
-            "desc_vn": "战斗内,额外获得自身面板暴击率1倍的暴击伤害"
+            "desc_vn": "Trong chiến đấu, nhận thêm ST Bạo bằng 1 lần Tỷ Lệ Bảo cá nhân"
           }
         ]
       }
@@ -546,7 +546,7 @@
             "code": 60000700100,
             "name": "Stun Vulnerability",
             "name_vn": "Choáng Tổn Thương",
-            "desc_vn": "造成眩晕效果后,敌方在8秒内受伤+30%"
+            "desc_vn": "Sau khi gây hiệu quả Choáng, phe địch trong 8s, ST phải chịu+30%"
           },
           {
             "stars": [
@@ -559,7 +559,7 @@
             "code": 60000700200,
             "name": "Stun Vulnerability",
             "name_vn": "Choáng Tổn Thương",
-            "desc_vn": "造成眩晕效果后,敌方在8秒内受伤+60%"
+            "desc_vn": "Sau khi gây hiệu quả Choáng, phe địch trong 8s, ST phải chịu+60%"
           },
           {
             "stars": [
@@ -573,7 +573,7 @@
             "code": 60000700300,
             "name": "Stun Vulnerability",
             "name_vn": "Choáng Tổn Thương",
-            "desc_vn": "造成眩晕效果后,敌方在8秒内受伤+120%"
+            "desc_vn": "Sau khi gây hiệu quả Choáng, phe địch trong 8s, ST phải chịu+120%"
           }
         ]
       },
@@ -590,7 +590,7 @@
             "code": 60000710100,
             "name": "Stun Vulnerability",
             "name_vn": "Choáng Tổn Thương",
-            "desc_vn": "造成眩晕效果后,敌方在8秒内受伤+15%"
+            "desc_vn": "Sau khi gây hiệu quả Choáng, phe địch trong 8s, ST phải chịu+15%"
           },
           {
             "stars": [
@@ -603,7 +603,7 @@
             "code": 60000710200,
             "name": "Stun Vulnerability",
             "name_vn": "Choáng Tổn Thương",
-            "desc_vn": "造成眩晕效果后,敌方在8秒内受伤+30%"
+            "desc_vn": "Sau khi gây hiệu quả Choáng, phe địch trong 8s, ST phải chịu+30%"
           },
           {
             "stars": [
@@ -612,7 +612,7 @@
             "code": 60000710300,
             "name": "Stun Vulnerability",
             "name_vn": "Choáng Tổn Thương",
-            "desc_vn": "造成眩晕效果后,敌方在8秒内受伤+60%"
+            "desc_vn": "Sau khi gây hiệu quả Choáng, phe địch trong 8s, ST phải chịu+60%"
           }
         ]
       }
@@ -634,7 +634,7 @@
             "code": 60000800100,
             "name": "Knockback True DMG",
             "name_vn": "Đẩy Lùi ST Thật",
-            "desc_vn": "造成击退效果时,对敌方造成75%攻击力的真实伤害"
+            "desc_vn": "Khi gây Đẩy Lùi, khiến địch chịu ST Thực bằng 75% Công"
           },
           {
             "stars": [
@@ -647,7 +647,7 @@
             "code": 60000800200,
             "name": "Knockback True DMG",
             "name_vn": "Đẩy Lùi ST Thật",
-            "desc_vn": "造成击退效果时,对敌方造成150%攻击力的真实伤害"
+            "desc_vn": "Khi gây Đẩy Lùi, khiến địch chịu ST Thực bằng 150% Công"
           },
           {
             "stars": [
@@ -661,7 +661,7 @@
             "code": 60000800300,
             "name": "Knockback True DMG",
             "name_vn": "Đẩy Lùi ST Thật",
-            "desc_vn": "造成击退效果时,对敌方造成300%攻击力的真实伤害"
+            "desc_vn": "Khi gây Đẩy Lùi, khiến địch chịu ST Thực bằng 300% Công"
           }
         ]
       },
@@ -678,7 +678,7 @@
             "code": 60000810100,
             "name": "Knockback True DMG",
             "name_vn": "Đẩy Lùi ST Thật",
-            "desc_vn": "造成击退效果时,对敌方造成37.5%攻击力的真实伤害"
+            "desc_vn": "Khi gây Đẩy Lùi, khiến địch chịu ST Thực bằng 37.5% Công"
           },
           {
             "stars": [
@@ -691,7 +691,7 @@
             "code": 60000810200,
             "name": "Knockback True DMG",
             "name_vn": "Đẩy Lùi ST Thật",
-            "desc_vn": "造成击退效果时,对敌方造成75%攻击力的真实伤害"
+            "desc_vn": "Khi gây Đẩy Lùi, khiến địch chịu ST Thực bằng 75% Công"
           },
           {
             "stars": [
@@ -700,7 +700,7 @@
             "code": 60000810300,
             "name": "Knockback True DMG",
             "name_vn": "Đẩy Lùi ST Thật",
-            "desc_vn": "造成击退效果时,对敌方造成150%攻击力的真实伤害"
+            "desc_vn": "Khi gây Đẩy Lùi, khiến địch chịu ST Thực bằng 150% Công"
           }
         ]
       }
@@ -722,7 +722,7 @@
             "code": 60000900100,
             "name": "Frost Bonus DMG",
             "name_vn": "ST Băng Sương Phụ",
-            "desc_vn": "造成霜寒效果时,对敌方每秒造成2%当前生命百分比伤害,最高不超过自身攻击力的75%"
+            "desc_vn": "Khi gây hiệu ứng Băng Sương, mỗi giây gây ST bằng 2% HPhiện tại lên địch, tối đa không vượt quá 75% Công của bản thân"
           },
           {
             "stars": [
@@ -735,7 +735,7 @@
             "code": 60000900200,
             "name": "Frost Bonus DMG",
             "name_vn": "ST Băng Sương Phụ",
-            "desc_vn": "造成霜寒效果时,对敌方每秒造成3%当前生命百分比伤害,最高不超过自身攻击力的150%"
+            "desc_vn": "Khi gây hiệu ứng Băng Sương, mỗi giây gây ST bằng 3% HPhiện tại lên địch, tối đa không vượt quá 150% Công của bản thân"
           },
           {
             "stars": [
@@ -749,7 +749,7 @@
             "code": 60000900300,
             "name": "Frost Bonus DMG",
             "name_vn": "ST Băng Sương Phụ",
-            "desc_vn": "造成霜寒效果时,对敌方每秒造成4%当前生命百分比伤害,最高不超过自身攻击力的300%"
+            "desc_vn": "Khi gây hiệu ứng Băng Sương, mỗi giây gây ST bằng 4% HPhiện tại lên địch, tối đa không vượt quá 300% Công của bản thân"
           }
         ]
       },
@@ -766,7 +766,7 @@
             "code": 60000910100,
             "name": "Frost Bonus DMG",
             "name_vn": "ST Băng Sương Phụ",
-            "desc_vn": "造成霜寒效果时,对敌方每秒造成1%当前生命百分比伤害,最高不超过自身攻击力的37.5%"
+            "desc_vn": "Khi gây Băng Sương, khiến mỗi giây địch chịu ST bằng 1% HP hiện tại, tối đa không vượt quá 37.5% Công bản thân"
           },
           {
             "stars": [
@@ -779,7 +779,7 @@
             "code": 60000910200,
             "name": "Frost Bonus DMG",
             "name_vn": "ST Băng Sương Phụ",
-            "desc_vn": "造成霜寒效果时,对敌方每秒造成1.5%当前生命百分比伤害,最高不超过自身攻击力的75%"
+            "desc_vn": "Khi gây Băng Sương, khiến mỗi giây địch chịu ST bằng 1.5% HP hiện tại, tối đa không vượt quá 75% Công bản thân"
           },
           {
             "stars": [
@@ -788,7 +788,7 @@
             "code": 60000910300,
             "name": "Frost Bonus DMG",
             "name_vn": "ST Băng Sương Phụ",
-            "desc_vn": "造成霜寒效果时,对敌方每秒造成2%当前生命百分比伤害,最高不超过自身攻击力的150%"
+            "desc_vn": "Khi gây hiệu ứng Băng Sương, mỗi giây gây ST bằng 2% HPhiện tại lên địch, tối đa không vượt quá 150% Công của bản thân"
           }
         ]
       }
@@ -810,7 +810,7 @@
             "code": 60001000100,
             "name": "Wild Rhapsody",
             "name_vn": "Khúc Ca Lễ Hội",
-            "desc_vn": "普攻时,使我方神将增伤与最终增伤均永久提高0.2%，最高20%,该效果队伍唯一"
+            "desc_vn": "Khi Công Thường khiến Tăng ST và Tăng ST Cuối của Anh Hùng phe ta vĩnh viễn tăng 0.2%, tối đa 20%, hiệu quả chỉ áp dụng cho đội"
           },
           {
             "stars": [
@@ -823,7 +823,7 @@
             "code": 60001000200,
             "name": "Wild Rhapsody",
             "name_vn": "Khúc Ca Lễ Hội",
-            "desc_vn": "普攻时,使我方神将增伤与最终增伤均永久提高0.25%，最高25%,该效果队伍唯二"
+            "desc_vn": "Khi đánh thường, vĩnh viễn tăng 0.25% Tăng ST và Tăng ST Cuối cho tướng phe ta, tối đa 25%. Hiệu ứng này tối đa hai nguồn trong đội."
           },
           {
             "stars": [
@@ -837,7 +837,7 @@
             "code": 60001000300,
             "name": "Wild Rhapsody",
             "name_vn": "Khúc Ca Lễ Hội",
-            "desc_vn": "普攻时,使我方神将增伤与最终增伤均永久提高0.3%，最高30%,该效果队伍唯三"
+            "desc_vn": "Khi đánh thường, vĩnh viễn tăng 0.3% Tăng ST và Tăng ST Cuối cho tướng phe ta, tối đa 30%. Hiệu ứng này tối đa ba nguồn trong đội."
           }
         ]
       },
@@ -854,7 +854,7 @@
             "code": 60001010100,
             "name": "Wild Rhapsody",
             "name_vn": "Khúc Ca Lễ Hội",
-            "desc_vn": "普攻时,使我方神将增伤与最终增伤均永久提高0.08%，最高8%,该效果队伍唯一"
+            "desc_vn": "Khi Công Thường khiến Tăng ST và Tăng ST Cuối của Anh Hùng phe ta vĩnh viễn tăng 0.08%, tối đa 8%, hiệu quả chỉ áp dụng cho đội"
           },
           {
             "stars": [
@@ -867,7 +867,7 @@
             "code": 60001010200,
             "name": "Wild Rhapsody",
             "name_vn": "Khúc Ca Lễ Hội",
-            "desc_vn": "普攻时,使我方神将增伤与最终增伤均永久提高0.12%，最高12%,该效果队伍唯二"
+            "desc_vn": "Khi đánh thường, vĩnh viễn tăng 0.12% Tăng ST và Tăng ST Cuối cho tướng phe ta, tối đa 12%. Hiệu ứng này tối đa hai nguồn trong đội."
           },
           {
             "stars": [
@@ -876,7 +876,7 @@
             "code": 60001010300,
             "name": "Wild Rhapsody",
             "name_vn": "Khúc Ca Lễ Hội",
-            "desc_vn": "普攻时,使我方神将增伤与最终增伤均永久提高0.15%，最高15%,该效果队伍唯三"
+            "desc_vn": "Khi đánh thường, vĩnh viễn tăng 0.15% Tăng ST và Tăng ST Cuối cho tướng phe ta, tối đa 15%. Hiệu ứng này tối đa ba nguồn trong đội."
           }
         ]
       }
