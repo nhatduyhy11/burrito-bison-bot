@@ -1,6 +1,6 @@
 "use strict";
 // Serve a mirror (scripts/mirror.js) on localhost with the game host's URL layout.
-//   node battle_sim/serve.js [--port 8090] [--ver <ClientVer>] [--fill]
+//   node battle_sim/serve.js [--port 8090] [--ver <ClientVer>] [--fill|--offline]
 // The region follows the port (lib/serve_region.js): 8090 = VN (default), 8091 = GAT
 // (cache .tmp/battle_sim_gat/, newest cached mirror or the live GAT deploy, captures
 // events-*.jsonl in that folder; always fills missing static assets from the GAT host).
@@ -31,10 +31,11 @@ function latestMirror(cache) {
 const port = Number(arg("--port", 8090));
 const region = resolveRegion(port);
 const { versions } = region;
-const fill = process.argv.includes("--fill") || region.alwaysFill;
+const offline = process.argv.includes("--offline");
+const fill = !offline && (process.argv.includes("--fill") || region.alwaysFill);
 // Live-boot region (GAT): no mirror.js run; the first start writes the live deploy's boot files.
 let ver = arg("--ver", null) || latestMirror(region.cache);
-if (!ver && !region.liveBoot) throw new Error("no mirror found; run `node battle_sim/scripts/mirror.js fetch` first");
+if (!ver && (offline || !region.liveBoot)) throw new Error("no mirror found; run `node battle_sim/scripts/mirror.js fetch` first");
 let root = ver && path.join(region.cache, "mirror", ver);
 let missLog = root && path.join(root, "misses.log");
 
@@ -93,7 +94,7 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(400).end();
     return;
   }
-  if (r.local && !fs.existsSync(r.abs)) await fetchConfig(r.rel, versions);
+  if (!offline && r.local && !fs.existsSync(r.abs)) await fetchConfig(r.rel, versions);
   if (r.local && !fs.existsSync(r.abs)) { console.log("404", r.rel); res.writeHead(404).end(); return; }
   let body = null;
   if (fs.existsSync(r.abs) && fs.statSync(r.abs).isFile()) {

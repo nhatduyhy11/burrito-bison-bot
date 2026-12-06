@@ -1,5 +1,5 @@
 "use strict";
-// What to mirror: region (--gat), bundle lists (--bundle), ext-res filters, and the job list
+// What to mirror: region (--gat/--ygg), bundle lists (--bundle), ext-res filters, and the job list
 // (boot files, bundle files + native candidates, ext-res) built from the live deploy.
 const path = require("path");
 const http = require("../../lib/http");
@@ -8,7 +8,9 @@ const { liveDeploy: liveDeployOf } = require("../../lib/deploy");
 const regions = require("../../lib/versions");
 
 const GAT = process.argv.includes("--gat");
-const versions = GAT ? regions.gat : regions.vn;
+const YGG = process.argv.includes("--ygg");
+if (GAT && YGG) throw new Error("Choose one region: --gat or --ygg");
+const versions = YGG ? regions.ygg : GAT ? regions.gat : regions.vn;
 const GAME = versions.GAME;
 const liveDeploy = () => liveDeployOf(GAME);
 
@@ -30,12 +32,14 @@ const EXTRA_BUNDLES = extraArg > 0 ? process.argv[extraArg + 1].split(",").filte
 const BUNDLES = [...new Set([...CORE_BUNDLES, ...Object.values(MODE_BUNDLES).flat(), ...EXTRA_BUNDLES])];
 // ext-res: battle models + frames + data, plus the shuzhi/ image folders the battle UI loads
 // (portraits, half-body portraits, item, skill, artifact, trap and building icons). Region variants other than base/_sea are skipped.
-const EXT_RES_KEEP = /^(model\/|model_frame\/|userProto\/|data\/|shuzhi\/(head|icon|skillicon|TDBattle|shenbing|machine|half|build)\/)/;
+// Keep all shuzhi UI assets: battle also loads AvatarFrame and other shared folders.
+const EXT_RES_KEEP = /^(model\/|model_frame\/|userProto\/|data\/|shuzhi\/)/;
 // GAT runs the tw locale, so its tw variants are kept.
 const SKIP_REGIONS = GAT ? "jp|kr|us" : "jp|kr|tw|us";
 const EXT_RES_REGION = new RegExp(String.raw`^(model\/([^/]*_(${SKIP_REGIONS})|(${SKIP_REGIONS})_[^/]*)\/|shuzhi\/.*(^|[/_])(${SKIP_REGIONS})(_|\.))`);
 
 const TEXTURE_EXTS = [".png", ".jpg", ".webp", ".jpeg"];
+const COMPRESSED_TEXTURE_EXTS = [".astc", ".pvr", ".pkm", ".ktx"];
 const NATIVE_EXTS_BY_TYPE = {
   "cc.Texture2D": TEXTURE_EXTS,
   "sp.SkeletonData": [".bin", ".skel", ".json"],
@@ -59,9 +63,20 @@ async function bundleJobs(name, hash) {
     { group: name, path: `${base}config.${hash}.json` },
     { group: name, path: `${base}index.${hash}.js` },
   ];
-  for (const f of cocos.importUrls(name, cfg)) jobs.push({ group: name, path: f.url.slice(GAME.length) });
+  const imports = cocos.importUrls(name, cfg);
+  const importByName = new Map(imports.map((f) => [f.name, f]));
+  const nativeHints = new Map();
+  for (const [pack, indexes] of Object.entries(cfg.packs || {})) {
+    const file = importByName.get(pack);
+    if (file) indexes.forEach((idx, index) => nativeHints.set(idx, { path: file.url.slice(GAME.length), index }));
+  }
+  for (const f of imports) jobs.push({ group: name, path: f.url.slice(GAME.length) });
 
   const uuids = cfg.uuids.map(cocos.decodeUuid);
+  uuids.forEach((uuid, idx) => {
+    const file = importByName.get(uuid);
+    if (!nativeHints.has(idx) && file) nativeHints.set(idx, { path: file.url.slice(GAME.length), index: null });
+  });
   const info = {}; // uuid index -> [path, type]
   for (const [idx, v] of Object.entries(cfg.paths)) info[idx] = [v[0], cfg.types[v[1]]];
   const nat = (cfg.versions && cfg.versions.native) || [];
@@ -79,7 +94,9 @@ async function bundleJobs(name, hash) {
       const exts = [...new Set([pathExt, ...(NATIVE_EXTS_BY_TYPE[type] || []), ...FALLBACK_EXTS].filter(Boolean))];
       for (const e of exts) cands.push(`${dir}${uuid}.${ver}${e}`);
     }
-    jobs.push({ group: name, native: true, uuid, type: type || "?", asset: assetPath || null, candidates: cands });
+    jobs.push({ group: name, native: true, uuid, type: type || "?", asset: assetPath || null, candidates: cands,
+      ...(nativeHints.has(key) ? { hint: nativeHints.get(key) } : {}),
+      ...(YGG && type === "cc.Texture2D" ? { variants: COMPRESSED_TEXTURE_EXTS.map((ext) => `${dir}${uuid}.${ver}${ext}`) } : {}) });
   }
   return jobs;
 }
@@ -117,4 +134,4 @@ async function plan() {
   return { d, jobs };
 }
 
-module.exports = { versions, GAME, BUNDLES, liveDeploy, mirrorRoot, plan };
+module.exports = { versions, GAME, BUNDLES, liveDeploy, mirrorRoot, plan, extResJobs };

@@ -56,7 +56,7 @@ async def run(args) -> int:
 
     try:
         async with AsyncExitStack() as stack, async_playwright() as pw:
-            mirrors = {"vn": await stack.enter_async_context(server.mirror(ROOT, args.port, emit))}
+            mirrors = {"vn": await stack.enter_async_context(server.mirror(ROOT, args.port, emit, offline=args.offline))}
             with tempfile.TemporaryDirectory(prefix="battle_sim_profile_") as profile:
                 ctx, page, cap = await browser.launch(
                     pw, profile, origins=tuple(origins.values()) if args.setup else (origins["vn"],), cdp_port=cdp_port, channel=args.browser,
@@ -68,7 +68,7 @@ async def run(args) -> int:
                     if region in mirrors:
                         return
                     try:
-                        mirrors[region] = await stack.enter_async_context(server.mirror(ROOT, {"gat": 8091, "ygg": 8092}[region], emit))
+                        mirrors[region] = await stack.enter_async_context(server.mirror(ROOT, {"gat": 8091, "ygg": 8092}[region], emit, offline=args.offline))
                     except SystemExit as err:
                         raise RuntimeError(str(err)) from err
 
@@ -164,6 +164,7 @@ def main() -> int:
                     help="open the profile setup page first; its Play button starts --play with the chosen battle and profile")
     ap.add_argument("--keep", action="store_true", help="keep the window open after the run")
     ap.add_argument("--headless", action="store_true")
+    ap.add_argument("--offline", action="store_true", help="use cached files only; never fetch missing assets or configs")
     ap.add_argument("--port", type=int, default=8090, help="VN mirror port (another sandbox may hold 8090)")
     ap.add_argument("--cdp-port", type=int, default=9334, help="Chrome DevTools port (another sandbox may hold 9334)")
     ap.add_argument("--browser", choices=("chrome", "chromium"), default="chrome")

@@ -4,6 +4,7 @@
 //   node battle_sim/scripts/mirror.js fetch     # download into .tmp/battle_sim/mirror/<ClientVer>/
 //   node battle_sim/scripts/mirror.js bundles   # every bundle of the deploy, marked mirrored or not
 //   add --bundle a,b to plan/fetch to include bundles not listed in MODE_BUNDLES yet
+//   add --ygg to mirror YGG2 into .tmp/battle_sim_ygg/mirror/<ClientVer>/ (includes compressed textures)
 //   add --gat to mirror the live GAT deploy into .tmp/battle_sim_gat/mirror/<ClientVer>/ (keeps tw assets)
 // Public static files only (game host /, /assets, /ext-res), anonymous GETs, no login,
 // nothing sent to game servers. Already-present files are skipped, so re-running resumes.
@@ -38,7 +39,7 @@ async function main() {
       console.log(`  ${BUNDLES.includes(b) ? "*" : " "}${onDisk ? "+" : " "} ${b}`);
     }
   } else {
-    throw new Error("usage: mirror.js plan|fetch|bundles [--bundle a,b] [--gat]");
+    throw new Error("usage: mirror.js plan|fetch|bundles [--bundle a,b] [--gat|--ygg]");
   }
 }
 

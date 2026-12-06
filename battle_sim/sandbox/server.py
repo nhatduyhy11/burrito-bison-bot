@@ -15,13 +15,13 @@ def find_node() -> str:
     return node
 
 
-def start_server(root, port) -> subprocess.Popen:
+def start_server(root, port, offline=False) -> subprocess.Popen:
     """Start serve.js and wait for its ready line (exits the run if it never comes)."""
     # A debug terminal (VS Code auto-attach, NODE_OPTIONS=--inspect) would attach to serve.js and
     # print "Debugger listening/attached" first; the server needs no debugger.
     env = {k: v for k, v in os.environ.items() if k not in ("NODE_OPTIONS", "VSCODE_INSPECTOR_OPTIONS")}
     proc = subprocess.Popen(
-        [find_node(), str(root / "battle_sim" / "serve.js"), "--port", str(port)],
+        [find_node(), str(root / "battle_sim" / "serve.js"), "--port", str(port), *(["--offline"] if offline else [])],
         cwd=root, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8",
     )
     assert proc.stdout is not None
@@ -39,10 +39,10 @@ def start_server(root, port) -> subprocess.Popen:
 
 
 @asynccontextmanager
-async def mirror(root, port, emit):
+async def mirror(root, port, emit, offline=False):
     """Run serve.js for the duration of the block. Its output goes to `emit("server", line)`; the
     yielded list collects the paths it answered 404 (clear it between runs)."""
-    proc = start_server(root, port)
+    proc = start_server(root, port, offline=offline)
     assert proc.stdout is not None
     output = proc.stdout
     misses = []

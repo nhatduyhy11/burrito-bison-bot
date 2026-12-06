@@ -77,11 +77,18 @@ không phải kết quả đánh giá đội hình hoặc so khớp trận thậ
 Chuẩn bị `env.ygkksy` giống runner. Script chỉ lấy entry để đọc thông tin deploy rồi
 lưu whitelist cài đặt boot; không lưu payload PHP login hoặc credentials vào mirror.
 Bước sinh tên cần cache bundle VN `2.3.1-2_E64067_P63528_C66664` và map `trunk_61543` đã dùng trong repo; pack ngôn ngữ `sea_67321` tải theo nhu cầu.
-Các asset công khai có thể tải lần đầu khi vào trận. Sandbox chặn kết nối ngoài localhost.
+Tải trước toàn bộ bộ asset battle bằng `mirror.js fetch --ygg` (gồm các biến thể texture ASTC).
+Script nhận lại file đã có trong cache, ghi `files.json`, `missing.json`, `failed.json` và
+`unavailable.json`; chạy lại để tiếp tục, thêm `--retry-missing` để thử lại các URL đã trả 404.
+Có thể đặt `BATTLE_SIM_MIRROR_CONCURRENCY` từ 1–32 (mặc định 8).
+Sau khi mirror xong, dùng `uv run python battle_sim/sandbox --setup --offline` để cấm tải bù
+asset/config. File thiếu sẽ trả 404 và ghi vào `misses.log`, không âm thầm tải mạng.
+Sandbox chặn kết nối ngoài localhost.
 
 ```bash
 uv run python battle_sim/scripts/prepare_ygg.py
 node battle_sim/scripts/snapshot.js --ygg
+node battle_sim/scripts/mirror.js fetch --ygg
 node battle_sim/scripts/gen_profile_dict.js weixin_150360 2.3.1-2_E150040_P150040_C150008 trunk_141409 --ygg
 node battle_sim/scripts/copy_pmain_to_ygg.js
 node battle_sim/scripts/check_ygg_content.js
@@ -91,3 +98,20 @@ node battle_sim/scripts/check_ygg_content.js
 Mỗi lần chạy tạo UUID mới. Checker ghi báo cáo vào `.tmp/battle_sim_ygg/content-check.json`;
 nếu có dump nghiên cứu VN local, báo cáo kèm phần so sánh config. Refresh client/config
 YGG mới cần cập nhật version guard và kiểm tra lại tương thích trước.
+
+## Kiểm chứng mirror ngày 06/12/2026
+
+Client 150415: **25.870 file, 1.596.603.713 byte**, index khớp toàn bộ file/size trên đĩa,
+`failed.json` rỗng. Mirror gồm toàn bộ `shuzhi/` để có cả khung avatar động của UI battle;
+metadata native được dùng để tìm cả font có tên riêng và các đuôi ngoài danh sách đoán.
+
+Host không cung cấp **32 native asset trong `Hero_019_pf4/_q50/`** (biến thể chất lượng
+thấp của skin Alice); danh sách cụ thể ở `missing.json`. Không thay chúng bằng dữ liệu giả.
+Đã kiểm tra với tải bù tắt và browser chặn request ngoài localhost: pmain solo, guest solo,
+cặp Đêm Đỏ, đội đủ các skin cầu vồng mới, profile guest đã khôi phục và profile người dùng
+hiện tại đều vào battle tới tick 60, không có asset 404 hoặc request ngoài localhost.
+Đây là kiểm tra khởi tạo/UI/asset được dùng trong các trường hợp đó, không bảo đảm mọi
+hiệu ứng ở mọi thời điểm của mọi trận đều đã được kích hoạt trong test.
+Kết quả local: `.tmp/battle_sim_ygg/offline-check.json`.
+
+Đối chiếu sức mạnh với capture VN: [Đêm Đỏ 71](YGG_VN_BLOOD71.md).
