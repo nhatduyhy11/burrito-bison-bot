@@ -10,7 +10,9 @@ Control while running: write "x y" into <out>/click.txt to make one click (nav f
 from __future__ import annotations
 
 import argparse
+import io
 import math
+import sys
 import time
 from collections import deque
 from datetime import datetime, timedelta, timezone
@@ -340,6 +342,10 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main() -> None:
+    # Vietnamese help/log text must not crash when stdout is a cp1252 pipe on Windows.
+    for stream in (sys.stdout, sys.stderr):
+        if isinstance(stream, io.TextIOWrapper):
+            stream.reconfigure(encoding='utf-8')
     args = cast(Args, cast(object, build_parser().parse_args()))
     out = ROOT / '.tmp/minigame' / f'tower-cv-{args.profile.name}-{datetime.now(VN_TZ):%Y%m%d-%H%M%S}'
     out.mkdir(parents=True)
