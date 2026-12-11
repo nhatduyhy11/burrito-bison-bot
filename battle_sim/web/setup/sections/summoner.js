@@ -109,10 +109,10 @@ function SkillRow({ ctx, name, skin }) {
     return other.skill && summonerSkillsConflict(other, skin);
   });
   const full = !entry && !passive && slottedSkillCount(selected, dict.summonerSkins) >= SUMMONER_SLOTS;
-  // Untick parks the star in the session stash; re-tick restores it instead of falling to 1.
+  // Untick parks the star in the session stash; re-tick restores it instead of resetting to the default.
   const starKey = `summonerSkin:${region}:${name}`;
   const setSlot = (on) => update((s) => {
-    if (on) s.summonerSkins.push({ name, star: takeStashed(starKey) ?? 1 });
+    if (on) s.summonerSkins.push({ name, star: takeStashed(starKey) ?? Math.min(5, skin.maxStar) });
     else {
       stashValue(starKey, s.summonerSkins.find((item) => item.name === name)?.star);
       s.summonerSkins = s.summonerSkins.filter((item) => item.name !== name);
@@ -126,7 +126,7 @@ function SkillRow({ ctx, name, skin }) {
   else if (conflict) slotTitle = "Xung đột với skill đang gắn";
   const star = passive
     ? html`<span class="note">${`${skin.maxStar} · sự kiện`}</span>`
-    : html`<${NumberInput} value=${entry?.star ?? 1} min=${1} max=${skin.maxStar} disabled=${!entry} onChange=${setStar} />`;
+    : html`<${NumberInput} value=${entry?.star ?? Math.min(5, skin.maxStar)} min=${1} max=${skin.maxStar} disabled=${!entry} onChange=${setStar} />`;
   return html`
     <tr>
       <td class="name"><${StarSkillsLabel} item=${skin} star=${entry?.star} empty="Skin sự kiện: không có skill, chỉ cộng chỉ số" />${passive ? eventUnlockNote(skin) : null}</td>

@@ -178,9 +178,9 @@ test('Dị Năng: only red heroes have skill nodes; picker value round trips and
   assert.equal(state.heroes[0].custom, true);
   assert.equal(state.heroes[0].avatar, 2);
   assert.deepEqual(toProfile(state, dict).heroes[0], { name: 'lu_bu', avatar: 2, slots: [] });
-  // "Tùy chỉnh" customizes everything: a red hero's Dị Năng starts at 0; not custom = as captured.
+  // "Tùy chỉnh" customizes everything: a red hero's Dị Năng starts at 5; not custom = as captured.
   const skinsOnly = fromProfile({ heroes: [{ name: 'lu_bu', slots: [] }] }, base, dict);
-  assert.equal(toProfile(skinsOnly, dict).heroes[0].avatar, 0);
+  assert.equal(toProfile(skinsOnly, dict).heroes[0].avatar, 5);
   skinsOnly.heroes[0].custom = false;
   normalize(skinsOnly, dict);
   assert.equal(skinsOnly.heroes[0].avatar, null);

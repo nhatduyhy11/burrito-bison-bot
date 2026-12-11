@@ -69,9 +69,9 @@ function normalize(state, dict) {
   // The worn Summoner skin is picked among the skins checked in the Summoner table.
   if (!state.summonerSkins?.some(({ name }) => name === state.summonerWorn)) state.summonerWorn = null;
   for (const hero of [...state.heroes, ...state.guestHeroes, state.summonedJoker].filter(Boolean)) {
-    // Skin/avatar/artifact toggle: a red hero's Dị Năng defaults to 0; untouched = as captured.
+    // Skin/avatar/artifact toggle: a red hero's Dị Năng defaults to 5; untouched = as captured.
     if (!hero.custom || hero.skinOverride === false || !dict.heroes[hero.name]?.avatarNodes) hero.avatar = null;
-    else hero.avatar ??= 0;
+    else hero.avatar ??= Math.min(5, dict.heroes[hero.name].avatarNodes.length);
   }
   for (const hero of [...state.heroes, ...state.guestHeroes]) R.normalizeHero(hero, heroSkins(dict, hero.name));
   for (const hero of [...state.heroes, ...state.guestHeroes]) normalizeArtifact(hero.artifact);

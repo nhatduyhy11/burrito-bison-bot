@@ -43,7 +43,7 @@ export function RelicPicker({ selection, lines, edit }) {
   const levels = [["0", "0 · Đỏ"], ["1", "1 · Vàng"], ["2", "2 · 7 màu"]];
   const choose = (name) => edit((h) => {
     if (name === "capture") h.relic = undefined;
-    else h.relic = name ? { name, star: 0, purification: 0 } : null;
+    else h.relic = name ? { name, star: 10, purification: 2 } : null;
   });
   const setStar = (value) => edit((h) => (h.relic.star = Number(value)));
   const setPurification = (value) => edit((h) => (h.relic.purification = Number(value)));
@@ -104,7 +104,7 @@ export function BeautyBagPicker({ selection, types, edit }) {
     else if (!key) h.beautyBag = null;
     else {
       const { suit, gold } = types[key];
-      h.beautyBag = { type: key, star: Math.min(h.beautyBag?.star ?? 1, suit.maxStar), gold: Math.min(h.beautyBag?.gold ?? 0, gold.maxStar) };
+      h.beautyBag = { type: key, star: Math.min(h.beautyBag?.star ?? 15, suit.maxStar), gold: Math.min(h.beautyBag?.gold ?? 10, gold.maxStar) };
     }
   });
   const setStar = (value) => edit((h) => (h.beautyBag.star = Number(value)));

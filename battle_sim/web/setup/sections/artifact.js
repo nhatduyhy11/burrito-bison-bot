@@ -45,7 +45,7 @@ export function ArtifactBody({ artifact, heroCode, heroDict, pool, artifactDict,
   const setQuality = (value) => edit((h) => {
     const quality = Number(value);
     if (!quality) h.artifact = null;
-    else if (!h.artifact) h.artifact = { quality, stage: 1, slots: [] };
+    else if (!h.artifact) h.artifact = { quality, stage: Math.min(5, MAX_STAGE[quality]), slots: [] };
     else h.artifact.quality = quality;
   });
   // The phẩm Select sits inside a label, so the trigger word stays outside it (a nested pop-trigger

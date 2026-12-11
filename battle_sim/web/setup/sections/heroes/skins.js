@@ -35,13 +35,13 @@ function avatarPop(nodes, level) {
 }
 
 // Dị Năng level N = skill nodes 1..N open (opening a node opens every lower one); "Tùy chỉnh" starts
-// it at 0. Attribute nodes are not modelled.
+// it at 5. Attribute nodes are not modelled.
 export function AvatarPicker({ hero, nodes, edit }) {
   const setLevel = (v) => edit((h) => (h.avatar = v));
   return html`
     <div class="row">
-      <${PopHover} content=${avatarPop(nodes, hero.avatar ?? 0)}><label class="pop-trigger">Dị Năng (node skill)</label><//>
-      <${NumberInput} value=${hero.avatar ?? 0} min=${0} max=${nodes.length} onChange=${setLevel} />
+      <${PopHover} content=${avatarPop(nodes, hero.avatar ?? Math.min(5, nodes.length))}><label class="pop-trigger">Dị Năng (node skill)</label><//>
+      <${NumberInput} value=${hero.avatar ?? Math.min(5, nodes.length)} min=${0} max=${nodes.length} onChange=${setLevel} />
       <span class="note">${` /${nodes.length}`}</span>
     </div>
   `;

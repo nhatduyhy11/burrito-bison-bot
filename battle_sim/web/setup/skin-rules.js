@@ -17,7 +17,7 @@ const heroSlotKind = (skin) => (isNormalHeroSkin(skin) ? "normal" : "colorful");
 const defaultBuildSkin = (skins) => Object.keys(skins).find((key) => skins[key].default);
 
 function skinState(entry, key) {
-  entry.skins[key] = entry.skins[key] || { owned: false, star: 1 };
+  entry.skins[key] = entry.skins[key] || { owned: false, star: 5 };
   return entry.skins[key];
 }
 

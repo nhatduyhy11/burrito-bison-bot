@@ -21,15 +21,14 @@ export function HeroCard({ ctx, hero, index, summoned = false, group = "heroes",
   const edit = (fn) => update((s) => void fn(summoned ? s.summonedJoker : s[group][index]));
   const editSkin = (fn) => edit((h) => { h.skinOverride = true; fn(h); });
   const setName = (v) => update((s) => void (s[group][index] = newHero(v)));
-  // "Tùy chỉnh" also owns the Thần Khí: tick fills it from the capture (Teams slots only — the
-  // summoned Joker has none), untick returns to "theo capture". Untick parks the typed relic,
-  // beauty bag, Thần Khí and Dị Năng in the session stash; re-tick restores them (an untouched
-  // Thần Khí still refills from the capture). Keyed by hero name too — switching the slot's hero
-  // must not restore the previous hero's parked values.
+  // "Tùy chỉnh" starts Thần Khí at gold stage 5, retaining captured rolls (Teams slots only —
+  // the summoned Joker has none). Untick returns to "theo capture" and parks the typed relic,
+  // beauty bag, Thần Khí and Dị Năng; re-tick restores them. Keyed by hero name too — switching
+  // the slot's hero must not restore the previous hero's parked values.
   const customKey = `custom:${region}:${summoned ? "joker" : `${group}:${index}`}:${hero.name}`;
   const setCustom = async (on) => {
     const artifact = on && !summoned && pool
-      ? (await capturedHeroArtifact(heroCode)) ?? { quality: 4, stage: 1, slots: [] }
+      ? { slots: [], ...await capturedHeroArtifact(heroCode), quality: 7, stage: 5 }
       : undefined;
     edit((h) => {
       if (on) {
