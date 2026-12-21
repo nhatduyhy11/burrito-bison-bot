@@ -7,20 +7,20 @@ from dotenv import dotenv_values
 
 CN_URL = "https://hauntheroesweb.acenetgame.com/"
 VN_URL = "https://hauntedroomvnh5.joynetgame.com/"
-YGKKSY_URL = "http://sy.betainc.store/ygkksy2/index.php"
-YGKKSY_ENV_FILE = Path(__file__).resolve().parents[3] / "env.ygkksy"
-YGKKSY_QUERY_ENV = {
-    "pass": "YGKKSY_PASS",
-    "account": "YGKKSY_ACCOUNT",
-    "token": "YGKKSY_TOKEN",
-    "timestamp": "YGKKSY_TIMESTAMP",
+YGG2_URL = "http://sy.betainc.store/ygkksy2/index.php"
+YGG2_ENV_FILE = Path(__file__).resolve().parents[3] / "env.ygg2"
+YGG2_QUERY_ENV = {
+    "pass": "YGG2_PASS",
+    "account": "YGG2_ACCOUNT",
+    "token": "YGG2_TOKEN",
+    "timestamp": "YGG2_TIMESTAMP",
 }
 
 DEFAULT_VIEWPORT_WIDTH = 640
 DEFAULT_VIEWPORT_HEIGHT = 720
 DEFAULT_BROWSER = "chrome"
 DEFAULT_PROFILE_DIR = Path(".tmp/hauntedroom-profile")
-YGKKSY_PROFILE_DIR = Path(".tmp/ygkksy-profile")
+YGG2_PROFILE_DIR = Path(".tmp/ygg2-profile")
 
 
 def prepare_runner() -> tuple[argparse.Namespace, Path]:
@@ -49,13 +49,13 @@ def prepare_runner() -> tuple[argparse.Namespace, Path]:
         help="Use the CN server. The VN server is used by default.",
     )
     server.add_argument(
-        "--ygkksy",
+        "--ygg2",
         action="store_true",
-        help=f"Open YGKKSY using env.ygkksy or environment credentials ({YGKKSY_PROFILE_DIR}).",
+        help=f"Open YGG2 using env.ygg2 or environment credentials ({YGG2_PROFILE_DIR}).",
     )
     parser.add_argument(
         "--url",
-        help="Override the URL selected by --cn or --ygkksy.",
+        help="Override the URL selected by --cn or --ygg2.",
     )
     parser.add_argument("--headless", action="store_true")
     parser.add_argument(
@@ -83,24 +83,24 @@ def prepare_runner() -> tuple[argparse.Namespace, Path]:
         help="Enable flow debug mode for development.",
     )
     args = parser.parse_args()
-    if args.url is None and args.ygkksy:
+    if args.url is None and args.ygg2:
         credentials = {
-            **dotenv_values(YGKKSY_ENV_FILE, interpolate=False),
+            **dotenv_values(YGG2_ENV_FILE, interpolate=False),
             **os.environ,
         }
-        missing = [name for name in YGKKSY_QUERY_ENV.values() if not credentials.get(name)]
+        missing = [name for name in YGG2_QUERY_ENV.values() if not credentials.get(name)]
         if missing:
             parser.error(
-                f"--ygkksy requires environment variables: {', '.join(missing)}; "
-                "set them in env.ygkksy or the environment"
+                f"--ygg2 requires environment variables: {', '.join(missing)}; "
+                "set them in env.ygg2 or the environment"
             )
-        query = urlencode({key: credentials[name] for key, name in YGKKSY_QUERY_ENV.items()})
-        args.url = f"{YGKKSY_URL}?{query}"
+        query = urlencode({key: credentials[name] for key, name in YGG2_QUERY_ENV.items()})
+        args.url = f"{YGG2_URL}?{query}"
     elif args.url is None:
         args.url = CN_URL if args.cn else VN_URL
 
     if args.profile is None:
-        args.profile = str(YGKKSY_PROFILE_DIR if args.ygkksy else DEFAULT_PROFILE_DIR)
+        args.profile = str(YGG2_PROFILE_DIR if args.ygg2 else DEFAULT_PROFILE_DIR)
     profile_dir = Path(args.profile)
     profile_dir.mkdir(parents=True, exist_ok=True)
     return args, profile_dir

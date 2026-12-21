@@ -1,5 +1,5 @@
 "use strict";
-// What to mirror: region (--gat/--ygg), bundle lists (--bundle), ext-res filters, and the job list
+// What to mirror: region (--gat/--ygg2), bundle lists (--bundle), ext-res filters, and the job list
 // (boot files, bundle files + native candidates, ext-res) built from the live deploy.
 const path = require("path");
 const http = require("../../lib/http");
@@ -8,9 +8,9 @@ const { liveDeploy: liveDeployOf } = require("../../lib/deploy");
 const regions = require("../../lib/versions");
 
 const GAT = process.argv.includes("--gat");
-const YGG = process.argv.includes("--ygg");
-if (GAT && YGG) throw new Error("Choose one region: --gat or --ygg");
-const versions = YGG ? regions.ygg : GAT ? regions.gat : regions.vn;
+const YGG2 = process.argv.includes("--ygg2");
+if (GAT && YGG2) throw new Error("Choose one region: --gat or --ygg2");
+const versions = YGG2 ? regions.ygg2 : GAT ? regions.gat : regions.vn;
 const GAME = versions.GAME;
 const liveDeploy = () => liveDeployOf(GAME);
 
@@ -96,7 +96,7 @@ async function bundleJobs(name, hash) {
     }
     jobs.push({ group: name, native: true, uuid, type: type || "?", asset: assetPath || null, candidates: cands,
       ...(nativeHints.has(key) ? { hint: nativeHints.get(key) } : {}),
-      ...(YGG && type === "cc.Texture2D" ? { variants: COMPRESSED_TEXTURE_EXTS.map((ext) => `${dir}${uuid}.${ver}${ext}`) } : {}) });
+      ...(YGG2 && type === "cc.Texture2D" ? { variants: COMPRESSED_TEXTURE_EXTS.map((ext) => `${dir}${uuid}.${ver}${ext}`) } : {}) });
   }
   return jobs;
 }

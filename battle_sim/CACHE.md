@@ -165,12 +165,12 @@ Phải ra `ready`, 0 request bị chặn, 0 file 404 (mirror đủ).
 
 ## YGG2
 
-`mirror.js plan --ygg` / `mirror.js fetch --ygg` dùng cache riêng
-`.tmp/battle_sim_ygg/mirror/<ClientVer>/`. Chuẩn bị entry bằng
-`uv run python battle_sim/scripts/prepare_ygg.py` trước lần mirror đầu.
+`mirror.js plan --ygg2` / `mirror.js fetch --ygg2` dùng cache riêng
+`.tmp/battle_sim_ygg2/mirror/<ClientVer>/`. Chuẩn bị entry bằng
+`uv run python battle_sim/scripts/prepare_ygg2.py` trước lần mirror đầu.
 Mirror giữ cả PNG và texture nén ASTC/PVR/PKM/KTX nếu host có, nhận lại file đã
 được tải bù trước đó và ghi danh sách lỗi vào `missing.json` / `failed.json`.
 
 Kiểm tra cache bằng `uv run python battle_sim/sandbox --setup --offline`;
 cờ này tắt cả tải bù asset lẫn config. Log nạp bundle/model từ đĩa vẫn xuất hiện.
-Xem thêm [YGG_SIM.md](docs/YGG_SIM.md).
+Xem thêm [YGG2_SIM.md](docs/YGG2_SIM.md).

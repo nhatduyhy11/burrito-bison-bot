@@ -12,10 +12,10 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def main():
-    credentials = {**dotenv_values(ROOT / "env.ygkksy", interpolate=False), **os.environ}
-    fields = {key: credentials.get(f"YGKKSY_{key.upper()}") for key in ("pass", "account", "token", "timestamp")}
+    credentials = {**dotenv_values(ROOT / "env.ygg2", interpolate=False), **os.environ}
+    fields = {key: credentials.get(f"YGG2_{key.upper()}") for key in ("pass", "account", "token", "timestamp")}
     if not all(fields.values()):
-        raise SystemExit("Missing YGKKSY credentials; fill env.ygkksy as for the runner")
+        raise SystemExit("Missing YGG2 credentials; fill env.ygg2 as for the runner")
     try:
         with urlopen("http://sy.betainc.store/ygkksy2/index.php?" + urlencode(fields), timeout=30) as response:
             html = response.read().decode()
@@ -29,7 +29,7 @@ def main():
         raise SystemExit("YGG2 config changed; update the version guard before refreshing the cache")
     # Keep only static boot settings, never the PHP login payload or wrapper scripts.
     safe = {key: config[key] for key in ("AgentCode", "SubAgentCode", "ClientVer", "ConfigVer", "zone", "__KEY", "__serverKEY") if key in config}
-    cache = ROOT / ".tmp" / "battle_sim_ygg"
+    cache = ROOT / ".tmp" / "battle_sim_ygg2"
     cache.mkdir(parents=True, exist_ok=True)
     (cache / "entry.html").write_text("<script>\nvar localConfig = " + json.dumps(safe) + "\n</script>\n", encoding="utf-8")
     mirror_entry = cache / "mirror" / safe["ClientVer"] / "index.html"

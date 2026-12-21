@@ -36,15 +36,15 @@ const { artifactCatalog } = require("./gen_dict/artifacts");
 const { navalCatalogs } = require("./gen_naval_dict");
 const { makeWriter } = require("./gen_dict/output");
 
-const args = process.argv.slice(2).filter((arg) => arg !== "--ygg");
-const isYgg = process.argv.includes("--ygg");
+const args = process.argv.slice(2).filter((arg) => arg !== "--ygg2");
+const isYgg2 = process.argv.includes("--ygg2");
 const CONFIG_VERSION = args[0] || "sea_65553";
 const BATTLE_VERSION = args[1] || "2.3.1-2_E64067_P63528_C64067";
 const ASSETS = { battleVersion: BATTLE_VERSION, configVersion: CONFIG_VERSION, mapVersion: args[2] || "trunk_61543" };
 
 async function main() {
-  const assets = await (isYgg ? versions.ygg : versions).resolveAssets(ASSETS);
-  const { M, V } = await loadTables(assets, CONFIG_VERSION, isYgg ? "sea_67321" : CONFIG_VERSION);
+  const assets = await (isYgg2 ? versions.ygg2 : versions).resolveAssets(ASSETS);
+  const { M, V } = await loadTables(assets, CONFIG_VERSION, isYgg2 ? "sea_67321" : CONFIG_VERSION);
   const ctx = makeContext(M, V);
 
   const derma = dermaTables(ctx);
@@ -64,10 +64,10 @@ async function main() {
   const beautyBags = beautyBagCatalog(ctx);
   const artifacts = await artifactCatalog(ctx);
 
-  const write = makeWriter(`Config ${CONFIG_VERSION}; ${isYgg ? "YGG2 mechanics, Vietnamese display: ygg-vi.json" : "names: lang_en, vi: lang_vi"}`,
-    isYgg ? require("path").join(__dirname, "../web/dict/ygg") : undefined,
-    isYgg ? require("./ygg-vi.json") : null);
-  if (isYgg) write("naval-boss-dict.json", navalCatalogs(M, V));
+  const write = makeWriter(`Config ${CONFIG_VERSION}; ${isYgg2 ? "YGG2 mechanics, Vietnamese display: ygg2-vi.json" : "names: lang_en, vi: lang_vi"}`,
+    isYgg2 ? require("path").join(__dirname, "../web/dict/ygg2") : undefined,
+    isYgg2 ? require("./ygg2-vi.json") : null);
+  if (isYgg2) write("naval-boss-dict.json", navalCatalogs(M, V));
   const out = {
     hero: write("hero-dict.json", { heroes }),
     support: write("support-dict.json", support),

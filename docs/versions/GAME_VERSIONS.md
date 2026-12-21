@@ -29,7 +29,7 @@ Tên Trung **妖怪金手指** tương ứng cách viết tắt `ygjsz`. Tên pa
 
 ## Runner
 
-`--ygkksy` là tên cờ hiện tại để mở **YGG2**, URL mặc định `/ygkksy2/index.php`. Cấu hình xác thực được đọc từ `env.ygkksy` hoặc biến môi trường; không lưu giá trị bí mật trong tài liệu. Profile riêng là `.tmp/ygkksy-profile`. Xem [hướng dẫn runner](../README.md).
+`--ygg2` là tên cờ hiện tại để mở **YGG2**, URL mặc định `/ygkksy2/index.php`. Cấu hình xác thực được đọc từ `env.ygg2` hoặc biến môi trường; không lưu giá trị bí mật trong tài liệu. Profile riêng là `.tmp/ygg2-profile`. Xem [hướng dẫn runner](../README.md).
 
 ## Report chi tiết
 

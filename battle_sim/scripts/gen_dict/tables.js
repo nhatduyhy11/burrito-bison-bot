@@ -7,8 +7,8 @@ const versions = require("../../lib/versions");
 
 async function loadTables(assets, configVersion, languageVersion = configVersion) {
   if (languageVersion !== configVersion) {
-    // YGG embeds Chinese labels and has no LangParser. Borrow only matching row names
-    // from VN language packs; all descriptions, stats and mechanics stay from YGG.
+    // YGG2 embeds Chinese labels and has no LangParser. Borrow only matching row names
+    // from VN language packs; all descriptions, stats and mechanics stay from YGG2.
     const vnAssets = await versions.resolveAssets({ configVersion: languageVersion,
       battleVersion: "2.3.1-2_E64067_P63528_C66664", mapVersion: "trunk_61543" });
     const labels = await loadTables(vnAssets, languageVersion);

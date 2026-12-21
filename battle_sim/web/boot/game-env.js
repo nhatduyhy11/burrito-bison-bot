@@ -45,7 +45,7 @@ export function loadConfigBin(bytes, parserName) {
 }
 
 export async function loadLanguage(configVer, locale) {
-  if (locale === "cn") { document.documentElement.lang = "zh-Hans"; return; } // YGG labels are embedded; no LangParser.
+  if (locale === "cn") { document.documentElement.lang = "zh-Hans"; return; } // YGG2 labels are embedded; no LangParser.
   const file = `lang_${locale}.bin`;
   const url = `/__sim_config/${configVer}/${file}`;
   const response = await fetch(url);

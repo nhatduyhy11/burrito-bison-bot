@@ -56,10 +56,10 @@ Từ gốc repo:
 
 ```bash
 node battle_sim/replay.js .tmp/battle_research/events-pmain-20261119.jsonl 6afeadd71d68f9a060148af9 -v
-node battle_sim/replay.js .tmp/battle_sim_ygg/comparisons/blood71-ygg-original-ops.jsonl -v
+node battle_sim/replay.js .tmp/battle_sim_ygg2/comparisons/blood71-ygg2-original-ops.jsonl -v
 ```
 
 Lệnh YGG2 trả mismatch so với kết quả VN lưu trong file, đúng như chênh lệch ở trên;
 đây là replay đối chiếu engine, không phải tuyên bố hai engine khớp bit-for-bit.
 Báo cáo chi tiết gồm mẫu thống kê theo 10s và từng operation nằm ở
-`.tmp/battle_sim_ygg/blood71-vn-ygg-comparison.json`.
+`.tmp/battle_sim_ygg2/blood71-vn-ygg2-comparison.json`.

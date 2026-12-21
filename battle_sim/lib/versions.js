@@ -140,12 +140,12 @@ const gat = region({
   configBase: "https://cdnres.bighost.games/gat/remoteConfig/trunk/", researchPrefix: "gat",
 });
 
-const ygg = region({
-  name: "ygg", game: "http://sy.betainc.store/ygkksy2/", cache: path.join(ROOT, ".tmp", "battle_sim_ygg"),
-  researchPrefix: "ygg", configUrls(version, file) {
-    if (version !== "weixin_150360") throw new Error(`Ygg config ${version} needs a matching snapshot; current endpoint is unversioned`);
+const ygg2 = region({
+  name: "ygg2", game: "http://sy.betainc.store/ygkksy2/", cache: path.join(ROOT, ".tmp", "battle_sim_ygg2"),
+  researchPrefix: "ygg2", configUrls(version, file) {
+    if (version !== "weixin_150360") throw new Error(`Ygg2 config ${version} needs a matching snapshot; current endpoint is unversioned`);
     return `http://sy.betainc.store/ygkksy2/config_all/weixin/${file}.bin`;
   },
 });
 
-module.exports = { ...vn, vn, gat, ygg, bundleVersion, bundleVersionOfSource, loadedVersions };
+module.exports = { ...vn, vn, gat, ygg2, bundleVersion, bundleVersionOfSource, loadedVersions };

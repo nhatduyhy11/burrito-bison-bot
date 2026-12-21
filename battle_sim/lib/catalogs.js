@@ -20,9 +20,9 @@ const readJson = (file) => JSON.parse(fs.readFileSync(path.join(DIR, file), "utf
 // (not require()d) so hand edits to the overrides show without restarting serve.js.
 function readCatalog(name, region = "vn") {
   if (!DICTS.has(name)) throw new Error(`Unknown catalog: ${name}`);
-  if (region === "ygg") {
-    // Full YGG catalogs: stage, monster and skill data must never fall back to VN.
-    return JSON.parse(fs.readFileSync(path.join(DIR, "ygg", `${name}-dict.json`), "utf8"));
+  if (region === "ygg2") {
+    // Full YGG2 catalogs: stage, monster and skill data must never fall back to VN.
+    return JSON.parse(fs.readFileSync(path.join(DIR, "ygg2", `${name}-dict.json`), "utf8"));
   }
   const base = readJson(`${name}-dict.json`);
   const overrides = region === "gat" && readJson("gat-overrides.json")[name];

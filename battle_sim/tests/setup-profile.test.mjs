@@ -519,7 +519,7 @@ test('Thần Khí: roster prefill preserves clipped-entry warnings instead of ma
       battleEntryInfos: { 0: '<deep>', 1: '<deep>', _length: 2 } } }, _length: 1 } },
   }) });
   const { capturedArtifact } = await import('../web/setup/capture.js');
-  const artifact = await capturedArtifact('ygg', 'artifact-clipped-regression', 50000026);
+  const artifact = await capturedArtifact('ygg2', 'artifact-clipped-regression', 50000026);
   assert.deepEqual(artifact, { quality: 7, stage: 1, slots: [null, null], incompleteSlots: [0, 1] });
 });
 

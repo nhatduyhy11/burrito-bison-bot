@@ -21,7 +21,7 @@ async def main() -> None:
         "--disable-blink-features=AutomationControlled",
         "--hide-crash-restore-bubble",
     ]
-    if args.ygkksy and args.url.startswith("http://"):
+    if args.ygg2 and args.url.startswith("http://"):
         # This entry requires HTTP. Chrome's automatic HTTPS-first mode blocks
         # it with ERR_BLOCKED_BY_CLIENT; the site's HTTPS certificate is invalid.
         browser_args.append("--disable-features=HttpsFirstBalancedModeAutoEnable")
@@ -47,9 +47,9 @@ async def main() -> None:
                     prepare_page=install_profile_popup_guard,
                 )
             except PlaywrightError as error:
-                if args.ygkksy:
+                if args.ygg2:
                     raise SystemExit(
-                        "Could not open the YGKKSY game entry: "
+                        "Could not open the YGG2 game entry: "
                         f"{navigation_error_summary(error)}."
                     ) from None
                 raise

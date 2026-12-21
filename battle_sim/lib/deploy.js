@@ -6,10 +6,10 @@ const { getText } = require("./http");
 const GAME = "https://hauntedroomvnh5.joynetgame.com/";
 
 async function liveDeploy(game = GAME) {
-  // YGG's entry requires PHP credentials. Snapshot it separately and strip login data;
+  // YGG2's entry requires PHP credentials. Snapshot it separately and strip login data;
   // static manifests/assets remain public. Never put entry credentials in this server.
-  const isYgg = game === "http://sy.betainc.store/ygkksy2/";
-  const html = isYgg ? require("fs").readFileSync(require("path").join(__dirname, "../../.tmp/battle_sim_ygg/entry.html"), "utf8") : await getText(game);
+  const isYgg2 = game === "http://sy.betainc.store/ygkksy2/";
+  const html = isYgg2 ? require("fs").readFileSync(require("path").join(__dirname, "../../.tmp/battle_sim_ygg2/entry.html"), "utf8") : await getText(game);
   const clientVer = (/"ClientVer":\s*"(\d+)"/.exec(html) || [])[1];
   if (!clientVer) throw new Error("ClientVer not found in index.html");
   const manifestFile = `manifest.${clientVer}.js`;

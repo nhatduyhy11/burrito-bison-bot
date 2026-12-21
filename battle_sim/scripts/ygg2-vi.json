@@ -1,5 +1,5 @@
 {
-  "_note": "Vietnamese display translations for YGG2 weixin_150360. Exact source strings; same-ID Vietnamese entries reused only with matching visible numeric sequences; remaining YGG text translated explicitly. Identifiers, keys and mechanics stay unchanged.",
+  "_note": "Vietnamese display translations for YGG2 weixin_150360. Exact source strings; same-ID Vietnamese entries reused only with matching visible numeric sequences; remaining YGG2 text translated explicitly. Identifiers, keys and mechanics stay unchanged.",
   "地藏王发射闪电链对最近的敌人造成30%攻击力的伤害,弹射2次,并造成4秒<color=#f57c00 click=\"onClicked\" param=\"3\"><u>麻痹</u></color>,每秒造成20%攻击力的麻痹伤害": "Hanuman phóng Chuỗi Tia Sét lên địch gần nhất gây ST bằng 30% Công, phóng 2 lần, và gây 4s<color=#f57c00 click=\"onClicked\" param=\"3\"><u>Tê Liệt</u></color>, mỗi giây gây ST Tê Liệt bằng 20% Công",
   "地藏王号令天雷对最近敌人造成50%攻击力伤害,并生成环状电弧对其附近敌人造成50%攻击力范围伤害,造成5秒<color=#f57c00 click=\"onClicked\" param=\"3\"><u>麻痹</u></color>,每秒造成50%攻击力麻痹伤害": "Hanuman triệu hồi sấm sét khiến địch gần nhất chịu ST bằng 50% Công, tạo Hồ Quang Điện khiến địch lân cận chịu ST phạm vi bằng 50% Công, gây 5s<color=#f57c00 click=\"onClicked\" param=\"3\"><u>Tê Liệt</u></color>, mỗi giây gây ST Tê Liệt bằng 50% Công",
   "地藏王战斗内,自身攻击+12%,上阵获得30点电力": "Hanuman trong chiến đấu, Công cá nhân+12%, ra trận nhận 30 Điện Năng",

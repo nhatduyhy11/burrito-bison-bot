@@ -107,8 +107,8 @@ Capture tạo ra dành cho chế độ **Chơi** offline và có danh sách thao
 
 Chạy `uv run python battle_sim/sandbox --setup`, chọn **Vùng → YGG2** rồi chọn
 `pmain-solo`, `guest-solo` hoặc `pmain-guest-blood`. Vùng này dùng engine/config/map và
-catalog riêng của YGG: campaign 1–440, Đêm Đỏ 1–90. Hướng dẫn cache, kiểm chứng và
-các giới hạn khi chuyển account: [YGG_SIM.md](docs/YGG_SIM.md).
+catalog riêng của YGG2: campaign 1–440, Đêm Đỏ 1–90. Hướng dẫn cache, kiểm chứng và
+các giới hạn khi chuyển account: [YGG2_SIM.md](docs/YGG2_SIM.md).
 
 ### Tranh Bá liên server (battleType 42)
 

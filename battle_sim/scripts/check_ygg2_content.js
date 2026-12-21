@@ -1,11 +1,11 @@
 "use strict";
-// Verify every selectable YGG campaign/Blood Night level against its own config.
+// Verify every selectable YGG2 campaign/Blood Night level against its own config.
 const fs = require("node:fs");
 const path = require("node:path");
 const assert = require("node:assert/strict");
 const { Sim } = require("../lib/sim");
 const versions = require("../lib/versions");
-const { TARGET } = require("./copy_pmain_to_ygg");
+const { TARGET } = require("./copy_pmain_to_ygg2");
 const { rows } = require("./gen_dict/common");
 const { bloodNightCatalogs } = require("./gen_dict/blood");
 const { campaignCatalogs, campaignStageRange } = require("./gen_dict/maps");
@@ -13,11 +13,11 @@ const { loadAll, loadCapture, listItems } = require("../lib/capture");
 const { readCatalog } = require("../lib/catalogs");
 
 async function main() {
-  const sim = new Sim(await versions.ygg.resolveAssets(TARGET));
+  const sim = new Sim(await versions.ygg2.resolveAssets(TARGET));
   const M = (name) => sim.req(name)[name];
   const ctx = { M, V: M };
   const blood = bloodNightCatalogs(ctx), campaign = campaignCatalogs(ctx);
-  const selectedBlood = readCatalog("blood", "ygg"), selectedCampaign = readCatalog("campaign", "ygg");
+  const selectedBlood = readCatalog("blood", "ygg2"), selectedCampaign = readCatalog("campaign", "ygg2");
   const monsterCodes = (catalog, level) => ({
     ...level, boss: { ...level.boss, monster: catalog.monsters[level.boss.monster].code },
     miniBosses: level.miniBosses.map((b) => ({ ...b, monster: catalog.monsters[b.monster].code })),
@@ -25,11 +25,11 @@ async function main() {
   });
   for (const [id, level] of Object.entries(blood.levels)) {
     assert.deepEqual(monsterCodes(selectedBlood, selectedBlood.levels[id]), monsterCodes(blood, level));
-    assert(M("BattleGroundLO").get(level.battleGroundCode), `Missing YGG map ${id}`);
+    assert(M("BattleGroundLO").get(level.battleGroundCode), `Missing YGG2 map ${id}`);
   }
   assert.deepEqual(Object.keys(selectedBlood.levels), Object.keys(blood.levels));
   assert.deepEqual(selectedCampaign.stages, campaign.stages);
-  const vnFile = path.join(__dirname, "../../.tmp/ygg-content-check/vntables.json");
+  const vnFile = path.join(__dirname, "../../.tmp/ygg2-content-check/vntables.json");
   const vnTables = fs.existsSync(vnFile) ? JSON.parse(fs.readFileSync(vnFile, "utf8")) : {};
   // Comparison is optional: the simulator itself does not depend on the research dump.
   const compare = {};
@@ -53,16 +53,16 @@ async function main() {
       if (diffs.length) changed++;
       diffs.forEach((key) => keys.add(key));
     }
-    compare[name] = { yggRows: target.length, vnRows: old.size, shared, changed, changedFields: [...keys].sort() };
+    compare[name] = { ygg2Rows: target.length, vnRows: old.size, shared, changed, changedFields: [...keys].sort() };
   }
-  const copies = JSON.parse(fs.readFileSync(path.join(versions.ygg.CACHE, "copies.json")));
+  const copies = JSON.parse(fs.readFileSync(path.join(versions.ygg2.CACHE, "copies.json")));
   const checks = [];
   for (const copy of copies) {
     const battle = loadCapture(copy.file)[0];
     const levels = battle.start.battleType === 47 ? [1001, 1071, 1090] : [1, 316, 440];
     for (const level of levels) {
       const start = { ...structuredClone(battle.start), level };
-      const engine = new Sim(await versions.ygg.resolveAssets(start));
+      const engine = new Sim(await versions.ygg2.resolveAssets(start));
       const map = engine.setup(start);
       assert(fs.existsSync(path.join(engine.mapsDir, map.tiledBg + ".json")));
       await engine.start();
@@ -82,7 +82,7 @@ async function main() {
   }
   const report = { versions: TARGET, campaign: campaignStageRange(ctx), bloodLevels: Object.keys(blood.levels).length,
     bloodLast: monsterCodes(blood, blood.levels[1090]), comparison: compare, checks };
-  const file = path.join(versions.ygg.CACHE, "content-check.json");
+  const file = path.join(versions.ygg2.CACHE, "content-check.json");
   fs.writeFileSync(file, JSON.stringify(report, null, 2) + "\n");
   console.log(JSON.stringify(report, null, 2));
 }

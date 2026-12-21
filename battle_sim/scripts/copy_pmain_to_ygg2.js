@@ -1,5 +1,5 @@
 "use strict";
-// Offline copies only: preserve account inputs, use YGG's engine/config/maps.
+// Offline copies only: preserve account inputs, use YGG2's engine/config/maps.
 const fs = require("node:fs");
 const path = require("node:path");
 const assert = require("node:assert/strict");
@@ -14,14 +14,14 @@ const TARGET = { battleVersion: "2.3.1-2_E150040_P150040_C150008", configVersion
 
 function validateHeroes(sim, heroes) {
   for (const h of heroes) {
-    assert(sim.req("HeroLO").HeroLO.get(h.code), `Missing YGG hero ${h.code}`);
-    for (const s of listItems(h.skills)) assert(sim.req("SkillBaseLO").SkillBaseLO.get(s.code), `Missing YGG skill ${s.code}`);
+    assert(sim.req("HeroLO").HeroLO.get(h.code), `Missing YGG2 hero ${h.code}`);
+    for (const s of listItems(h.skills)) assert(sim.req("SkillBaseLO").SkillBaseLO.get(s.code), `Missing YGG2 skill ${s.code}`);
   }
 }
 
 async function main() {
   const { values } = parseArgs({ options: { source: { type: "string" }, campaign: { type: "string" }, help: { type: "boolean", short: "h" } } });
-  if (values.help) { console.log("node battle_sim/scripts/copy_pmain_to_ygg.js [--source team.jsonl] [--campaign solo.jsonl]"); return; }
+  if (values.help) { console.log("node battle_sim/scripts/copy_pmain_to_ygg2.js [--source team.jsonl] [--campaign solo.jsonl]"); return; }
   const all = loadAll();
   const blood = (values.source ? loadCapture(values.source) : all).find((b) => b.start.battleType === 47 && b.team?.length === 2);
   const campaign = (values.campaign ? loadCapture(values.campaign) : all).find((b) => b.start.battleType === 3);
@@ -40,7 +40,7 @@ async function main() {
   ];
   for (const [label, template, pid] of specs) {
     const start = { ...structuredClone(template), ...TARGET, uuid: randomBytes(12).toString("hex") };
-    const sim = new Sim(await versions.ygg.resolveAssets(start));
+    const sim = new Sim(await versions.ygg2.resolveAssets(start));
     for (const member of blood.team) validateHeroes(sim, listItems(member.heros));
     if (label === "guest-solo") {
       const account = structuredClone(listItems(blood.start.playerInfos).find((p) => Number(p.playerId) === pid));
@@ -59,7 +59,7 @@ async function main() {
       validateHeroes(sim, [...listItems(player.heros), player.support].filter((h) => h?.code));
       if (player.summonerInfos) player.summonerInfos = asList(listItems(player.summonerInfos).filter((skin) => {
         if (sim.req("DermaStarLO").DermaStarLO.get(skin.code * 100 + skin.level)) return true;
-        // VN-exclusive Forgotten Adventurer has no YGG equivalent. Keep all captured
+        // VN-exclusive Forgotten Adventurer has no YGG2 equivalent. Keep all captured
         // account/hero stats, omit this unavailable battle passive and report it.
         assert.equal(skin.code, 20200, `Unmapped Summoner skin ${skin.code}`);
         omitted.push({ player: player.playerId, field: "summonerInfos", code: skin.code, level: skin.level });
@@ -70,21 +70,21 @@ async function main() {
     const map = sim.setup(start);
     await sim.start();
     sim.run([], { maxTick: 300 });
-    assert.equal(sim.gameLog.filter(([level]) => level === "error").length, 0, "YGG smoke test logged errors");
+    assert.equal(sim.gameLog.filter(([level]) => level === "error").length, 0, "YGG2 smoke test logged errors");
     assert.deepEqual(versions.loadedVersions(sim), TARGET);
     const metadata = { label, source: path.basename(blood.file), sourceUuid: blood.start.uuid, campaignUuid: campaign.start.uuid,
       playOnly: true, account: pid, validatedTicks: sim.tick, omitted,
-      limitations: ["Campaign robot teammates are retained from VN, not captured on YGG", "Old roster may contain clipped artifact entries; rosterHero uses existing sim normalization"] };
+      limitations: ["Campaign robot teammates are retained from VN, not captured on YGG2", "Old roster may contain clipped artifact entries; rosterHero uses existing sim normalization"] };
     const events = [ { kind: "migration", data: metadata }, teamEvent,
       { kind: "room", data: { msg: "StartGameP", obj: start } },
       { kind: "sock", data: { msg: "QuitRoom(", obj: { battleType: start.battleType, operations: asList([]) } } },
     ];
-    const file = path.join(versions.ygg.CACHE, `events-${label}-${start.uuid}.jsonl`);
+    const file = path.join(versions.ygg2.CACHE, `events-${label}-${start.uuid}.jsonl`);
     fs.writeFileSync(file, events.map((e) => JSON.stringify(e)).join("\n") + "\n", { flag: "wx", mode: 0o600 });
     const round = loadCapture(file)[0];
     assert.equal(round.roster.playerId, pid);
     assert.equal(listItems(round.roster.heros).length, 36);
-    const heroCatalog = require("../lib/catalogs").readCatalog("hero", "ygg").heroes;
+    const heroCatalog = require("../lib/catalogs").readCatalog("hero", "ygg2").heroes;
     const nameByCode = new Map(Object.entries(heroCatalog).map(([name, hero]) => [hero.code, name]));
     const names = (heroes) => heroes.map((h) => { assert(nameByCode.has(h.code)); return nameByCode.get(h.code); });
     const profile = { heroes: names(listItems(start.playerInfos[0].heros)) };
@@ -96,13 +96,13 @@ async function main() {
       profile.guestHeroes = names(heroes.filter((h) => !owned.has(h.uuid)));
       profile.map = { mode: "blood", level: start.level };
     } else profile.map = { mode: "campaign", stage: start.level };
-    const profiles = path.join(versions.ygg.CACHE, "profiles");
+    const profiles = path.join(versions.ygg2.CACHE, "profiles");
     fs.mkdirSync(profiles, { recursive: true });
     const profileFile = path.join(profiles, `${label}.json`);
     fs.writeFileSync(profileFile, JSON.stringify(profile, null, 2) + "\n", { mode: 0o600 });
     outputs.push({ label, omitted, profileFile, file, uuid: start.uuid, player: pid, map, roster: 36, smokeTicks: sim.tick });
   }
-  fs.writeFileSync(path.join(versions.ygg.CACHE, "copies.json"), JSON.stringify(outputs, null, 2) + "\n", { mode: 0o600 });
+  fs.writeFileSync(path.join(versions.ygg2.CACHE, "copies.json"), JSON.stringify(outputs, null, 2) + "\n", { mode: 0o600 });
   console.log(JSON.stringify(outputs, null, 2));
 }
 
