@@ -74,9 +74,12 @@ phạt về sau. Trong ván, ngoài `{id:1}`/`{id:2}` client không gửi gì ch
 (ván tự đạt target thì giữ nguyên điểm thật). Nếu ván ngắn hơn `target × --sec-per-floor` thì
 đóng băng màn chơi và giữ gói đến khi đủ giờ. Có thanh trạng thái trên màn hình và
 `latest.png` mỗi 3s. Chế độ chơi: `--play manual` (tay) hoặc `--play cv` (bot nhánh A, chưa
-chạy thử). Chặn pdd/pmain. Kết quả: ván tay 2 tầng thật, 243s → gửi 200 (`score:[50,50,52]`,
+chạy thử). (Lúc đó chặn pdd/pmain; chặn này đã bỏ sau.) Kết quả: ván tay 2 tầng thật, 243s → gửi 200 (`score:[50,50,52]`,
 salt 2) → `err 0`, `maxScore`/`dMaxScore` 100 → 200, `totalScore` 352; sau đó nhận 3 mốc thưởng
 `{id:3}` (10100/10070/10030, item 30050047) thành công.
+
+Từ bbb-1zz (2026-12-21) phần trong page nằm ở `mini-script/override/` (lõi chung + adapter
+theo game, dùng cho cả Bird); mặc định `--sec-per-floor` đổi 1 → 2 cho khớp tốc độ chơi thật.
 
 ## 5. Nhánh A — OpenCV, chơi như người
 

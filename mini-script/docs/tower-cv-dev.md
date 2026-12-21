@@ -97,6 +97,8 @@ Output: `.tmp/minigame/<profile>-<YYYYMMDD-HHMMSS>/`, gồm `events.jsonl`
 
 ## Nhánh C override: `tower-c/override.py`
 
+Lớp mỏng trên override dùng chung (`mini-script/override/`, xem
+[README.override.md](../README.override.md)), cố định `--game tower` và thêm `--play cv`.
 Khi cửa sổ này còn mở, mọi ván TowerGame
 kết thúc dưới `--target` sẽ được sửa điểm thành target ngay trước khi client gửi;
 ván tự đạt từ target trở lên giữ nguyên điểm. Nếu chưa đủ thời lượng tối thiểu,
@@ -107,15 +109,15 @@ Script kế thừa **toàn bộ tham số của bot CV** ở trên, thêm:
 | Tham số | Mặc định | Ý nghĩa |
 |---|---|---|
 | `--target INT` | **Bắt buộc** | Điểm báo cáo thay cho các ván kết thúc dưới mức này. |
-| `--sec-per-floor FLOAT` | `1.0` | Thời lượng tối thiểu của ván bị override = `target × sec_per_floor` **giây**, tính từ lúc bắt đầu ván. Chỉ chờ phần thời gian còn thiếu. |
+| `--sec-per-floor FLOAT` | `2.0` | Thời lượng tối thiểu của ván bị override = `target × sec_per_floor` **giây** (bot runtime thật cần khoảng 1.9–2.5 giây mỗi tầng), tính từ lúc bắt đầu ván. Chỉ chờ phần thời gian còn thiếu. |
 | `--play {manual,cv}` | `manual` | `manual`: tự chơi, đóng cửa sổ để dừng; `--games` và các tham số điều khiển CV không dùng ở chế độ này. `cv`: bot tự chơi `--games` ván với các tham số CV, rồi đóng context. |
 
 ```powershell
-uv run python mini-script/tower-c/override.py --profile .tmp/p535 --target 200 --sec-per-floor 1 --play manual
-uv run python mini-script/tower-c/override.py --profile .tmp/p535 --target 200 --sec-per-floor 1 --play cv --games 1 --latency 15
+uv run python mini-script/tower-c/override.py --profile .tmp/p535 --target 200 --play manual
+uv run python mini-script/tower-c/override.py --profile .tmp/p535 --target 200 --play cv --games 1 --latency 15
 ```
 
-Output: `.tmp/minigame/tower-ovr-<profile>-<YYYYMMDD-HHMMSS>/`, gồm `events.jsonl`;
+Output: `.tmp/minigame/ovr-tower-<profile>-<YYYYMMDD-HHMMSS>/`, gồm `events.jsonl`;
 chế độ manual cập nhật `latest.png` khoảng mỗi 3 giây, chế độ CV ghi ảnh như bot CV.
 Đợi hết trạng thái holding và popup kết quả trước khi reload/đóng cửa sổ để điểm được gửi.
 

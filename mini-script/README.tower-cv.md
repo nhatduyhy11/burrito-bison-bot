@@ -43,7 +43,7 @@ uv run python mini-script/tower-c/override.py --profile .tmp/p535 --target 200 -
 | `--target INT` | Bắt buộc | Điểm mục tiêu, ví dụ `--target 200`. Ván đạt cao hơn giữ điểm thực tế. |
 | `--play cv` hoặc `--play manual` | `manual` | `cv`: bot tự chơi; `manual`: bạn tự chơi. |
 | `--games INT` | `1` | Số ván tự chơi, chỉ áp dụng với `--play cv`. |
-| `--sec-per-floor FLOAT` | `1` giây | Thời lượng tối thiểu trước khi gửi điểm = target × giá trị này. Ví dụ target 200 và giá trị 1 thì tối thiểu 200 giây từ đầu ván. |
+| `--sec-per-floor FLOAT` | `2` giây | Thời lượng tối thiểu trước khi gửi điểm = target × giá trị này. Ví dụ target 200 và giá trị 2 thì tối thiểu 400 giây từ đầu ván. Bot runtime thật cần khoảng 1.9–2.5 giây mỗi tầng, nên giá trị thấp hơn 2 là nhanh hơn mức chơi được. |
 | `--latency FLOAT` | `40` ms | Chỉnh thời gian click sớm khi dùng `--play cv`, như chế độ OpenCV. |
 
 Khi ván kết thúc sớm, game đứng chờ và banner đếm ngược thời gian còn lại.

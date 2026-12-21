@@ -47,8 +47,11 @@ class MiniScriptTest(TestCase):
                     # Stop at browser startup: no real account or browser is touched.
                     launch.side_effect = RuntimeError('browser startup intercepted')
                     argv = [script, '--profile', str(root / profile), *options]
+                    # override.py opens the browser through the shared minigame_override module.
+                    browser = getattr(module, 'mo', module)
                     with patch.object(module, 'ROOT', root), \
-                            patch.object(module, 'sync_playwright', return_value=manager), \
+                            patch.object(browser, 'ROOT', root), \
+                            patch.object(browser, 'sync_playwright', return_value=manager), \
                             patch.object(sys, 'argv', argv), \
                             self.assertRaisesRegex(RuntimeError, 'browser startup intercepted'):
                         module.main()
@@ -85,7 +88,8 @@ class MiniScriptTest(TestCase):
                 argv = ['override.py', '--profile', str(root / 'throwaway'),
                         '--target', '200', '--play', mode, '--games', '2']
                 with patch.object(override, 'ROOT', root), \
-                        patch.object(override, 'sync_playwright', return_value=manager), \
+                        patch.object(override.mo, 'ROOT', root), \
+                        patch.object(override.mo, 'sync_playwright', return_value=manager), \
                         patch.object(override.tower_cv, 'Runner') as runner, \
                         patch.object(sys, 'argv', argv):
                     override.main()
