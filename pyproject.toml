@@ -28,7 +28,7 @@ extend-ignore = ["BLE001"]
 
 [tool.basedpyright]
 typeCheckingMode = "standard"
-extraPaths = ["tools", "mini-script/tower-cv", "scripts/sv_switch"]
+extraPaths = ["tools", "mini-script/tower-cv", "mini-script/override", "scripts/sv_switch"]
 exclude = ["ref_cv", "**/node_modules", "**/__pycache__", "**/.*"]
 venvPath = "."
 venv = ".venv"
