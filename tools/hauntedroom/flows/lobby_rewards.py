@@ -34,11 +34,8 @@ AFK_CLAIM = NodeRef(AFK_VIEW, "blueButton")
 CLOSE_NODE_NAMES = ("btn_close", "back_btn")
 
 LOBBY_TIMEOUT_MS = 20_000
-VIEW_TIMEOUT_MS = 10_000
-# The AFK popup plays an entrance animation and ignores taps until it ends.
-AFK_ANIMATION_TIMEOUT_MS = 15_000
-AFK_CLAIM_ATTEMPTS = 5
-AFK_CLAIM_RETRY_MS = 2_500
+CLICK_ATTEMPTS = 5
+CLICK_RETRY_MS = 3_000
 MAIL_LIST_SETTLE_MS = 1_000
 CLICK_SETTLE_MS = 800
 MAX_POPUPS = 10
@@ -148,44 +145,60 @@ async def dismiss_reward(page, stop_event, *, appear_ms: int = REWARD_APPEAR_MS)
     return False
 
 
+async def _click_until(
+    page, stop_event, ref: NodeRef, condition, views: tuple[str, ...], failure: str
+) -> None:
+    """Click ``ref`` until ``condition`` holds.
+
+    The game drops taps during animations, so one click is not enough. Each retry
+    re-reads the node and does nothing unless it is still there and enabled.
+    """
+    for _ in range(CLICK_ATTEMPTS):
+        button = (await read_ui(page, views, (ref,))).node(ref)
+        if button.clickable:
+            await click_node(page, button)
+        done = await wait_for_ui(
+            page,
+            condition,
+            views=views,
+            nodes=(ref,),
+            timeout_ms=CLICK_RETRY_MS,
+            stop_event=stop_event,
+        )
+        if done is not None:
+            return
+        if not await flow_checkpoint(stop_event):
+            raise FlowStopped
+    await _fail(page, "lobby-rewards", failure)
+
+
 async def _claim_mail(page, stop_event) -> None:
     lobby = await open_lobby(page, stop_event)
-    button = lobby.node(LOBBY_MAIL_BUTTON)
-    if not button.clickable:
+    if not lobby.node(LOBBY_MAIL_BUTTON).clickable:
         _log("Mailbox is not available on this account yet.")
         return
-    await click_node(page, button)
-    await _require(
+    await _click_until(
         page,
-        await wait_for_ui(
-            page,
-            lambda ui: MAIL_VIEW in ui.settled_views,
-            views=(MAIL_VIEW,),
-            timeout_ms=VIEW_TIMEOUT_MS,
-            stop_event=stop_event,
-        ),
         stop_event,
+        LOBBY_MAIL_BUTTON,
+        lambda ui: MAIL_VIEW in ui.settled_views,
+        (MAIL_VIEW,),
         "The mailbox did not open.",
     )
     await _pause(page, MAIL_LIST_SETTLE_MS, stop_event)
 
     claim = (await read_ui(page, (MAIL_VIEW,), (MAIL_CLAIM_ALL,))).node(MAIL_CLAIM_ALL)
     if claim.clickable:
-        await click_node(page, claim)
-        await dismiss_reward(page, stop_event)
         # The game greys the button out once no unread mail is left.
-        await _require(
+        await _click_until(
             page,
-            await wait_for_ui(
-                page,
-                lambda ui: ui.node(MAIL_CLAIM_ALL).grey,
-                nodes=(MAIL_CLAIM_ALL,),
-                timeout_ms=VIEW_TIMEOUT_MS,
-                stop_event=stop_event,
-            ),
             stop_event,
+            MAIL_CLAIM_ALL,
+            lambda ui: ui.node(MAIL_CLAIM_ALL).grey or REWARD_VIEW in ui.open_views,
+            (MAIL_VIEW, REWARD_VIEW),
             "Mail is still unread after claiming; the bag may be full.",
         )
+        await dismiss_reward(page, stop_event)
         _log("Mail claimed.")
     elif claim.grey:
         _log("No new mail.")
@@ -200,41 +213,28 @@ async def _claim_mail(page, stop_event) -> None:
 
 async def _claim_afk(page, stop_event) -> None:
     lobby = await open_lobby(page, stop_event)
-    button = lobby.node(LOBBY_AFK_BUTTON)
-    if not button.clickable:
+    if not lobby.node(LOBBY_AFK_BUTTON).clickable:
         _log("AFK reward is not unlocked on this account yet.")
         return
-    await click_node(page, button)
-    await _require(
+    await _click_until(
         page,
-        await wait_for_ui(
-            page,
-            lambda ui: ui.node(AFK_CLAIM).clickable,
-            nodes=(AFK_CLAIM,),
-            timeout_ms=AFK_ANIMATION_TIMEOUT_MS,
-            stop_event=stop_event,
-        ),
         stop_event,
+        LOBBY_AFK_BUTTON,
+        lambda ui: AFK_VIEW in ui.open_views,
+        (AFK_VIEW,),
         "The AFK reward popup did not open.",
     )
-    for _ in range(AFK_CLAIM_ATTEMPTS):
-        snapshot = await read_ui(page, (AFK_VIEW,), (AFK_CLAIM,))
-        if snapshot.node(AFK_CLAIM).clickable:
-            await click_node(page, snapshot.node(AFK_CLAIM))
-        closed = await wait_for_ui(
-            page,
-            lambda ui: AFK_VIEW not in ui.open_views,
-            views=(AFK_VIEW,),
-            timeout_ms=AFK_CLAIM_RETRY_MS,
-            stop_event=stop_event,
-        )
-        if closed is not None:
-            await dismiss_reward(page, stop_event)
-            _log("AFK reward claimed.")
-            return
-        if not await flow_checkpoint(stop_event):
-            raise FlowStopped
-    await _fail(page, "lobby-afk", "The AFK popup ignored the claim button.")
+    # The claim button closes the popup, but only after its entrance animation.
+    await _click_until(
+        page,
+        stop_event,
+        AFK_CLAIM,
+        lambda ui: AFK_VIEW not in ui.open_views,
+        (AFK_VIEW,),
+        "The AFK popup ignored the claim button.",
+    )
+    await dismiss_reward(page, stop_event)
+    _log("AFK reward claimed.")
 
 
 async def _run(page, stop_event, *steps) -> bool:

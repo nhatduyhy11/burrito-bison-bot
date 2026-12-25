@@ -29,6 +29,7 @@ class FakeLobby:
         self.claim_works = True
         self.reward_taps_needed = 2
         self.ignored_afk_clicks = 1
+        self.ignored_mail_clicks = 0
         self.clicks = []
 
     async def wait_for_timeout(self, _ms):
@@ -71,7 +72,10 @@ class FakeLobby:
         self.clicks.append(position)
         top = self.popups[-1] if self.popups else None
         if top is None and position == MAIL:
-            self.popups.append("MailMainPanel")
+            if self.ignored_mail_clicks:
+                self.ignored_mail_clicks -= 1
+            else:
+                self.popups.append("MailMainPanel")
         elif top is None and position == AFK:
             self.popups.append("HangupOfflineRewardView")
         elif top == "MailMainPanel" and position == CLAIM_ALL:
@@ -128,6 +132,12 @@ class LobbyRewardsTest(IsolatedAsyncioTestCase):
         lobby = FakeLobby(unread=False)
         self.assertTrue(await self.run_flow(lobby, lobby_rewards.run_claim_mail_flow))
         self.assertEqual(lobby.clicks, [MAIL, MAIL_CLOSE])
+
+    async def test_retries_a_tap_the_game_dropped(self):
+        lobby = FakeLobby(unread=False)
+        lobby.ignored_mail_clicks = 2
+        self.assertTrue(await self.run_flow(lobby, lobby_rewards.run_claim_mail_flow))
+        self.assertEqual(lobby.clicks, [MAIL, MAIL, MAIL, MAIL_CLOSE])
 
     async def test_closes_popups_that_cover_the_lobby(self):
         lobby = FakeLobby(popups=["AdView", "AdView"], unread=False)
