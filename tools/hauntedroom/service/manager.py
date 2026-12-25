@@ -5,6 +5,7 @@ worker threads.
 """
 from __future__ import annotations
 
+import threading
 from collections import deque
 from collections.abc import Callable
 from datetime import datetime
@@ -21,9 +22,31 @@ LOG_LINES_KEPT = 2_000
 class SessionListener(Protocol):
     def on_state(self, account_id: str, state: SessionState) -> None: ...
 
-    def on_log(self, account_id: str, line: str) -> None: ...
-
     def on_record(self, account_id: str) -> None: ...
+
+
+class LogBuffer:
+    """The latest lines of one session; written by its worker, read by the UI."""
+
+    def __init__(self) -> None:
+        self._lines: deque[str] = deque(maxlen=LOG_LINES_KEPT)
+        self._total = 0
+        self._lock = threading.Lock()
+
+    def append(self, line: str) -> None:
+        with self._lock:
+            self._lines.append(line)
+            self._total += 1
+
+    def read(self, after: int = 0) -> tuple[int, list[str]]:
+        """Lines written after position ``after``, and the new position."""
+        with self._lock:
+            fresh = min(self._total - after, len(self._lines))
+            return self._total, list(self._lines)[len(self._lines) - fresh :]
+
+    def clear(self) -> None:
+        with self._lock:
+            self._lines.clear()
 
 
 class SessionManager:
@@ -38,17 +61,14 @@ class SessionManager:
         self._worker_factory = worker_factory
         self._workers: dict[str, SessionWorker] = {}
         self._states: dict[str, SessionState] = {}
-        self._logs: dict[str, deque[str]] = {}
+        self._logs: dict[str, LogBuffer] = {}
         self._leases: dict[str, str] = {}
 
     def state(self, account_id: str) -> SessionState:
         return self._states.get(account_id, SessionState())
 
-    def log_lines(self, account_id: str) -> list[str]:
-        return list(self._logs.get(account_id, ()))
-
-    def clear_log(self, account_id: str) -> None:
-        self._logs.pop(account_id, None)
+    def log(self, account_id: str) -> LogBuffer:
+        return self._logs.setdefault(account_id, LogBuffer())
 
     def worker(self, account_id: str) -> SessionWorker:
         """The account's worker, created on first use."""
@@ -64,10 +84,10 @@ class SessionManager:
             self._states[account_id] = state
             self._listener.on_state(account_id, state)
 
+        log = self.log(account_id)
+
         def on_log(line: str) -> None:
-            stamped = f"{datetime.now():%H:%M:%S}  {line}"
-            self._logs.setdefault(account_id, deque(maxlen=LOG_LINES_KEPT)).append(stamped)
-            self._listener.on_log(account_id, stamped)
+            log.append(f"{datetime.now():%H:%M:%S}  {line}")
 
         def on_record(task_id: str, record: TaskRecord) -> None:
             self.store.set_record(account_id, task_id, record)

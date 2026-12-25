@@ -229,7 +229,7 @@ class BotServiceTest(IsolatedAsyncioTestCase):
         await self.bot.start_browser()
         self.bot.start_flow("loop")
         with patch.object(
-            bot_module, "save_live_screenshot", AsyncMock(return_value=Path("a.png"))
+            bot_module, "save_screenshot", AsyncMock(return_value=Path("a.png"))
         ):
             await self.bot.capture()
         self.assertEqual(self.bot.state.last_screenshot, Path("a.png"))

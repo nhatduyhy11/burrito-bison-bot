@@ -1,5 +1,7 @@
 # Handoff: Hero Priority Configuration Refactor
 
+> **Đã làm (2026-12-25, `bbb-dq1`).** Hành vi hiện tại: [README của asset](../../tools/rooms/automap/hero_levelup/README.md).
+
 Tài liệu bàn giao (Handoff) thiết kế và kế hoạch refactor cơ chế phân cấp ưu tiên (Priority) khi chọn thẻ Hero Level-up và Train Mode từ **Prefix tên file ảnh** sang **File cấu hình tường minh (Config-driven)** có thể tùy biến bằng tay.
 
 ---

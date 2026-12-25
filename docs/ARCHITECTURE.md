@@ -99,6 +99,12 @@ Control event có thể tạm thời preempt normal flow. Package này được 
 hoặc `flows`. Boundary này sẽ được phân loại lại thành framework capability,
 game adapter hoặc business event khi extraction có đủ evidence.
 
+### `service` và `ui`
+
+`service/` quản lý browser, flow, lịch và nhiều tài khoản mà không cần hotkey;
+CLI dùng chung `service/browser.py`. `ui/` là lớp PySide6 mỏng phía trên và là nơi
+duy nhất được import Qt. Chi tiết: [DESKTOP_UI.md](DESKTOP_UI.md).
+
 ## Dependency direction
 
 ```text

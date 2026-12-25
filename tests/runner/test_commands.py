@@ -28,7 +28,7 @@ class CommandPolicyTest(IsolatedAsyncioTestCase):
                 )
 
     def test_direct_hotkeys_and_auto_switched_flows_are_configured(self):
-        self.assertEqual(set(FLOW_COMMANDS), {"t", "e", "5", "6", "9"})
+        self.assertEqual(set(FLOW_COMMANDS), {"t", "e", "5", "7", "9"})
         self.assertEqual(FLOW_COMMANDS["t"].key, "T")
         self.assertEqual(FLOW_COMMANDS["t"].name, "train ad exit loop")
         self.assertEqual(FLOW_COMMANDS["e"].key, "E")

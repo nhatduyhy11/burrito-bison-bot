@@ -23,6 +23,7 @@ LOBBY_VIEW = "HangUpView"
 MAIL_VIEW = "MailMainPanel"
 AFK_VIEW = "HangupOfflineRewardView"
 REWARD_VIEW = "CommonRewardView"
+NEW_PLAYER_VIEW = "CreatePlayerView"
 
 LOBBY_MAIL_BUTTON = NodeRef(LOBBY_VIEW, "btn_tr4")
 LOBBY_AFK_BUTTON = NodeRef(LOBBY_VIEW, "hangup_reward_comp>btn_hangup")
@@ -71,9 +72,13 @@ async def _require(page, snapshot: UISnapshot | None, stop_event, message: str) 
 
 
 async def is_lobby_ready(page) -> bool:
-    """Whether the lobby is loaded and no battle or story runs on top of it."""
+    """Whether an existing player is in the lobby, with no battle or story on top."""
     snapshot = await read_ui(page, (LOBBY_VIEW,))
-    return LOBBY_VIEW in snapshot.open_views and snapshot.activity is None
+    return (
+        LOBBY_VIEW in snapshot.open_views
+        and snapshot.activity is None
+        and NEW_PLAYER_VIEW not in snapshot.popups
+    )
 
 
 async def open_lobby(page, stop_event) -> UISnapshot:

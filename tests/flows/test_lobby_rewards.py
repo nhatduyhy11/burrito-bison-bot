@@ -158,6 +158,21 @@ class LobbyRewardsTest(IsolatedAsyncioTestCase):
             await self.run_flow(lobby, lobby_rewards.run_lobby_rewards_flow)
         self.assertEqual(lobby.clicks, [])
 
+    async def test_lobby_is_ready_only_for_an_existing_idle_player(self):
+        for popups, activity, ready in (
+            ([], None, True),
+            (["AdView"], None, True),
+            (["CreatePlayerView"], None, False),
+            ([], "BattleView", False),
+        ):
+            lobby = FakeLobby(popups=popups)
+            lobby.activity = activity
+            with self.subTest(popups=popups, activity=activity):
+                self.assertEqual(
+                    await self.run_flow(lobby, lambda page, _: lobby_rewards.is_lobby_ready(page)),
+                    ready,
+                )
+
     async def test_unclaimed_mail_is_an_error(self):
         lobby = FakeLobby()
         lobby.claim_works = False

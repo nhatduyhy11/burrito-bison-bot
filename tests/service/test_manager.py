@@ -14,7 +14,7 @@ from hauntedroom.runner.commands import FlowCommand, ResolvedFlow
 from hauntedroom.service import worker as worker_module
 from hauntedroom.service.accounts import Account, AccountStore
 from hauntedroom.service.bot import BotService
-from hauntedroom.service.manager import SessionManager
+from hauntedroom.service.manager import LOG_LINES_KEPT, LogBuffer, SessionManager
 from hauntedroom.service.models import BrowserState, FlowState
 from hauntedroom.service.schedule import ScheduleTask
 from hauntedroom.service.worker import SessionWorker
@@ -92,11 +92,24 @@ class Listener:
     def on_state(self, account_id, state):
         pass
 
-    def on_log(self, account_id, line):
-        pass
-
     def on_record(self, account_id):
         pass
+
+
+class LogBufferTest(TestCase):
+    def test_reads_only_new_lines_and_forgets_old_ones(self):
+        log = LogBuffer()
+        log.append("a")
+        position, lines = log.read()
+        self.assertEqual(lines, ["a"])
+        self.assertEqual(log.read(position), (1, []))
+        for index in range(LOG_LINES_KEPT + 5):
+            log.append(str(index))
+        position, lines = log.read(position)
+        self.assertEqual((len(lines), lines[0]), (LOG_LINES_KEPT, "5"))
+        log.clear()
+        log.append("z")
+        self.assertEqual(log.read(position)[1], ["z"])
 
 
 class SessionManagerTest(TestCase):

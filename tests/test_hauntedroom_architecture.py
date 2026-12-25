@@ -33,6 +33,18 @@ class HauntedRoomDependencyTest(TestCase):
                 path.name,
             )
 
+    def test_only_the_ui_package_imports_qt(self):
+        for path in PACKAGE_DIR.rglob("*.py"):
+            if path.is_relative_to(PACKAGE_DIR / "ui"):
+                continue
+            source = path.read_text(encoding="utf-8")
+            self.assertNotIn("import PySide6", source, path.name)
+            self.assertNotIn("from PySide6", source, path.name)
+            self.assertFalse(
+                any(name.startswith("hauntedroom.ui") for name in internal_imports(path)),
+                path.name,
+            )
+
     def test_actions_do_not_depend_on_flows(self):
         allowed_flow_imports = {
             "hero_select_battle.py": {"hauntedroom.flows.hero_select"},

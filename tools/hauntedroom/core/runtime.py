@@ -106,8 +106,10 @@ class FlowControl:
 
 async def run_safe_point(stop_event: asyncio.Event | FlowControl | None) -> None:
     """Let the flow owner do short lobby work between two rounds."""
+    if stop_event is None or stop_event.is_set():
+        return
     callback = getattr(stop_event, "on_safe_point", None)
-    if callback is not None and not stop_event.is_set():
+    if callback is not None:
         await callback()
 
 

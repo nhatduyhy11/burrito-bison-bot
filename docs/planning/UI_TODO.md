@@ -1,7 +1,10 @@
 # Desktop UI TODO
 
-Planning notes only. Tài liệu này mô tả hướng phát triển; chưa phải behavior của
-runner hiện tại.
+> **Trạng thái (2026-12-25):** Phase 1 (trừ packaging) và phần multi-account của
+> Phase 2 đã có trong `bbb-dq1`. Hành vi hiện tại nằm ở
+> [DESKTOP_UI.md](../DESKTOP_UI.md); file này giữ lại làm ghi chú kế hoạch. Khác kế
+> hoạch: mỗi tài khoản một thread thay cho `qasync`, và danh sách tài khoản thay
+> cho tab.
 
 ## Quyết định đã chốt
 

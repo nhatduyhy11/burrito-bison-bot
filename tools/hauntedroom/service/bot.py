@@ -13,7 +13,8 @@ from pathlib import Path
 
 from playwright.async_api import Error as PlaywrightError
 
-from hauntedroom.core.runtime import FlowControl, save_live_screenshot
+from hauntedroom.core.runtime import FlowControl, save_screenshot
+from hauntedroom.paths import USER_DATA_DIR
 from hauntedroom.runner.commands import FlowCommand
 from hauntedroom.runner.default_commands import FLOW_DEFINITIONS, SCREEN_FLOW_COMMANDS
 from hauntedroom.runner.navigation import navigation_error_summary
@@ -31,6 +32,7 @@ SafePoint = Callable[[object, FlowControl], Awaitable[None]]
 
 STOP_TIMEOUT_SECONDS = 15.0
 CLOSE_TIMEOUT_SECONDS = 20.0
+SCREENSHOT_DIR = USER_DATA_DIR / "screenshots"
 DEFAULT_ACTIONS_PATH = Path("tools/json_macro/macro.env.json")
 
 
@@ -287,7 +289,7 @@ class BotService:
     async def capture(self) -> Path | None:
         if self._page is None:
             return None
-        path = await save_live_screenshot(self._page)
+        path = await save_screenshot(self._page, "live", SCREENSHOT_DIR, "Live")
         if path is not None:
             self._set(last_screenshot=path)
         return path

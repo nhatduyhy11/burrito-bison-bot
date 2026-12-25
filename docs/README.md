@@ -28,6 +28,13 @@ Quốc qua cờ `--cn`) với viewport mặc định `640x720` và profile
 `.tmp/hauntedroom-profile`. Profile giữ cookie, localStorage và phiên đăng nhập
 giữa các lần chạy. Không mở đồng thời hai runner dùng chung profile này.
 
+Muốn điều khiển bằng nút bấm, chạy nhiều tài khoản hoặc đặt lịch hằng ngày, dùng
+[app desktop](DESKTOP_UI.md):
+
+```shell
+uv run --group ui python tools/hauntedroom_ui.py
+```
+
 ## Cách vận hành
 
 Với cấu hình mặc định `ACTION_LOOP_COUNT = 0`, runner vào standby và nhận hotkey
@@ -38,6 +45,7 @@ khi tab game đang focus:
 | `Shift+1` | Chụp một frame, nhận diện màn hình hiện tại và chạy flow phù hợp. |
 | `Shift+T` | Chạy train mode rồi auto-battle. |
 | `Shift+5` | Lazy-load `--actions` rồi chạy action JSON lặp vô hạn cho đến khi dừng. |
+| `Shift+7` | Nhận hết thư rồi nhận rương AFK ở sảnh. Xem [cách hoạt động](DESKTOP_UI.md#nhận-thư-và-afk). |
 | `Shift+9` | Chạy macro đặc biệt `spawn_exit_lvup`: vào room, bắt đầu battle, thoát room rồi lặp lại liên tục. |
 | `Shift+8` | Lưu screenshot vào `tests/fixtures/hauntedroom-captures/`; không đổi trạng thái flow. |
 | `Shift+0` | Dừng mềm flow hiện tại và quay lại standby. |
