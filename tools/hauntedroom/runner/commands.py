@@ -233,6 +233,21 @@ def build_flow_commands(reload_policy, start_auto_flow) -> dict[str, FlowCommand
 
         return ResolvedFlow(actions, run)
 
+    def lobby_resolver(flow_name: str) -> FlowResolver:
+        def resolve(
+            actions: list[Action],
+            dev_reload: bool,
+            _actions_path: Path | None,
+        ) -> ResolvedFlow:
+            flow = getattr(reload_policy.get_lobby_rewards_module(dev_reload), flow_name)
+
+            async def run(page, stop_event, _debug: bool):
+                return await flow(page, stop_event)
+
+            return ResolvedFlow(actions, run)
+
+        return resolve
+
     def resolve_new_account(
         actions: list[Action],
         dev_reload: bool,
@@ -336,6 +351,27 @@ def build_flow_commands(reload_policy, start_auto_flow) -> dict[str, FlowCommand
             "Diamond collection",
             resolve_diamond_collection,
             stops_on_repeat_screen_hotkey=True,
+        ),
+        "claim_mail": FlowCommand(
+            "claim_mail",
+            "claim mail",
+            "Claim all mail",
+            lobby_resolver("run_claim_mail_flow"),
+            control_factory=FlowControl,
+        ),
+        "claim_afk": FlowCommand(
+            "claim_afk",
+            "claim AFK reward",
+            "Claim AFK reward",
+            lobby_resolver("run_claim_afk_flow"),
+            control_factory=FlowControl,
+        ),
+        "lobby_rewards": FlowCommand(
+            "lobby_rewards",
+            "lobby rewards",
+            "Claim mail and AFK reward",
+            lobby_resolver("run_lobby_rewards_flow"),
+            control_factory=FlowControl,
         ),
         "new_account": FlowCommand(
             "new_account",

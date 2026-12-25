@@ -1,0 +1,17 @@
+{
+  "priority": [
+    "mage_king.png",
+    "dark_lubu.png",
+    "hanuman.png",
+    "soul_spear.png",
+    "thunder_trident.png",
+    "pinocchio.png",
+    "prayer_box.png",
+    "death.png",
+    "underworld.png",
+    "soul_reaper.png"
+  ],
+  "ignored": ["mage_king_upgrade.png"],
+  "disabled": [],
+  "fallback_colors": ["yellow", "purple", "red"]
+}

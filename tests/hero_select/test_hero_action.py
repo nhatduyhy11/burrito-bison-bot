@@ -65,7 +65,7 @@ class HeroActionTest(IsolatedAsyncioTestCase):
         return_value=HeroLevelupChoice(
             347,
             597,
-            template_name="02_hanuman.png",
+            template_name="hanuman.png",
             score=0.95,
             priority=2.0,
         ),

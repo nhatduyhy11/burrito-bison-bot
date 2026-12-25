@@ -18,16 +18,16 @@ HERO_LEVELUP_SEARCH_TOP = 460
 HERO_LEVELUP_TEMPLATE_THRESHOLD = 0.80
 HERO_NAME_TEMPLATE_THRESHOLD = 0.70
 HERO_NAME_TEMPLATE_NAMES = {
-    "01_dark_lubu.png",
-    "02_hanuman.png",
-    "09_pinocchio.png",
-    "11_death.png",
-    "11_underworld.png",
+    "dark_lubu.png",
+    "hanuman.png",
+    "pinocchio.png",
+    "death.png",
+    "underworld.png",
 }
 HERO_NAME_TEMPLATE_THRESHOLDS = {
     # Lu Bu's name renders slightly differently in these captures; its known
     # misses score about 0.696, while observed non-Lu-Bu frames stay below 0.56.
-    "01_dark_lubu.png": 0.69,
+    "dark_lubu.png": 0.69,
 }
 HERO_OPTION_PANEL_TOP = 610
 HERO_OPTION_PANEL_BOTTOM = 655
@@ -44,9 +44,9 @@ HERO_OPTION_PURPLE_HUE_MIN = 130
 HERO_OPTION_PURPLE_HUE_MAX = 150
 HERO_OPTION_YELLOW_HUE_MIN = 10
 HERO_OPTION_YELLOW_HUE_MAX = 25
-HERO_ASCEND_TEMPLATE_NAME = "00_hero_ascend.png"
+HERO_ASCEND_TEMPLATE_NAME = "hero_ascend.png"
 HERO_ASCEND_TEMPLATE_THRESHOLD = 0.90
-# 00_hero_ascend.png is the 25x23 bottom-right cyan corner of an ascend
+# hero_ascend.png is the 25x23 bottom-right cyan corner of an ascend
 # card. Its match center sits 47 pixels to the right of the card center.
 HERO_ASCEND_MATCH_CENTER_OFFSET_X = -47
 

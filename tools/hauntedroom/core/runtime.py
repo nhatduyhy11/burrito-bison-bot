@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import re
+from collections.abc import Awaitable, Callable
 from datetime import datetime
 from pathlib import Path
 
@@ -27,6 +28,8 @@ class FlowControl:
         self._pause_started: float | None = None
         self._paused_seconds = 0.0
         self._boss_pause_target: str | None = None
+        # Awaited by looping flows between rounds, when no battle is active.
+        self.on_safe_point: Callable[[], Awaitable[None]] | None = None
 
     def is_set(self) -> bool:
         return self._stop_event.is_set()
@@ -99,6 +102,13 @@ class FlowControl:
             return False
         await self._resume_event.wait()
         return not self.is_set()
+
+
+async def run_safe_point(stop_event: asyncio.Event | FlowControl | None) -> None:
+    """Let the flow owner do short lobby work between two rounds."""
+    callback = getattr(stop_event, "on_safe_point", None)
+    if callback is not None and not stop_event.is_set():
+        await callback()
 
 
 async def flow_checkpoint(stop_event: asyncio.Event | FlowControl | None) -> bool:

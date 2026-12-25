@@ -31,17 +31,17 @@ Các template dưới đây nằm trong `tools/rooms/automap/hero_levelup/` và 
 hero hiển thị. Auto-map dùng ở scale `1.0`; train tái sử dụng ở scale `0.8`.
 Chúng có thể fail khi tên hero, ngôn ngữ hoặc font thay đổi:
 
-- `00_mage_king.png`
-- `01_dark_lubu.png`
-- `02_hanuman.png`
-- `03_soul_spear.png`
-- `04_thunder_trident.png`
-- `09_pinocchio.png`
-- `10_prayer_box.png`
-- `11_death.png`
-- `11_underworld.png`
-- `12_soul_reaper.png`
-- `99_mage_king.png`
+- `mage_king.png`
+- `dark_lubu.png`
+- `hanuman.png`
+- `soul_spear.png`
+- `thunder_trident.png`
+- `pinocchio.png`
+- `prayer_box.png`
+- `death.png`
+- `underworld.png`
+- `soul_reaper.png`
+- `mage_king_upgrade.png`
 
 ## Template chữ còn được JSON macro cũ tham chiếu
 

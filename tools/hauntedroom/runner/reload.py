@@ -1,7 +1,7 @@
 import importlib
 from typing import NamedTuple
 
-from hauntedroom import settings
+from hauntedroom import game_ui, settings
 from hauntedroom.actions import loader as actions_loader
 from hauntedroom.actions import runner as actions_runner
 from hauntedroom.control_events import blockers as control_blockers
@@ -14,6 +14,7 @@ from hauntedroom.flows import (
     diamond_collection,
     exp_available,
     hero_up_available,
+    lobby_rewards,
     new_account,
     research,
     train_support,
@@ -190,6 +191,17 @@ def get_hero_up_available_flow(dev_reload: bool = False):
     )
     print("Hero breakthrough module reloaded.", flush=True)
     return run_hero_up_available_flow
+
+
+def get_lobby_rewards_module(dev_reload: bool = False):
+    if not dev_reload:
+        return lobby_rewards
+
+    importlib.invalidate_caches()
+    importlib.reload(game_ui)
+    reloaded = importlib.reload(lobby_rewards)
+    print("Lobby reward modules reloaded.", flush=True)
+    return reloaded
 
 
 def get_new_account_flow(dev_reload: bool = False):

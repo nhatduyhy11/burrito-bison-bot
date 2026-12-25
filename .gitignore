@@ -25,3 +25,6 @@ scripts/loc_*.*.txt
 
 # bv (beads viewer) local config and caches
 .bv/
+
+# Desktop UI settings, accounts and browser profiles
+user_data/

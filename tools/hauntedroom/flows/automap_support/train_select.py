@@ -17,19 +17,9 @@ from hauntedroom.flows.automap_support.vision.train import (
     find_train_cards,
     find_train_template_card,
 )
+from hauntedroom.hero_priority import HeroPriorityConfig, load_hero_priority
 
 TRAIN_CONFIRM_CLICK = (319, 670)
-TRAIN_IGNORED_PRIORITY = 99.0
-
-
-def _train_template_priority(path: Path) -> tuple[float, str]:
-    """Parse the train selection priority encoded in an asset filename."""
-    prefix = path.stem.split("_", 1)[0]
-    try:
-        priority = float(prefix)
-    except ValueError:
-        priority = float("inf")
-    return priority, path.name
 
 
 @dataclass(frozen=True)
@@ -47,10 +37,17 @@ class TrainHeroMatcher:
     def __init__(
         self,
         template_paths: tuple[Path, ...] = HERO_LEVELUP_TEMPLATE_PATHS,
+        config: HeroPriorityConfig | None = None,
     ) -> None:
+        self.config = config if config is not None else load_hero_priority()
+        # Ascend always comes first; the config orders everything else.
+        ordered_paths = sorted(
+            self.config.ordered(template_paths),
+            key=lambda path: path.name != HERO_ASCEND_TEMPLATE_NAME,
+        )
         self.templates = tuple(
             (path, load_template(path))
-            for path in sorted(template_paths, key=_train_template_priority)
+            for path in ordered_paths
         )
 
     def find_choice(self, frame_bgr: MatLike) -> TrainChoice | None:
@@ -65,7 +62,6 @@ class TrainHeroMatcher:
         ignored_indices: set[int] = set()
 
         for template_path, template in self.templates:
-            priority = _train_template_priority(template_path)[0]
             required_score = (
                 TRAIN_ASCEND_TEMPLATE_THRESHOLD
                 if template_path.name == HERO_ASCEND_TEMPLATE_NAME
@@ -81,7 +77,7 @@ class TrainHeroMatcher:
             if match is None:
                 continue
             card, score = match
-            if priority >= TRAIN_IGNORED_PRIORITY:
+            if template_path.name in self.config.ignored:
                 ignored_indices.add(card.index)
                 continue
             if not card.is_selected:

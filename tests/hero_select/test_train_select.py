@@ -36,7 +36,7 @@ class TrainSelectTest(TestCase):
         choice = self.matcher.find_choice(self.load("select_2.png"))
 
         assert choice is not None
-        self.assertEqual(choice.template_name, "03_soul_spear.png")
+        self.assertEqual(choice.template_name, "soul_spear.png")
         self.assertEqual((choice.x, choice.y), (369, 566))
         assert choice.score is not None
         self.assertGreaterEqual(choice.score, 0.65)
@@ -69,7 +69,7 @@ class TrainSelectTest(TestCase):
     def test_lubu_priority_then_leftmost_purple_fallback(self):
         choice = self.matcher.find_choice(self.load("lub_and_purple.png"))
         assert choice is not None
-        self.assertEqual(choice.template_name, "01_dark_lubu.png")
+        self.assertEqual(choice.template_name, "dark_lubu.png")
         self.assertEqual((choice.x, choice.y), (369, 566))
 
         selected_choice = self.matcher.find_choice(

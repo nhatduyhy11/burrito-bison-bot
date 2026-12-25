@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from pathlib import Path
 
 from cv2.typing import MatLike
 
@@ -14,24 +13,14 @@ from hauntedroom.flows.automap_support.vision.hero_levelup import (
     find_hero_template_match,
     prepare_hero_levelup_frame,
 )
+from hauntedroom.hero_priority import HeroPriorityConfig, load_hero_priority
 
 HERO_LEVELUP_OPEN_CLICK = (320, 640)
 HERO_LEVELUP_OPTION_SETTLE_MS = 1_500
 HERO_LEVELUP_OPTION_POLL_MS = 200
 HERO_LEVELUP_OPTION_MAX_POLLS = 10
 HERO_LEVELUP_SELECTION_SETTLE_MS = 600
-HERO_IGNORED_PRIORITY = 99.0
-
-
-def _hero_template_priority(template_name: str) -> tuple[float, str]:
-    """Parse business priority encoded in a hero template filename."""
-    path = Path(template_name)
-    prefix = path.stem.split("_", 1)[0]
-    try:
-        priority = float(prefix)
-    except ValueError:
-        priority = float("inf")
-    return priority, path.name
+HERO_ASCEND_PRIORITY = 0.0
 
 
 @dataclass(frozen=True)
@@ -65,8 +54,11 @@ def choose_hero_levelup_option(
     find_ascend_fn=find_hero_ascend_matches,
     find_template_fn=find_hero_template_match,
     find_options_fn=find_hero_options,
+    config: HeroPriorityConfig | None = None,
 ) -> HeroLevelupChoice | None:
-    """Ask vision in business order and stop after the first chosen case."""
+    """Ask vision in configured order and stop after the first chosen case."""
+    if config is None:
+        config = load_hero_priority()
     ascend_path = next(
         (
             path
@@ -87,18 +79,13 @@ def choose_hero_levelup_option(
             y=y,
             template_name=HERO_ASCEND_TEMPLATE_NAME,
             score=score,
-            priority=_hero_template_priority(HERO_ASCEND_TEMPLATE_NAME)[0],
+            priority=HERO_ASCEND_PRIORITY,
         )
 
     ignored_options = set()
     options = None
-    priority_paths = sorted(
-        (
-            path
-            for path in template_paths
-            if path.name != HERO_ASCEND_TEMPLATE_NAME
-        ),
-        key=lambda path: _hero_template_priority(path.name),
+    priority_paths = config.ordered(
+        path for path in template_paths if path.name != HERO_ASCEND_TEMPLATE_NAME
     )
     for template_path in priority_paths:
         match = find_template_fn(
@@ -109,8 +96,7 @@ def choose_hero_levelup_option(
         if match is None:
             continue
         x, y, score = match
-        priority = _hero_template_priority(template_path.name)[0]
-        if priority >= HERO_IGNORED_PRIORITY:
+        if template_path.name in config.ignored:
             if options is None:
                 options = find_options_fn(frame)
             if options:
@@ -126,7 +112,7 @@ def choose_hero_levelup_option(
             y=y,
             template_name=template_path.name,
             score=score,
-            priority=priority,
+            priority=config.rank(template_path.name),
         )
 
     if options is None:
@@ -137,7 +123,7 @@ def choose_hero_levelup_option(
         option for option in options if option not in ignored_options
     ]
     eligible_options = fallback_options or options
-    for fallback_color in ("yellow", "purple", "red"):
+    for fallback_color in config.fallback_colors:
         matching_options = [
             option
             for option in eligible_options

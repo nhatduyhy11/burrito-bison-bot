@@ -13,6 +13,7 @@ FLOW_COMMANDS = {
     "t": replace(FLOW_DEFINITIONS["train_ad_exit"], key="T"),
     "e": replace(FLOW_DEFINITIONS["train_exit_immediately"], key="E"),
     "5": replace(FLOW_DEFINITIONS["json_actions"], key="5"),
+    "6": replace(FLOW_DEFINITIONS["lobby_rewards"], key="6"),
     "9": replace(FLOW_DEFINITIONS["spawn_exit_lvup"], key="9"),
 }
 

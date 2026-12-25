@@ -2,7 +2,12 @@ from __future__ import annotations
 
 import asyncio
 
-from hauntedroom.core.runtime import FlowControl, flow_checkpoint, wait_with_countdown
+from hauntedroom.core.runtime import (
+    FlowControl,
+    flow_checkpoint,
+    run_safe_point,
+    wait_with_countdown,
+)
 from hauntedroom.core.terminal import ORANGE, colorize
 
 BETWEEN_MAPS_WAIT_MS = 2_000
@@ -99,5 +104,6 @@ async def run_start_automap_loop(
         )
         if not waited:
             return False
+        await run_safe_point(stop_event)
 
     return False

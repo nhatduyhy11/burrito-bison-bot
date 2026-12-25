@@ -227,17 +227,15 @@ Danh sách asset, thứ tự sort, threshold và chi tiết fallback được gi
 - Nếu popup chưa mở nhưng detector thấy vùng level-up sẵn sàng, click
   `(320, 640)` và poll tối đa 10 lần, mỗi lần `200 ms`.
 - Chỉ tìm template hero từ `y=460` trở xuống.
-- Tên file trong `rooms/automap/hero_levelup/` bắt đầu bằng số priority; số nhỏ
-  hơn được ưu tiên:
-  - `00_hero_ascend.png`: viền phát sáng trên đầu card Thần Khí; luôn ưu tiên
-    card chứa pattern này và click tại vùng option phía dưới của cùng card.
-  - `00_mage_king.png`: Vua Pháp Sư mới, override các priority sau.
-  - `01`: Hắc Lữ Bố.
-  - `02`: Hanuman.
-  - `03`: Cây Giáo Hút Hồn.
-  - `04`: Đinh Ba Sấm Sét.
-- Template `99_*.png` đánh dấu card nên bỏ qua, ví dụ card tăng sao. Card này bị
-  loại khỏi fallback khi còn lựa chọn khác.
+- `hero_ascend.png` (viền phát sáng trên đầu card Thần Khí) luôn được chọn trước;
+  click tại vùng option phía dưới của cùng card.
+- Thứ tự các card còn lại nằm trong
+  [`configs/hero_priority.json`](../tools/hauntedroom/configs/hero_priority.json);
+  bản chỉnh riêng của người dùng ở `user_data/hero_priority.json` được ưu tiên nếu
+  có. File được đọc lại khi thay đổi, không cần restart runner.
+- Template trong `ignored` đánh dấu card nên tránh, ví dụ card tăng sao. Card này
+  bị loại khỏi fallback khi còn lựa chọn khác. Template trong `disabled` không
+  được tìm.
 - Nếu không template ưu tiên nào match, detector tìm layout 3, 2 hoặc 1 card từ
   panel màu phía dưới. Các khe nhiễu dọc rộng tối đa `3 px` được nối trước khi
   đo chiều rộng để không làm mất card.
@@ -246,8 +244,8 @@ Danh sách asset, thứ tự sort, threshold và chi tiết fallback được gi
 - Card có median hue trong khoảng `10..25` được phân loại là vàng.
 - Matcher luôn kiểm tra ascend trước, sau đó mới tới các template priority còn
   lại. Khi không template nào match, fallback ưu tiên card vàng hợp lệ đầu tiên,
-  rồi card tím, cuối cùng mới chọn card đỏ. Log ghi rõ màu fallback đã chọn.
-  Card priority `99` chỉ được dùng khi không còn lựa chọn khác.
+  rồi card tím, cuối cùng mới chọn card đỏ (đổi được bằng `fallback_colors`). Log ghi rõ màu fallback đã chọn.
+  Card `ignored` chỉ được dùng khi không còn lựa chọn khác.
 - Nếu fallback thấy đủ ba card nhưng không card nào vàng hoặc tím, bot lưu một
   screenshot chẩn đoán dưới `.tmp/hauntedroom-fallbacks/`. Có thể tắt bằng
   `CAPTURE_HERO_FALLBACK_SCREENSHOTS`; layout chưa đủ ba card không bị capture.

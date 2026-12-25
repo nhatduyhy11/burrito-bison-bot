@@ -39,3 +39,6 @@ dev = [
     "pytest>=8.4.2",
     "ruff>=0.17.6",
 ]
+ui = [
+    "pyside6-essentials>=6.7",
+]

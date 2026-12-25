@@ -50,10 +50,10 @@ class HeroChoicePolicyTest(unittest.TestCase):
         find_template.assert_not_called()
         find_options.assert_not_called()
 
-    def test_selects_numeric_priority_independent_of_match_order(self):
+    def test_selects_configured_priority_independent_of_match_order(self):
         frame = Mock()
-        priority_1 = Path("01_dark_lubu.png")
-        priority_2 = Path("02_hanuman.png")
+        priority_1 = Path("dark_lubu.png")
+        priority_2 = Path("hanuman.png")
         templates = {priority_1: Mock(), priority_2: Mock()}
         find_ascend = Mock(return_value=[])
         find_options = Mock()
@@ -74,8 +74,8 @@ class HeroChoicePolicyTest(unittest.TestCase):
         )
 
         assert choice is not None
-        self.assertEqual(choice.template_name, "01_dark_lubu.png")
-        self.assertEqual(choice.priority, 1.0)
+        self.assertEqual(choice.template_name, "dark_lubu.png")
+        self.assertEqual(choice.priority, 2.0)
         find_ascend.assert_not_called()
         find_template.assert_called_once_with(frame, priority_1, templates[priority_1])
         find_options.assert_not_called()
@@ -88,13 +88,13 @@ class HeroChoicePolicyTest(unittest.TestCase):
         "hauntedroom.flows.automap_support.vision.hero_levelup.find_template",
         side_effect=[(0, 0, 0.1), (252, 137, 0.95)],
     )
-    def test_priority_99_is_excluded_from_fallback(
+    def test_ignored_template_is_excluded_from_fallback(
         self,
         _find_template,
         _load_template,
     ):
         normal_path = Path("01_other.png")
-        ignored_path = Path("99_mage_king_upgrade.png")
+        ignored_path = Path("mage_king_upgrade.png")
         template_paths = (normal_path, ignored_path)
         popup = np.zeros((720, 640, 3), dtype=np.uint8)
         popup[610:655, 196:309] = (0, 0, 180)
@@ -233,8 +233,8 @@ class HeroChoicePolicyTest(unittest.TestCase):
                 choice = find_choice(popup)
 
                 assert choice is not None
-                self.assertEqual(choice.template_name, "01_dark_lubu.png")
-                self.assertEqual(choice.priority, 1.0)
+                self.assertEqual(choice.template_name, "dark_lubu.png")
+                self.assertEqual(choice.priority, 2.0)
                 self.assertEqual((choice.x, choice.y), (331, 597))
                 assert choice.score is not None
                 self.assertGreaterEqual(choice.score, 0.69)
@@ -242,33 +242,33 @@ class HeroChoicePolicyTest(unittest.TestCase):
 
     def test_current_fixture_choices_follow_template_priorities(self):
         cases = [
-            ("3_option_hanu_xlubu.png", None, "02_hanuman.png", 2.0, (347, 597)),
-            ("3_option_2lubu.png", None, "01_dark_lubu.png", 1.0, (484, 597)),
-            ("lubu and hanu.png", None, "01_dark_lubu.png", 1.0, (458, 597)),
-            ("start_with_vps.png", None, "00_mage_king.png", 0.0, (192, 597)),
-            ("test-vps-lubu.png", None, "00_mage_king.png", 0.0, (192, 597)),
-            ("prio_9start.png", None, "11_underworld.png", 11.0, (193, 597)),
-            ("prio_910.png", None, "11_death.png", 11.0, (447, 597)),
-            ("prio_1112.png", None, "09_pinocchio.png", 9.0, (218, 597)),
+            ("3_option_hanu_xlubu.png", None, "hanuman.png", 3.0, (347, 597)),
+            ("3_option_2lubu.png", None, "dark_lubu.png", 2.0, (484, 597)),
+            ("lubu and hanu.png", None, "dark_lubu.png", 2.0, (458, 597)),
+            ("start_with_vps.png", None, "mage_king.png", 1.0, (192, 597)),
+            ("test-vps-lubu.png", None, "mage_king.png", 1.0, (192, 597)),
+            ("prio_9start.png", None, "underworld.png", 9.0, (193, 597)),
+            ("prio_910.png", None, "death.png", 8.0, (447, 597)),
+            ("prio_1112.png", None, "pinocchio.png", 6.0, (218, 597)),
             (
                 "prio_910.png",
-                {"12_soul_reaper.png"},
-                "12_soul_reaper.png",
-                12.0,
+                {"soul_reaper.png"},
+                "soul_reaper.png",
+                10.0,
                 (319, 598),
             ),
             (
                 "prio_1112.png",
-                {"09_pinocchio.png", "10_prayer_box.png"},
-                "09_pinocchio.png",
-                9.0,
+                {"pinocchio.png", "prayer_box.png"},
+                "pinocchio.png",
+                6.0,
                 (218, 597),
             ),
             (
                 "prio_1112.png",
-                {"10_prayer_box.png"},
-                "10_prayer_box.png",
-                10.0,
+                {"prayer_box.png"},
+                "prayer_box.png",
+                7.0,
                 (446, 598),
             ),
         ]
