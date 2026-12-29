@@ -1,15 +1,39 @@
 """Reusable mouse gestures for browser automation."""
 from __future__ import annotations
 
+import asyncio
+from collections.abc import Awaitable
 from typing import Literal
 
 from .browser_hook import suppress_next_click_log
 from .runtime import wait_for_flow_timeout
+from .terminal import ORANGE, colorize
 
 MouseButton = Literal["left", "middle", "right"]
 SUPPORTED_MOUSE_BUTTONS: frozenset[MouseButton] = frozenset(
     {"left", "middle", "right"}
 )
+CLICK_TIMEOUT_S = 10.0
+SLOW_CLICK_S = 1.0
+
+
+async def _await_click_step(
+    call: Awaitable[None], step: str, position: tuple[int, int]
+) -> None:
+    """Bound a click call: Playwright waits forever when the page is frozen."""
+    loop = asyncio.get_running_loop()
+    started = loop.time()
+    label = f"[click] {step} at {position[0]},{position[1]}"
+    try:
+        await asyncio.wait_for(call, CLICK_TIMEOUT_S)
+    except TimeoutError as error:
+        raise TimeoutError(
+            f"{label}: no response from the game page after {CLICK_TIMEOUT_S:g}s; "
+            "the page may be frozen."
+        ) from error
+    elapsed = loop.time() - started
+    if elapsed >= SLOW_CLICK_S:
+        print(colorize(f"{label}: slow page response ({elapsed:.1f}s).", ORANGE), flush=True)
 
 
 async def bot_click(
@@ -19,11 +43,12 @@ async def bot_click(
     button: MouseButton | None = None,
 ) -> None:
     """Click without recording the bot-generated input as a user action."""
-    await suppress_next_click_log(page)
+    await _await_click_step(suppress_next_click_log(page), "prepare", position)
     if button is None:
-        await page.mouse.click(*position)
+        click = page.mouse.click(*position)
     else:
-        await page.mouse.click(*position, button=button)
+        click = page.mouse.click(*position, button=button)
+    await _await_click_step(click, "mouse click", position)
 
 
 async def click_and_wait(

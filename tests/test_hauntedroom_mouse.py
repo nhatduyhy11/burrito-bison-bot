@@ -2,7 +2,7 @@ import asyncio
 import sys
 from pathlib import Path
 from unittest import IsolatedAsyncioTestCase
-from unittest.mock import AsyncMock, Mock, call
+from unittest.mock import AsyncMock, Mock, call, patch
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT / "tools"))
@@ -35,6 +35,32 @@ class ClickTest(IsolatedAsyncioTestCase):
 
         self.page.evaluate.assert_awaited_once()
         self.page.mouse.click.assert_awaited_once_with(10, 20, button="right")
+
+    async def test_bot_click_reports_which_step_a_frozen_page_blocks(self):
+        async def hang(*_args):
+            await asyncio.Event().wait()
+
+        for step, target in (
+            ("prepare", self.page.evaluate),
+            ("mouse click", self.page.mouse.click),
+        ):
+            target.side_effect = hang
+            with (
+                self.subTest(step=step),
+                patch("hauntedroom.core.mouse.CLICK_TIMEOUT_S", 0.01),
+                self.assertRaisesRegex(TimeoutError, f"{step} at 10,20"),
+            ):
+                await bot_click(self.page, (10, 20))
+            target.side_effect = None
+
+    async def test_bot_click_logs_slow_page_response(self):
+        with (
+            patch("hauntedroom.core.mouse.SLOW_CLICK_S", 0),
+            patch("builtins.print") as output,
+        ):
+            await bot_click(self.page, (10, 20))
+
+        self.assertIn("mouse click at 10,20: slow", output.call_args.args[0])
 
     async def test_click_and_wait_returns_flow_wait_result(self):
         stop_event = asyncio.Event()
