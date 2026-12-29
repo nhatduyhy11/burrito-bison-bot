@@ -4,8 +4,11 @@
 
 - `Shift+]` thử bật x2.2 ở mọi màn hình và mọi loại trận. Nếu chưa có battle loop sẵn sàng,
   hotkey báo `no battle`.
-- Modifier chỉ đổi tốc độ của loop đang chạy. Watcher kiểm tra mỗi 5 giây, áp lại nếu game
+- Modifier chỉ đổi tốc độ của loop đang chạy. Watcher kiểm tra mỗi 1 giây, áp lại nếu game
   ghi đè và tự tắt khi hết trận hoặc chuyển trận.
+- Khi auto-map đang chạy, tốc độ được nhớ qua các map: áp lại ngay khi trận campaign vào
+  `FIGHT_TICKING`, không đợi lên giường. Campaign mô phỏng local, người chơi khác là bot và
+  mốc ép lên giường (tick 150) tính theo tick. Không áp cho replay hay mode khác.
 - `Shift+'` tăng tốc độ hiện tại thêm 0.3 (trần x6). Đang bật thì cộng vào mức đang giữ;
   chưa bật thì đọc tốc độ trận hiện tại, cộng 0.3 rồi bật watcher với mức đó.
 - `Shift+[` tắt modifier và khôi phục tốc độ trước khi bật nếu vẫn trong cùng trận.

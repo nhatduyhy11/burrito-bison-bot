@@ -19,8 +19,8 @@ DEFAULT_SPEED_SCALE = 2.2
 SPEED_STEP = 0.3
 # FrameSyncCocos runs at most one 100ms tick per render frame (~x6 at 60fps).
 MAX_SPEED_SCALE = 6.0
-DEFAULT_WATCH_INTERVAL_S = 5.0
-MAP_WAIT_REASONS = {"no battle", "waiting for own door upgrade", "waiting for battle"}
+DEFAULT_WATCH_INTERVAL_S = 1.0
+MAP_WAIT_REASONS = {"no battle", "waiting for battle"}
 
 
 def _step(speed: float) -> float:
@@ -85,7 +85,7 @@ class BattleSpeedController:
             if not await self._reapply(target):
                 return
             self._scale = target
-            suffix = " (saved; waiting for this map's own door upgrade)" if self._waiting else ""
+            suffix = " (saved; waiting for the next battle)" if self._waiting else ""
             _log(f"raised to x{target}{suffix}.")
             return
 
@@ -149,14 +149,14 @@ class BattleSpeedController:
             reason = result.get("reason", "speed unavailable")
             if remember and reason in MAP_WAIT_REASONS:
                 if not self._waiting:
-                    _log(f"saved x{scale}; waiting for this map's own door upgrade.", YELLOW)
+                    _log(f"saved x{scale}; waiting for the next battle.", YELLOW)
                 self._waiting = True
                 return True
             await self.disable(reason)
             return False
         self._waiting = False
         if result.get("resumed"):
-            _log(f"own door upgrade confirmed; restored x{scale} for this map.")
+            _log(f"battle started; restored x{scale} for this map.")
         elif result.get("before") != scale:
             _log(f"game reset speed to x{result.get('before')}; re-applied.", YELLOW)
         return True

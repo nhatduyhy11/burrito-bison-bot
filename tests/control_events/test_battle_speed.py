@@ -1,4 +1,4 @@
-"""Execute the injected scripts, including event ownership gates, in a JS runtime."""
+"""Execute the injected scripts, including campaign and phase gates, in a JS runtime."""
 import json
 import subprocess
 import sys
@@ -12,7 +12,7 @@ from hauntedroom.control_events.battle_speed import APPLY_SCRIPT, RESTORE_SCRIPT
 
 
 class BattleSpeedScriptTest(TestCase):
-    def test_map_resume_and_ownership_guards(self):
+    def test_map_resume_and_phase_guards(self):
         harness = PROJECT_ROOT / "tests/fixtures/control_events/battle_speed/guards.js"
         result = subprocess.run(
             ["node", str(harness)],

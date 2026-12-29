@@ -132,7 +132,7 @@ class BattleSpeedControllerTest(IsolatedAsyncioTestCase):
         controller = self.controller(interval_s=60, remember_maps=lambda: True)
         await controller.enable(2.8)
         self.addAsyncCleanup(controller.disable, "test")
-        for reason in ("no battle", "waiting for own door upgrade", "waiting for battle"):
+        for reason in ("no battle", "waiting for battle"):
             self.mocks["apply"].return_value = {"applied": False, "reason": reason}
             self.assertTrue(await controller._reapply(2.8))
             self.assertTrue(controller.active)
@@ -182,7 +182,7 @@ class BattleSpeedControllerTest(IsolatedAsyncioTestCase):
             if calls == 2:
                 return {"applied": False, "reason": "no battle"}
             if calls == 3:
-                return {"applied": False, "reason": "waiting for own door upgrade"}
+                return {"applied": False, "reason": "waiting for battle"}
             if calls >= 4:
                 resumed.set()
             return {"applied": True, "before": 1, "resumed": calls >= 4}
