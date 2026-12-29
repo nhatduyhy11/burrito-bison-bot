@@ -76,6 +76,18 @@ Các Shift+digit khác bị bỏ qua trong lúc auto-map/start-auto giữ quyề
 khiển. Hotkey dựa trên vị trí phím vật lý (`Digit0` đến `Digit9`, `KeyT`) và chỉ
 hoạt động trong trang browser đang focus.
 
+Tốc độ battle (dùng được cả khi flow đang chạy):
+
+- `Shift+]`: bật x2.2; `Shift+'`: tăng thêm 0.3, tối đa x6.
+- Trong auto-map/start-auto, bot nhớ mức đã chọn qua các map. Map mới giữ tốc độ
+  mặc định đến khi game xác nhận **cửa của chính mình nâng cấp thành công**;
+  bot áp lại mức đã nhớ ở lần kiểm tra tiếp theo (tối đa khoảng 5 giây, khi battle
+  đang chạy). Nâng cấp của người khác, nâng cấp giường/hero và click chưa thành
+  công không mở khóa speed.
+- `Shift+[`: khôi phục tốc độ gốc của battle đang được tăng tốc, xóa mức đã nhớ
+  và ngừng tự bật lại ở các map sau. Bấm lúc loading hoặc đang chờ cửa cũng có
+  tác dụng hủy chế độ nhớ. Restart runner để nhận thay đổi code điều khiển speed.
+
 ## Tùy chọn CLI
 
 Ví dụ thường dùng:

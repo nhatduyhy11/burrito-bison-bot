@@ -245,11 +245,18 @@ async def run_standby_controller(
     start_auto_hotkeys = validate_start_auto_hotkeys(settings.START_AUTO_HOTKEYS)
     command_queue: asyncio.Queue[str] = asyncio.Queue()
     await start_hotkey_listener(page, command_queue)
-    speed_controller = BattleSpeedController(page)
-
     flow_task = None
     stop_event = None
     current_command = None
+    speed_controller = BattleSpeedController(
+        page,
+        remember_maps=lambda: bool(
+            flow_task is not None
+            and not flow_task.done()
+            and current_command is not None
+            and current_command.uses_automap_controls
+        ),
+    )
     print(
         colorize(
             "\n"
@@ -261,7 +268,7 @@ async def run_standby_controller(
             "  Shift+0    Stop current flow\n"
             "  Shift+]    Campaign speed x2.2 (POC)\n"
             "  Shift+'    Battle speed +0.3 (POC)\n"
-            "  Shift+[    Restore campaign speed\n"
+            "  Shift+[    Restore speed + forget auto-map speed\n"
             "  Shift+A    Ads free + battle X2/AI unlock on (also in terminal)\n"
             "  Shift+D    Ads free + battle X2/AI unlock off (also in terminal)\n"
             "  During auto-map/start-auto:\n"

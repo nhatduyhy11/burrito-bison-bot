@@ -35,8 +35,10 @@ class BattleSpeedControllerTest(IsolatedAsyncioTestCase):
         self.mocks = {name: p.start() for name, p in self.patches.items()}
         self.addCleanup(patch.stopall)
 
-    def controller(self, interval_s=0.01):
-        return BattleSpeedController(object(), interval_s=interval_s)
+    def controller(self, interval_s=0.01, remember_maps=None):
+        return BattleSpeedController(
+            object(), interval_s=interval_s, remember_maps=remember_maps
+        )
 
     def test_hotkey_script_maps_brackets(self):
         self.assertIn('event.code === "BracketRight"', HOTKEY_SCRIPT)
@@ -79,7 +81,7 @@ class BattleSpeedControllerTest(IsolatedAsyncioTestCase):
         self.assertFalse(controller.active)
         self.mocks["restore"].assert_awaited_once_with(self.frame)
         self.mocks["apply"].assert_awaited_with(
-            self.frame, speed_control.DEFAULT_SPEED_SCALE, reapply=True
+            self.frame, speed_control.DEFAULT_SPEED_SCALE, reapply=True, remember_maps=False
         )
 
     async def test_not_applied_keeps_controller_off(self):
@@ -106,9 +108,9 @@ class BattleSpeedControllerTest(IsolatedAsyncioTestCase):
         controller = self.controller(interval_s=60)
         await controller.handle_command("]")
         await controller.handle_command("'")
-        self.mocks["apply"].assert_awaited_with(self.frame, 2.5, reapply=True)
+        self.mocks["apply"].assert_awaited_with(self.frame, 2.5, reapply=True, remember_maps=False)
         await controller.handle_command("'")
-        self.mocks["apply"].assert_awaited_with(self.frame, 2.8, reapply=True)
+        self.mocks["apply"].assert_awaited_with(self.frame, 2.8, reapply=True, remember_maps=False)
         self.mocks["read"].assert_not_awaited()
         await controller.disable("test")
 
@@ -125,3 +127,72 @@ class BattleSpeedControllerTest(IsolatedAsyncioTestCase):
         await controller.handle_command("'")
         self.mocks["apply"].assert_not_awaited()
         self.assertFalse(controller.active)
+
+    async def test_map_transition_waits_and_resumes_latest_speed(self):
+        controller = self.controller(interval_s=60, remember_maps=lambda: True)
+        await controller.enable(2.8)
+        self.addAsyncCleanup(controller.disable, "test")
+        for reason in ("no battle", "waiting for own door upgrade", "waiting for battle"):
+            self.mocks["apply"].return_value = {"applied": False, "reason": reason}
+            self.assertTrue(await controller._reapply(2.8))
+            self.assertTrue(controller.active)
+            self.mocks["restore"].assert_not_awaited()
+        await controller.step_up()
+        self.mocks["apply"].assert_awaited_with(
+            self.frame, 3.1, reapply=True, remember_maps=True
+        )
+        self.mocks["apply"].return_value = {"applied": True, "before": 1, "resumed": True}
+        self.assertTrue(await controller._reapply(controller._scale))
+        self.mocks["apply"].assert_awaited_with(
+            self.frame, 3.1, reapply=True, remember_maps=True
+        )
+        self.assertFalse(controller._waiting)
+
+    async def test_hotkey_while_waiting_forgets_speed_and_stops_watcher(self):
+        controller = self.controller(interval_s=60, remember_maps=lambda: True)
+        await controller.enable(3.7)
+        self.mocks["apply"].return_value = {"applied": False, "reason": "no battle"}
+        await controller._reapply(3.7)
+        await controller.handle_command("[")
+        self.assertFalse(controller.active)
+        self.mocks["restore"].assert_awaited_once_with(self.frame)
+        self.mocks["apply"].return_value = {"applied": True, "before": 1}
+        await controller.enable()
+        self.mocks["apply"].assert_awaited_with(self.frame, speed_control.DEFAULT_SPEED_SCALE)
+        await controller.disable("test")
+
+    async def test_transition_after_auto_map_ends_disables_memory(self):
+        remembering = True
+        controller = self.controller(interval_s=60, remember_maps=lambda: remembering)
+        await controller.enable()
+        self.mocks["apply"].return_value = {"applied": False, "reason": "no battle"}
+        await controller._reapply(controller._scale)
+        remembering = False
+        self.assertFalse(await controller._reapply(controller._scale))
+        self.assertFalse(controller.active)
+        self.mocks["restore"].assert_awaited_once_with(self.frame)
+
+    async def test_watcher_keeps_polling_during_map_transition(self):
+        resumed = asyncio.Event()
+        calls = 0
+
+        async def apply(*_args, **_kwargs):
+            nonlocal calls
+            calls += 1
+            if calls == 2:
+                return {"applied": False, "reason": "no battle"}
+            if calls == 3:
+                return {"applied": False, "reason": "waiting for own door upgrade"}
+            if calls >= 4:
+                resumed.set()
+            return {"applied": True, "before": 1, "resumed": calls >= 4}
+
+        self.mocks["apply"].side_effect = apply
+        controller = self.controller(remember_maps=lambda: True)
+        await controller.enable(2.8)
+        self.addAsyncCleanup(controller.disable, "test")
+        await asyncio.wait_for(resumed.wait(), 1)
+        self.assertTrue(controller.active)
+        self.mocks["apply"].assert_awaited_with(
+            self.frame, 2.8, reapply=True, remember_maps=True
+        )

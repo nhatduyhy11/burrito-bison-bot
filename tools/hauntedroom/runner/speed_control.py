@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import asyncio
+from collections.abc import Callable
 
 from hauntedroom.control_events.battle_speed import (
     apply_battle_speed,
@@ -19,6 +20,7 @@ SPEED_STEP = 0.3
 # FrameSyncCocos runs at most one 100ms tick per render frame (~x6 at 60fps).
 MAX_SPEED_SCALE = 6.0
 DEFAULT_WATCH_INTERVAL_S = 5.0
+MAP_WAIT_REASONS = {"no battle", "waiting for own door upgrade", "waiting for battle"}
 
 
 def _step(speed: float) -> float:
@@ -35,11 +37,14 @@ class BattleSpeedController:
         page,
         scale: float = DEFAULT_SPEED_SCALE,
         interval_s: float = DEFAULT_WATCH_INTERVAL_S,
+        remember_maps: Callable[[], bool] | None = None,
     ) -> None:
         self._page = page
         self._default_scale = scale
         self._scale = scale
         self._interval_s = interval_s
+        self._remember_maps = remember_maps or (lambda: False)
+        self._waiting = False
         self._frame = None
         self._watcher: asyncio.Task | None = None
 
@@ -77,12 +82,11 @@ class BattleSpeedController:
             if target == self._scale:
                 _log(f"already at max x{self._scale}.", YELLOW)
                 return
-            result = await apply_battle_speed(self._frame, target, reapply=True)
-            if not result.get("applied"):
-                await self.disable(result.get("reason", "speed unavailable"))
+            if not await self._reapply(target):
                 return
             self._scale = target
-            _log(f"raised to x{target}.")
+            suffix = " (saved; waiting for this map's own door upgrade)" if self._waiting else ""
+            _log(f"raised to x{target}{suffix}.")
             return
 
         frame = await find_game_frame(self._page)
@@ -106,6 +110,7 @@ class BattleSpeedController:
             return
 
         self._scale = scale
+        self._waiting = False
         self._frame = frame
         self._watcher = asyncio.create_task(self._watch())
         _log(f"enabled x{self._scale} (was x{result.get('before')}).")
@@ -113,6 +118,8 @@ class BattleSpeedController:
     async def disable(self, reason: str) -> None:
         watcher = self._watcher
         self._watcher = None
+        self._waiting = False
+        self._scale = self._default_scale
         if watcher is not None and watcher is not asyncio.current_task():
             watcher.cancel()
             await asyncio.gather(watcher, return_exceptions=True)
@@ -133,16 +140,33 @@ class BattleSpeedController:
         else:
             _log(f"disabled ({reason}).", ORANGE)
 
+    async def _reapply(self, scale: float) -> bool:
+        remember = self._remember_maps()
+        result = await apply_battle_speed(
+            self._frame, scale, reapply=True, remember_maps=remember
+        )
+        if not result.get("applied"):
+            reason = result.get("reason", "speed unavailable")
+            if remember and reason in MAP_WAIT_REASONS:
+                if not self._waiting:
+                    _log(f"saved x{scale}; waiting for this map's own door upgrade.", YELLOW)
+                self._waiting = True
+                return True
+            await self.disable(reason)
+            return False
+        self._waiting = False
+        if result.get("resumed"):
+            _log(f"own door upgrade confirmed; restored x{scale} for this map.")
+        elif result.get("before") != scale:
+            _log(f"game reset speed to x{result.get('before')}; re-applied.", YELLOW)
+        return True
+
     async def _watch(self) -> None:
         try:
             while True:
                 await asyncio.sleep(self._interval_s)
-                result = await apply_battle_speed(self._frame, self._scale, reapply=True)
-                if not result.get("applied"):
-                    await self.disable(result.get("reason", "speed unavailable"))
+                if not await self._reapply(self._scale):
                     return
-                if result.get("before") != self._scale:
-                    _log(f"game reset speed to x{result.get('before')}; re-applied.", YELLOW)
         except asyncio.CancelledError:
             raise
         except Exception as error:
