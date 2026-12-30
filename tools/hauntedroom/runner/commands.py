@@ -34,6 +34,7 @@ class FlowCommand:
     control_factory: ControlFactory = asyncio.Event
     uses_automap_controls: bool = False
     stops_on_repeat_screen_hotkey: bool = False
+    remembers_battle_speed: bool = False
 
 
 def build_flow_commands(reload_policy, start_auto_flow) -> dict[str, FlowCommand]:
@@ -259,6 +260,7 @@ def build_flow_commands(reload_policy, start_auto_flow) -> dict[str, FlowCommand
             "spawn_exit_lvup loop",
             "Spawn / exit / level-up loop",
             resolve_spawn_exit_lvup,
+            remembers_battle_speed=True,
         ),
         "automap": FlowCommand(
             "automap",

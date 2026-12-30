@@ -15,6 +15,12 @@ from hauntedroom.screen_detect import ScreenName
 
 
 class CommandPolicyTest(IsolatedAsyncioTestCase):
+    def test_shift9_remembers_speed_after_hotkey_rebinding(self):
+        command = FLOW_COMMANDS["9"]
+        self.assertEqual(command.key, "9")
+        self.assertTrue(command.remembers_battle_speed)
+        self.assertFalse(command.uses_automap_controls)
+
     def test_auto_switch_automap_flows_use_the_same_flow_control(self):
         for screen in (
             ScreenName.AUTOMAP,

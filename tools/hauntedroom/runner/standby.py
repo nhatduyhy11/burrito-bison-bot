@@ -256,7 +256,7 @@ async def run_standby_controller(
             and current_command is not None
             and (
                 current_command.uses_automap_controls
-                or current_command.key == "spawn_exit_lvup"
+                or current_command.remembers_battle_speed
             )
         ),
     )
