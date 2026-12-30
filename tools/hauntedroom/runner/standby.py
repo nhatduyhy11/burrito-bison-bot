@@ -254,7 +254,10 @@ async def run_standby_controller(
             flow_task is not None
             and not flow_task.done()
             and current_command is not None
-            and current_command.uses_automap_controls
+            and (
+                current_command.uses_automap_controls
+                or current_command.key == "spawn_exit_lvup"
+            )
         ),
     )
     print(
